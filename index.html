@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doogoon</title>
+<meta name="description" content="정기 피검사와 먹거리로 시작하는 반려동물 생활 플랫폼 두근">
+<meta name="theme-color" content="#173A2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="두근">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-6.2-3.7-6.2-8.2A3.6 3.6 0 0 1 12 9.7a3.6 3.6 0 0 1 6.2 2.6c0 4.5-6.2 8.2-6.2 8.2Z" fill="#F7E7C8"/><circle cx="7.2" cy="6.3" r="1.8" fill="#F7E7C8"/><circle cx="12" cy="4.6" r="1.9" fill="#F7E7C8"/><circle cx="16.8" cy="6.3" r="1.8" fill="#F7E7C8"/></svg>
+      </span>
+      <span>
+        <span class="brand-t">두근</span>
+        <span class="brand-s">DOOGOON</span>
+      </span>
+    </div>
+    <span class="top-sp"></span>
+    <button class="pchip" id="pointChip" type="button" aria-label="두근 포인트">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5"/></svg>
+      <span id="pointNum">0</span>
+    </button>
+    <button class="avbtn" id="profileBtn" type="button" aria-label="아이 프로필"><span id="profileEmoji">🐶</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="scr on" id="scr-home"></section>
+  <section class="scr" id="scr-test"></section>
+  <section class="scr" id="scr-food"></section>
+  <section class="scr" id="scr-feed"></section>
+  <section class="scr" id="scr-market"></section>
+  <section class="scr" id="scr-more"></section>
+  <section class="scr" id="scr-pedia"></section>
+  <section class="scr" id="scr-care"></section>
+  <section class="scr" id="scr-settings"></section>
+</main>
+
+<nav class="tabs" aria-label="주요 화면"><div class="tabs-in" id="tabs"></div></nav>
+
+<div class="sheet" id="sheet" data-act="sheetbg">
+  <div class="sheet-card" data-act="stop">
+    <div class="sheet-h"><h3 id="sheetTitle"></h3><button class="x" data-act="sheetclose" aria-label="닫기">✕</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+/* PWA 자산은 설치형(최상위 창)에서만 연결 — 미니앱 안에서는 404를 만들지 않는다 */
+(function(){
+  if(window.top===window && location.protocol.indexOf('http')===0){
+    var l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l);
+  }
+})();
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0 && window.top===window){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){ /* offline mode unavailable */ }); });
+}
+</script>
+</body>
+</html>
