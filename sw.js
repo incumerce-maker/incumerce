@@ -1,10 +1,13 @@
 /* 두근 PWA 서비스워커 — 오프라인에서도 앱이 열립니다. */
-const CACHE = "doogoon-v2.0.0";
+const CACHE = "doogoon-v2.1.0";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
+  "./config.js",
+  "./cloud.js",
+  "./vendor/supabase.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",

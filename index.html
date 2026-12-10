@@ -27,6 +27,10 @@
       </span>
     </div>
     <span class="top-sp"></span>
+    <button class="acctbtn" id="acctBtn" type="button" data-act="acct" aria-label="로그인">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+      <i class="acct-dot" id="acctDot" hidden></i>
+    </button>
     <button class="pchip" id="pointChip" type="button" aria-label="두근 포인트">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5"/></svg>
       <span id="pointNum">0</span>
@@ -59,6 +63,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="cloud.js"></script>
 <script src="app.js"></script>
 <script>
 /* PWA 자산은 설치형(최상위 창)에서만 연결 — 미니앱 안에서는 404를 만들지 않는다 */

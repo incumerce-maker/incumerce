@@ -75,6 +75,18 @@ p{margin:0}
   border:1px solid var(--line);font-size:16px;overflow:hidden}
 .avbtn img{width:100%;height:100%;object-fit:cover}
 
+/* ---------- account ---------- */
+.acctbtn{position:relative;width:34px;height:34px;border-radius:50%;background:var(--paper2);border:1px solid var(--line);
+  display:grid;place-items:center;flex:none;color:var(--ink2)}
+.acctbtn svg{width:18px;height:18px}
+.acctbtn.on{background:var(--green-bg);border-color:transparent;color:var(--green)}
+.acctbtn.warn{background:var(--red-bg);border-color:transparent;color:var(--red)}
+.acctbtn .acct-dot{position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 2px var(--paper)}
+.acctbtn .acct-dot[hidden]{display:none}
+.acctbtn::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.authmsg{background:var(--red-bg);color:var(--red);border-radius:11px;padding:9px 12px;font-size:12.5px;line-height:1.5}
+
 /* ---------- screens ---------- */
 main{display:block}
 .scr{display:none;padding:14px 0 26px}

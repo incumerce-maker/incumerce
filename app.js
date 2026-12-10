@@ -10,11 +10,13 @@ var P = "dgn.";
 /* ---------------- storage ---------------- */
 var store = {
   get:function(k,d){ try{ var v=localStorage.getItem(P+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
-  set:function(k,v){ try{ localStorage.setItem(P+k,JSON.stringify(v)); return true; }catch(e){ toast("저장 공간이 부족합니다"); return false; } },
-  del:function(k){ try{ localStorage.removeItem(P+k); }catch(e){} },
+  set:function(k,v){ try{ localStorage.setItem(P+k,JSON.stringify(v)); syncHit(k); return true; }catch(e){ toast("저장 공간이 부족합니다"); return false; } },
+  del:function(k){ try{ localStorage.removeItem(P+k); }catch(e){} syncHit(k); },
   keys:function(){ var a=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf(P)===0)a.push(k.slice(P.length)); } }catch(e){} return a; },
   clearAll:function(){ store.keys().forEach(function(k){ store.del(k); }); }
 };
+/* 저장이 바뀌면 클라우드에 알린다(로그인했을 때만 실제 전송) */
+function syncHit(k){ try{ if(window.DGCloud && DGCloud.onLocalWrite) DGCloud.onLocalWrite(k); }catch(e){} }
 function $(s,r){ return (r||document).querySelector(s); }
 function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
 function esc(s){ return String(s===null||s===undefined?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -109,8 +111,15 @@ function careReqs(){ return store.get("care.reqs",[]); }
 /* ---------------- toast/sheet ---------------- */
 var toastT=null;
 function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove("on"); },2400); }
-function sheet(title,html){ document.getElementById("sheetTitle").textContent=title; document.getElementById("sheetBody").innerHTML=html; document.getElementById("sheet").classList.add("on"); }
-function closeSheet(){ document.getElementById("sheet").classList.remove("on"); }
+function sheet(title,html){ if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); document.getElementById("sheetTitle").textContent=title; document.getElementById("sheetBody").innerHTML=html; document.getElementById("sheet").classList.add("on"); }
+function closeSheet(){ document.getElementById("sheet").classList.remove("on"); state.sheetKind=""; }
+/* 화면을 다시 그리기 전에 그 안에서 포커스를 뗀다(입력 중 innerHTML 교체로 생기는 오류 방지) */
+function setScreen(id,html){
+  var el=document.getElementById(id); if(!el) return;
+  var a=document.activeElement;
+  if(a&&el.contains(a)&&a.blur){ a.blur(); }
+  el.innerHTML=html;
+}
 
 /* ---------------- nav ---------------- */
 var TABS=[
@@ -125,7 +134,8 @@ var SCRS=["home","test","food","feed","market","more","pedia","care","settings"]
 var state = {
   tab: (function(){ try{ return sessionStorage.getItem("dgn.tab")||"home"; }catch(e){ return "home"; } })(),
   seg:{test:"labs", food:"guide", care:"hosts"},
-  pfilter:"전체", q:"", pediaSp:"all", pediaSize:"all", pediaPure:"all"
+  pfilter:"전체", q:"", pediaSp:"all", pediaSize:"all", pediaPure:"all",
+  sheetKind:"", authMode:"in", authEmail:"", authMsg:""
 };
 
 function go(tab){
@@ -155,6 +165,188 @@ function paintPet(){
   document.getElementById("profileEmoji").textContent = p.species==="cat"?"🐱":"🐶";
 }
 
+/* ============================================================
+   계정 · 클라우드 (Supabase)
+   ============================================================ */
+function cloud(){ return window.DGCloud || null; }
+function cloudInfo(){
+  var c=cloud(); if(c) return c.info();
+  return {configured:false, available:false, status:"off", email:"", lastSync:0, error:"", offline:false, pending:null, recovery:false};
+}
+function clock(ts){ var d=new Date(ts); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+function cloudStatusText(i){
+  if(i.status==="unavailable") return "라이브러리를 불러오지 못했습니다";
+  if(i.status==="syncing") return "동기화 중…";
+  if(i.status==="ask") return "이 기기 기록을 올릴지 묻는 중";
+  if(i.status==="error") return i.error||"동기화하지 못했습니다";
+  if(i.offline) return "오프라인 · 기기에 저장됨";
+  if(i.email) return i.lastSync ? ("계정에 저장됨 · "+clock(i.lastSync)) : "계정에 저장됨";
+  return "체험 모드 · 이 기기에만 저장";
+}
+function cloudPill(i){
+  var cls = i.email ? "g" : (i.status==="error"||i.status==="unavailable") ? "r" : (i.status==="syncing"||i.status==="ask") ? "a" : "n";
+  var txt = i.email ? "로그인됨" : (i.status==="error"||i.status==="unavailable") ? "확인 필요" : "체험 모드";
+  var ic = i.email ? "✓ " : (i.status==="error"||i.status==="unavailable") ? "! " : "· ";
+  return '<span class="pill '+cls+'">'+ic+txt+'</span>';
+}
+function paintAcct(){
+  var b=document.getElementById("acctBtn"), dot=document.getElementById("acctDot");
+  if(!b) return;
+  var i=cloudInfo();
+  b.classList.toggle("on", !!i.email);
+  b.classList.toggle("warn", i.status==="error"||i.status==="unavailable");
+  b.setAttribute("aria-label", i.email ? ("계정 · "+i.email) : "로그인");
+  if(dot) dot.hidden = !i.email;
+}
+function acctCardHTML(){
+  var i=cloudInfo();
+  var h='<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'+
+    '<b style="font-family:var(--disp);font-size:15px">두근 계정</b>'+cloudPill(i)+'</div>';
+  if(!i.configured){
+    h+='<div class="fine mt8">지금은 <b>체험 모드</b>입니다. 기록은 이 기기 브라우저에만 저장됩니다.</div>'+ 
+      '<div class="note mt8">계정 저장은 앱에 Supabase 주소와 anon key(config.js)를 넣으면 켜집니다. 그전에도 지금처럼 그대로 쓸 수 있습니다.</div>';
+  } else if(i.email){
+    h+='<div class="kv mt8"><div class="k">이메일</div><div class="v">'+esc(i.email)+'</div></div>'+
+      '<div class="kv"><div class="k">상태</div><div class="v">'+esc(cloudStatusText(i))+'</div></div>'+
+      '<div class="btnrow mt12"><button class="btn primary" data-act="authSync">지금 동기화</button><button class="btn" data-act="authOut">로그아웃</button></div>'+
+      '<button class="btn ghost wide mt8" style="color:var(--sky)" data-act="authPwChange">비밀번호 변경</button>'+
+      '<div class="fine mt8">로그인하면 이 기기와 계정의 기록을 합칩니다. 계정 기록은 두근 서버(Supabase)에 저장되고 다른 사람은 볼 수 없습니다.</div>';
+  } else {
+    h+='<div class="fine mt8">로그인하면 기록이 계정에 저장되어 기기를 바꾸거나 브라우저를 지워도 이어집니다. 로그인하지 않아도 지금처럼 그대로 쓸 수 있습니다.</div>'+ 
+      '<button class="btn primary wide mt12" data-act="acct">로그인 · 회원가입</button>';
+    if(i.status==="error"||i.status==="unavailable") h+='<div class="note mt8">'+esc(cloudStatusText(i))+'</div>';
+  }
+  h+='</div>';
+  return h;
+}
+var AUTH_SEG=[["in","로그인"],["up","회원가입"]];
+function authSheetBody(){
+  var i=cloudInfo(), mode=state.authMode||"in";
+  if(!i.configured){
+    return '<div class="fine">지금은 체험 모드입니다. 기록은 이 기기 브라우저에만 저장됩니다.</div>'+
+      '<div class="card flat mt12" style="background:var(--paper2)"><div class="fine">계정 저장을 켜려면 앱에 Supabase 설정이 필요합니다. 관리자: config.js 의 <b>SUPABASE_URL</b>·<b>SUPABASE_ANON_KEY</b> 를 채우고, Supabase SQL Editor 에서 <b>supabase/schema.sql</b> 을 실행하세요.</div></div>'+
+      '<button class="btn wide mt12" data-act="sheetclose">체험 모드로 계속</button>';
+  }
+  var h='<div class="seg">'+AUTH_SEG.map(function(x){
+    return '<button data-act="authMode" data-v="'+x[0]+'" class="'+(mode===x[0]?"on":"")+'">'+x[1]+'</button>';
+  }).join("")+'</div>';
+  if(state.authMsg) h+='<div class="authmsg mt12">'+esc(state.authMsg)+'</div>';
+  h+='<label class="field mt12"><span>이메일</span><input class="inp" id="authEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="'+esc(state.authEmail||"")+'"></label>'+ 
+    '<label class="field"><span>비밀번호'+(mode==="up"?" (6자 이상)":"")+'</span><input class="inp" id="authPw" type="password" autocomplete="'+(mode==="up"?"new-password":"current-password")+'"></label>';
+  if(mode==="up") h+='<label class="field"><span>비밀번호 확인</span><input class="inp" id="authPw2" type="password" autocomplete="new-password"></label>';
+  h+='<button class="btn primary wide mt12" data-act="authDo">'+(mode==="up"?"가입하고 시작":"로그인")+'</button>';
+  if(mode==="in") h+='<button class="btn ghost wide mt8" style="color:var(--sky)" data-act="authForgot">비밀번호를 잊었나요?</button>';
+  h+='<div class="fine mt12">'+(mode==="up"
+    ? "가입하면 메일함으로 인증 메일이 갑니다. 링크를 누른 뒤 로그인하세요. 보호자 이름·연락처·결제정보는 받지 않습니다."
+    : "로그인하면 이 기기의 기록과 계정 기록을 합칩니다. 언제든 로그아웃할 수 있고, 이 기기 기록은 그대로 남습니다.")+'</div>';
+  return h;
+}
+function openAuth(mode,msg){
+  state.authMode=mode||state.authMode||"in";
+  state.authMsg=msg||"";
+  state.sheetKind="auth";
+  sheet("두근 계정", authSheetBody());
+}
+function acctSheetBody(){
+  var i=cloudInfo();
+  return '<div class="kv"><div class="k">이메일</div><div class="v">'+esc(i.email)+'</div></div>'+
+    '<div class="kv"><div class="k">상태</div><div class="v">'+esc(cloudStatusText(i))+'</div></div>'+
+    '<div class="btnrow mt12"><button class="btn primary" data-act="authSync">지금 동기화</button><button class="btn" data-act="authOut">로그아웃</button></div>'+
+    '<button class="btn ghost wide mt8" style="color:var(--sky)" data-act="authPwChange">비밀번호 변경</button>'+
+    '<div class="fine mt8">계정 기록은 두근 서버(Supabase)에 저장되고, 로그인한 본인만 볼 수 있습니다.</div>';
+}
+function openPwChange(msg){
+  state.sheetKind="pw";
+  sheet("비밀번호 변경", (msg?'<div class="authmsg mt12">'+esc(msg)+'</div>':'')+
+    '<label class="field'+(msg?' mt12':'')+'"><span>새 비밀번호 (6자 이상)</span><input class="inp" id="pwNew" type="password" autocomplete="new-password"></label>'+
+    '<label class="field"><span>새 비밀번호 확인</span><input class="inp" id="pwNew2" type="password" autocomplete="new-password"></label>'+
+    '<button class="btn primary wide mt12" data-act="authPwDo">바꾸기</button>');
+}
+function migrationSheet(p){
+  state.sheetKind="migrate";
+  sheet("이 기기 기록을 계정으로 옮길까요?",
+    '<p class="fine">이 계정에는 아직 기록이 없습니다. 이 기기에 있는 기록을 올리면 다른 기기에서도 볼 수 있습니다.</p>'+
+    '<div class="kv mt12"><div class="k">검사 수치</div><div class="v">'+Number(p.labs||0)+'개 항목</div></div>'+
+    '<div class="kv"><div class="k">진료·상태 기록</div><div class="v">'+Number(p.notes||0)+'건</div></div>'+
+    '<div class="card flat mt12" style="background:var(--paper2)"><div class="fine">올리지 않아도 이 기기 기록은 그대로 남습니다. 나중에 설정에서 올릴 수 있습니다.</div></div>'+
+    '<div class="btnrow mt12"><button class="btn primary" data-act="authMigrate">올리기</button><button class="btn" data-act="authSkip">나중에</button></div>');
+}
+/* --- 계정 동작 --- */
+function authSubmit(){
+  var c=cloud(); if(!c) return;
+  var mode=state.authMode||"in";
+  var em=((document.getElementById("authEmail")||{}).value||"").trim();
+  var pw=(document.getElementById("authPw")||{}).value||"";
+  state.authEmail=em;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ openAuth(mode,"이메일 주소를 확인해 주세요"); return; }
+  if(pw.length<6){ openAuth(mode,"비밀번호는 6자 이상으로 정해 주세요"); return; }
+  if(mode==="up"){
+    var pw2=(document.getElementById("authPw2")||{}).value||"";
+    if(pw!==pw2){ openAuth(mode,"비밀번호 확인이 서로 다릅니다"); return; }
+  }
+  var btn=document.querySelector("#sheetBody .btn.primary");
+  if(btn){ btn.disabled=true; btn.textContent=(mode==="up"?"가입 중…":"로그인 중…"); }
+  var run = mode==="up" ? c.signUp(em,pw) : c.signIn(em,pw);
+  run.then(function(r){
+    if(r && r.signedIn===false){ openAuth("in","가입 확인 메일을 보냈습니다. 메일함에서 링크를 누른 뒤 로그인해 주세요."); return; }
+    state.authMsg=""; state.authEmail="";
+    closeSheet(); paintAcct();
+    if(state.tab==="settings") renderSettings();
+    toast(mode==="up"?"가입했습니다":"로그인했습니다");
+  }).catch(function(e){ openAuth(mode, (e&&e.message)||"처리하지 못했습니다"); });
+}
+function authSendReset(){
+  var c=cloud(); if(!c) return;
+  var em=(state.authEmail||"").trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ openAuth("in","이메일 주소를 확인해 주세요"); return; }
+  var btn=document.querySelector("#sheetBody .btn.primary");
+  if(btn){ btn.disabled=true; btn.textContent="보내는 중…"; }
+  c.resetPassword(em).then(function(){
+    state.sheetKind="reset";
+    sheet("메일을 보냈습니다", '<p class="fine">'+esc(em)+' 로 재설정 메일을 보냈습니다. 메일함을 확인해 주세요.</p>'+
+      '<p class="fine">메일의 링크를 누르면 이 앱으로 돌아와 새 비밀번호를 정할 수 있습니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.</p>'+
+      '<button class="btn primary wide mt12" data-act="sheetclose">확인</button>');
+  }).catch(function(e){ openAuth("in", (e&&e.message)||"메일을 보내지 못했습니다"); });
+}
+function authPwFlow(){
+  var c=cloud(); if(!c) return;
+  var a=(document.getElementById("pwNew")||{}).value||"", b=(document.getElementById("pwNew2")||{}).value||"";
+  if(a.length<6){ openPwChange("비밀번호는 6자 이상으로 정해 주세요"); return; }
+  if(a!==b){ openPwChange("비밀번호 확인이 서로 다릅니다"); return; }
+  var btn=document.querySelector("#sheetBody .btn.primary");
+  if(btn){ btn.disabled=true; btn.textContent="바꾸는 중…"; }
+  c.updatePassword(a).then(function(){ closeSheet(); toast("비밀번호를 바꿨습니다"); })
+    .catch(function(e){ openPwChange((e&&e.message)||"바꾸지 못했습니다"); });
+}
+function authSyncFlow(){
+  var c=cloud(); if(!c) return;
+  if(!cloudInfo().email){ openAuth("in",""); return; }
+  var btn=document.querySelector("#sheetBody .btn.primary");
+  if(btn){ btn.disabled=true; btn.textContent="동기화 중…"; }
+  c.sync("manual").then(function(n){
+    paintAcct(); if(state.tab==="settings") renderSettings();
+    if(n && n.pending){ migrationSheet(n.pending); return; }
+    closeSheet();
+    toast((n&&n.status==="error") ? (n.error||"동기화하지 못했습니다") : "동기화했습니다");
+  }).catch(function(){ closeSheet(); toast("동기화하지 못했습니다"); });
+}
+function authMigrateFlow(){
+  var c=cloud(); if(!c) return;
+  var btn=document.querySelector("#sheetBody .btn.primary");
+  if(btn){ btn.disabled=true; btn.textContent="올리는 중…"; }
+  c.upload().then(function(){
+    closeSheet(); paintAcct(); if(state.tab==="settings") renderSettings();
+    toast("계정에 올렸습니다");
+  }).catch(function(e){ closeSheet(); toast((e&&e.message)||"올리지 못했습니다"); });
+}
+function afterCloudChange(i){
+  paintAcct();
+  var a=document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+  if(!typing) render(state.tab);
+  if(i.recovery && state.sheetKind!=="pw"){ openPwChange(""); return; }
+  if(i.pending && !state.sheetKind){ migrationSheet(i.pending); }
+}
+
 /* ---------------- render dispatch ---------------- */
 function render(tab){
   if(tab==="home") renderHome();
@@ -166,7 +358,7 @@ function render(tab){
   else if(tab==="pedia") renderPedia();
   else if(tab==="care") renderCare();
   else if(tab==="settings") renderSettings();
-  paintPoints(); paintPet();
+  paintPoints(); paintPet(); paintAcct();
 }
 
 /* ============================================================
@@ -282,7 +474,7 @@ function renderHome(){
     D.SAFETY.notice.map(function(t){return "· "+t;}).join("<br>")+'</div></div>';
 
   html += '</div>';
-  document.getElementById("scr-home").innerHTML = html;
+  setScreen("scr-home", html);
 }
 
 /* ============================================================
@@ -295,7 +487,7 @@ function renderTest(){
       return '<button data-act="segTest" data-v="'+x[0]+'" class="'+(seg===x[0]?"on":"")+'">'+x[1]+'</button>';
     }).join("")+'</div>';
   var body = seg==="labs"?testLabs():seg==="sym"?testSym():seg==="cost"?testCost():testQ();
-  document.getElementById("scr-test").innerHTML = head + body + '</div>';
+  setScreen("scr-test", head + body + '</div>');
 }
 
 function testLabs(){
@@ -466,7 +658,7 @@ function renderFood(){
       return '<button data-act="segFood" data-v="'+x[0]+'" class="'+(seg===x[0]?"on":"")+'">'+x[1]+'</button>';
     }).join("")+'</div>';
   var body = seg==="guide"?foodGuide():seg==="product"?foodProducts():foodSkin();
-  document.getElementById("scr-food").innerHTML = head+body+'</div>';
+  setScreen("scr-food", head+body+'</div>');
 }
 
 function foodGuide(){
@@ -623,7 +815,7 @@ function renderFeed(){
     '<li>'+esc(D.REWARD.weekly)+'</li><li>'+esc(D.REWARD.monthly)+'</li><li>'+esc(D.REWARD.rule)+'</li></ul>'+
     '<div class="note">보상 원가는 공구 마진과 브랜드 협찬으로 충당하는 구조입니다(제안서 참조).</div></div>';
   html += '</div>';
-  document.getElementById("scr-feed").innerHTML=html;
+  setScreen("scr-feed", html);
 }
 
 /* ============================================================
@@ -667,7 +859,7 @@ function renderMarket(){
 
   html += '<div class="card flat"><div class="fine">'+D.SAFETY.shop+'</div></div>';
   html += '</div>';
-  document.getElementById("scr-market").innerHTML=html;
+  setScreen("scr-market", html);
 }
 
 /* ============================================================
@@ -708,7 +900,7 @@ function renderMore(){
     '· 견종·묘종 정보: 공개 자료를 정리한 요약(개체 차이 있음)<br>'+
     '· 제품·호스트·공구: 사업 예시(데모) 데이터</div></div></div>';
   html += '</div>';
-  document.getElementById("scr-more").innerHTML=html;
+  setScreen("scr-more", html);
 }
 
 /* ============================================================
@@ -730,7 +922,7 @@ function renderPedia(){
     return '<button class="chip'+(state.pediaPure===f.v?" on":"")+'" data-act="pediaPure" data-v="'+f.v+'">'+f.t+'</button>';
   }).join("")+'</div>';
   html += '<div id="pediaGrid"></div></div>';
-  document.getElementById("scr-pedia").innerHTML=html;
+  setScreen("scr-pedia", html);
   paintPedia();
 }
 function pediaList(){
@@ -766,7 +958,7 @@ function renderCare(){
       return '<button data-act="segCare" data-v="'+x[0]+'" class="'+(seg===x[0]?" on":"")+'">'+x[1]+'</button>';
     }).join("")+'</div>';
   var body = seg==="hosts"?careHosts():seg==="chefs"?careChefs():seg==="groom"?careGroom():careFuneral();
-  document.getElementById("scr-care").innerHTML=head+body+'</div>';
+  setScreen("scr-care", head+body+'</div>');
 }
 function careHosts(){
   var html='<div class="card" style="background:var(--paper2);border-color:var(--line2)"><b style="font-family:var(--disp);font-size:15px">아무나가 아니라, 인증된 옆집</b>'+
@@ -831,6 +1023,8 @@ function renderSettings(){
   var html='<div class="wrap"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">'+
     '<button class="btn sm" data-act="go" data-tab="more">← 더보기</button><h2 style="font-size:18px">설정 · 백업</h2></div>';
 
+  html += acctCardHTML();
+
   html += '<div class="card"><b style="font-family:var(--disp);font-size:15px">아이 프로필</b>'+
     '<div class="g2 mt12"><label class="field"><span>이름</span><input class="inp" id="fName" value="'+esc(p.name)+'"></label>'+
     '<label class="field"><span>종</span><select class="sel" id="fSpecies"><option value="dog"'+(p.species==="dog"?" selected":"")+'>강아지</option><option value="cat"'+(p.species==="cat"?" selected":"")+'>고양이</option></select></label></div>'+
@@ -842,7 +1036,9 @@ function renderSettings(){
     '<button class="btn primary wide mt12" data-act="savePet">저장</button></div>';
 
   html += '<div class="card"><b style="font-family:var(--disp);font-size:15px">기록 백업</b>'+
-    '<div class="fine mt8">기록은 이 기기의 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지니, 가끔 파일로 내보내 두세요.</div>'+
+    '<div class="fine mt8">'+(cloudInfo().email
+      ? '계정에 저장된 기록은 기기를 바꿔도 이어집니다. 파일로 한 번 더 내보내 두면 더 안전합니다.'
+      : '기록은 이 기기의 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지니, 가끔 파일로 내보내 두세요.')+'</div>'+
     '<div class="btnrow mt12"><button class="btn" data-act="backup">JSON 내보내기</button>'+
     '<button class="btn" data-act="restoreOpen">불러오기</button></div>'+
     '<button class="btn ghost wide mt8" style="color:var(--red)" data-act="resetAll">모든 기록 지우기</button></div>';
@@ -854,10 +1050,10 @@ function renderSettings(){
   html += '<div class="card"><b style="font-family:var(--disp);font-size:15px">안전 고지</b><div class="fine mt8">'+
     D.SAFETY.notice.join("<br>")+'<br><br>'+D.SAFETY.lab+'</div></div>';
 
-  html += '<div class="card flat"><div class="fine">두근 Doogoon · 버전 2.0 (PWA) · 오프라인 동작 · 서버 전송 없음<br>'+
+  html += '<div class="card flat"><div class="fine">두근 Doogoon · 버전 2.1 (PWA) · 오프라인 동작 · 로그인하면 계정 저장<br>'+
     '사업 제안용 데모입니다. 실제 서비스 전 수의사 검수와 법령 검토가 필요합니다.</div></div>';
   html += '</div>';
-  document.getElementById("scr-settings").innerHTML=html;
+  setScreen("scr-settings", html);
 }
 
 /* ============================================================
@@ -909,7 +1105,7 @@ document.addEventListener("click", function(e){
     copy(pet().name+" 먹거리 정리\n"+lines.join("\n")); return;
   }
   if(act==="recAdd"){ recSheet(); return; }
-  if(act==="recDel"){ var rs=store.get("records",[]).filter(function(r){return r.id!==id;}); store.set("records",rs); renderTest(); toast("기록을 지웠습니다"); return; }
+  if(act==="recDel"){ var rs=store.get("records",[]).filter(function(r){return r.id!==id;}); store.set("records",rs); if(window.DGCloud&&DGCloud.removeNote) DGCloud.removeNote(id); renderTest(); toast("기록을 지웠습니다"); return; }
 
   /* food */
   if(act==="segFood"){ state.seg.food=t.getAttribute("data-v"); renderFood(); return; }
@@ -963,6 +1159,35 @@ document.addEventListener("click", function(e){
   if(act==="restoreOpen"){ restoreSheet(); return; }
   if(act==="resetAll"){ sheet("모든 기록 지우기", '<p>수치·증상·기록·예약·포인트가 모두 지워집니다. 되돌릴 수 없습니다.</p><div class="btnrow mt12"><button class="btn" data-act="sheetclose">취소</button><button class="btn" style="color:var(--red)" data-act="resetDo">지우기</button></div>'); return; }
   if(act==="resetDo"){ store.clearAll(); closeSheet(); toast("지웠습니다"); pet(); go("home"); return; }
+
+  /* account / cloud */
+  if(act==="acct"){
+    var ci=cloudInfo();
+    if(ci.email){ state.sheetKind="acct"; sheet("두근 계정", acctSheetBody()); }
+    else openAuth("in","");
+    return;
+  }
+  if(act==="authMode"){ if(t.getAttribute("data-v")==="in") state.authMsg=""; openAuth(t.getAttribute("data-v"),""); return; }
+  if(act==="authDo"){ authSubmit(); return; }
+  if(act==="authForgot"){
+    var em0=(state.authEmail||"").trim();
+    state.sheetKind="auth";
+    sheet("비밀번호 재설정", '<p class="fine">가입한 이메일로 재설정 메일을 보냅니다. 메일의 링크를 누르면 이 앱으로 돌아옵니다.</p>'+
+      '<label class="field mt12"><span>이메일</span><input class="inp" id="authEmail" type="email" inputmode="email" autocomplete="email" value="'+esc(em0)+'"></label>'+
+      '<div class="btnrow mt12"><button class="btn" data-act="authMode" data-v="in">돌아가기</button><button class="btn primary" data-act="authSendReset">메일 보내기</button></div>');
+    return;
+  }
+  if(act==="authSendReset"){ state.authEmail=((document.getElementById("authEmail")||{}).value||"").trim(); authSendReset(); return; }
+  if(act==="authPwChange"||act==="authPwDo"){ if(act==="authPwChange") openPwChange(""); else authPwFlow(); return; }
+  if(act==="authSync"){ authSyncFlow(); return; }
+  if(act==="authOut"){
+    var cc=cloud(); if(!cc) return;
+    cc.signOut().then(function(){ closeSheet(); paintAcct(); if(state.tab==="settings") renderSettings(); toast("로그아웃했습니다 · 기기 기록은 그대로입니다"); })
+      .catch(function(e){ toast((e&&e.message)||"로그아웃하지 못했습니다"); });
+    return;
+  }
+  if(act==="authMigrate"){ authMigrateFlow(); return; }
+  if(act==="authSkip"){ var cs=cloud(); if(cs) cs.skipMigration(); closeSheet(); toast("이 기기 기록은 그대로 남습니다"); return; }
 
   /* home / misc */
   if(act==="day"){ toggleDay(id, Number(t.getAttribute("data-pt"))); return; }
@@ -1200,10 +1425,14 @@ function boot(){
   pet(); seedLabs();
   paintPet(); paintPoints(); paintTabs();
   go(state.tab||"home");
+  if(window.DGCloud){
+    DGCloud.onChange(afterCloudChange);
+    DGCloud.init().then(function(){ paintAcct(); if(state.tab==="settings") renderSettings(); });
+  }
   if(!store.get("notice",false)){
     sheet("시작하기 전에",
       '<div class="fine" style="font-size:13px;line-height:1.7">'+D.SAFETY.notice.map(function(t){return "· "+t;}).join("<br>")+'</div>'+
-      '<div class="card flat mt12" style="background:var(--paper2)"><div class="fine">기록은 이 기기에만 저장되고 서버로 보내지 않습니다. 보호자 이름·연락처·결제정보를 받지 않습니다.</div></div>'+
+      '<div class="card flat mt12" style="background:var(--paper2)"><div class="fine">로그인하지 않으면 기록은 이 기기에만 저장됩니다. 로그인하면 계정에 저장되어 기기를 바꿔도 이어집니다. 보호자 이름·연락처·결제정보는 받지 않습니다.</div></div>'+
       '<button class="btn primary wide mt12" data-act="noticeOk">확인했습니다</button>');
   }
 }
