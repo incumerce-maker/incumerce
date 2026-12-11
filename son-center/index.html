@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<title>손쌤 센터 — 손기서 교육·마음건강 센터</title>
+<meta name="description" content="말씀나눔과 마음 돌봄, 진로 상담을 한자리에 모은 손기서 교육·마음건강 센터의 공식 홈페이지(시범 버전)입니다.">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#FAF8F4; --paper-2:#F3EEE4; --card:#FFFDF9;
+  --ink:#1B2A4A; --ink-2:#3B4A66; --muted:#6F7482;
+  --gold:#B8860B; --gold-soft:#D9B96A; --sage:#4A6B5D;
+  --seal:#9E3B2E;
+  --line:rgba(27,42,74,.13); --line-2:rgba(27,42,74,.26);
+  --shadow:0 18px 50px -28px rgba(27,42,74,.45);
+  --deep:#152238;
+  --radius:6px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14171B; --paper-2:#1A1E24; --card:#1B2026;
+    --ink:#EDE6D7; --ink-2:#CFC8B8; --muted:#9AA1AB;
+    --gold:#D7AE55; --gold-soft:#8E7434; --sage:#8FB3A2;
+    --seal:#C8695A;
+    --line:rgba(237,230,215,.14); --line-2:rgba(237,230,215,.28);
+    --shadow:0 18px 50px -28px rgba(0,0,0,.9);
+    --deep:#0E1319;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14171B; --paper-2:#1A1E24; --card:#1B2026;
+  --ink:#EDE6D7; --ink-2:#CFC8B8; --muted:#9AA1AB;
+  --gold:#D7AE55; --gold-soft:#8E7434; --sage:#8FB3A2;
+  --seal:#C8695A;
+  --line:rgba(237,230,215,.14); --line-2:rgba(237,230,215,.28);
+  --shadow:0 18px 50px -28px rgba(0,0,0,.9);
+  --deep:#0E1319;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:16px;line-height:1.68;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;opacity:.5;
+}
+:root[data-theme="dark"] body::before,
+:root:not([data-theme="light"]) body::before{mix-blend-mode:screen}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) body::before{mix-blend-mode:multiply}}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+::selection{background:rgba(184,134,11,.22)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- type ---------- */
+.kicker{
+  font-family:'Bodoni Moda','Hahmlet',serif;font-size:11px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;
+}
+.kicker::before{content:"";width:22px;height:1px;background:var(--gold);opacity:.7}
+.serif{font-family:'Hahmlet',serif}
+.sec-head{margin-bottom:30px;display:flex;flex-direction:column;gap:12px}
+.sec-head h2{font-family:'Hahmlet',serif;font-weight:600;font-size:clamp(26px,5.6vw,38px);line-height:1.32;letter-spacing:-.02em;word-break:keep-all}
+.sec-head .lede{color:var(--ink-2);max-width:62ch;font-size:15px;word-break:keep-all}
+.sec-head .en{font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:saturate(140%) blur(14px);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.brand-seal{
+  width:34px;height:34px;flex:0 0 34px;border:1.5px solid var(--seal);border-radius:4px;
+  display:grid;place-items:center;color:var(--seal);font-family:'Hahmlet',serif;font-size:17px;line-height:1;
+  transform:rotate(-2deg);
+}
+.brand-txt{min-width:0;text-align:left}
+.brand-name{display:block;font-family:'Hahmlet',serif;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-nav{display:none;align-items:center;gap:2px}
+.nav-link{
+  padding:8px 12px;font-size:14px;color:var(--ink-2);border-radius:4px;position:relative;white-space:nowrap;
+}
+.nav-link:hover{color:var(--ink);background:var(--paper-2)}
+.nav-link[aria-current="page"]{color:var(--ink);font-weight:600}
+.nav-link[aria-current="page"]::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:2px;height:1.5px;background:var(--gold);
+}
+.head-tools{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  width:38px;height:38px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line);color:var(--ink-2);transition:.2s;flex:0 0 38px;
+}
+.icon-btn:hover{border-color:var(--gold-soft);color:var(--gold)}
+.icon-btn svg{width:18px;height:18px}
+.head-tools .head-cta{display:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 22px;border-radius:3px;border:1px solid transparent;
+  font-size:14.5px;font-weight:600;letter-spacing:-.01em;transition:.22s;white-space:nowrap;
+}
+.btn svg{width:15px;height:15px;flex:0 0 15px}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--deep);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn-gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-sm{padding:9px 15px;font-size:13px}
+.btn:disabled,button[disabled]{opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- views / bands ---------- */
+.view{display:none}
+.view.is-active{display:block;animation:fade .34s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.band{padding:52px 0;border-top:1px solid var(--line)}
+.band:first-child{border-top:0}
+.band-tight{padding:38px 0}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 10px;position:relative;overflow:hidden}
+.hero-grid{display:grid;gap:30px}
+.hero-title{
+  font-family:'Hahmlet',serif;font-weight:700;
+  font-size:clamp(31px,8.2vw,54px);line-height:1.34;letter-spacing:-.03em;margin:14px 0 0;word-break:keep-all;
+}
+.hero-title em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero-title em::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:6px;
+  background:linear-gradient(to top,color-mix(in srgb,var(--gold) 22%,transparent),transparent);
+  z-index:-1;
+}
+.hero-ref{font-family:'Bodoni Moda',serif;font-size:13px;letter-spacing:.18em;color:var(--muted);margin-top:12px}
+.hero-lede{margin-top:20px;color:var(--ink-2);font-size:15.5px;max-width:44ch;word-break:keep-all}
+.hero .btn-row{margin-top:24px}
+.hero-figure{position:relative;padding:8px;border:1px solid var(--line-2);border-radius:2px;background:var(--card)}
+.hero-figure::after{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35);pointer-events:none;border-radius:1px;
+}
+.hero-figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:1px}
+.hero-figure figcaption{
+  position:absolute;left:20px;bottom:20px;
+  font-family:'Bodoni Moda',serif;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;background:rgba(21,34,56,.55);backdrop-filter:blur(6px);
+  padding:6px 12px;border-radius:2px;border:1px solid rgba(255,255,255,.22);
+}
+.hero-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.hero-marks li{
+  font-size:11.5px;letter-spacing:.02em;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:color-mix(in srgb,var(--card) 60%,transparent);
+}
+
+/* ---------- table of contents ---------- */
+.toc{display:grid;border-top:1px solid var(--line-2);margin-top:34px}
+.toc-item{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+  padding:16px 4px;border-bottom:1px solid var(--line);text-align:left;transition:.2s;min-width:0;
+}
+.toc-item:hover{background:color-mix(in srgb,var(--gold) 5%,transparent);padding-left:10px}
+.toc-num{font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.1em;color:var(--gold)}
+.toc-name{font-family:'Hahmlet',serif;font-size:16.5px;font-weight:600;min-width:0}
+.toc-name span{display:block;font-family:'Pretendard',sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item svg{width:16px;height:16px;color:var(--muted);flex:0 0 16px}
+
+/* ---------- verse panel ---------- */
+.verse-panel{
+  position:relative;background:var(--deep);color:#F6F1E6;border-radius:4px;
+  padding:34px 24px;overflow:hidden;isolation:isolate;
+}
+.verse-panel::before{
+  content:"";position:absolute;right:-30%;top:-40%;width:90%;height:180%;
+  background:radial-gradient(120% 120% at 100% 0%,rgba(184,134,11,.20),transparent 56%);z-index:-1;
+}
+.verse-panel .kicker{color:var(--gold-soft)}
+.verse-panel .kicker::before{background:var(--gold-soft)}
+.verse-text{
+  font-family:'Hahmlet',serif;font-size:clamp(19px,4.2vw,26px);line-height:1.72;
+  margin-top:16px;color:#FBF7EC;word-break:keep-all;
+}
+.verse-ref{font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.2em;color:var(--gold-soft);margin-top:16px}
+.verse-note{margin-top:14px;font-size:13.5px;color:rgba(246,241,230,.72);max-width:56ch;word-break:keep-all}
+
+/* ---------- about ---------- */
+.split{display:grid;gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.pad{padding:22px}
+.greet h3,.side h3{font-family:'Hahmlet',serif;font-size:20px;font-weight:600;margin-bottom:14px;word-break:keep-all}
+.greet p{font-size:15px;color:var(--ink-2);margin-bottom:13px;word-break:keep-all}
+.greet h3 + p{font-size:16px;line-height:1.82;color:var(--ink)}
+.sign{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sign-name{font-family:'Hahmlet',serif;font-size:25px;letter-spacing:.04em}
+.sign-role{font-size:12px;color:var(--muted);margin-top:2px}
+.seal{
+  width:44px;height:44px;flex:0 0 44px;border:1.5px solid var(--seal);border-radius:5px;
+  display:grid;place-items:center;color:var(--seal);font-family:'Hahmlet',serif;font-size:18px;
+  transform:rotate(-4deg);opacity:.9;
+}
+.cv{display:grid;gap:0;margin-top:4px}
+.cv li{padding:11px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.cv li:first-child{border-top:0;padding-top:0}
+.cv b{font-size:14.5px;font-weight:600;color:var(--ink)}
+.cv span{font-size:12.5px;color:var(--muted)}
+.footnote{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+.vision-line{
+  font-family:'Hahmlet',serif;font-size:clamp(20px,4.6vw,28px);line-height:1.6;letter-spacing:-.02em;
+  padding:24px 0 6px;word-break:keep-all;
+}
+.vision-line em{font-style:normal;color:var(--sage);border-bottom:2px solid var(--gold-soft)}
+.effect-grid{display:grid;gap:12px;margin-top:22px}
+.effect{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);border-top:2px solid var(--gold-soft)}
+.effect-num{font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.effect h4{font-family:'Hahmlet',serif;font-size:17.5px;margin:8px 0 8px;font-weight:600;word-break:keep-all}
+.effect p{font-size:13.5px;color:var(--ink-2);line-height:1.72;word-break:keep-all}
+
+/* ---------- roadmap ---------- */
+.roadmap{position:relative;margin-top:8px;display:grid;gap:0}
+.road-stage{position:relative;padding:0 0 26px 30px;border-left:1px solid var(--line-2)}
+.road-stage:last-child{border-left-color:transparent;padding-bottom:0}
+.road-node{
+  position:absolute;left:-11px;top:2px;width:21px;height:21px;border-radius:50%;
+  background:var(--paper);border:1.5px solid var(--gold);display:grid;place-items:center;
+  font-family:'Bodoni Moda',serif;font-size:9.5px;color:var(--gold);
+}
+.road-stage.is-now .road-node{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 16%,transparent)}
+.road-when{font-family:'Bodoni Moda',serif;font-size:11.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.road-stage h4{font-family:'Hahmlet',serif;font-size:18px;font-weight:600;margin:5px 0 10px;word-break:keep-all}
+.road-stage ul{display:grid;gap:6px}
+.road-stage li{font-size:13.5px;color:var(--ink-2);padding-left:13px;position:relative;line-height:1.65;word-break:keep-all}
+.road-stage li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--sage)}
+.badge-now{display:inline-block;font-size:10.5px;letter-spacing:.04em;color:var(--sage);border:1px solid color-mix(in srgb,var(--sage) 45%,transparent);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+
+/* ---------- comic / video grids ---------- */
+.card-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.comic{text-align:left;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);transition:.25s;min-width:0}
+.comic:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold-soft)}
+.comic-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper-2)}
+.comic-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.comic:hover .comic-img img{transform:scale(1.045)}
+.comic-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.comic-ref{font-family:'Bodoni Moda',serif;font-size:10.5px;letter-spacing:.13em;color:var(--gold)}
+.comic-title{font-family:'Hahmlet',serif;font-size:15.5px;font-weight:600;line-height:1.4;word-break:keep-all}
+.comic-sub{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.video-grid{display:grid;gap:14px}
+.video{text-align:left;display:grid;grid-template-columns:112px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);transition:.25s;min-width:0}
+.video:hover{border-color:var(--gold-soft);box-shadow:var(--shadow);transform:translateY(-2px)}
+.video-thumb{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--paper-2)}
+.video-thumb img{width:100%;height:100%;object-fit:cover}
+.video-play{position:absolute;inset:0;display:grid;place-items:center}
+.video-play span{width:32px;height:32px;border-radius:50%;background:rgba(250,248,244,.9);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.video-play svg{width:12px;height:12px;color:var(--deep);margin-left:2px}
+.video-body{padding:13px 14px;display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:0}
+.video-title{font-family:'Hahmlet',serif;font-size:15px;font-weight:600;line-height:1.4;word-break:keep-all}
+.video-meta{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot-sep{width:2px;height:2px;border-radius:50%;background:currentColor;opacity:.5}
+.sec-sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 16px;flex-wrap:wrap}
+.sec-sub h3{font-family:'Hahmlet',serif;font-size:20px;font-weight:600;word-break:keep-all}
+.sec-sub p{font-size:12.5px;color:var(--muted)}
+
+/* ---------- tool panels ---------- */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+.tool-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.tool-head h3{font-family:'Hahmlet',serif;font-size:19px;font-weight:600;word-break:keep-all}
+.tool-head p{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.tag-beta{font-family:'Bodoni Moda',serif;font-size:9.5px;letter-spacing:.16em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto}
+
+.mood-row{display:flex;flex-wrap:wrap;gap:8px}
+.mood{
+  padding:10px 16px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;color:var(--ink-2);
+  transition:.2s;background:var(--paper);
+}
+.mood:hover{border-color:var(--gold-soft);color:var(--ink)}
+.mood[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.word-result{margin-top:18px;display:none}
+.word-result.is-on{display:block;animation:fade .3s ease}
+.verse-quote{
+  border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin:14px 0;
+  font-family:'Hahmlet',serif;font-size:16.5px;line-height:1.78;word-break:keep-all;
+}
+.verse-quote cite{display:block;font-family:'Bodoni Moda','Pretendard',serif;font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-style:normal;margin-top:8px}
+.medit{font-size:14px;color:var(--ink-2);line-height:1.78;word-break:keep-all}
+.prayer{
+  margin-top:14px;padding:14px 16px;background:var(--paper-2);border-radius:4px;
+  font-size:13.5px;color:var(--ink-2);line-height:1.72;word-break:keep-all;
+}
+.prayer b{display:block;font-family:'Hahmlet',serif;font-size:12px;letter-spacing:.08em;color:var(--sage);margin-bottom:5px;font-weight:600}
+.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* ---------- thermometer ---------- */
+.temp-grid{display:grid;gap:18px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}
+.q-t{font-size:14px;line-height:1.6;margin-bottom:10px;word-break:keep-all}
+.q-t b{font-family:'Bodoni Moda',serif;color:var(--gold);font-weight:400;margin-right:6px;font-size:12px}
+.q-scale{display:flex;gap:8px;align-items:center}
+.dot-v{
+  width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-size:13px;color:var(--muted);
+  transition:.18s;background:var(--paper);
+}
+.dot-v:hover{border-color:var(--gold-soft);color:var(--ink)}
+.dot-v[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff;transform:scale(1.04)}
+.q-ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.temp-actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.temp-hint{font-size:12px;color:var(--muted)}
+.temp-readout{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;margin-top:6px}
+.thermo{width:96px;height:auto}
+.thermo .tube{fill:none;stroke:var(--line-2);stroke-width:2}
+.thermo .merc{fill:var(--sage);transition:fill .4s}
+.thermo .bulb{fill:var(--sage);transition:fill .4s}
+.thermo.is-cool .merc,.thermo.is-cool .bulb{fill:#5B7FA6}
+.thermo.is-warm .merc,.thermo.is-warm .bulb{fill:#C79A3B}
+.thermo.is-hot .merc,.thermo.is-hot .bulb{fill:#B4562F}
+.temp-num{font-family:'Bodoni Moda',serif;font-size:46px;line-height:1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:4px}
+.temp-num small{font-size:17px;letter-spacing:.04em;color:var(--muted)}
+.temp-season{font-family:'Hahmlet',serif;font-size:16px;margin-top:6px;color:var(--ink)}
+.temp-state{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.6;word-break:keep-all}
+.temp-msg{font-size:14px;color:var(--ink-2);line-height:1.76;margin-top:14px;word-break:keep-all}
+.temp-note{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+.temp-prev{font-size:12.5px;color:var(--muted);margin-top:10px;display:none}
+.temp-prev.is-on{display:block}
+.temp-prev b{color:var(--sage);font-weight:600}
+
+/* ---------- chat ---------- */
+.chat-log{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding:4px 2px 6px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:11px 14px;border-radius:10px;font-size:13.5px;line-height:1.7;word-break:keep-all;animation:msgIn .28s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{background:var(--paper-2);border-left:2px solid var(--gold-soft);align-self:flex-start;border-top-left-radius:2px}
+.msg.me{background:var(--sage);color:#fff;align-self:flex-end;border-top-right-radius:2px}
+.msg .v{display:block;font-family:'Hahmlet',serif;font-size:13px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink-2)}
+.msg.me .v{color:#fff}
+.msg .v cite{display:block;font-family:'Bodoni Moda',serif;font-size:10px;letter-spacing:.12em;margin-top:3px;opacity:.75;font-style:normal}
+.typing{display:flex;gap:4px;align-items:center;padding:13px 15px}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--ink-2);background:var(--paper);transition:.18s}
+.chip:hover{border-color:var(--gold-soft);color:var(--ink)}
+.chat-form{display:flex;gap:8px;margin-top:12px}
+.chat-form input{
+  flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper);
+}
+.chat-form input:focus{outline:none;border-color:var(--gold)}
+.chat-send{width:46px;height:46px;flex:0 0 46px;border-radius:4px;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:.2s}
+.chat-send:hover{background:var(--gold)}
+.chat-send svg{width:17px;height:17px}
+.breath{display:flex;align-items:center;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.breath-orb{
+  width:74px;height:74px;flex:0 0 74px;border-radius:50%;transform:scale(.78);
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),transparent 62%),var(--sage);
+  opacity:.35;transition:opacity .3s;
+}
+.breath.is-on .breath-orb{opacity:.9;animation:breathe 19s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(.72)}21%{transform:scale(1.16)}58%{transform:scale(1.16)}100%{transform:scale(.72)}}
+.breath-txt{min-width:0}
+.breath-txt b{font-family:'Hahmlet',serif;font-size:14px;display:block;margin-bottom:3px}
+.breath-txt span{font-size:11.5px;color:var(--muted);line-height:1.6;display:block}
+.breath-txt button{margin-top:8px}
+
+/* ---------- forms ---------- */
+.form{display:grid;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:12.5px;color:var(--ink-2);font-weight:600;letter-spacing:.01em}
+.field label span{color:var(--muted);font-weight:400;margin-left:4px;font-size:11.5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 13px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper);
+  font-size:14px;transition:.18s;
+}
+.field textarea{min-height:88px;resize:vertical;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 12%,transparent)}
+.field.is-invalid input,.field.is-invalid textarea,.field.is-invalid select{border-color:var(--seal)}
+.err{font-size:11.5px;color:var(--seal);display:none}
+.field.is-invalid .err{display:block}
+.form-2{display:grid;gap:14px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.62;cursor:pointer}
+.check input{width:17px;height:17px;flex:0 0 17px;margin-top:2px;accent-color:var(--sage)}
+.check.is-invalid{color:var(--seal)}
+.form-note{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+.receipt{
+  border:1px dashed var(--line-2);border-radius:6px;padding:22px;position:relative;background:var(--card);
+}
+.receipt::after{
+  content:"접수";position:absolute;right:16px;top:16px;width:52px;height:52px;border:2px solid var(--seal);border-radius:6px;
+  color:var(--seal);display:grid;place-items:center;font-family:'Hahmlet',serif;font-size:15px;letter-spacing:.1em;
+  transform:rotate(-9deg);opacity:0;animation:stamp .5s .2s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+@keyframes stamp{0%{opacity:0;transform:rotate(-9deg) scale(1.8)}70%{opacity:.95;transform:rotate(-9deg) scale(.94)}100%{opacity:.9;transform:rotate(-9deg) scale(1)}}
+.receipt h4{font-family:'Hahmlet',serif;font-size:17px;margin-bottom:4px}
+.receipt .rc-id{font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:14px}
+.receipt dl{display:grid;grid-template-columns:84px 1fr;gap:7px 10px;font-size:13px;align-items:start}
+.receipt dt{color:var(--muted);font-size:11.5px;line-height:1.55;padding-top:1px}
+.receipt dd{margin:0;color:var(--ink);word-break:break-word}
+.receipt .rc-note{margin-top:16px;font-size:12.5px;color:var(--ink-2);line-height:1.7;max-width:34ch}
+.receipt-actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- column list ---------- */
+.col-list{border-top:1px solid var(--line-2)}
+.col-item{
+  width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 14px;text-align:left;
+  padding:16px 2px;border-bottom:1px solid var(--line);transition:.2s;
+}
+.col-item:hover{background:color-mix(in srgb,var(--gold) 5%,transparent);padding-left:10px}
+.col-item .ci-ref{font-family:'Bodoni Moda',serif;font-size:10.5px;letter-spacing:.14em;color:var(--gold);grid-column:1}
+.col-item .ci-title{font-family:'Hahmlet',serif;font-size:16px;grid-column:1;line-height:1.42;word-break:keep-all}
+.col-item svg{grid-column:2;grid-row:1/3;align-self:center;width:16px;height:16px;color:var(--muted)}
+
+/* ---------- soul finder ---------- */
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.step{height:3px;flex:1;background:var(--line);border-radius:2px;transition:.3s}
+.step.is-done{background:var(--gold)}
+.soul-q{font-family:'Hahmlet',serif;font-size:clamp(17px,4vw,21px);line-height:1.56;margin-bottom:16px;word-break:keep-all}
+.soul-k{font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
+.opts{display:grid;gap:9px}
+.opt{
+  text-align:left;padding:14px 15px;border:1px solid var(--line-2);border-radius:5px;background:var(--paper);
+  font-size:14px;line-height:1.55;transition:.18s;display:flex;gap:11px;align-items:flex-start;
+}
+.opt:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 6%,transparent);transform:translateX(2px)}
+.opt i{
+  font-family:'Bodoni Moda',serif;font-style:normal;font-size:11px;color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:50%;width:20px;height:20px;
+  display:grid;place-items:center;flex:0 0 20px;margin-top:2px;
+}
+.soul-result{display:none}
+.soul-result.is-on{display:block;animation:fade .32s ease}
+.soul-type{font-family:'Hahmlet',serif;font-size:clamp(22px,5vw,30px);line-height:1.4;margin:6px 0 10px}
+.soul-tag{font-size:13px;color:var(--sage);margin-bottom:14px}
+.soul-desc{font-size:14px;color:var(--ink-2);line-height:1.78;word-break:keep-all}
+.soul-paths{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.soul-paths li{font-size:12px;border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:var(--ink-2)}
+.soul-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ---------- lecture ---------- */
+.topic-list{display:grid;gap:0;margin-top:6px;border-top:1px solid var(--line)}
+.topic-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.topic-list b{font-family:'Bodoni Moda',serif;color:var(--gold);font-weight:400;font-size:12px}
+.spec{display:grid;gap:10px;margin-top:16px}
+.spec div{display:grid;grid-template-columns:68px 1fr;gap:10px;font-size:12.5px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line);padding:34px 0 30px;margin-top:10px;background:color-mix(in srgb,var(--paper-2) 55%,transparent)}
+.foot-grid{display:grid;gap:22px}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-verse{font-family:'Hahmlet',serif;font-size:13.5px;color:var(--ink-2);line-height:1.75;margin-top:14px;max-width:44ch;word-break:keep-all}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links button{font-size:12.5px;color:var(--ink-2);padding:4px 0}
+.foot-links button:hover{color:var(--gold)}
+.foot-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.foot-meta{font-family:'Bodoni Moda',serif;font-size:10.5px;letter-spacing:.16em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:flex;justify-content:space-around;gap:2px;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:saturate(150%) blur(16px);-webkit-backdrop-filter:saturate(150%) blur(16px);
+  border-top:1px solid var(--line);
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;
+  color:var(--muted);border-radius:6px;min-width:0;transition:.18s;
+}
+.tab svg{width:20px;height:20px}
+.tab span{font-size:10px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab[aria-current="page"]{color:var(--ink)}
+.tab[aria-current="page"] svg{color:var(--gold)}
+.tab[aria-current="page"] span{font-weight:600}
+
+/* ---------- modal ---------- */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.modal-back{position:absolute;inset:0;background:rgba(12,18,28,.58);backdrop-filter:blur(3px);animation:fade .22s ease}
+.modal-card{
+  position:relative;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--paper);border-radius:16px 16px 0 0;padding:0 0 calc(24px + env(safe-area-inset-bottom));
+  animation:sheet .32s cubic-bezier(.2,.8,.3,1);box-shadow:0 -18px 60px rgba(0,0,0,.35);
+}
+@keyframes sheet{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+.modal-close{
+  position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border-radius:50%;
+  background:rgba(20,26,36,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px);
+}
+.modal-close svg{width:16px;height:16px}
+.modal-hero{aspect-ratio:16/9;overflow:hidden;background:var(--paper-2)}
+.modal-hero img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:22px}
+.modal-body .comic-ref{display:block;margin-bottom:6px}
+.modal-title{font-family:'Hahmlet',serif;font-size:22px;line-height:1.42;margin-bottom:12px;word-break:keep-all;padding-right:30px}
+.modal-body p{font-size:14px;color:var(--ink-2);line-height:1.8;margin-bottom:12px;word-break:keep-all}
+.modal-body .article p{line-height:1.86}
+.modal-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:14px}
+.modal-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.storyboard{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 4px}
+.storyboard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.28s;z-index:95;max-width:calc(100vw - 40px);text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- wide ---------- */
+@media (min-width:700px){
+  .wrap{padding:0 32px}
+  .card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .video{grid-template-columns:1fr}
+  .video-thumb{aspect-ratio:16/10}
+  .video-body{padding:13px 15px 15px}
+  .video-play span{width:38px;height:38px}
+  .effect-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .form-2{grid-template-columns:1fr 1fr}
+  .temp-grid{grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+  .modal{align-items:center;padding:24px}
+  .modal-card{border-radius:10px;max-height:88vh;padding-bottom:24px}
+  .toast{bottom:32px}
+  .receipt{padding:26px}
+}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .tabbar{display:none}
+  .head-nav{display:flex}
+  .head-in{height:76px}
+  .brand-name{font-size:19px}
+  .brand-sub{font-size:11.5px}
+  .head-tools .head-cta{display:inline-flex}
+  .hero{padding:56px 0 30px}
+  .hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:52px}
+  .hero-lede{font-size:16px}
+  .band{padding:76px 0}
+  .band-tight{padding:56px 0}
+  .split{grid-template-columns:1.25fr .75fr;gap:26px}
+  .toc{grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .toc-item{border-bottom:0;border-right:1px solid var(--line);padding:22px 18px;grid-template-columns:1fr auto;gap:8px}
+  .toc-item:last-child{border-right:0}
+  .toc-item:hover{padding-left:18px}
+  .toc-num{grid-column:1/-1}
+  .toc-name{font-size:17px}
+  .verse-panel{padding:52px 46px}
+  .greet{padding:30px}
+  .side{padding:26px}
+  .roadmap{grid-template-columns:repeat(3,1fr);gap:0}
+  .road-stage{border-left:0;border-top:1px solid var(--line-2);padding:26px 22px 0 0;margin-right:22px}
+  .road-stage:last-child{margin-right:0;padding-right:0}
+  .road-node{left:0;top:-11px}
+  .road-stage.is-now .road-node{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 14%,transparent)}
+  .sec-head{margin-bottom:40px}
+  .vision-line{font-size:30px;padding:34px 0 10px}
+  .tool{padding:28px}
+  .chat-log{max-height:400px}
+  .foot-grid{grid-template-columns:1.4fr .6fr;gap:40px}
+  .split-2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .split-3{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .temp-grid{grid-template-columns:1.25fr .75fr;gap:32px}
+}
+@media (min-width:1100px){
+  .card-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .video-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M8 7h7M8 10.5h5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 5l-6.5 15-3-6z"/><path d="m10.5 14 3-3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 4 8.5 4 16c0 2 .7 3.4.7 3.4S9 12 20 4z"/><path d="M4.7 19.4C6 14 10.5 9.6 15 7.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <button class="brand" data-goto="home" aria-label="손쌤 센터 홈으로">
+      <span class="brand-seal" aria-hidden="true">손</span>
+      <span class="brand-txt">
+        <span class="brand-name">손쌤 센터</span>
+        <span class="brand-sub">교육 · 말씀 · 마음건강</span>
+      </span>
+    </button>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <button class="nav-link" data-view="about">센터 소개</button>
+      <button class="nav-link" data-view="word">말씀나눔</button>
+      <button class="nav-link" data-view="care">마음건강</button>
+      <button class="nav-link" data-view="career">진로상담</button>
+    </nav>
+    <div class="head-tools">
+      <button class="btn btn-primary btn-sm head-cta" data-goto="care:booking">상담 신청</button>
+      <button class="icon-btn" id="themeBtn" aria-label="화면 밝기 전환" title="밝게 / 어둡게">
+        <svg id="themeIcon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="view is-active" id="view-home" data-view="home" aria-labelledby="homeTitle">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">손기서 교육 · 마음건강 센터 <span style="color:var(--muted)">·</span> 가칭</p>
+        <h1 class="hero-title" id="homeTitle">충성된 사자는<br>그를 보낸 이에게<br><em>얼음 냉수</em> 같아서</h1>
+        <p class="hero-ref">PROVERBS 25 : 13</p>
+        <p class="hero-lede">교실과 교육청에서 만난 사람들, 그리고 그 마음을 붙들던 말씀. 손쌤 센터는 말씀나눔과 마음 돌봄, 진로 상담을 한자리에 모은 작은 집입니다.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" data-goto="word">말씀나눔 둘러보기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <button class="btn btn-ghost" data-goto="care:temp">마음 온도 재기</button>
+        </div>
+        <ul class="hero-marks" aria-label="센터의 주요 콘텐츠">
+          <li>손쌤 바이블만화</li><li>2분 묵상 영상</li><li>AI 말씀 도우미</li><li>마음 온도계</li><li>진로 코칭</li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/hero.jpg" alt="안개 낀 산자락 위로 아침 해가 길게 비치는 수채화 풍경" width="1600" height="900" fetchpriority="high">
+        <figcaption>Education · Faith · Care</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="toc" aria-label="사이트 안내">
+      <button class="toc-item" data-goto="about">
+        <span class="toc-num">01</span>
+        <span class="toc-name">센터 소개<span>설립 목적과 대표 인사말</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </button>
+      <button class="toc-item" data-goto="word">
+        <span class="toc-num">02</span>
+        <span class="toc-name">말씀나눔<span>만화 · 영상 · 칼럼</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </button>
+      <button class="toc-item" data-goto="care">
+        <span class="toc-num">03</span>
+        <span class="toc-name">마음건강<span>온도계 · 공감 · 기도</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </button>
+      <button class="toc-item" data-goto="career">
+        <span class="toc-num">04</span>
+        <span class="toc-name">진로상담<span>소명 탐색 · 1:1 코칭</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="band band-tight">
+    <div class="wrap">
+      <div class="verse-panel">
+        <p class="kicker">오늘의 한 줄</p>
+        <p class="verse-text" id="homeVerse">“너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라”</p>
+        <p class="verse-ref" id="homeVerseRef">PROVERBS 3 : 5</p>
+        <p class="verse-note" id="homeVerseNote">오늘 하루의 방향을 스스로 다 정하지 않아도 괜찮습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="split-3">
+        <div>
+          <p class="kicker">함께하는 일</p>
+          <h2 class="vision-line" style="padding-top:14px">한 사람을 오래 바라보는 일,<br>그 일을 <em>도구</em>와 함께.</h2>
+          <p style="font-size:14.5px;color:var(--ink-2);margin-top:14px;word-break:keep-all">손쌤 센터는 다음 세대에게는 만화와 영상으로, 지친 마음에는 상담과 기도로, 진로 앞에 선 사람에게는 오랜 교육의 경험으로 다가갑니다.</p>
+        </div>
+        <div class="effect-grid" style="grid-template-columns:1fr;margin-top:0">
+          <div class="effect" style="border-top-color:var(--sage)">
+            <p class="effect-num">FOR THE NEXT GENERATION</p>
+            <h4>복음의 문턱을 낮춥니다</h4>
+            <p>교회 문턱을 넘기 어려워하는 청소년과 현대인에게, 만화와 AI라는 익숙한 언어로 말씀을 전합니다.</p>
+          </div>
+          <div class="effect">
+            <p class="effect-num">EDUCATION × FAITH</p>
+            <h4>교육의 전문성에 영성을 더합니다</h4>
+            <p>공교육 현장과 교육 행정에서 쌓은 경험 위에 말씀의 눈을 얹어, 신뢰할 수 있는 돌봄을 만듭니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="verse-panel" style="background:linear-gradient(135deg,var(--deep),#24344f)">
+        <p class="kicker">마음이 무거운 날</p>
+        <p class="verse-text" style="font-size:clamp(20px,4.6vw,27px)">혼자 두지 않겠습니다.<br>이름을 적어 기도를 남겨 주세요.</p>
+        <p class="verse-note">1:1 중보기도와 치유 상담은 이 사이트에서 바로 신청할 수 있습니다. 남겨 주신 기도 제목은 담당자 확인 후 순서대로 연락드립니다.</p>
+        <div class="btn-row" style="margin-top:22px">
+          <button class="btn btn-gold" data-goto="care:booking">중보기도 · 상담 신청 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <button class="btn btn-ghost" style="border-color:rgba(246,241,230,.34);color:#F6F1E6" data-goto="care:chat">AI 공감 챗봇 체험</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="view" id="view-about" data-view="about" aria-labelledby="aboutTitle">
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">01 — About us</p>
+        <h2 id="aboutTitle">센터 소개</h2>
+        <p class="lede">교육의 현장에서 만난 사람들, 그 마음을 오래 돌보고 싶은 마음에서 시작했습니다. 손쌤 센터가 무엇을 하는 곳인지 소개합니다.</p>
+      </div>
+      <div class="verse-panel">
+        <p class="kicker">설립 목적 · 잠언 25:13</p>
+        <p class="verse-text">“충성된 사자는 그를 보낸 이에게 마치 추수하는 날에 얼음 냉수 같아서 능히 그 주인의 마음을 시원하게 하느니라”</p>
+        <p class="verse-ref">PROVERBS 25 : 13</p>
+        <p class="verse-note">먼 길을 다녀와도 보낸 이의 마음을 먼저 살피는 사람. 손쌤 센터는 그런 사람을 기르는 일을 하려 합니다. 교회의 문턱에서 망설이는 다음 세대, 진로 앞에서 흔들리는 교사와 학부모, 이름 없이 지친 마음을 위해 문을 엽니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="split">
+        <article class="card pad greet">
+          <p class="kicker" style="margin-bottom:10px">대표 인사말</p>
+          <h3>문턱은 낮게, 내용은 깊게</h3>
+          <p>교실에서 아이들을 만나고, 교육청에서 선생님들을 만나며 지난 세월을 보냈습니다. 그 시간이 남긴 확신은 하나입니다. 사람을 세우는 일은 결국 한 사람을 오래 바라봐 주는 일이고, 그 바라봄의 끝에는 언제나 말씀이 있었습니다.</p>
+          <p>교육의 자리에서 한 걸음 물러나며 자주 받는 질문이 있습니다. “이제 무엇을 하실 건가요.” 답은 늘 같습니다. 교회의 문턱에서 망설이는 청소년에게, 진로 앞에서 두려운 교사에게, 마음이 지친 부모에게 말씀과 교육의 언어로 다가가고 싶다고요. 그 일을 혼자 감당할 수 없어 만화와 인공지능이라는 익숙한 도구를 빌리기로 했습니다.</p>
+          <p>손쌤 센터는 거창한 기관이 아닙니다. 바쁜 하루 끝에 잠깐 들러 말씀 한 줄을 읽고, 마음의 온도를 재어 보고, 누군가에게 기도 부탁을 남길 수 있는 작은 집입니다. 이곳에 머무는 동안 마음이 조금이라도 가벼워진다면, 그것으로 충분합니다.</p>
+          <div class="sign">
+            <div>
+              <p class="sign-name">손기서</p>
+              <p class="sign-role">손쌤 센터 대표<br>전 서울특별시 강서양천교육지원청 교육장</p>
+            </div>
+            <span class="seal" aria-hidden="true">손</span>
+          </div>
+        </article>
+
+        <aside class="card pad side">
+          <p class="kicker" style="margin-bottom:10px">약력</p>
+          <h3 style="font-size:17px">걸어온 길</h3>
+          <ul class="cv">
+            <li><b>전) 서울특별시 강서양천교육지원청 교육장</b><span>서울 공교육의 현장과 행정을 두루 거침</span></li>
+            <li><b>공교육 현장 교사 · 교육 행정가</b><span>교실과 교육 행정의 자리에서 학생·교사를 만남</span></li>
+            <li><b>교육자선교회 사역</b><span>교육의 현장과 신앙의 자리를 잇는 사역</span></li>
+            <li><b>‘손쌤 바이블만화’ 연재</b><span>말씀을 만화로 옮겨 온 콘텐츠</span></li>
+          </ul>
+          <p class="footnote">※ 약력은 대표님 확인 후 학교·기관 경력과 연도까지 보완해 게시합니다.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Vision &amp; Effect</p>
+        <h2>사역 비전과 기대 효과</h2>
+      </div>
+      <p class="vision-line">말씀과 교육, 마음 돌봄이 <em>한자리에서</em> 만나는 센터.</p>
+      <div class="effect-grid">
+        <div class="effect">
+          <p class="effect-num">01 — ACCESS</p>
+          <h4>복음의 문턱 낮춤</h4>
+          <p>교회 문턱을 넘기 어려워하는 다음 세대와 현대인에게, AI와 만화라는 친숙한 매개체로 복음을 자연스럽게 전달합니다.</p>
+        </div>
+        <div class="effect">
+          <p class="effect-num">02 — DEPTH</p>
+          <h4>전문성과 영성의 결합</h4>
+          <p>공교육 최고 책임자와 현장 교사 출신의 검증된 교육 전문성에 영성을 더해, 신뢰도 높은 전인적 돌봄을 실현합니다.</p>
+        </div>
+        <div class="effect">
+          <p class="effect-num">03 — REACH</p>
+          <h4>시공간을 초월한 선교</h4>
+          <p>24시간 작동하는 AI 시스템과 온라인 채널을 통해, 국내외 어디서든 즉각적인 위로와 말씀, 진로 코칭을 전합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Roadmap — 6 months</p>
+        <h2>6개월 추진 로드맵</h2>
+        <p class="lede">사이트 개설에서 시작해 AI 기능을 얹고, 콘텐츠 보급까지. 센터가 걸어갈 첫 6개월의 순서입니다.</p>
+      </div>
+      <div class="roadmap">
+        <div class="road-stage is-now">
+          <span class="road-node" aria-hidden="true">1</span>
+          <p class="road-when">Month 1 – 2</p>
+          <h4>기반 구축 및 홈페이지 개설 <span class="badge-now">지금 여기</span></h4>
+          <ul>
+            <li>반응형 공식 홈페이지 제작 및 도메인 연결</li>
+            <li>기존 ‘손쌤 바이블만화’ 원고·칼럼 데이터 이관</li>
+            <li>SNS 채널 통합 연동</li>
+          </ul>
+        </div>
+        <div class="road-stage">
+          <span class="road-node" aria-hidden="true">2</span>
+          <p class="road-when">Month 3 – 4</p>
+          <h4>AI 서비스 탑재 및 콘텐츠 정기화</h4>
+          <ul>
+            <li>AI 3대 기능(말씀 도우미 · 마음 온도계 · 진로 탐색기) 베타 오픈</li>
+            <li>2분 바이블 애니메이션 주 2회 정기 업로드</li>
+            <li>상담·기도 신청 접수 체계 정비</li>
+          </ul>
+        </div>
+        <div class="road-stage">
+          <span class="road-node" aria-hidden="true">3</span>
+          <p class="road-when">Month 5 – 6</p>
+          <h4>사역 확장 및 정례화</h4>
+          <ul>
+            <li>바이블 만화 자료집 발간</li>
+            <li>콘텐츠 무료 보급 시작</li>
+            <li>교육자선교회·지역 교회와 정기 사역</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORD ================= -->
+<section class="view" id="view-word" data-view="word" aria-labelledby="wordTitle">
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">02 — Word sharing</p>
+        <h2 id="wordTitle">말씀나눔</h2>
+        <p class="lede">만화와 영상, 짧은 글로 말씀을 나눕니다. 오늘 마음에 닿는 한 편을 골라 천천히 읽어 보세요.</p>
+      </div>
+
+      <div class="sec-sub">
+        <h3>손쌤 바이블만화 아카이브</h3>
+        <p>카드를 누르면 만화와 묵상이 열립니다</p>
+      </div>
+      <div class="card-grid" id="comicGrid"></div>
+
+      <div class="sec-sub">
+        <h3>2분 AI 묵상 영상</h3>
+        <p>주 2회 정기 업로드 예정</p>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+
+      <div class="sec-sub">
+        <h3>신앙 칼럼</h3>
+        <p>교육의 자리에서 쓴 짧은 글</p>
+      </div>
+      <div class="col-list" id="columnList"></div>
+      <p class="footnote">※ 칼럼 원고는 초안이며, 대표님 확인을 거쳐 게시됩니다.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="tool" id="wordTool">
+        <div class="tool-head">
+          <div>
+            <h3>AI 말씀 도우미</h3>
+            <p>지금의 마음에 가까운 단어를 고르면, 그 자리에 맞는 말씀과 짧은 기도문을 건넵니다.</p>
+          </div>
+          <span class="tag-beta">체험판</span>
+        </div>
+        <div class="mood-row" id="moodRow" role="group" aria-label="지금 마음 고르기"></div>
+        <div class="word-result" id="wordResult" aria-live="polite"></div>
+        <p class="form-note" style="margin-top:16px">체험판은 미리 준비된 말씀 목록으로 응답합니다. 정식 오픈 시 실제 AI 모델과 연결해 더 세밀한 나눔을 제공할 예정입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARE ================= -->
+<section class="view" id="view-care" data-view="care" aria-labelledby="careTitle">
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">03 — Mental &amp; spiritual care</p>
+        <h2 id="careTitle">마음건강</h2>
+        <p class="lede">마음에도 온도가 있습니다. 오늘의 온기를 재어 보고, 말 한마디 나누고, 필요하면 기도로 이어 가세요.</p>
+      </div>
+
+      <div class="temp-grid">
+        <div class="tool" id="temp">
+          <div class="tool-head">
+            <div>
+              <h3>AI 마음 온도계</h3>
+              <p>다섯 문항에 답하면 지금 마음의 온기와 다음 한 걸음을 알려 드립니다.</p>
+            </div>
+            <span class="tag-beta">자가 진단</span>
+          </div>
+          <div id="tempQuestions"></div>
+          <div class="temp-actions">
+            <button class="btn btn-primary" id="tempSubmit" disabled>온도 재기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <span class="temp-hint" id="tempHint">5문항 중 0개에 답했습니다</span>
+          </div>
+          <p class="temp-prev" id="tempPrev"></p>
+          <div class="word-result" id="tempResult" aria-live="polite"></div>
+          <p class="temp-note">이 진단은 의학적 진단이 아니라, 스스로를 돌아보기 위한 작은 도구입니다. 마음이 많이 힘들다면 전문 상담과 의료기관의 도움을 함께 받으시길 권합니다.</p>
+        </div>
+
+        <div class="tool" id="chat">
+          <div class="tool-head">
+            <div>
+              <h3>24시간 AI 공감 챗봇</h3>
+              <p>고민을 한 줄 적어 주세요. 먼저 공감하고, 말씀과 호흡을 함께 건넵니다.</p>
+            </div>
+            <span class="tag-beta">체험판</span>
+          </div>
+          <div class="chat-log" id="chatLog" aria-live="polite">
+            <div class="msg bot">안녕하세요. 오늘 마음이 어떤지 궁금합니다. 긴 설명은 필요 없어요. 지금 가장 가까운 단어 하나면 충분합니다.<span class="v">“내가 평안히 눕고 자기도 하리니”<cite>시편 4:8</cite></span></div>
+          </div>
+          <div class="chat-chips" id="chatChips"></div>
+          <form class="chat-form" id="chatForm" autocomplete="off">
+            <label class="sr-only" for="chatInput">하고 싶은 말</label>
+            <input id="chatInput" type="text" maxlength="120" placeholder="예) 요즘 밤에 잠이 안 와요" required>
+            <button class="chat-send" type="submit" aria-label="보내기"><svg aria-hidden="true"><use href="#i-send"></use></svg></button>
+          </form>
+          <div class="breath" id="breathWrap">
+            <div class="breath-orb" aria-hidden="true"></div>
+            <div class="breath-txt">
+              <b>4 · 7 · 8 호흡</b>
+              <span>들이쉬기 4초 — 멈추기 7초 — 내쉬기 8초. 세 번만 반복해 보세요.</span>
+              <button class="btn btn-ghost btn-sm" id="breathBtn" aria-pressed="false">호흡 시작</button>
+            </div>
+          </div>
+          <p class="form-note" style="margin-top:14px">체험판은 미리 준비된 공감 문장으로 응답합니다. 위급한 상황이라면 자살예방상담 109, 정신건강상담 1577-0199를 이용해 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="booking">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Prayer &amp; care</p>
+        <h2>1:1 중보기도 · 치유 상담 예약</h2>
+        <p class="lede">이름과 연락처, 기도 제목을 남겨 주세요. 담당자가 확인한 뒤 희망하신 시간에 맞춰 연락드립니다.</p>
+      </div>
+
+      <div class="split-3">
+        <div class="tool">
+          <form class="form" id="bookingForm" novalidate>
+            <div class="form-2">
+              <div class="field">
+                <label for="bkName">이름 <span>필수</span></label>
+                <input id="bkName" name="name" type="text" placeholder="홍길동" autocomplete="name" required>
+                <p class="err">이름을 적어 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="bkPhone">연락처 <span>필수</span></label>
+                <input id="bkPhone" name="phone" type="tel" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" required>
+                <p class="err">연락 가능한 전화번호를 적어 주세요.</p>
+              </div>
+            </div>
+            <div class="form-2">
+              <div class="field">
+                <label for="bkDate">희망 날짜 <span>선택</span></label>
+                <input id="bkDate" name="date" type="date">
+              </div>
+              <div class="field">
+                <label for="bkTime">희망 시간 <span>필수</span></label>
+                <select id="bkTime" name="time" required>
+                  <option value="">선택해 주세요</option>
+                  <option>평일 오전 (09:00–12:00)</option>
+                  <option>평일 오후 (13:00–18:00)</option>
+                  <option>평일 저녁 (19:00–21:00)</option>
+                  <option>토요일 오전 (09:00–12:00)</option>
+                  <option>시간은 상담 후 조정</option>
+                </select>
+                <p class="err">희망 시간을 골라 주세요.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bkTopic">기도 제목 · 나누고 싶은 마음 <span>필수</span></label>
+              <textarea id="bkTopic" name="topic" placeholder="예) 아이의 진로와 마음이 걱정됩니다. 함께 기도해 주세요." required maxlength="600"></textarea>
+              <p class="err">기도 제목을 조금만 적어 주세요.</p>
+            </div>
+            <div class="field">
+              <label class="check">
+                <input id="bkAgree" name="agree" type="checkbox" required>
+                <span>상담 접수를 위한 개인정보(이름·연락처) 수집에 동의합니다.</span>
+              </label>
+              <p class="err">동의에 체크해 주세요.</p>
+            </div>
+            <button class="btn btn-primary" type="submit">기도 · 상담 신청서 보내기</button>
+            <p class="form-note">시범 버전에서는 신청 내용이 브라우저 저장소에 임시 보관되며, 정식 오픈 시 안전한 서버로 전송됩니다.</p>
+          </form>
+
+          <div id="bookingDone" hidden>
+            <div class="receipt" id="bookingReceipt"></div>
+            <div class="receipt-actions">
+              <button class="btn btn-ghost btn-sm" data-reset="booking">새로 신청하기</button>
+              <button class="btn btn-ghost btn-sm" id="bookingListBtn" aria-expanded="false">내 신청 내역 보기</button>
+              <button class="btn btn-ghost btn-sm" id="bookingForget">기록 지우기</button>
+            </div>
+            <div id="bookingList" hidden style="margin-top:16px"></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card pad">
+            <p class="kicker" style="margin-bottom:10px">이런 마음으로</p>
+            <h3 style="font-family:Hahmlet,serif;font-size:18px;margin-bottom:12px">기도는 잘하는 말이 아닙니다</h3>
+            <p style="font-size:13.5px;color:var(--ink-2);line-height:1.8;word-break:keep-all">말이 길지 않아도, 순서가 틀려도 괜찮습니다. 지금 마음에 있는 그대로를 적어 주세요. 함께 기도하는 사람이 있다는 것만으로도 마음의 온도는 조금씩 올라갑니다.</p>
+            <ul class="cv" style="margin-top:18px">
+              <li><b>접수 후 안내</b><span>담당자 확인 후 2영업일 내 연락</span></li>
+              <li><b>상담 방식</b><span>대면 · 전화 · 온라인 중 선택</span></li>
+              <li><b>비밀 유지</b><span>남겨 주신 내용은 상담 목적으로만 사용</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAREER ================= -->
+<section class="view" id="view-career" data-view="career" aria-labelledby="careerTitle">
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">04 — Career &amp; calling</p>
+        <h2 id="careerTitle">진로상담</h2>
+        <p class="lede">달란트는 재능의 크기가 아니라, 맡은 자리에서 쓰이는 방식의 문제입니다. 나에게 맞는 소명의 결을 찾아보세요.</p>
+      </div>
+
+      <div class="split-3">
+        <div class="tool">
+          <div class="tool-head">
+            <div>
+              <h3>AI 달란트 · 소명 탐색기</h3>
+              <p>네 가지 질문에 답하면 어울리는 소명 유형과 성경적 인사이트를 보여 드립니다.</p>
+            </div>
+            <span class="tag-beta">체험판</span>
+          </div>
+          <div class="steps" id="soulProgress" aria-hidden="true">
+            <span class="step"></span><span class="step"></span><span class="step"></span><span class="step"></span>
+          </div>
+          <div id="soulStep">
+            <p class="soul-k" id="soulK">QUESTION 1 / 4</p>
+            <p class="soul-q" id="soulQuestion"></p>
+            <div class="opts" id="soulOptions"></div>
+          </div>
+          <div class="soul-result" id="soulResult" aria-live="polite"></div>
+        </div>
+
+        <aside class="card pad">
+          <p class="kicker" style="margin-bottom:10px">탐색 안내</p>
+          <h3 style="font-family:Hahmlet,serif;font-size:18px;margin-bottom:12px">정답은 없습니다</h3>
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.8;word-break:keep-all">이 검사는 진로를 정해 주는 도구가 아니라, 스스로에게 질문을 던지게 하는 도구입니다. 결과가 마음에 들지 않으면 다시 골라 보세요. 다른 답을 고르는 과정에서 오히려 내가 원하는 것이 보이기도 합니다.</p>
+          <p class="footnote">※ 결과는 참고용이며, 실제 상담에서는 경험과 상황을 함께 나눕니다.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="split-2">
+        <div class="tool">
+          <div class="tool-head">
+            <div>
+              <h3>교육장 · 교사 1:1 진로 코칭</h3>
+              <p>학생·학부모·교사 누구나 신청할 수 있습니다.</p>
+            </div>
+          </div>
+          <form class="form" id="coachForm" novalidate>
+            <div class="form-2">
+              <div class="field">
+                <label for="coName">이름 <span>필수</span></label>
+                <input id="coName" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
+                <p class="err">이름을 적어 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="coPhone">연락처 <span>필수</span></label>
+                <input id="coPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+                <p class="err">연락 가능한 전화번호를 적어 주세요.</p>
+              </div>
+            </div>
+            <div class="form-2">
+              <div class="field">
+                <label for="coWho">신청 대상 <span>필수</span></label>
+                <select id="coWho" name="who" required>
+                  <option value="">선택해 주세요</option>
+                  <option>중·고등학생</option>
+                  <option>대학생 · 취업 준비생</option>
+                  <option>학부모</option>
+                  <option>현직 교사</option>
+                  <option>예비 교사</option>
+                </select>
+                <p class="err">대상을 골라 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="coTopic">나누고 싶은 주제 <span>필수</span></label>
+                <input id="coTopic" name="topic" type="text" placeholder="예) 아이가 공부를 포기하려 합니다" required>
+                <p class="err">주제를 적어 주세요.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="check">
+                <input id="coAgree" name="agree" type="checkbox" required>
+                <span>코칭 접수를 위한 개인정보 수집에 동의합니다.</span>
+              </label>
+              <p class="err">동의에 체크해 주세요.</p>
+            </div>
+            <button class="btn btn-primary" type="submit">코칭 신청하기</button>
+          </form>
+          <div id="coachDone" hidden>
+            <div class="receipt" id="coachReceipt"></div>
+            <div class="receipt-actions"><button class="btn btn-ghost btn-sm" data-reset="coach">새로 신청하기</button></div>
+          </div>
+        </div>
+
+        <div class="tool">
+          <div class="tool-head">
+            <div>
+              <h3>AI 미래교육 특강</h3>
+              <p>학교 · 교육청 · 교회 교육부를 위한 강의와 워크숍</p>
+            </div>
+          </div>
+          <ul class="topic-list">
+            <li><b>01</b>AI 시대, 교실에서 무엇을 가르칠 것인가</li>
+            <li><b>02</b>진로교육, 소명의 언어로 다시 쓰기</li>
+            <li><b>03</b>교사의 마음건강과 회복탄력성</li>
+            <li><b>04</b>다음 세대와 소통하는 말씀교육</li>
+          </ul>
+          <dl class="spec">
+            <div><dt>대상</dt><dd>교사 · 학부모 · 교육청 · 교회 교육부</dd></div>
+            <div><dt>형식</dt><dd>대면 / 온라인, 60~90분 (조정 가능)</dd></div>
+            <div><dt>문의</dt><dd>아래 양식으로 일정과 규모를 남겨 주세요</dd></div>
+          </dl>
+          <form class="form" id="lectureForm" novalidate style="margin-top:20px;padding-top:20px;border-top:1px solid var(--line)">
+            <div class="form-2">
+              <div class="field">
+                <label for="leOrg">기관 · 교회명 <span>필수</span></label>
+                <input id="leOrg" name="org" type="text" placeholder="○○중학교" required>
+                <p class="err">기관명을 적어 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="leName">담당자 <span>필수</span></label>
+                <input id="leName" name="name" type="text" placeholder="홍길동" required>
+                <p class="err">담당자 이름을 적어 주세요.</p>
+              </div>
+            </div>
+            <div class="form-2">
+              <div class="field">
+                <label for="lePhone">연락처 <span>필수</span></label>
+                <input id="lePhone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" required>
+                <p class="err">연락처를 적어 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="leDate">희망 일정 <span>선택</span></label>
+                <input id="leDate" name="date" type="date">
+              </div>
+            </div>
+            <div class="field">
+              <label for="leScale">예상 규모 · 요청 사항 <span>필수</span></label>
+              <textarea id="leScale" name="scale" placeholder="예) 교사 60명, 2시간 워크숍 희망" required maxlength="400"></textarea>
+              <p class="err">규모나 요청 사항을 적어 주세요.</p>
+            </div>
+            <div class="field">
+              <label class="check">
+                <input id="leAgree" name="agree" type="checkbox" required>
+                <span>문의 응대를 위한 개인정보 수집에 동의합니다.</span>
+              </label>
+              <p class="err">동의에 체크해 주세요.</p>
+            </div>
+            <button class="btn btn-gold" type="submit">특강 문의 보내기</button>
+          </form>
+          <div id="lectureDone" hidden>
+            <div class="receipt" id="lectureReceipt"></div>
+            <div class="receipt-actions"><button class="btn btn-ghost btn-sm" data-reset="lecture">새로 문의하기</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">
+        <span class="brand-seal" aria-hidden="true">손</span>
+        <div>
+          <p class="brand-name" style="white-space:normal">손쌤 센터</p>
+          <p class="brand-sub">손기서 교육 · 마음건강 센터 (가칭)</p>
+        </div>
+      </div>
+      <p class="foot-verse">“충성된 사자는 그를 보낸 이에게 마치 추수하는 날에 얼음 냉수 같아서 능히 그 주인의 마음을 시원하게 하느니라” <span style="color:var(--gold);font-size:11.5px;letter-spacing:.1em">잠언 25:13</span></p>
+    </div>
+    <div>
+      <nav class="foot-links" aria-label="바로가기">
+        <button data-goto="about">센터 소개</button>
+        <button data-goto="word">말씀나눔</button>
+        <button data-goto="care">마음건강</button>
+        <button data-goto="career">진로상담</button>
+        <button data-goto="care:booking">상담 신청</button>
+      </nav>
+      <p class="foot-note">본 사이트는 개설 준비를 위한 시범 버전입니다. 게시된 원고·약력·일정은 확정 전 초안이며, 정식 오픈 시 대표님 확인을 거쳐 수정됩니다. AI 기능은 현재 체험용으로, 정식 서비스에서 실제 모델과 연동됩니다.</p>
+      <p class="foot-meta">Son Ssaem Center · Draft v1.0</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <button class="tab" data-view="home" aria-current="page"><svg aria-hidden="true"><use href="#i-home"></use></svg><span>홈</span></button>
+  <button class="tab" data-view="about"><svg aria-hidden="true"><use href="#i-info"></use></svg><span>소개</span></button>
+  <button class="tab" data-view="word"><svg aria-hidden="true"><use href="#i-book"></use></svg><span>말씀</span></button>
+  <button class="tab" data-view="care"><svg aria-hidden="true"><use href="#i-heart"></use></svg><span>마음</span></button>
+  <button class="tab" data-view="career"><svg aria-hidden="true"><use href="#i-compass"></use></svg><span>진로</span></button>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" id="modalClose" aria-label="닫기"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $ = (s, r) => (r||document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r||document).querySelectorAll(s));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } },
+  keys(){ try { return Object.keys(localStorage); } catch(e){ return []; } }
+};
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const themeBtn = $('#themeBtn');
+const themeIcon = $('#themeIcon use');
+function applyTheme(t){
+  if(t){ root.setAttribute('data-theme', t); } else { root.removeAttribute('data-theme'); }
+  const dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  themeIcon.setAttribute('href', dark ? '#i-sun' : '#i-moon');
+  themeBtn.setAttribute('aria-label', dark ? '밝은 화면으로 전환' : '어두운 화면으로 전환');
+}
+let savedTheme = null;
+try { savedTheme = sessionStorage.getItem('ui.theme'); } catch(e){}
+applyTheme(savedTheme);
+themeBtn.addEventListener('click', function(){
+  const dark = root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const next = dark ? 'light' : 'dark';
+  applyTheme(next);
+  try { sessionStorage.setItem('ui.theme', next); } catch(e){}
+});
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('is-on'); }, 2800);
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ['home','about','word','care','career'];
+const main = $('#main');
+function currentView(){
+  const h = (location.hash || '').replace('#','');
+  return VIEWS.indexOf(h) > -1 ? h : 'home';
+}
+function show(name){
+  VIEWS.forEach(function(v){
+    const el = document.getElementById('view-'+v);
+    if(el) el.classList.toggle('is-active', v === name);
+  });
+  $$('.nav-link, .tab').forEach(function(b){
+    if(b.dataset.view === name){ b.setAttribute('aria-current','page'); }
+    else { b.removeAttribute('aria-current'); }
+  });
+  window.scrollTo(0,0);
+  main.setAttribute('tabindex','-1');
+}
+function route(){ show(currentView()); }
+window.addEventListener('hashchange', route);
+route();
+
+document.addEventListener('click', function(e){
+  const navBtn = e.target.closest('.nav-link[data-view], .tab[data-view]');
+  if(navBtn){ e.preventDefault(); const v = navBtn.dataset.view; if(location.hash === '#'+v){ show(v); } else { location.hash = v; } return; }
+  const gotoBtn = e.target.closest('[data-goto]');
+  if(gotoBtn){
+    e.preventDefault();
+    const parts = gotoBtn.dataset.goto.split(':');
+    const v = parts[0], anchor = parts[1];
+    const jump = function(){
+      if(anchor){ const el = document.getElementById(anchor); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); return; } }
+      window.scrollTo({top:0, behavior:'smooth'});
+    };
+    if(location.hash === '#'+v){ show(v); setTimeout(jump, 30); }
+    else { location.hash = v; setTimeout(jump, 120); }
+  }
+});
+
+/* ---------- modal ---------- */
+const modal = $('#modal');
+const modalBody = $('#modalBody');
+let lastFocus = null;
+function openModal(html, labelledBy){
+  lastFocus = document.activeElement;
+  modalBody.innerHTML = html;
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const t = $('#modalTitle');
+  if(t && labelledBy) t.textContent = labelledBy;
+  $('#modalClose').focus();
+}
+function closeModal(){
+  modal.hidden = true;
+  modalBody.innerHTML = '';
+  document.body.style.overflow = '';
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('#modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', function(e){ if(e.target.closest('[data-close]')) closeModal(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && !modal.hidden) closeModal();
+});
+
+/* ---------- content data ---------- */
+const COMICS = [
+  {
+    img:'assets/comic01.jpg', alt:'거친 바다 위 작은 배에서 노를 젓는 사람의 수채화',
+    ref:'MARK 4 : 39', title:'바람 앞의 배', sub:'제자들이 두려워하던 밤',
+    verse:'“잠잠하라 고요하라 하시니 바람이 그치고 아주 잔잔하여지더라”', verseRef:'마가복음 4:39',
+    body:'배는 바다 한가운데서 멈췄고, 사람들은 노를 놓지 못했습니다. 예수님은 그 배의 뒤편에서 주무시고 계셨습니다. 두려움은 풍랑보다 먼저 마음에 들어와 “우리가 죽게 되었나이다”라는 말을 만들었습니다.\n\n만화는 그 장면을 이렇게 그립니다. 물은 여전히 높고, 하늘은 여전히 어둡습니다. 그러나 한 사람이 일어나 말씀하시는 순간, 바다는 더 이상 주인이 아니게 됩니다.\n\n오늘 나의 풍랑은 무엇인가요. 그 배 안에 함께 계신 분을 먼저 찾아보면 좋겠습니다.',
+    note:'손쌤 바이블만화 · 1화'
+  },
+  {
+    img:'assets/comic02.jpg', alt:'노을 진 모래사장에 남은 발자국과 길게 드리운 그림자',
+    ref:'PSALM 139 : 9–10', title:'모래 위의 발자국', sub:'도망가고 싶은 밤에도',
+    verse:'“내가 새벽 날개를 치며 바다 끝에 가서 거주할지라도 거기서도 주의 손이 나를 인도하시며”', verseRef:'시편 139:9–10',
+    body:'발자국은 뒤에 남습니다. 걸어온 길을 증명하듯, 그리고 누군가 함께 걸었다는 사실을 증명하듯. 시인은 새벽 날개를 치며 도망가고 싶은 마음을 숨기지 않습니다.\n\n그런데 그 도망의 끝에도 손이 있다고 고백합니다. 외로움은 사람이 없다는 사실보다, 나를 아는 사람이 없다는 느낌에 가깝습니다. 이 말씀은 그 느낌 한가운데에 ‘나를 아는 손’을 놓아 둡니다.\n\n오늘은 뒤를 한 번 돌아보세요. 지나온 모래 위에, 나 혼자 찍은 발자국만 있는 것은 아닙니다.',
+    note:'손쌤 바이블만화 · 2화'
+  },
+  {
+    img:'assets/comic03.jpg', alt:'펼쳐진 성경 위에 겹쳐진 두 손, 창가로 들어오는 빛',
+    ref:'PHILIPPIANS 4 : 6–7', title:'두 손을 겹친 밤', sub:'염려를 기도로 옮기는 연습',
+    verse:'“아무것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라”', verseRef:'빌립보서 4:6–7',
+    body:'기도는 염려를 없애는 주문이 아닙니다. 염려를 들고 어디로 갈지 정하는 일입니다. 바울은 감사함으로 아뢰라고 합니다. 형편이 좋아서가 아니라, 받을 분이 계시기 때문입니다.\n\n만화 속 두 손은 오래 겹쳐져 있습니다. 말이 많은 밤은 아니었을 것입니다. 다만 손을 풀지 않았을 뿐입니다.\n\n오늘 염려 하나를 골라, 짧은 문장으로 옮겨 적어 보세요. “주님, 이것이 걱정입니다.” 그 한 줄이 밤의 주인을 바꿉니다.',
+    note:'손쌤 바이블만화 · 3화'
+  },
+  {
+    img:'assets/comic04.jpg', alt:'햇빛이 길게 들어오는 빈 교실의 책상들',
+    ref:'PROVERBS 22 : 6', title:'빈 교실의 아침', sub:'가르침은 자리를 비운 뒤에 남는다',
+    verse:'“마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라”', verseRef:'잠언 22:6',
+    body:'방학의 교실은 조용합니다. 책상은 그대로인데 아이들은 없습니다. 가르침은 늘 이렇게, 자리를 비운 뒤에 확인됩니다.\n\n선생님은 오늘도 아무 일도 일어나지 않는 것 같은 하루를 보냅니다. 그러나 그 하루가 쌓여 아이의 인생이 됩니다. 잠언은 그 시간을 ‘가르치라’는 명령으로 붙들어 줍니다.\n\n오늘 만난 한 사람에게, 결과를 기다리지 않고 건넬 수 있는 말 한마디는 무엇일까요.',
+    note:'손쌤 바이블만화 · 4화'
+  },
+  {
+    img:'assets/comic05.jpg', alt:'들길을 함께 걷는 두 사람과 빛나는 동행자',
+    ref:'ISAIAH 41 : 10', title:'광야를 함께 걷는 사람', sub:'두려움보다 먼저 오는 손',
+    verse:'“두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라”', verseRef:'이사야 41:10',
+    body:'이사야의 말씀은 두려움을 없애라고 하지 않습니다. 대신 함께 있는 분을 가리킵니다. 순서가 중요합니다. 먼저 ‘함께 있음’, 그다음 ‘굳세게 함’입니다.\n\n그림 속 두 사람의 그림자는 하나로 겹쳐 있습니다. 누가 앞서 걷는지 알 수 없을 만큼 나란히.\n\n오늘의 두려움을 손에 쥔 채로 걸어도 괜찮습니다. 붙들린 손을 먼저 확인해 보세요.',
+    note:'손쌤 바이블만화 · 5화'
+  },
+  {
+    img:'assets/comic06.jpg', alt:'가을빛이 내린 학교 정문과 아이들의 모습',
+    ref:'DEUTERONOMY 31 : 8', title:'교문 앞에서', sub:'먼저 가시는 분',
+    verse:'“여호와 그가 네 앞서 행하시며 너와 함께 있으리라 그가 너를 떠나지 아니하시며 버리지 아니하실 것인즉”', verseRef:'신명기 31:8',
+    body:'교문은 늘 같은 자리에 있습니다. 그러나 그 문을 들어서는 아이들의 마음은 매일 다릅니다. 어떤 날은 설레고, 어떤 날은 무섭습니다.\n\n모세가 죽은 뒤, 여호수아는 문 앞에 섰습니다. 하나님은 그에게 “네 앞서 행하신다”고 말씀하십니다. 앞서 간다는 것은, 먼저 가서 기다리고 계신다는 뜻입니다.\n\n오늘 내가 두려워하는 문 앞에, 누가 먼저 가 계실지 생각해 보세요.',
+    note:'손쌤 바이블만화 · 6화'
+  }
+];
+
+const VIDEOS = [
+  { img:'assets/night.jpg', alt:'밤늦게 책상에 앉아 등불 아래 기록하는 사람', title:'한 달란트의 가치', meta:['2분 00초','마태복음 25:14–30'], desc:'맡긴 것을 묻는 질문 앞에서, 우리는 무엇으로 답할 수 있을까요. 다섯 달란트와 두 달란트, 그리고 한 달란트의 이야기를 2분 애니메이션으로 담았습니다.', note:'나레이션 · 음악 · 애니메이션 2분 완성본', frames:['assets/night.jpg','assets/comic07.jpg','assets/comic03.jpg'] },
+  { img:'assets/hill.jpg', alt:'언덕 위에서 노을을 바라보는 사람과 빛의 형체', title:'나의 영원하신 기업', meta:['0분 39초','찬송가 435장 3절'], desc:'2026년 강서양천 교육자선교회 찬양발표회 특송 영상의 음성을 살려 만든 애니메이션입니다. 노을 앞에 선 한 사람의 고백을 수채화로 옮겼습니다.', note:'특송 음성 · 16컷 수채화 애니메이션', frames:['assets/hill.jpg','assets/comic05.jpg','assets/comic02.jpg'] },
+  { img:'assets/desk.jpg', alt:'햇살이 드는 교실 책상에 앉아 기도하는 학생', title:'순복음영산신학원 신입생 모집', meta:['1분 31초','2분 시네마틱'], desc:'다음 세대를 향한 신학원의 초대를 영상으로 담았습니다. 8컷 시네마틱과 실사 인물 반영으로 제작했습니다.', note:'영산신학원 2분 영상 · 핵심 91초본', frames:['assets/desk.jpg','assets/comic04.jpg','assets/comic01.jpg'] },
+  { img:'assets/road.jpg', alt:'황금빛 들길에 길게 드리운 두 사람의 그림자', title:'아름다운 동행', meta:['2분 43초','교육 다큐'], desc:'조희연 교육감과 손기서 교육장, 두 사람이 걸어온 공교육의 길을 담은 실사 다큐입니다. 국토·인생(국제공동수업·토론·인공지능·생태전환교육)의 기록을 따라갑니다.', note:'실사 풀무빙 · 나레이션 다큐', frames:['assets/road.jpg','assets/boat.jpg','assets/comic06.jpg'] }
+];
+
+const COLUMNS = [
+  {
+    ref:'PROVERBS 25 : 13', title:'얼음 냉수 한 그릇 — 충성의 온도', date:'2026.12.05',
+    lead:'추수하는 날의 얼음 냉수는 귀합니다. 그러나 그보다 귀한 것은, 먼 길을 다녀온 사자가 주인의 마음을 먼저 생각했다는 사실입니다.',
+    body:[
+      '잠언 25장 13절의 그림은 아주 구체적입니다. 추수하는 날, 볕이 내리쬐는 밭에서 일하는 주인에게 먼 곳에서 돌아온 사자가 얼음 냉수 한 그릇을 건넵니다. 그 한 그릇이 마음을 시원하게 합니다.',
+      '충성은 성실보다 관계의 언어에 가깝습니다. 맡은 일을 해내는 것과, 그 일을 맡긴 사람의 마음을 아는 것은 다릅니다. 충성된 사람은 보고서보다 먼저 상대의 형편을 살핍니다.',
+      '오늘 우리가 누군가에게 건넬 수 있는 얼음 냉수 한 그릇은 무엇일까요. 선생님이 아이에게 건네는 짧은 인사, 상담자가 보내는 한 통의 안부, 부모가 아무 조건 없이 기다려 주는 저녁. 그 한 그릇이 누군가의 하루를 시원하게 합니다.'
+    ]
+  },
+  {
+    ref:'THE CLASSROOM', title:'수업이 끝난 자리에 남는 것', date:'2026.12.02',
+    lead:'종이 울리고 교실이 비면 무엇이 남을까요. 진도, 성적, 출석. 그러나 아이들이 오래 기억하는 것은 다른 것입니다.',
+    body:[
+      '교육의 성과를 묻는 질문은 대개 빠릅니다. 몇 점 올랐는지, 어느 학교에 갔는지. 그러나 사람을 세우는 일은 늘 늦게 도착합니다. 십 년 뒤에야 “그때 그 선생님이”로 시작하는 문장이 나옵니다.',
+      '아이들이 기억하는 것은 설명이 아니라 시선입니다. 내가 틀렸을 때도 나를 여전히 사람으로 대해 주었다는 감각. 그것이 교실이 무너지지 않게 붙드는 힘입니다.',
+      '오늘 수업이 끝난 뒤, 한 아이를 조금 더 오래 바라봐 주는 일. 성과표에는 남지 않지만 그 아이의 인생에는 남는 일입니다.'
+    ]
+  },
+  {
+    ref:'EDUCATION × AI', title:'AI 시대에 사람을 가르친다는 것', date:'2026.11.28',
+    lead:'아이가 검색 한 번으로 답을 얻는 시대에, 교사가 해야 할 일은 줄어든 것이 아니라 옮겨졌습니다.',
+    body:[
+      '지식의 전달은 이제 기계가 더 빠르고 정확합니다. 그러나 무엇을 물을지 정하는 일, 왜 배우는지 아는 일, 답이 틀렸을 때 다시 일어서는 법을 배우는 일은 여전히 사람의 몫입니다.',
+      '도구가 바뀌어도 시선은 바뀌지 않습니다. 인공지능이 아무리 정교해도, 아이가 “선생님, 저는요?”라고 물을 때 고개를 들어 눈을 맞춰 주는 일은 대신할 수 없습니다.',
+      '그래서 우리는 도구를 두려워하기보다, 도구를 쥔 손이 어디를 향하는지를 물어야 합니다. 기술은 문턱을 낮추고, 사람은 그 안으로 들어온 마음을 오래 돌봅니다.'
+    ]
+  },
+  {
+    ref:'ROMANS 8 : 26', title:'기도가 길을 잃었을 때', date:'2026.11.21',
+    lead:'기도가 안 되는 날이 있습니다. 말이 나오지 않고, 나오는 말도 다 부끄러운 밤이 있습니다.',
+    body:[
+      '그런 밤에 우리는 흔히 기도를 포기합니다. 준비가 되면 다시 하자고 미룹니다. 그러나 로마서는 다른 이야기를 합니다. 성령이 친히 말할 수 없는 탄식으로 우리를 위하여 간구하신다고.',
+      '탄식도 기도입니다. 말이 되지 않는 마음도 기도입니다. 기도는 문장의 완성도가 아니라, 마음이 향하는 방향으로 이루어집니다.',
+      '오늘 말이 준비되지 않았다면 이렇게만 말해 보세요. “주님, 지금 여기 있습니다.” 그 한 문장으로 충분한 밤이 있습니다.'
+    ]
+  }
+];
+
+const MOODS = [
+  { key:'anxiety', label:'불안해요', ref:'이사야 41:10', en:'ISAIAH 41 : 10',
+    verse:'“두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라”',
+    medit:'두려움은 대개 미래에서 옵니다. 아직 오지 않은 일을 미리 겪으며 마음이 먼저 지칩니다. 이 말씀은 두려움을 없애라고 명령하지 않고, 함께 있는 분을 가리킵니다. 오늘의 두려움을 손에 쥔 채로, 붙들린 손부터 확인해 보세요.',
+    prayer:'두려운 마음을 숨기지 않고 가지고 나아갑니다. 오늘 하루, 주의 손이 나를 붙들고 있음을 알게 하소서. 아멘.' },
+  { key:'lonely', label:'외로워요', ref:'시편 139:9–10', en:'PSALM 139 : 9–10',
+    verse:'“내가 새벽 날개를 치며 바다 끝에 가서 거주할지라도 거기서도 주의 손이 나를 인도하시며 주의 오른손이 나를 붙드시리이다”',
+    medit:'새벽 날개를 치며 도망가고 싶은 밤에도 그곳에 먼저 손이 있습니다. 외로움은 사람이 없다는 사실보다, 나를 아는 사람이 없다는 느낌에 가깝습니다. 이 말씀은 그 느낌 한가운데에 나를 아시는 손을 놓아 둡니다.',
+    prayer:'아무도 나를 모르는 것 같은 밤에, 나를 아시는 주를 기억하게 하소서. 오늘 누군가에게 먼저 안부를 전할 작은 용기를 주소서. 아멘.' },
+  { key:'path', label:'진로가 고민이에요', ref:'잠언 3:5–6', en:'PROVERBS 3 : 5–6',
+    verse:'“너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라”',
+    medit:'진로는 한 번의 결정이 아니라 여러 번의 방향 조정입니다. 명철을 의지하지 말라는 말은 생각을 버리라는 뜻이 아니라, 내 계산보다 큰 지도가 있다는 고백입니다. 오늘 할 수 있는 가장 작은 한 걸음을 먼저 물어보세요.',
+    prayer:'나의 길을 내 손에 다 쥐지 않겠습니다. 걸음을 지도하시는 주의 인도를 신뢰하게 하소서. 지금의 선택을 통해 나를 어디로 이끄실지 기대하게 하소서. 아멘.' },
+  { key:'gratitude', label:'감사가 넘쳐요', ref:'데살로니가전서 5:16–18', en:'1 THESSALONIANS 5 : 16–18',
+    verse:'“항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라”',
+    medit:'감사는 형편이 아니라 시선의 문제입니다. 좋은 일이 다 갖추어져야 감사할 수 있다면 감사는 늘 미뤄집니다. 오늘 하루에서 감사할 한 가지를 구체적으로 적어 보세요. 그 한 줄이 마음의 온도를 바꿉니다.',
+    prayer:'작은 것까지 세어 보게 하소서. 지금 있는 것에서 기쁨을 발견하게 하시고, 받은 감사를 누군가에게 나누게 하소서. 아멘.' },
+  { key:'rest', label:'지쳐서 쉬고 싶어요', ref:'시편 23:1–3', en:'PSALM 23 : 1–3',
+    verse:'“여호와는 나의 목자시니 내게 부족함이 없으리로다 그가 나를 푸른 풀밭에 누이시며 쉴 만한 물 가로 인도하시는도다”',
+    medit:'쉴 만한 물 가로 인도하신다는 말씀은, 물이 없던 길이 아니었다는 뜻입니다. 인도하심은 지친 자리를 지나 오는 길입니다. 오늘은 더 애쓰지 말고, 누우라고 하시는 분 앞에 잠깐 누워 보세요.',
+    prayer:'쉬지 못하는 마음을 내려놓습니다. 푸른 풀밭에 나를 눕히시는 주의 돌봄을 받아들이게 하소서. 오늘 밤은 평안히 잠들게 하소서. 아멘.' }
+];
+
+const CHAT_RULES = [
+  { k:['불안','걱정','두려','무서','떨려','초조'], verse:'“두려워하지 말라 내가 너와 함께 함이라”', ref:'이사야 41:10',
+    text:['그 마음이 오는 데는 이유가 있을 거예요. 이유를 다 설명하지 못해도 괜찮습니다.',
+          '지금은 어깨를 한 번 내리고, 발바닥이 바닥에 닿은 감각을 30초만 느껴 보세요. 몸이 먼저 진정되면 마음이 따라옵니다.'] },
+  { k:['잠','불면','수면','못자','뒤척'], verse:'“내가 평안히 눕고 자기도 하리니”', ref:'시편 4:8',
+    text:['잠이 오지 않는 밤은 생각이 많아서가 아니라, 마음이 아직 하루를 놓지 못해서일 때가 많아요.',
+          '오늘은 해결하지 말고 내일로 미뤄 보세요. 화면을 끄고, 아래 4·7·8 호흡을 세 번만 함께 해보시겠어요.'] },
+  { k:['외로','혼자','아무도','쓸쓸'], verse:'“거기서도 주의 손이 나를 인도하시며”', ref:'시편 139:10',
+    text:['혼자인 시간과 외로운 마음은 다릅니다. 지금은 후자에 가까운 것 같아요.',
+          '이 말씀은 도망가고 싶은 밤에도 손이 있다고 말합니다. 오늘 누군가에게 짧은 안부 한 줄을 먼저 보내 보시는 건 어떨까요.'] },
+  { k:['슬프','울','상실','죽','이별','그리'], verse:'“여호와는 마음이 상한 자에게 가까이 하시고”', ref:'시편 34:18',
+    text:['말로 다 정리되지 않는 마음이군요. 지금은 정리하지 않아도 괜찮습니다.',
+          '울고 싶으면 울어도 됩니다. 물 한 잔을 마시고, 오늘은 나를 가장 잘 아는 사람에게 “힘들다”고 한 번만 말해 보세요.'] },
+  { k:['화','짜증','억울','분노','미워'], verse:'“분을 내어도 죄를 짓지 말며”', ref:'에베소서 4:26',
+    text:['그 화는 아마 소중한 것이 침해당했다는 신호일 거예요. 화 자체가 잘못은 아닙니다.',
+          '다만 오늘 안에 한 문장으로 적어 두세요. “나는 ○○가 억울하다.” 적어 두는 것만으로도 다음 대화가 달라집니다.'] },
+  { k:['용서','미안','죄책','후회'], verse:'“주께서 너희를 용서하신 것 같이 너희도 그리하고”', ref:'골로새서 3:13',
+    text:['용서는 감정이 먼저 오는 일이 아니라, 결단을 반복하는 일이에요. 오늘 다 하지 못해도 괜찮습니다.',
+          '먼저는 나를 용서하는 것부터 시작해 보세요. 하나님은 이미 오래전에 먼저 용서하셨습니다.'] },
+  { k:['진로','취업','시험','공부','성적','학교','입시'], verse:'“그리하면 네 길을 지도하시리라”', ref:'잠언 3:6',
+    text:['길을 정하는 일은 한 번의 결단이 아니라 계속되는 방향 조정입니다. 지금 답이 없어도 괜찮아요.',
+          '선택지를 세 개로 줄여 적어 보세요. 그중 하나를 이번 주에 30분만 시험해 보는 것으로 충분합니다.'] },
+  { k:['감사','기뻐','좋아','행복'], verse:'“범사에 감사하라”', ref:'데살로니가전서 5:18',
+    text:['그 마음, 오래 간직하셨으면 좋겠습니다. 좋은 날은 자주 오지 않으니까요.',
+          '오늘 감사한 일 한 가지를 구체적으로 적어 보세요. 그리고 그 일에 얽힌 사람에게 짧게 알려 주세요. 감사는 나눌 때 오래 남습니다.'] },
+  { k:['기도','신앙','하나님','예수','교회'], verse:'“성령이 친히 말할 수 없는 탄식으로 우리를 위하여 간구하시느니라”', ref:'로마서 8:26',
+    text:['기도가 잘 되지 않는 것도 기도입니다. 말이 준비되지 않았을 뿐이에요.',
+          '“주님, 지금 여기 있습니다.” 이 한 문장으로 오늘은 충분합니다.'] }
+];
+const CHAT_DEFAULT = { verse:'“내 백성아 이제 내 교훈을 들으며”', ref:'시편 78:1',
+  text:['말해 주셔서 고마워요. 지금 이 마음을 그대로 두고 조금 더 들여다봐도 괜찮습니다.',
+        '오늘 마음에 가장 오래 남는 단어 하나를 적어 보세요. 그 단어가 지금 나에게 필요한 것을 알려 줄 거예요.'] };
+
+const QUIZ_Q = [
+  { k:'INTEREST', q:'요즘 나를 가장 자주 움직이는 것은 무엇인가요?',
+    opts:[
+      { t:'사람의 이야기를 듣고 함께 고민하는 일', s:{companion:2, healer:1} },
+      { t:'손으로 만들고 꾸미고 표현하는 일', s:{maker:2} },
+      { t:'구조를 정리하고 계획을 세우는 일', s:{builder:2} }
+    ]},
+  { k:'VALUE', q:'일을 할 때 가장 소중하게 여기는 것은 무엇인가요?',
+    opts:[
+      { t:'한 사람이 회복되는 것', s:{healer:2, companion:1} },
+      { t:'공동체와 사회가 달라지는 것', s:{teacher:1, builder:2} },
+      { t:'아름다운 결과물이 남는 것', s:{maker:2, teacher:1} }
+    ]},
+  { k:'STRENGTH', q:'주변 사람이 자주 말하는 나의 강점은 무엇인가요?',
+    opts:[
+      { t:'끝까지 듣고 공감해 준다', s:{companion:2, healer:1} },
+      { t:'사람을 모으고 이끈다', s:{teacher:2, builder:1} },
+      { t:'꼼꼼하게 완성해 낸다', s:{maker:2} }
+    ]},
+  { k:'PLACE', q:'가장 오래 머물고 싶은 자리는 어디인가요?',
+    opts:[
+      { t:'교실 · 상담실 · 조용한 방', s:{teacher:2, companion:1} },
+      { t:'현장 · 지역사회 · 사람들 속', s:{builder:2, healer:1} },
+      { t:'온라인 · 콘텐츠 · 화면 너머', s:{maker:2, teacher:1} }
+    ]}
+];
+
+const SOUL_TYPES = {
+  companion:{ name:'동행하는 사람', tag:'곁에 오래 앉아 있는 힘',
+    verse:'“너희가 서로 짐을 지라 그리하면 그리스도의 법을 성취하리라”', ref:'갈라디아서 6:2',
+    desc:'당신의 강점은 답을 빨리 주는 것이 아니라, 끝까지 듣는 것입니다. 사람들은 조언보다 곁에 있어 주는 사람에게 마음을 엽니다. 상담·돌봄·사역의 자리에서 이 힘은 오래 쓰입니다. 다만 남의 짐을 다 지려 하지 말고, 나누어 지는 법을 함께 배워 가세요.',
+    paths:['청소년 상담','교회 돌봄 사역','사회복지·멘토링'] },
+  teacher:{ name:'가르치는 사람', tag:'사람을 세우는 자리의 언어',
+    verse:'“마땅히 행할 길을 아이에게 가르치라”', ref:'잠언 22:6',
+    desc:'당신은 설명보다 태도로 가르치는 사람입니다. 지식이 넘치는 시대에 더 귀한 것은, 왜 배우는지 아는 사람을 만드는 일입니다. 교실과 강단, 그리고 온라인 어디에서도 이 힘은 필요합니다. 성과를 기다리는 인내가 당신의 가장 큰 도구입니다.',
+    paths:['교사·교육행정','교육 콘텐츠 기획','교회 교육부'] },
+  maker:{ name:'만드는 사람', tag:'보이지 않는 것을 형태로 옮기는 힘',
+    verse:'“지혜와 총명과 지식과 여러 가지 재주로”', ref:'출애굽기 31:3',
+    desc:'당신은 생각을 손으로 옮길 줄 아는 사람입니다. 만화, 영상, 글, 디자인 — 형태가 무엇이든 사람들은 당신의 결과물을 통해 마음을 얻습니다. 혼자 완성하는 힘에 더해, 누군가와 나누는 법을 익히면 그 결과물은 훨씬 멀리 갑니다.',
+    paths:['콘텐츠 크리에이터','미디어·디자인','교육 영상 제작'] },
+  builder:{ name:'세우는 사람', tag:'사람과 일을 구조로 잇는 힘',
+    verse:'“우리가 일어나 건축하자 하고 이에 힘을 얻어”', ref:'느헤미야 2:18',
+    desc:'당신은 흩어진 사람과 일을 모아 형태로 만드는 사람입니다. 기획과 운영, 정책과 조직의 자리에서 이 힘이 빛납니다. 다만 구조가 사람을 앞서지 않도록, 가끔은 가장 느린 사람의 걸음에 맞춰 보세요. 그것이 오래 가는 조직을 만듭니다.',
+    paths:['교육 기획·정책','비영리·사회단체 운영','프로젝트 매니저'] },
+  healer:{ name:'돌보는 사람', tag:'상한 마음을 알아보는 눈',
+    verse:'“상심한 자를 고치시며 그들의 상처를 싸매시는도다”', ref:'시편 147:3',
+    desc:'당신은 사람이 말하지 않은 것까지 눈치채는 사람입니다. 그 민감함은 선물이지만, 때로는 나를 먼저 지치게 합니다. 돌봄의 자리에 서려면 나를 돌보는 시간을 일정에 먼저 넣어 두세요. 건강한 돌봄은 오래 갑니다.',
+    paths:['심리·상담','마음건강 교육','의료·복지 현장'] }
+};
+
+const TEMP_Q = [
+  { t:'요즘 아침에 눈을 뜨면 마음에 여유가 있다', rev:false },
+  { t:'잠들기 전 생각이 많아 쉽게 잠들지 못한다', rev:true },
+  { t:'마음을 털어놓을 수 있는 사람이 곁에 있다', rev:false },
+  { t:'사소한 일에도 짜증이나 슬픔이 오래 남는다', rev:true },
+  { t:'내일을 생각하면 기대보다 걱정이 앞선다', rev:true }
+];
+const TEMP_BANDS = [
+  { max:19.5, season:'겨울', cls:'is-cool', state:'마음의 온기가 많이 식어 있는 상태',
+    msg:'지금은 혼자 견디기 어려운 시기일 수 있습니다. 이 진단이 위로가 되지 않는다면, 그것이 이 도구의 한계입니다. 아래에서 기도를 남기거나, 가까운 사람에게 오늘 안에 한 번만 연락해 보세요. 힘든 마음을 전문가와 나누는 것도 용기입니다.' },
+  { max:25.5, season:'이른 봄', cls:'is-cool', state:'아직 서늘하지만 움트는 중',
+    msg:'작은 것 하나가 하루의 온도를 바꿀 수 있는 때입니다. 오늘 해야 할 일을 세 가지에서 두 가지로 줄여 보세요. 그리고 잘한 일 하나를 잠들기 전에 적어 보세요. 기록은 마음의 담요가 됩니다.' },
+  { max:31.5, season:'봄', cls:'is-warm', state:'균형을 되찾은 상태',
+    msg:'지금의 리듬을 지켜 가세요. 이 시기에 좋은 것은 나눔입니다. 오늘 감사한 사람 한 명에게 짧은 안부를 전해 보면, 온기가 오래 갑니다.' },
+  { max:35.5, season:'초여름', cls:'is-warm', state:'마음이 환하고 여유가 있는 상태',
+    msg:'지금의 온기를 누군가에게 옮겨 주세요. 당신의 한마디가 누군가에게는 추수하는 날의 얼음 냉수 같은 말씀이 될 수 있습니다. 다만 지나친 온기는 나를 태우기도 하니, 쉬는 시간도 함께 챙기세요.' },
+  { max:99, season:'한여름', cls:'is-hot', state:'넘치는 온기를 나눌 수 있는 상태',
+    msg:'아주 좋은 상태입니다. 이 온기를 오래 유지하려면 감사와 경계가 함께 필요합니다. 지금 느끼는 것을 기록해 두면, 흐린 날에 꺼내 볼 수 있는 등불이 됩니다.' }
+];
+
+/* ---------- render: comics ---------- */
+const comicGrid = $('#comicGrid');
+comicGrid.innerHTML = COMICS.map(function(c, i){
+  return '<button class="comic" data-comic="'+i+'">' +
+    '<span class="comic-img"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy" width="1000" height="563"></span>' +
+    '<span class="comic-body"><span class="comic-ref">'+c.ref+'</span>' +
+    '<span class="comic-title">'+c.title+'</span>' +
+    '<span class="comic-sub">'+c.sub+'</span></span></button>';
+}).join('');
+
+comicGrid.addEventListener('click', function(e){
+  const b = e.target.closest('[data-comic]');
+  if(!b) return;
+  const c = COMICS[+b.dataset.comic];
+  openModal(
+    '<div class="modal-hero"><img src="'+c.img+'" alt="'+c.alt+'"></div>' +
+    '<div class="modal-body"><span class="comic-ref">'+c.ref+'</span>' +
+    '<h3 class="modal-title" id="modalTitle">'+c.title+'</h3>' +
+    '<blockquote class="verse-quote">'+c.verse+'<cite>'+c.verseRef+'</cite></blockquote>' +
+    c.body.split('\n\n').map(function(p){ return '<p>'+p+'</p>'; }).join('') +
+    '<p class="footnote">'+c.note+' · 원고 초안</p>' +
+    '<div class="modal-foot"><button class="btn btn-primary btn-sm" data-pray="'+c.title+'">이 말씀으로 기도 남기기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>' +
+    '<button class="btn btn-ghost btn-sm" data-close>닫기</button></div></div>',
+    c.title
+  );
+});
+
+document.addEventListener('click', function(e){
+  const p = e.target.closest('[data-pray]');
+  if(!p) return;
+  closeModal();
+  location.hash = 'care';
+  setTimeout(function(){
+    const el = document.getElementById('booking');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    const topic = $('#bkTopic');
+    if(topic){ topic.value = '「' + p.dataset.pray + '」 말씀을 읽고 함께 기도하고 싶습니다.'; }
+    const name = $('#bkName');
+    if(name) name.focus({preventScroll:true});
+    toast('기도 제목에 말씀을 담아 두었습니다. 나머지를 채워 주세요.');
+  }, 200);
+});
+
+/* ---------- render: videos ---------- */
+$('#videoGrid').innerHTML = VIDEOS.map(function(v, i){
+  return '<button class="video" data-video="'+i+'">' +
+    '<span class="video-thumb"><img src="'+v.img+'" alt="'+v.alt+'" loading="lazy" width="1100" height="619">' +
+    '<span class="video-play"><span><svg aria-hidden="true"><use href="#i-play"></use></svg></span></span></span>' +
+    '<span class="video-body"><span class="video-title">'+v.title+'</span>' +
+    '<span class="video-meta">'+v.meta[0]+'<i class="dot-sep"></i>'+v.meta[1]+'</span></span></button>';
+}).join('');
+
+$('#videoGrid').addEventListener('click', function(e){
+  const b = e.target.closest('[data-video]');
+  if(!b) return;
+  const v = VIDEOS[+b.dataset.video];
+  const frames = (v.frames || []).map(function(src){ return '<img src="'+src+'" alt="" loading="lazy">'; }).join('');
+  openModal(
+    '<div class="modal-hero"><img src="'+v.img+'" alt="'+v.alt+'"></div>' +
+    '<div class="modal-body"><span class="comic-ref">MEDITATION FILM</span>' +
+    '<h3 class="modal-title" id="modalTitle">'+v.title+'</h3>' +
+    '<p class="modal-meta"><span>'+v.meta[0]+'</span><span>·</span><span>'+v.meta[1]+'</span><span>·</span><span>'+v.note+'</span></p>' +
+    '<p>'+v.desc+'</p>' +
+    '<div class="storyboard">'+frames+'</div>' +
+    '<p class="footnote">영상은 유튜브 채널 공개 후 이곳에서 바로 재생될 예정입니다. 지금은 대표 장면을 미리 보여 드립니다.</p>' +
+    '<div class="modal-foot"><button class="btn btn-ghost btn-sm" data-close>닫기</button></div></div>',
+    v.title
+  );
+});
+
+/* ---------- render: columns ---------- */
+$('#columnList').innerHTML = COLUMNS.map(function(c, i){
+  return '<button class="col-item" data-column="'+i+'">' +
+    '<span class="ci-ref">'+c.ref+' · '+c.date+'</span>' +
+    '<span class="ci-title">'+c.title+'</span>' +
+    '<svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>';
+}).join('');
+
+$('#columnList').addEventListener('click', function(e){
+  const b = e.target.closest('[data-column]');
+  if(!b) return;
+  const c = COLUMNS[+b.dataset.column];
+  openModal(
+    '<div class="modal-body article"><span class="comic-ref">'+c.ref+' · '+c.date+'</span>' +
+    '<h3 class="modal-title" id="modalTitle">'+c.title+'</h3>' +
+    '<p class="medit" style="color:var(--ink);font-size:15px">'+c.lead+'</p>' +
+    c.body.map(function(p){ return '<p>'+p+'</p>'; }).join('') +
+    '<p class="footnote">글 · 손기서 (초안)</p>' +
+    '<div class="modal-foot"><button class="btn btn-ghost btn-sm" data-close>닫기</button></div></div>',
+    c.title
+  );
+});
+
+/* ---------- word helper ---------- */
+const moodRow = $('#moodRow');
+const wordResult = $('#wordResult');
+moodRow.innerHTML = MOODS.map(function(m){
+  return '<button class="mood" data-mood="'+m.key+'" aria-pressed="false">'+m.label+'</button>';
+}).join('');
+
+function showMood(key){
+  const m = MOODS.filter(function(x){ return x.key === key; })[0];
+  if(!m) return;
+  $$('.mood', moodRow).forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mood === key ? 'true' : 'false'); });
+  wordResult.innerHTML =
+    '<blockquote class="verse-quote">'+m.verse+'<cite>'+m.en+'</cite></blockquote>' +
+    '<p class="medit">'+m.medit+'</p>' +
+    '<div class="prayer"><b>짧은 기도</b>'+m.prayer+'</div>' +
+    '<div class="result-actions">' +
+      '<button class="btn btn-primary btn-sm" data-pray="'+m.label+'">기도로 남기기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>' +
+      '<button class="btn btn-ghost btn-sm" data-mood-reset>다른 마음 고르기</button>' +
+    '</div>';
+  wordResult.classList.add('is-on');
+  wordResult.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+moodRow.addEventListener('click', function(e){
+  const b = e.target.closest('[data-mood]');
+  if(b) showMood(b.dataset.mood);
+});
+wordResult.addEventListener('click', function(e){
+  if(e.target.closest('[data-mood-reset]')){
+    wordResult.classList.remove('is-on');
+    wordResult.innerHTML = '';
+    $$('.mood', moodRow).forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+  }
+});
+
+/* ---------- home verse of the day ---------- */
+(function(){
+  const day = Math.floor(Date.now() / 86400000);
+  const pick = MOODS[day % MOODS.length];
+  $('#homeVerse').textContent = pick.verse.replace(/^“/,'“').replace(/”$/,'”');
+  $('#homeVerseRef').textContent = pick.en;
+  $('#homeVerseNote').textContent =
+    pick.key === 'rest' ? '쉬어야 할 때를 알아채는 것도 훈련입니다.' :
+    pick.key === 'gratitude' ? '감사는 형편이 아니라 시선의 문제입니다.' :
+    pick.key === 'path' ? '오늘의 방향을 스스로 다 정하지 않아도 괜찮습니다.' :
+    pick.key === 'lonely' ? '도망가고 싶은 밤에도, 먼저 와 있는 손이 있습니다.' :
+    '두려움을 손에 쥔 채로 걸어도 괜찮습니다.';
+})();
+
+/* ---------- thermometer ---------- */
+const tempQuestions = $('#tempQuestions');
+const tempSubmit = $('#tempSubmit');
+const tempHint = $('#tempHint');
+const tempResult = $('#tempResult');
+const answers = new Array(TEMP_Q.length).fill(0);
+
+tempQuestions.innerHTML = TEMP_Q.map(function(q, qi){
+  let dots = '';
+  for(let v = 1; v <= 5; v++){
+    dots += '<button class="dot-v" type="button" data-q="'+qi+'" data-v="'+v+'" aria-pressed="false" aria-label="'+v+'점">'+v+'</button>';
+  }
+  return '<div class="q" data-row="'+qi+'">' +
+    '<p class="q-t"><b>0'+(qi+1)+'</b>'+q.t+'</p>' +
+    '<div class="q-scale" role="group" aria-label="'+(qi+1)+'번 문항">'+dots+'</div>' +
+    '<div class="q-ends"><span>전혀 아니다</span><span>매우 그렇다</span></div></div>';
+}).join('');
+
+tempQuestions.addEventListener('click', function(e){
+  const b = e.target.closest('.dot-v');
+  if(!b) return;
+  const qi = +b.dataset.q, v = +b.dataset.v;
+  answers[qi] = v;
+  $$('.dot-v', $('[data-row="'+qi+'"]', tempQuestions)).forEach(function(d){
+    d.setAttribute('aria-pressed', d === b ? 'true' : 'false');
+  });
+  const done = answers.filter(function(a){ return a > 0; }).length;
+  tempSubmit.disabled = done < TEMP_Q.length;
+  tempHint.textContent = '5문항 중 ' + done + '개에 답했습니다';
+});
+
+function tempOf(){
+  let sum = 0;
+  TEMP_Q.forEach(function(q, i){
+    const v = answers[i];
+    sum += q.rev ? (6 - v) : v;
+  });
+  const t = 12 + ((sum - 5) / 20) * 26;
+  return Math.round(t * 10) / 10;
+}
+function bandOf(t){
+  for(let i = 0; i < TEMP_BANDS.length; i++) if(t <= TEMP_BANDS[i].max) return TEMP_BANDS[i];
+  return TEMP_BANDS[TEMP_BANDS.length - 1];
+}
+function renderTemp(t){
+  const b = bandOf(t);
+  const pct = Math.max(6, Math.min(96, ((t - 12) / 26) * 100));
+  const h = Math.round(150 * pct / 100);
+  const y = 180 - h;
+  tempResult.innerHTML =
+    '<div class="temp-readout">' +
+      '<svg class="thermo '+b.cls+'" viewBox="0 0 60 220" role="img" aria-label="마음 온도 '+t+'도">' +
+        '<rect class="tube" x="21" y="16" width="18" height="170" rx="9"></rect>' +
+        '<rect class="merc" x="24" y="'+y+'" width="12" height="'+h+'" rx="6"></rect>' +
+        '<circle class="bulb" cx="30" cy="192" r="19"></circle>' +
+      '</svg>' +
+      '<div><div class="temp-num">'+t.toFixed(1)+'<small>°C</small></div>' +
+        '<div class="temp-season">마음의 계절 · '+b.season+'</div>' +
+        '<div class="temp-state">'+b.state+'</div></div>' +
+    '</div>' +
+    '<p class="temp-msg">'+b.msg+'</p>' +
+    '<div class="result-actions">' +
+      '<button class="btn btn-primary btn-sm" data-goto="care:booking">기도 · 상담 남기기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>' +
+      '<button class="btn btn-ghost btn-sm" data-goto="care:chat">AI 공감 챗봇과 이야기</button>' +
+      '<button class="btn btn-ghost btn-sm" id="tempAgain">다시 재기</button>' +
+    '</div>';
+  tempResult.classList.add('is-on');
+}
+
+tempSubmit.addEventListener('click', function(){
+  if(answers.filter(function(a){ return a > 0; }).length < TEMP_Q.length) return;
+  const t = tempOf();
+  const b = bandOf(t);
+  renderTemp(t);
+  const ok = store.set('care.temp.latest', JSON.stringify({ temp:t, season:b.season, answers:answers.slice(), at:new Date().toISOString() }));
+  if(!ok) toast('브라우저 저장 공간이 부족해 기록을 남기지 못했습니다.');
+  const y = tempResult.getBoundingClientRect().top + window.pageYOffset - 90;
+  window.scrollTo({ top:y, behavior:'smooth' });
+  $('#tempPrev').classList.remove('is-on');
+});
+
+tempResult.addEventListener('click', function(e){
+  if(e.target.closest('#tempAgain')){
+    answers.fill(0);
+    $$('.dot-v', tempQuestions).forEach(function(d){ d.setAttribute('aria-pressed','false'); });
+    tempSubmit.disabled = true;
+    tempHint.textContent = '5문항 중 0개에 답했습니다';
+    tempResult.classList.remove('is-on');
+    tempResult.innerHTML = '';
+    const el = document.getElementById('temp');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+});
+
+(function showSavedTemp(){
+  const raw = store.get('care.temp.latest');
+  if(!raw) return;
+  try {
+    const rec = JSON.parse(raw);
+    if(!rec || typeof rec.temp !== 'number') return;
+    const d = new Date(rec.at);
+    const label = isNaN(d.getTime()) ? '' : (d.getMonth()+1)+'월 '+d.getDate()+'일';
+    const el = $('#tempPrev');
+    el.innerHTML = '지난 기록 · ' + label + ' <b>' + rec.temp.toFixed(1) + '°C</b> (' + rec.season + ')';
+    el.classList.add('is-on');
+  } catch(e){}
+})();
+
+/* ---------- chat ---------- */
+const chatLog = $('#chatLog');
+const chatForm = $('#chatForm');
+const chatInput = $('#chatInput');
+const chatChips = $('#chatChips');
+const chipWords = ['불안해요','잠이 안 와요','외로워요','요즘 진로 때문에','감사한 일이 있어요'];
+
+chatChips.innerHTML = chipWords.map(function(w){
+  return '<button class="chip" type="button" data-chip="'+w+'">'+w+'</button>';
+}).join('');
+
+function findRule(text){
+  const t = text.replace(/\s+/g,'');
+  for(let i = 0; i < CHAT_RULES.length; i++){
+    const r = CHAT_RULES[i];
+    for(let j = 0; j < r.k.length; j++){ if(t.indexOf(r.k[j]) > -1) return r; }
+  }
+  return CHAT_DEFAULT;
+}
+function addMsg(who, text, verse, ref){
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  if(who === 'me'){
+    d.textContent = text;
+  } else {
+    d.innerHTML = text.map(function(p){ return '<span>'+p+'</span>'; }).join('') +
+      (verse ? '<span class="v">'+verse+'<cite>'+ref+'</cite></span>' : '');
+    if(Array.isArray(text)){ d.innerHTML = text.map(function(p, i){ return '<span style="display:block'+(i?' ;margin-top:6px':'')+'">'+p+'</span>'; }).join('') + (verse ? '<span class="v">'+verse+'<cite>'+ref+'</cite></span>' : ''); }
+  }
+  chatLog.appendChild(d);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+function reply(text){
+  const r = findRule(text);
+  const typing = document.createElement('div');
+  typing.className = 'msg bot typing';
+  typing.innerHTML = '<i></i><i></i><i></i>';
+  chatLog.appendChild(typing);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  setTimeout(function(){
+    typing.remove();
+    addMsg('bot', r.text, r.verse, r.ref);
+  }, 720);
+}
+function sendText(text){
+  const v = (text || '').trim();
+  if(!v) return;
+  addMsg('me', v);
+  reply(v);
+}
+chatForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  sendText(chatInput.value);
+  chatInput.value = '';
+});
+chatChips.addEventListener('click', function(e){
+  const b = e.target.closest('[data-chip]');
+  if(b) sendText(b.dataset.chip);
+});
+
+const breathWrap = $('#breathWrap');
+const breathBtn = $('#breathBtn');
+breathBtn.addEventListener('click', function(){
+  const on = breathWrap.classList.toggle('is-on');
+  breathBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  breathBtn.textContent = on ? '호흡 멈추기' : '호흡 시작';
+  if(on) toast('어깨를 내리고, 숨을 따라가 보세요.');
+});
+
+/* ---------- booking ---------- */
+function digits(s){ return (s || '').replace(/[^0-9]/g,''); }
+function markField(el, bad){ const f = el.closest('.field'); if(f) f.classList.toggle('is-invalid', bad); }
+function validPhone(v){ return digits(v).length >= 9; }
+function newId(prefix){
+  const d = new Date();
+  const pad = function(n){ return n < 10 ? '0'+n : ''+n; };
+  return prefix + '-' + String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + Math.random().toString(36).slice(2,5).toUpperCase();
+}
+function saveRecord(key, data){
+  const ok = store.set(key, JSON.stringify(data));
+  if(!ok){ toast('저장 공간이 부족해 접수 내용을 남기지 못했습니다.'); return false; }
+  return true;
+}
+function fmtDate(iso){
+  if(!iso) return '협의 후 안내';
+  const d = new Date(iso + 'T00:00:00');
+  if(isNaN(d.getTime())) return iso;
+  return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+}
+function receiptHTML(title, id, rows, note){
+  return '<h4>'+title+'</h4><p class="rc-id">'+id+'</p><dl>' +
+    rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; }).join('') +
+    '</dl><p class="rc-note">'+note+'</p>';
+}
+
+const bookingForm = $('#bookingForm');
+const bookingDone = $('#bookingDone');
+bookingForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = $('#bkName'), phone = $('#bkPhone'), time = $('#bkTime'), topic = $('#bkTopic'), agree = $('#bkAgree');
+  let bad = false;
+  if(!name.value.trim()){ markField(name, true); bad = true; } else markField(name, false);
+  if(!validPhone(phone.value)){ markField(phone, true); bad = true; } else markField(phone, false);
+  if(!time.value){ markField(time, true); bad = true; } else markField(time, false);
+  if(topic.value.trim().length < 2){ markField(topic, true); bad = true; } else markField(topic, false);
+  if(!agree.checked){ markField(agree, true); bad = true; } else markField(agree, false);
+  if(bad){ toast('표시된 항목을 확인해 주세요.'); return; }
+
+  const id = newId('SGC');
+  const rec = { id:id, type:'중보기도·치유 상담', name:name.value.trim(), phone:phone.value.trim(),
+    date:$('#bkDate').value || '', time:time.value, topic:topic.value.trim(), at:new Date().toISOString() };
+  if(!saveRecord('care.booking.'+id, rec)) return;
+
+  $('#bookingReceipt').innerHTML = receiptHTML('기도 · 상담 접수', id, [
+    ['이름', rec.name],
+    ['연락처', rec.phone],
+    ['희망 시간', fmtDate(rec.date) + ' · ' + rec.time],
+    ['기도 제목', rec.topic]
+  ], '담당자가 확인한 뒤 2영업일 안에 연락드립니다. 급한 마음이 드시면 언제든 다시 남겨 주세요.');
+  bookingForm.hidden = true;
+  bookingDone.hidden = false;
+  toast('접수되었습니다. 기도하고 있겠습니다.');
+  $('#bookingReceipt').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+let forgetArmed = false;
+$('#bookingForget').addEventListener('click', function(){
+  const btn = this;
+  if(!forgetArmed){
+    forgetArmed = true;
+    btn.textContent = '한 번 더 누르면 지웁니다';
+    setTimeout(function(){ forgetArmed = false; btn.textContent = '기록 지우기'; }, 4000);
+    return;
+  }
+  const keys = store.keys().filter(function(k){ return k.indexOf('care.booking.') === 0; });
+  keys.forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+  forgetArmed = false;
+  btn.textContent = '기록 지우기';
+  const list = $('#bookingList');
+  list.hidden = true; list.innerHTML = '';
+  $('#bookingListBtn').setAttribute('aria-expanded','false');
+  $('#bookingListBtn').textContent = '내 신청 내역 보기';
+  toast(keys.length ? '이 브라우저에 저장된 신청 내역을 지웠습니다.' : '지울 내역이 없습니다.');
+});
+
+$('#bookingListBtn').addEventListener('click', function(){
+  const box = $('#bookingList');
+  const btn = this;
+  const open = box.hidden;
+  if(!open){ box.hidden = true; btn.setAttribute('aria-expanded','false'); btn.textContent='내 신청 내역 보기'; return; }
+  const keys = store.keys().filter(function(k){ return k.indexOf('care.booking.') === 0; });
+  const recs = keys.map(function(k){
+    try { return JSON.parse(store.get(k)); } catch(e){ return null; }
+  }).filter(Boolean).sort(function(a,b){ return a.at < b.at ? 1 : -1; });
+  box.innerHTML = recs.length
+    ? '<ul class="cv">' + recs.map(function(r){
+        return '<li><b>'+r.id+' · '+r.time+'</b><span>'+r.topic.slice(0,80)+'</span></li>';
+      }).join('') + '</ul>'
+    : '<p class="form-note">아직 남긴 신청이 없습니다.</p>';
+  box.hidden = false;
+  btn.setAttribute('aria-expanded','true');
+  btn.textContent='내 신청 내역 닫기';
+});
+
+/* ---------- coaching / lecture ---------- */
+function wireForm(formId, doneId, receiptId, prefix, type, mapping, resetKey){
+  const form = document.getElementById(formId);
+  const done = document.getElementById(doneId);
+  const receipt = document.getElementById(receiptId);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let bad = false;
+    const data = {};
+    Object.keys(mapping).forEach(function(id){
+      const input = document.getElementById(id);
+      const rule = mapping[id];
+      const val = input.type === 'checkbox' ? input.checked : input.value.trim();
+      const ok = rule === 'optional' ? true
+        : rule === 'text' ? (val && val.length >= 1)
+        : rule === 'phone' ? validPhone(val)
+        : rule === 'long' ? (val && val.length >= 2)
+        : !!val;
+      if(!ok){ markField(input, true); bad = true; } else markField(input, false);
+      data[id] = val;
+    });
+    if(bad){ toast('표시된 항목을 확인해 주세요.'); return; }
+    const id = newId(prefix);
+    data.id = id; data.type = type; data.at = new Date().toISOString();
+    const keyPrefix = resetKey === 'coach' ? 'career.coach.' : 'career.lecture.';
+    if(!saveRecord(keyPrefix + id, data)) return;
+    const rows = Object.keys(mapping).filter(function(k){ return k.indexOf('Agree') < 0; }).map(function(k){
+      const labelEl = form.querySelector('label[for="'+k+'"]');
+      const label = labelEl ? labelEl.textContent.replace(/필수|선택|\s+$/g,'').trim() : k;
+      let v = data[k];
+      if(k.indexOf('Date') > -1) v = fmtDate(v);
+      return [label, v || '—'];
+    });
+    receipt.innerHTML = receiptHTML(type + ' 접수', id, rows,
+      '담당자가 확인한 뒤 2영업일 안에 연락드립니다. 남겨 주신 내용은 상담 목적으로만 사용합니다.');
+    form.hidden = true;
+    done.hidden = false;
+    toast('접수되었습니다.');
+    receipt.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  document.addEventListener('click', function(e){
+    const b = e.target.closest('[data-reset="'+resetKey+'"]');
+    if(!b) return;
+    form.reset();
+    $$('.field', form).forEach(function(f){ f.classList.remove('is-invalid'); });
+    form.hidden = false;
+    done.hidden = true;
+    const first = form.querySelector('input,select,textarea');
+    if(first) first.focus();
+  });
+}
+
+wireForm('coachForm','coachDone','coachReceipt','SGC', '1:1 진로 코칭', {
+  coName:'text', coPhone:'phone', coWho:'select', coTopic:'long', coAgree:'check'
+}, 'coach');
+
+wireForm('lectureForm','lectureDone','lectureReceipt','SGL', 'AI 미래교육 특강 문의', {
+  leOrg:'text', leName:'text', lePhone:'phone', leDate:'optional', leScale:'long', leAgree:'check'
+}, 'lecture');
+
+/* ---------- soul finder ---------- */
+let soulIdx = 0;
+const soulScore = { companion:0, teacher:0, maker:0, builder:0, healer:0 };
+const soulOpts = $('#soulOptions');
+const soulQ = $('#soulQuestion');
+const soulK = $('#soulK');
+const soulStep = $('#soulStep');
+const soulResult = $('#soulResult');
+const soulProgress = $('#soulProgress');
+
+function renderSoul(){
+  const q = QUIZ_Q[soulIdx];
+  soulK.textContent = 'QUESTION ' + (soulIdx + 1) + ' / ' + QUIZ_Q.length;
+  soulQ.textContent = q.q;
+  soulOpts.innerHTML = q.opts.map(function(o, i){
+    return '<button class="opt" data-opt="'+i+'"><i>'+String.fromCharCode(65+i)+'</i><span>'+o.t+'</span></button>';
+  }).join('');
+  $$('.step', soulProgress).forEach(function(s, i){ s.classList.toggle('is-done', i < soulIdx); });
+}
+renderSoul();
+
+soulOpts.addEventListener('click', function(e){
+  const b = e.target.closest('[data-opt]');
+  if(!b) return;
+  const o = QUIZ_Q[soulIdx].opts[+b.dataset.opt];
+  Object.keys(o.s).forEach(function(k){ soulScore[k] += o.s[k]; });
+  soulIdx++;
+  if(soulIdx < QUIZ_Q.length){ renderSoul(); }
+  else { showSoul(); }
+});
+
+function showSoul(){
+  let best = 'companion';
+  Object.keys(soulScore).forEach(function(k){ if(soulScore[k] > soulScore[best]) best = k; });
+  const t = SOUL_TYPES[best];
+  $$('.step', soulProgress).forEach(function(s){ s.classList.add('is-done'); });
+  soulStep.hidden = true;
+  soulResult.innerHTML =
+    '<p class="soul-k">YOUR CALLING</p>' +
+    '<h3 class="soul-type" id="soulTypeName">'+t.name+'</h3>' +
+    '<p class="soul-tag">'+t.tag+'</p>' +
+    '<blockquote class="verse-quote">'+t.verse+'<cite>'+t.ref+'</cite></blockquote>' +
+    '<p class="soul-desc">'+t.desc+'</p>' +
+    '<ul class="soul-paths">'+t.paths.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ul>' +
+    '<p class="soul-note">이 결과는 참고용입니다. 대화를 나누면 훨씬 구체적인 길이 보입니다.</p>' +
+    '<div class="result-actions">' +
+      '<button class="btn btn-primary btn-sm" data-coach="'+t.name+'">이 결과로 1:1 코칭 신청 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>' +
+      '<button class="btn btn-ghost btn-sm" id="soulRestart">다시 해보기</button>' +
+    '</div>';
+  soulResult.classList.add('is-on');
+}
+
+soulResult.addEventListener('click', function(e){
+  const coach = e.target.closest('[data-coach]');
+  if(coach){
+    const topic = $('#coTopic');
+    if(topic) topic.value = '소명 탐색 결과 「' + coach.dataset.coach + '」 유형으로 진로 상담을 받고 싶습니다.';
+    document.querySelector('#coachForm').scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){ const n = $('#coName'); if(n) n.focus({preventScroll:true}); }, 500);
+    toast('신청서에 결과를 담아 두었습니다.');
+    return;
+  }
+  if(e.target.closest('#soulRestart')){
+    soulIdx = 0;
+    Object.keys(soulScore).forEach(function(k){ soulScore[k] = 0; });
+    soulResult.classList.remove('is-on');
+    soulResult.innerHTML = '';
+    soulStep.hidden = false;
+    renderSoul();
+  }
+});
+
+/* ---------- misc: prefill from hash target ---------- */
+window.addEventListener('hashchange', function(){
+  if(location.hash === '#care' && sessionStorage.getItem('prefillPrayer')){
+    const v = sessionStorage.getItem('prefillPrayer');
+    sessionStorage.removeItem('prefillPrayer');
+    const t = $('#bkTopic'); if(t) t.value = v;
+  }
+});
+})();
+</script>
+</body>
+</html>
