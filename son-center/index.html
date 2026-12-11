@@ -347,6 +347,41 @@ a{color:inherit}
 .brain-mini .btn{margin-top:12px}
 .med-note{margin-top:16px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--seal) 28%,transparent);border-radius:5px;background:color-mix(in srgb,var(--seal) 4%,transparent);font-size:11.5px;color:var(--ink-2);line-height:1.7;word-break:keep-all}
 .med-note b{color:var(--seal);font-weight:600}
+
+/* ---------- renew brain school ---------- */
+.role-two{display:grid;gap:10px;margin-top:14px}
+.role-box{padding:14px 15px;border:1px solid var(--line);border-radius:5px;background:color-mix(in srgb,var(--card) 70%,transparent);min-width:0}
+.role-box b{display:block;font-family:'Hahmlet',serif;font-size:13.5px;font-weight:600;color:var(--sage);margin-bottom:7px}
+.role-box ul{display:grid;gap:5px}
+.role-box li{font-size:12.3px;color:var(--ink-2);line-height:1.62;padding-left:11px;position:relative;word-break:keep-all}
+.role-box li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--gold-soft)}
+.role-box.is-no{border-color:color-mix(in srgb,var(--seal) 30%,transparent);background:color-mix(in srgb,var(--seal) 4%,transparent)}
+.role-box.is-no b{color:var(--seal)}
+.track-grid{display:grid;gap:12px}
+.track-card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);border-top:2px solid var(--gold-soft);display:flex;flex-direction:column;gap:8px;min-width:0}
+.track-card h3{font-family:'Hahmlet',serif;font-size:17.5px;font-weight:600;line-height:1.42;word-break:keep-all}
+.track-card p{font-size:13px;color:var(--ink-2);line-height:1.7;word-break:keep-all}
+.track-card .btn{margin-top:auto;align-self:flex-start}
+.check-progress{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);margin-top:16px;flex-wrap:wrap}
+.check-progress b{font-family:'Bodoni Moda',serif;color:var(--gold);font-size:13px;font-weight:400}
+.check-result{display:none;margin-top:16px;padding:18px;border:1px solid var(--line-2);border-radius:6px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.check-result.is-on{display:block;animation:fade .3s ease}
+.check-result .cr-k{font-family:'Bodoni Moda',serif;font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.check-result h4{font-family:'Hahmlet',serif;font-size:19px;margin:6px 0 8px;word-break:keep-all}
+.check-result p{font-size:13.3px;color:var(--ink-2);line-height:1.74;word-break:keep-all}
+.check-result .cr-track{margin-top:10px;font-size:12.5px;color:var(--sage);border-top:1px dashed var(--line-2);padding-top:10px;word-break:keep-all}
+.check-result .btn-row{margin-top:14px}
+.faq{border-top:1px solid var(--line-2);margin-top:6px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 2px;font-size:13.8px;font-weight:600;list-style:none;display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start;word-break:keep-all}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:'Bodoni Moda',serif;font-size:11px;color:var(--gold);margin-top:3px}
+.faq details[open] summary::before{content:"A"}
+.faq details p{font-size:12.8px;color:var(--ink-2);line-height:1.76;padding:0 2px 15px 26px;word-break:keep-all}
+@media (min-width:700px){
+  .role-two{grid-template-columns:1fr 1fr}
+  .track-grid{grid-template-columns:1fr 1fr;gap:14px}
+}
 #brain,#booking,#academy,#temp,#chat,#wordTool,#coachForm,#lectureForm,#academyForm{scroll-margin-top:78px}
 @media (max-width:560px){.tool-head.is-stack{flex-direction:column;align-items:flex-start;gap:10px}}
 @media (min-width:900px){#brain,#booking,#academy,#temp,#chat,#wordTool,#coachForm,#lectureForm,#academyForm{scroll-margin-top:96px}}
@@ -779,7 +814,7 @@ a{color:inherit}
           <button class="btn btn-ghost" data-goto="care:temp">마음 온도 재기</button>
         </div>
         <ul class="hero-marks" aria-label="센터의 주요 콘텐츠">
-          <li>손쌤 바이블만화</li><li>2분 묵상 영상</li><li>글로벌 다국어 선교</li><li>AI 뇌파 분석</li><li>마음 온도계</li><li>진로 코칭</li>
+          <li>손쌤 바이블만화</li><li>2분 묵상 영상</li><li>글로벌 다국어 선교</li><li>리뉴 브레인 스쿨</li><li>마음 온도계</li><li>진로 코칭</li>
         </ul>
       </div>
       <figure class="hero-figure">
@@ -1024,7 +1059,7 @@ a{color:inherit}
         <article class="layer">
           <p class="layer-k">02 — Objective</p>
           <h4>객관적 뇌데이터</h4>
-          <p>건식 무선 뇌파(iSyncWave)와 AI 정량뇌파(QEEG, iSyncBrain)로 스트레스·정서·집중력 같은 두뇌 컨디션 지표를 확인합니다.</p>
+          <p>생활 속 쉼과 긴장 상태를 건식 기기로 짧게 살펴봅니다. 의료 목적의 측정과 판독은 협력 의료기관이 담당합니다.</p>
         </article>
         <article class="layer">
           <p class="layer-k">03 — Spiritual &amp; Educational</p>
@@ -1062,7 +1097,7 @@ a{color:inherit}
           <p class="task-en">Mental &amp; Spiritual Care</p>
           <ul>
             <li><b>AI 마음 온도계</b> — 우울감·스트레스·영적 침체도를 스스로 점검하고, 분석 결과에 따라 치유 말씀과 찬양·칼럼을 안내합니다.</li>
-            <li><b>AI 뇌파(QEEG) 두뇌 컨디션 분석</b> — 건식 무선 뇌파로 스트레스·정서·집중력 지표를 확인해, 설문이 담지 못한 부분을 데이터로 보완합니다.</li>
+            <li><b>리뉴 브레인 스쿨 · 쉼 체크</b> — 머리에 쓰는 건식 기기로 10분간 쉼 상태를 살펴보고, 설문이 담지 못한 부분을 생활습관 리포트로 보완합니다. 의료적 진단은 협력 의료기관이 담당합니다.</li>
             <li><b>하이브리드 상담</b> — 1단계는 AI가 24시간 경청하고, 2단계는 위기 신호나 심층 상담이 필요할 때 손기서·조준자 대표의 1:1 비대면(Zoom·전화) 영적 돌봄과 중보기도로 이어집니다.</li>
           </ul>
           <button class="btn btn-ghost btn-sm" data-goto="care">마음건강 보기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
@@ -1317,58 +1352,162 @@ a{color:inherit}
   <div class="band" id="brain">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">Brain data · iMediSync</p>
+        <p class="kicker">Renew Brain School · 뇌건강 선교</p>
         <h2>뇌파를 알고 관리하면, 미래가 바뀐다</h2>
-        <p class="lede">설문이 담지 못한 두뇌 컨디션을 AI 정량뇌파(QEEG)로 확인하고, 그 데이터를 말씀과 교육의 언어로 풀어 1:1 돌봄으로 잇습니다.</p>
+        <p class="lede">잠, 집중, 쉼. 요즘 내 머릿속이 어떤지 10분이면 살펴볼 수 있어요. 숫자보다 사람을 먼저 보는 리뉴 브레인 스쿨이 함께 읽고, 오래 동행합니다.</p>
+        <p class="en">Wellness, not diagnosis · 신앙 여부와 관계없이 누구나</p>
       </div>
 
       <div class="split-3">
         <div class="tool">
-          <div class="tool-head is-stack">
+          <div class="tool-head">
             <div>
-              <h3>아이메디신 AI 뇌파 분석</h3>
-              <p>건식 무선 뇌파 측정(iSyncWave) + 클라우드 AI 정량뇌파 분석(iSyncBrain)</p>
+              <h3>우리가 하는 일, 하지 않는 일</h3>
+              <p>경계를 분명히 하는 것이 신뢰의 시작입니다. 교회는 초대·교육·경청·동행을, 의료는 의료기관이 맡습니다.</p>
             </div>
-            <span class="tag-beta">iSyncWave · iSyncBrain</span>
+            <span class="tag-beta">운영 원칙</span>
           </div>
-          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.72;word-break:keep-all">건식 전극으로 뇌파를 기록하면, AI가 같은 연령·성별 기준과 비교해 <b style="color:var(--ink)">스트레스·우울·불안 지표, 집중력, 정보처리 속도</b>를 보여 줍니다. 주관적 설문으로는 잡히지 않던 두뇌 컨디션을 데이터로 확인합니다.</p>
-          <ul class="mini-marks">
-            <li>건식·무선 19채널</li><li>국제 10–20 배치</li><li>수 분 내 리포트</li><li>연령·성별 기준 비교</li>
-          </ul>
-
-          <div class="eeg">
-            <div class="eeg-head">
-              <span class="eeg-t">Sample Report</span>
-              <span class="eeg-sub">5 Key Indicators · 예시 화면</span>
+          <div class="role-two">
+            <div class="role-box">
+              <b>교회가 하는 일</b>
+              <ul>
+                <li>초대 · 교육 · 경청 · 동행</li>
+                <li>10분 웰니스 쉼 상태 살펴보기</li>
+                <li>리포트와 자가체크를 함께 읽기</li>
+                <li>1:1 · 소그룹 동행, 말씀 나눔(선택)</li>
+              </ul>
             </div>
-            <div class="eeg-row is-warm"><span class="eeg-l">스트레스</span><span class="eeg-bar"><i style="width:58%"></i></span><span class="eeg-v">58</span></div>
-            <div class="eeg-row"><span class="eeg-l">우울 지표</span><span class="eeg-bar"><i style="width:34%"></i></span><span class="eeg-v">34</span></div>
-            <div class="eeg-row"><span class="eeg-l">불안 지표</span><span class="eeg-bar"><i style="width:41%"></i></span><span class="eeg-v">41</span></div>
-            <div class="eeg-row is-warm"><span class="eeg-l">집중력</span><span class="eeg-bar"><i style="width:62%"></i></span><span class="eeg-v">62</span></div>
-            <div class="eeg-row"><span class="eeg-l">정보처리</span><span class="eeg-bar"><i style="width:54%"></i></span><span class="eeg-v">54</span></div>
-            <p class="eeg-foot">※ 위 값은 화면 설명을 위한 예시입니다. 실제 리포트는 측정값을 같은 연령·성별 기준과 비교해 보여 주며, 의료적 진단이 아닙니다.</p>
+            <div class="role-box is-no">
+              <b>하지 않는 일</b>
+              <ul>
+                <li>질병 진단 · 치료 · 검사 결과 판독</li>
+                <li>특정 병원 소개 · 소개비</li>
+                <li>신앙 강요, 측정 결과의 외부 공유</li>
+                <li>장비 판매 권유</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="btn-row" style="margin-top:18px">
-            <button class="btn btn-primary" data-goto="care:booking" data-book="brain">뇌파 측정 예약 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-            <button class="btn btn-ghost" data-goto="career">뇌데이터 진로 코칭</button>
-          </div>
+          <div class="med-note"><b>역할 분리</b> · 측정·판독·진료는 의료기관이 담당합니다. 센터는 특정 병원의 예약을 대행하지 않고 소개 수수료도 받지 않으며, 병원은 참여자 본인이 선택합니다.</div>
         </div>
 
         <aside>
           <div class="card pad">
             <p class="kicker" style="margin-bottom:10px">How it works</p>
-            <h3 style="font-family:Hahmlet,serif;font-size:18px;margin-bottom:12px">측정에서 돌봄까지</h3>
+            <h3 style="font-family:Hahmlet,serif;font-size:18px;margin-bottom:12px">측정에서 동행까지</h3>
             <ul class="track">
-              <li class="track-item"><b>01 측정 · iSyncWave</b><span>건식 무선 19채널</span><p>젤 없이 착용하고, 국제 10–20 배치로 짧게 뇌파를 기록합니다.</p></li>
-              <li class="track-item"><b>02 분석 · iSyncBrain</b><span>AI 정량뇌파(QEEG)</span><p>클라우드에서 같은 연령·성별 기준과 비교한 5개 핵심 지표 리포트를 만듭니다.</p></li>
-              <li class="track-item"><b>03 해석 · 사람</b><span>교육·상담 전문가</span><p>수치를 그대로 건네지 않고, 삶의 맥락과 함께 읽습니다.</p></li>
-              <li class="track-item"><b>04 돌봄 · 말씀</b><span>영적·교육적 연계</span><p>결과에 맞춰 치유 말씀과 마음 돌봄, 필요하면 전문 상담·의료기관 진료로 이어 드립니다.</p></li>
+              <li class="track-item"><b>01 측정</b><span>교회 · 웰니스 10분</span><p>머리에 쓰는 건식 기기로 짧게 쉼 상태를 살펴봅니다. 의료 목적 검사는 하지 않습니다.</p></li>
+              <li class="track-item"><b>02 정리</b><span>생활습관 리포트</span><p>측정값과 자가체크를 합쳐 '오늘의 쉼 요약'을 정리합니다. 진단서가 아닙니다.</p></li>
+              <li class="track-item"><b>03 함께 읽기</b><span>교육·상담 전문가</span><p>수치를 그대로 건네지 않고 삶의 맥락과 함께 읽습니다.</p></li>
+              <li class="track-item"><b>04 동행</b><span>소그룹 · 1:1 · 말씀</span><p>4주 챌린지와 소그룹으로 이어 가고, 의학적 확인이 필요하면 여러 의료기관 목록을 드립니다.</p></li>
             </ul>
-            <div class="med-note"><b>안내</b> · 본 프로그램은 의료적 진단·치료가 아닌, <b>AI 정량뇌파(QEEG) 기반 두뇌·마음 컨디션 데이터 분석 및 교육·상담 연계 프로그램</b>입니다. 결과는 참고 자료이며, 질환의 진단·치료가 필요하다고 판단되면 의료기관의 진료를 권합니다. 장비·소프트웨어는 (주)아이메디신의 iSyncWave·iSyncBrain을 활용하며, 인증과 사용 범위는 협의에 따라 안내합니다.</div>
           </div>
         </aside>
       </div>
+
+      <div class="sec-head" style="margin-top:44px">
+        <p class="kicker">Four tracks</p>
+        <h2>나에게 맞는 돌봄 프로그램</h2>
+        <p class="lede">삶의 시기마다 필요한 교육과 돌봄이 다릅니다. 네 갈래 중 지금의 나에게 맞는 자리에서 시작하세요.</p>
+      </div>
+      <div class="track-grid">
+        <article class="track-card">
+          <span class="tag-beta" style="align-self:flex-start">NEXT · 다음세대</span>
+          <h3>10대·청년 “내 뇌 사용설명서”</h3>
+          <p>공사 중인 10대의 뇌. 잠과 스마트폰이 어떻게 바꾸는지 알아보고 4주 챌린지에 도전해요. 만 18세 미만은 보호자 동의가 필요해요.</p>
+          <button class="btn btn-ghost btn-sm" data-goto="care:booking" data-book="brain">청소년·청년 오픈데이 신청</button>
+        </article>
+        <article class="track-card">
+          <span class="tag-beta" style="align-self:flex-start">FAMILY · 아동·부모</span>
+          <h3>부모 “아이의 뇌, 부모가 먼저”</h3>
+          <p>스크린 시대 아이의 뇌 발달을 배우고, 부모의 쉼부터 살펴봐요. 아이는 교회에서 측정하지 않아요.</p>
+          <button class="btn btn-ghost btn-sm" data-goto="care:booking" data-book="brain">부모 설명회 신청</button>
+        </article>
+        <article class="track-card">
+          <span class="tag-beta" style="align-self:flex-start">REST · 지친 영혼</span>
+          <h3>지친 마음 “쉼이 필요한 당신에게”</h3>
+          <p>번아웃은 게으름이 아니에요. 조용한 방에서 쉼 상태를 살펴보고, 원하시면 1:1로 이야기를 나눠요.</p>
+          <button class="btn btn-ghost btn-sm" data-goto="care:booking" data-book="brain">조용한 회차 신청</button>
+        </article>
+        <article class="track-card">
+          <span class="tag-beta" style="align-self:flex-start">GLOBAL · 연합·해외</span>
+          <h3>교회 연합 “우리 교회에서도”</h3>
+          <p>지역교회·선교지가 안전하게 운영할 수 있도록 교육·동의서·운영 키트를 함께 드려요.</p>
+          <button class="btn btn-ghost btn-sm" data-goto="care:booking" data-book="brain">도입 문의</button>
+        </article>
+      </div>
+
+      <div class="sec-head" style="margin-top:44px">
+        <p class="kicker">Free check · 3 min</p>
+        <h2>나의 마음과 생활 돌아보기</h2>
+        <p class="lede">최근 2주 동안의 나를 떠올리며 답해 주세요. 로그인도, 전화번호도 필요 없습니다. 응답은 화면에서만 계산되고 저장되지 않습니다.</p>
+      </div>
+
+      <div class="tool" id="brainCheck">
+        <div class="tool-head">
+          <div>
+            <h3>3분 셀프체크</h3>
+            <p>지난 2주 동안 얼마나 자주 그랬나요? (0 전혀 · 1 가끔 · 2 자주 · 3 거의 매일)</p>
+          </div>
+          <span class="tag-beta">표준화 검사 아님</span>
+        </div>
+        <div id="checkQs"></div>
+        <div class="check-progress"><span id="checkCount">0 / 10 문항</span><span>응답은 저장되지 않습니다</span></div>
+        <div class="check-result" id="checkResult" aria-live="polite"></div>
+        <p class="temp-note">이 체크는 의학적 진단이 아니라 스스로를 돌아보기 위한 작은 도구입니다. 결과를 '정상·주의·위험군'으로 나누지 않습니다. 마음이 많이 힘들다면 전문 상담과 의료기관의 도움을 함께 받으시길 권합니다.</p>
+      </div>
+
+      <div class="split-3" style="margin-top:24px">
+        <div class="card pad">
+          <p class="kicker" style="margin-bottom:10px">Sample report</p>
+          <h3 style="font-family:Hahmlet,serif;font-size:18px;margin-bottom:10px">이런 리포트를 받아요</h3>
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.72;word-break:keep-all">오늘의 쉼 요약, 또래 평균과 비교한 참고 그래프, 생활 습관 제안 3가지, 4주 챌린지가 들어 있어요. 진단서가 아니라 대화를 위한 거울이에요.</p>
+          <div class="btn-row"><button class="btn btn-ghost btn-sm" data-goto="care:booking" data-book="brain">샘플·일정 함께 보기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+        </div>
+        <aside>
+          <div class="card pad">
+            <p class="kicker" style="margin-bottom:10px">Why church</p>
+            <h3 style="font-family:Hahmlet,serif;font-size:18px;margin-bottom:10px">왜 교회가 뇌건강을 이야기할까요?</h3>
+            <p style="font-size:13.5px;color:var(--ink-2);line-height:1.72;word-break:keep-all">성경은 우리 몸을 신묘막측하게 지어졌다고 말합니다(시 139:14). 지친 엘리야에게 하나님은 먼저 잠과 음식을 주셨습니다. 과학은 하나님이 모든 사람에게 주신 선물이고, 치유와 회복의 주인은 하나님이십니다. 우리는 그 사이에서 한 사람 곁에 오래 머무르려 합니다.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="sec-head" style="margin-top:44px">
+        <p class="kicker">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>교회에 다니지 않아도 참여할 수 있나요?</summary>
+          <p>네. 모든 교육과 돌봄은 신앙 여부와 관계없이 참여하실 수 있고, 신앙활동은 원하시는 분만 참여합니다.</p>
+        </details>
+        <details>
+          <summary>뇌파검사로 우울증이나 ADHD를 알 수 있나요?</summary>
+          <p>아닙니다. 저희 프로그램은 생활 속 쉼과 긴장 상태를 살펴보는 웰니스 과정이며, 의학적 진단은 의료기관이 담당합니다.</p>
+        </details>
+        <details>
+          <summary>뇌파검사를 꼭 받아야 하나요?</summary>
+          <p>아닙니다. 교육과 자가체크만으로도 충분히 참여하실 수 있고, 원하시는 분만 협력 의료기관에서 검사를 받으시면 됩니다.</p>
+        </details>
+        <details>
+          <summary>아이도 참여할 수 있나요?</summary>
+          <p>부모님은 참여하실 수 있습니다. 만 14세 미만 아동은 교회에서 측정하지 않으며, 필요하면 협력 의료기관에서 상담하실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>비용은 얼마인가요?</summary>
+          <p>교육 프로그램 비용은 회차 안내 시 함께 공지하며(무료 또는 교육 참가비), 의료기관 검사비는 해당 의료기관에서 직접 안내·수납합니다. 센터는 어떤 소개비도 받지 않습니다.</p>
+        </details>
+        <details>
+          <summary>뇌파로 신앙이나 영혼의 상태를 알 수 있나요?</summary>
+          <p>아닙니다. 영성은 측정 대상이 아닙니다. 우리는 몸의 긴장과 쉼을 살피고 그분의 이야기를 듣는 데 씁니다.</p>
+        </details>
+        <details>
+          <summary>우리 교회도 프로그램을 운영할 수 있나요?</summary>
+          <p>네. 측정이 아니라 교육·돌봄부터 시작하고, 의료기기 측정은 협력 의료기관에서 합니다. 운영 키트와 교육을 함께 드립니다.</p>
+        </details>
+      </div>
+
+      <div class="med-note" style="margin-top:22px"><b>안내</b> · 리뉴 브레인 스쿨은 뇌건강 이해, 생활습관 교육, 마음돌봄 및 영적 동행을 위한 프로그램입니다. 본 센터는 의료기관이 아니며 질병의 진단·치료·의료적 처방을 제공하지 않습니다. 의료 목적의 뇌파 측정과 분석, 결과 해석은 적법한 의료기관 및 전문인력이 담당합니다. 자가체크 및 AI 교육 리포트는 의료적 판단을 대신할 수 없으며, 건강상의 불편함이 지속되면 의료기관에 문의하시기 바랍니다.</div>
     </div>
   </div>
 
@@ -1401,8 +1540,9 @@ a{color:inherit}
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Prayer &amp; care</p>
-        <h2>1:1 중보기도 · 심층 상담 예약</h2>
-        <p class="lede">이름과 연락처, 상담 유형과 기도 제목을 남겨 주세요. 담당자가 확인한 뒤 희망하신 시간에 맞춰 Zoom·전화·대면 중 편한 방식으로 연락드립니다.</p>
+        <h2>1:1 중보기도 · 쉼 체크 예약</h2>
+        <p class="lede">이름과 연락처, 희망 프로그램과 나누고 싶은 마음을 남겨 주세요. 담당자가 확인한 뒤 희망하신 시간에 맞춰 Zoom·전화·대면 중 편한 방식으로 연락드립니다.</p>
+        <p class="en">10분이면 충분해요 · 결과는 본인만 받습니다</p>
       </div>
 
       <div class="split-3">
@@ -1425,11 +1565,38 @@ a{color:inherit}
               <select id="bkType" name="program" required>
                 <option value="">선택해 주세요</option>
                 <option>1:1 중보기도 · 영적 돌봄</option>
-                <option>AI 뇌파(iSyncWave) 측정 · 뇌데이터 심층 상담</option>
+                <option>리뉴 브레인 스쿨 · 웰니스 뇌건강 상담</option>
+                <option>협력 의료기관 뇌파검사 안내</option>
                 <option>진로 · 학습 코칭 상담</option>
+                <option>교회 · 기관 도입 문의</option>
                 <option>기타 문의</option>
               </select>
               <p class="err">상담 유형을 골라 주세요.</p>
+            </div>
+            <div class="form-2">
+              <div class="field">
+                <label for="bkAge">연령대 <span>필수</span></label>
+                <select id="bkAge" name="age" required>
+                  <option value="">선택해 주세요</option>
+                  <option>만 14세 미만 (보호자 프로그램)</option>
+                  <option>14–18세</option>
+                  <option>19–29세</option>
+                  <option>30–49세</option>
+                  <option>50–64세</option>
+                  <option>65세 이상</option>
+                </select>
+                <p class="err">연령대를 골라 주세요. (신청 프로그램 안내에만 씁니다)</p>
+              </div>
+              <div class="field">
+                <label for="bkTrack">참여 트랙 <span>선택</span></label>
+                <select id="bkTrack" name="track">
+                  <option value="">선택해 주세요</option>
+                  <option>청소년·청년(NEXT)</option>
+                  <option>부모(FAMILY)</option>
+                  <option>쉼이 필요한 분(REST)</option>
+                  <option>교회·기관 도입(GLOBAL)</option>
+                </select>
+              </div>
             </div>
             <div class="form-2">
               <div class="field">
@@ -1451,7 +1618,7 @@ a{color:inherit}
             </div>
             <div class="field">
               <label for="bkTopic">기도 제목 · 나누고 싶은 마음 <span>필수</span></label>
-              <textarea id="bkTopic" name="topic" placeholder="예) 아이의 진로와 마음이 걱정됩니다. 함께 기도해 주세요." required maxlength="600"></textarea>
+              <textarea id="bkTopic" name="topic" placeholder="예) 요즘 잠이 얕고 아이 진로가 걱정됩니다. (건강 상태나 진료 기록은 적지 마세요)" required maxlength="600"></textarea>
               <p class="err">기도 제목을 조금만 적어 주세요.</p>
             </div>
             <div class="field">
@@ -1461,8 +1628,8 @@ a{color:inherit}
               </label>
               <p class="err">동의에 체크해 주세요.</p>
             </div>
-            <button class="btn btn-primary" type="submit">기도 · 상담 신청서 보내기</button>
-            <p class="form-note">시범 버전에서는 신청 내용이 브라우저 저장소에 임시 보관되며, 정식 오픈 시 안전한 서버로 전송됩니다.</p>
+            <button class="btn btn-primary" type="submit">내 자리 예약하기</button>
+            <p class="form-note">시범 버전에서는 신청 정보만 이 브라우저에 임시 보관되며, 정식 오픈 시 안전한 서버로 전송됩니다. 3분 셀프체크 응답과 리포트 결과는 저장하지 않습니다.</p>
           </form>
 
           <div id="bookingDone" hidden>
@@ -1486,6 +1653,7 @@ a{color:inherit}
               <li><b>상담 방식</b><span>대면 · 전화 · 온라인(Zoom) 중 선택</span></li>
               <li><b>비밀 유지</b><span>남겨 주신 내용은 상담 목적으로만 사용</span></li>
             </ul>
+            <div class="med-note" style="border-color:var(--line-2);background:color-mix(in srgb,var(--sage) 5%,transparent)"><b style="color:var(--sage)">신앙 자율성</b> · JS AI 교육선교센터는 기독교 신앙을 바탕으로 지역사회를 섬기는 교육선교기관입니다. 모든 교육과 일반 돌봄 프로그램은 신앙 여부와 관계없이 참여하실 수 있고, 말씀나눔·기도는 원하시는 분만 참여합니다. 참여하지 않아도 서비스 이용에 불이익이 없습니다.</div>
           </div>
         </aside>
       </div>
@@ -1623,9 +1791,9 @@ a{color:inherit}
               <p>42년 초등교육 현장의 경험으로 학습 습관과 생활 리듬, 부모와 아이 사이의 대화를 함께 다듬습니다.</p>
             </li>
             <li class="track-item">
-              <b>뇌데이터 기반 학습·진로 코칭</b>
-              <span>iSyncBrain 리포트 연계 (선택)</span>
-              <p>집중력·인지 성향·두뇌 활성 패턴을 AI 정량뇌파 리포트로 확인하고, 코칭에서 함께 해석합니다. 측정은 별도 예약이 필요합니다.</p>
+              <b>쉼·집중 리포트 연계 학습·진로 코칭</b>
+              <span>리뉴 브레인 스쿨 리포트 연계 (선택)</span>
+              <p>집중·회복 리듬과 학습 성향을 리포트로 확인하고, 코칭에서 함께 해석합니다. 측정은 별도 예약이 필요합니다.</p>
             </li>
           </ul>
           <div class="brain-mini">
@@ -1803,8 +1971,9 @@ a{color:inherit}
         <button data-goto="career">진로상담</button>
         <button data-goto="care:booking">상담 신청</button>
       </nav>
-      <p class="foot-note">본 사이트는 정식 명칭과 사업계획안을 반영한 시범 버전입니다. 게시된 원고·약력·일정은 정식 오픈 전 초안이며, 대표님 확인을 거쳐 수정됩니다. AI 기능은 현재 체험용으로, 정식 서비스에서 실제 모델과 연동됩니다. 뇌파 프로그램은 의료적 진단·치료가 아닌 두뇌·마음 컨디션 데이터 분석 및 교육·상담 연계 프로그램입니다.</p>
-      <p class="foot-meta">JS AI Education Mission Center · Draft v2.0</p>
+      <p class="foot-note">본 사이트는 정식 명칭과 사업계획안을 반영한 시범 버전입니다. 게시된 원고·약력·일정은 정식 오픈 전 초안이며, 대표님 확인을 거쳐 수정됩니다. AI 기능은 현재 체험용으로, 정식 서비스에서 실제 모델과 연동됩니다. 리뉴 브레인 스쿨은 의료적 진단·치료가 아닌 쉼·긴장 웰니스와 생활습관 교육·상담 연계 프로그램이며, 의료 목적의 측정·판독은 협력 의료기관이 담당합니다.</p>
+      <p class="foot-note" style="margin-top:10px">우리는 한 사람의 이야기를 소중하게 생각합니다. 프로그램 운영에 필요한 최소한의 개인정보만 수집하며, 건강정보와 신앙정보 등 민감정보는 별도의 적법한 절차에 따라 관리합니다. 동의나 법적 근거 없이 개인의 뇌파 결과 및 상담 내용을 교회·학교·직장 또는 외부 기관에 제공하지 않습니다. 마음이 많이 힘드시면 자살예방상담전화 109, 정신건강위기상담 1577-0199로 연락하세요. 위급하면 119.</p>
+      <p class="foot-meta">JS AI Education Mission Center · Draft v3.0</p>
     </div>
   </div>
 </footer>
@@ -2501,26 +2670,31 @@ const bookingDone = $('#bookingDone');
 bookingForm.addEventListener('submit', function(e){
   e.preventDefault();
   const name = $('#bkName'), phone = $('#bkPhone'), program = $('#bkType'), time = $('#bkTime'), topic = $('#bkTopic'), agree = $('#bkAgree');
+  const age = $('#bkAge'), track = $('#bkTrack');
   let bad = false;
   if(!name.value.trim()){ markField(name, true); bad = true; } else markField(name, false);
   if(!validPhone(phone.value)){ markField(phone, true); bad = true; } else markField(phone, false);
   if(!program.value){ markField(program, true); bad = true; } else markField(program, false);
+  if(!age.value){ markField(age, true); bad = true; } else markField(age, false);
+  markField(track, false);
   if(!time.value){ markField(time, true); bad = true; } else markField(time, false);
   if(topic.value.trim().length < 2){ markField(topic, true); bad = true; } else markField(topic, false);
   if(!agree.checked){ markField(agree, true); bad = true; } else markField(agree, false);
   if(bad){ toast('표시된 항목을 확인해 주세요.'); return; }
 
   const id = newId('SGC');
-  const rec = { id:id, type:'중보기도·심층 상담', program:program.value, name:name.value.trim(), phone:phone.value.trim(),
+  const rec = { id:id, type:'중보기도·쉼 체크', program:program.value, age:age.value, track:track.value || '',
+    name:name.value.trim(), phone:phone.value.trim(),
     date:$('#bkDate').value || '', time:time.value, topic:topic.value.trim(), at:new Date().toISOString() };
   if(!saveRecord('care.booking.'+id, rec)) return;
 
-  $('#bookingReceipt').innerHTML = receiptHTML('기도 · 상담 접수', id, [
+  $('#bookingReceipt').innerHTML = receiptHTML('기도 · 쉼 체크 접수', id, [
     ['이름', rec.name],
     ['연락처', rec.phone],
-    ['상담 유형', rec.program],
+    ['신청', rec.program],
+    ['연령대 · 트랙', rec.age + (rec.track ? ' · ' + rec.track : '')],
     ['희망 시간', fmtDate(rec.date) + ' · ' + rec.time],
-    ['기도 제목', rec.topic]
+    ['나누고 싶은 마음', rec.topic]
   ], '담당자가 확인한 뒤 2영업일 안에 연락드립니다. 급한 마음이 드시면 언제든 다시 남겨 주세요.');
   bookingForm.hidden = true;
   bookingDone.hidden = false;
@@ -2545,9 +2719,9 @@ document.addEventListener('click', function(e){
   if(!b) return;
   const sel = $('#bkType');
   if(!sel) return;
-  if(b.dataset.book === 'brain'){ sel.value = 'AI 뇌파(iSyncWave) 측정 · 뇌데이터 심층 상담'; }
+  if(b.dataset.book === 'brain'){ sel.value = '리뉴 브레인 스쿨 · 웰니스 뇌건강 상담'; }
   markField(sel, false);
-  toast('상담 유형에 뇌파 측정을 담아 두었습니다.');
+  toast('신청 항목에 리뉴 브레인 스쿨을 담아 두었습니다.');
 });
 $('#bookingForget').addEventListener('click', function(){
   const btn = this;
@@ -2722,6 +2896,86 @@ soulResult.addEventListener('click', function(e){
     renderSoul();
   }
 });
+
+/* ---------- renew brain school: 3-min self check ---------- */
+const CHECK_Q = [
+  '잠들기 어렵거나 밤에 자주 깬다',
+  '자고 일어나도 개운하지 않다',
+  '한 가지 일에 오래 집중하기 어렵다',
+  '필요 이상으로 휴대폰을 오래 본다',
+  '쉬어도 쉰 것 같지 않다',
+  '사소한 일에 쉽게 짜증이 난다',
+  '어깨·턱 등 몸이 늘 굳어 있다',
+  '해야 할 일 생각에 마음이 쉬지 못한다',
+  '사람을 만나는 것이 부담스럽다',
+  '나를 위해 시간을 쓰는 날이 거의 없다'
+];
+const CHECK_TIERS = [
+  { max:9, title:'잘 쉬고 계세요',
+    msg:'지금의 리듬을 지켜 가세요. 내 뇌의 쉼 상태가 궁금하다면 한 번 살펴봐도 좋아요.',
+    track:'추천 트랙 · NEXT · FAMILY — 배우며 지키는 예방', btn:'오픈데이 보기' },
+  { max:19, title:'쉼이 조금 부족해요',
+    msg:'잠과 화면 시간부터 살펴보면 좋아요. 10분 쉼 체크로 요즘 상태를 함께 읽어 볼까요?',
+    track:'추천 트랙 · REST · 지친 영혼 — 조용한 회차', btn:'쉼 체크 예약하기' },
+  { max:30, title:'지금 쉼이 많이 필요해요',
+    msg:'많이 지치셨을 것 같아요. 혼자 견디지 않으셔도 됩니다. 조용한 회차나 1:1 이야기를 신청하시고, 몸이나 마음이 계속 힘들면 의료기관·상담기관과 이야기해 보세요. 마음이 많이 힘들면 자살예방상담전화 109, 정신건강위기상담 1577-0199, 위급하면 119.',
+    track:'추천 트랙 · REST · 1:1 동행', btn:'1:1 이야기 신청' }
+];
+const checkQs = $('#checkQs');
+if(checkQs){
+  const checkResult = $('#checkResult');
+  const checkCount = $('#checkCount');
+  const checkAnswers = new Array(CHECK_Q.length).fill(-1);
+
+  checkQs.innerHTML = CHECK_Q.map(function(t, i){
+    let dots = '';
+    for(let v = 0; v <= 3; v++){
+      dots += '<button class="dot-v" type="button" data-q="'+i+'" data-v="'+v+'" aria-pressed="false" aria-label="'+v+'점">'+v+'</button>';
+    }
+    return '<div class="q" data-row="'+i+'">' +
+      '<p class="q-t"><b>'+String(i+1).padStart(2,'0')+'</b>'+t+'</p>' +
+      '<div class="q-scale" role="group" aria-label="'+(i+1)+'번 문항">'+dots+'</div></div>';
+  }).join('');
+
+  function checkRender(){
+    const done = checkAnswers.filter(function(a){ return a > -1; }).length;
+    checkCount.innerHTML = '<b>'+done+'</b> / '+CHECK_Q.length+' 문항';
+    if(done < CHECK_Q.length){ checkResult.classList.remove('is-on'); checkResult.innerHTML = ''; return; }
+    const score = checkAnswers.reduce(function(a, b){ return a + b; }, 0);
+    const tier = CHECK_TIERS.filter(function(t){ return score <= t.max; })[0] || CHECK_TIERS[CHECK_TIERS.length - 1];
+    checkResult.innerHTML =
+      '<p class="cr-k">쉼 점수 '+score+' / 30 · 진단 아님</p>' +
+      '<h4>'+tier.title+'</h4>' +
+      '<p>'+tier.msg+'</p>' +
+      '<p class="cr-track">'+tier.track+'</p>' +
+      '<div class="btn-row">' +
+        '<button class="btn btn-primary btn-sm" data-goto="care:booking" data-book="brain">'+tier.btn+' <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>' +
+        '<button class="btn btn-ghost btn-sm" data-check-reset>다시 하기</button>' +
+      '</div>';
+    checkResult.classList.add('is-on');
+  }
+
+  checkQs.addEventListener('click', function(e){
+    const b = e.target.closest('.dot-v');
+    if(!b) return;
+    const qi = +b.dataset.q;
+    checkAnswers[qi] = +b.dataset.v;
+    $$('.dot-v', $('[data-row="'+qi+'"]', checkQs)).forEach(function(d){
+      d.setAttribute('aria-pressed', d === b ? 'true' : 'false');
+    });
+    checkRender();
+  });
+
+  checkResult.addEventListener('click', function(e){
+    if(!e.target.closest('[data-check-reset]')) return;
+    for(let i = 0; i < checkAnswers.length; i++) checkAnswers[i] = -1;
+    $$('.dot-v', checkQs).forEach(function(d){ d.setAttribute('aria-pressed','false'); });
+    checkRender();
+    checkQs.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  checkRender();
+}
 
 /* ---------- misc: prefill from hash target ---------- */
 window.addEventListener('hashchange', function(){
