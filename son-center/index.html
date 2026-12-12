@@ -1548,7 +1548,7 @@ a{color:inherit}
       <div class="sec-head" style="margin-top:44px">
         <p class="kicker">Free check · 3 min</p>
         <h2>나의 마음과 생활 돌아보기</h2>
-        <p class="lede">최근 2주 동안의 나를 떠올리며 답해 주세요. 로그인도, 전화번호도 필요 없습니다. 응답은 화면에서만 계산되고 저장되지 않습니다.</p>
+        <p class="lede">최근 2주 동안의 나를 떠올리며 답해 주세요. 로그인도, 전화번호도 필요 없습니다. 결과는 화면에서만 계산되고, 원하실 때만 기록으로 남깁니다.</p>
       </div>
 
       <div class="tool" id="brainCheck">
@@ -1738,7 +1738,7 @@ a{color:inherit}
               <p class="err">동의에 체크해 주세요.</p>
             </div>
             <button class="btn btn-primary" type="submit">내 자리 예약하기</button>
-            <p class="form-note">시범 버전에서는 신청 정보만 이 브라우저에 임시 보관되며, 정식 오픈 시 안전한 서버로 전송됩니다. 3분 셀프체크 응답과 리포트 결과는 저장하지 않습니다.</p>
+            <p class="form-note">신청 내용은 센터 서버로 전송되어 담당자에게 전달되고, 로그인한 경우 나의 공간에서 내역을 확인할 수 있습니다. 3분 셀프체크 기록은 원하실 때만 남기며, 건강·신앙에 관한 민감한 내용은 신청서에 자세히 적지 않으셔도 됩니다.</p>
           </form>
 
           <div id="bookingDone" hidden>
@@ -2563,7 +2563,7 @@ comicGrid.addEventListener('click', function(e){
     c.body.split('\n\n').map(function(p){ return '<p>'+p+'</p>'; }).join('') +
     '<p class="footnote">'+c.note+' · 원고 초안</p>' +
     '<div class="modal-foot"><button class="btn btn-primary btn-sm" data-pray="'+c.title+'">이 말씀으로 기도 남기기 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>' +
-    '<button class="btn btn-ghost btn-sm bm-btn" data-bm-type="comic" data-bm-key="'+(i)+'" data-bm-title="'+c.title+'" aria-pressed="false">책갈피</button>' +
+    '<button class="btn btn-ghost btn-sm bm-btn" data-bm-type="comic" data-bm-key="'+b.dataset.comic+'" data-bm-title="'+c.title+'" aria-pressed="false">책갈피</button>' +
     '<button class="btn btn-ghost btn-sm" data-close>닫기</button></div></div>',
     c.title
   );
@@ -2630,7 +2630,7 @@ $('#columnList').addEventListener('click', function(e){
     '<p class="medit" style="color:var(--ink);font-size:15px">'+c.lead+'</p>' +
     c.body.map(function(p){ return '<p>'+p+'</p>'; }).join('') +
     '<p class="footnote">글 · 손기서 (초안)</p>' +
-    '<div class="modal-foot"><button class="btn btn-ghost btn-sm bm-btn" data-bm-type="column" data-bm-key="'+i+'" data-bm-title="'+c.title+'" aria-pressed="false">책갈피</button>' +
+    '<div class="modal-foot"><button class="btn btn-ghost btn-sm bm-btn" data-bm-type="column" data-bm-key="'+b.dataset.column+'" data-bm-title="'+c.title+'" aria-pressed="false">책갈피</button>' +
     '<button class="btn btn-ghost btn-sm" data-close>닫기</button></div></div>',
     c.title
   );
