@@ -1,26 +1,13 @@
-/* JS AI 교육선교센터 — 서비스워커
-   · 앱 셸(index.html)과 이미지는 캐시, Supabase API는 절대 캐시하지 않습니다.
+/* 리뉴 브레인 스쿨 — 서비스워커
+   · 앱 셸(index.html)만 캐시하고, Supabase API·개인 기록은 절대 캐시하지 않습니다.
    · 캐시 이름을 바꾸면 새 버전이 배포됩니다. */
-var CACHE = 'jscenter-v1-2026-12-12';
+var CACHE = 'renewbrain-v4-2026-12-12';
 var SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png',
-  './assets/hero.jpg',
-  './assets/hill.jpg',
-  './assets/road.jpg',
-  './assets/night.jpg',
-  './assets/desk.jpg',
-  './assets/boat.jpg',
-  './assets/comic01.jpg',
-  './assets/comic02.jpg',
-  './assets/comic03.jpg',
-  './assets/comic04.jpg',
-  './assets/comic05.jpg',
-  './assets/comic06.jpg',
-  './assets/comic07.jpg'
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', function(e){
