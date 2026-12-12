@@ -3373,10 +3373,15 @@ function loadProfile(){
   if(!session) return Promise.resolve(null);
   return ensureToken().then(function(t){
     if(!t) return null;
-    return api('/rest/v1/profiles?select=id,display_name,phone,role,locale,created_at&id=eq.' + uid(), { token: t });
-  }).then(function(rows){
-    state.profile = rows && rows.length ? rows[0] : null;
-    return state.profile;
+    return api('/rest/v1/profiles?select=id,display_name,phone,role,locale,created_at&id=eq.' + uid(), { token: t })
+      .then(function(rows){
+        state.profile = rows && rows.length ? rows[0] : null;
+        return api('/rest/v1/rpc/my_role', { method:'POST', token: t, body:{} }).catch(function(){ return null; });
+      })
+      .then(function(role){
+        if(role && state.profile && role !== state.profile.role) state.profile.role = role;
+        return state.profile;
+      });
   }).catch(function(e){ state.err = e.message; return null; });
 }
 
@@ -3460,10 +3465,13 @@ function submitBooking(kind, rec){
 
   if(session && uid()){
     payload.user_id = uid();
-    payload.client_id = rec.id || uuid();
+    payload.client_id = uuid();
     return ensureToken().then(function(t){
       return api('/rest/v1/bookings', { method: 'POST', token: t, headers: { 'Prefer': 'return=minimal' }, body: payload });
-    }).then(function(){ return { ok:true, mode:'member' }; }, function(e){ return { ok:false, reason:e.message }; });
+    }).then(function(){ return { ok:true, mode:'member' }; }, function(e){
+      toast('신청은 이 기기에 남았고, 서버 전송은 실패했습니다. 나의 공간의 [지금 동기화]를 다시 눌러 주세요.');
+      return { ok:false, reason:e.message, retry:payload };
+    });
   }
   return api('/rest/v1/bookings', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: payload })
     .then(function(){ return { ok:true, mode:'guest' }; }, function(e){ return { ok:false, reason:e.message }; });
