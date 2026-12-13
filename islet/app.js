@@ -84,16 +84,16 @@
   /* ---------------- content + user data ---------------- */
   async function loadContent(force) {
     const cache = readJSON(LS.cache, null);
-    if (!force && cache && cache.cards && cache.cards.length && (Date.now() - cache.at < 1000 * 60 * 60 * 6)) {
+    if (!force && cache && cache.v === 2 && cache.cards && cache.cards.length && (Date.now() - cache.at < 1000 * 60 * 60 * 6)) {
       applyContent(cache);
     }
     try {
       const [c, tq] = await Promise.all([
-        raw('/rest/v1/mv_cards?select=*,topic:mv_topics(slug,title,emoji,accent)&published=eq.true&order=sort'),
+        raw('/rest/v1/mv_cards?select=*,topic:mv_topics(id,slug,title,emoji,accent)&published=eq.true&order=sort'),
         raw('/rest/v1/mv_questions?select=id,card_id,kind,concept,prompt,options,weight,sort&order=sort')
       ]);
       if (c.ok && tq.ok) {
-        const payload = { at: Date.now(), cards: c.data || [], questions: tq.data || [] };
+        const payload = { v: 2, at: Date.now(), cards: c.data || [], questions: tq.data || [] };
         writeJSON(LS.cache, payload); applyContent(payload);
       }
     } catch (e) { /* offline: cache already applied */ }
