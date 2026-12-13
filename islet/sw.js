@@ -1,5 +1,5 @@
-/* ISLET service worker — 앱 셸은 캐시 우선, API는 네트워크 */
-const VER = 'islet-v1.0.3';
+/* ISLET service worker — 셸은 네트워크 우선(오프라인 시 캐시), 이미지는 캐시 우선 */
+const VER = 'islet-v1.1.0';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './config.js', './manifest.webmanifest',
   './privacy.html', './icons/icon-192.png', './icons/icon-512.png',
@@ -15,20 +15,34 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
+async function networkFirst(req) {
+  const cache = await caches.open(VER);
+  try {
+    const res = await fetch(req);
+    if (res && res.status === 200) cache.put(req, res.clone()).catch(() => {});
+    return res;
+  } catch (err) {
+    const hit = await caches.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    if (req.mode === 'navigate') {
+      const shell = await caches.match('./index.html');
+      if (shell) return shell;
+    }
+    throw err;
+  }
+}
+
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;      // Supabase API 등은 항상 네트워크
   if (e.request.method !== 'GET') return;
-  if (url.hostname.endsWith('supabase.co')) return; // API는 항상 네트워크
-
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).catch(() => caches.match('./index.html')));
+  const dest = e.request.destination;
+  if (dest === 'image' || dest === 'font') {
+    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
+      caches.open(VER).then(c => c.put(e.request, res.clone())).catch(() => {});
+      return res;
+    }).catch(() => hit)));
     return;
   }
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(VER).then(c => c.put(e.request, copy)).catch(() => {});
-      return res;
-    }).catch(() => hit))
-  );
+  e.respondWith(networkFirst(e.request));
 });
