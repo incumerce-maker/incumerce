@@ -212,7 +212,7 @@
       </section>`;
     } else {
       hero = `<section class="hero">
-        <div class="greet">${esc((S.profileName || '나'))}의 섬 · ${new Date().getMonth() + 1}월 ${new Date().getDate()}일</div>
+        <div class="greet">${esc(S.profileName || ((S.session.user && S.session.user.email) || '나').split('@')[0])}의 섬 · ${new Date().getMonth() + 1}월 ${new Date().getDate()}일</div>
         <h1>${st > 0 ? `오늘도 이어서, ${st}일째` : '오늘의 보물을 열어볼까요'}</h1>
         <p class="small">${p ? esc(p.title) + ' · ' + TIER[p.tier] + ' 단계' : '프로젝트를 먼저 정해 주세요'}</p>
         <div class="stats">
@@ -334,7 +334,8 @@
         <a class="btn" href="#/auth?mode=up" style="display:inline-flex">3초 만에 시작</a></div>`;
       return;
     }
-    if (S.lastResult && !params.card) return renderResult(S.lastResult);
+    if (params.pick) S.lastResult = null;
+    if (S.lastResult && !params.card && !params.pick) return renderResult(S.lastResult);
 
     if (!params.card) {
       const p = activeProject();
@@ -470,7 +471,7 @@
       ${detail}
       ${(data.weak || []).length ? `<div class="actionbox" style="margin-top:14px"><b>약점 노트에 적립됨</b>${(data.weak || []).map(w => '· ' + esc(w)).join('<br>')}</div>` : ''}
       <div class="list" style="margin-top:16px">
-        <button class="btn block" data-go="#/verify">다른 카드 검증하기</button>
+        <button class="btn block" data-go="#/verify?pick=1">다른 카드 검증하기</button>
         <button class="btn ghost block" data-go="#/weak">약점 노트 열기</button>
         <button class="btn ghost block" data-go="#/learn">브리핑으로 돌아가기</button>
       </div>`;
@@ -764,7 +765,7 @@ ${JSON.stringify(p, null, 2)}`;
 
   /* ---------------- modal / export ---------------- */
   function showModal(html) { $('#modalInner').innerHTML = html; $('#modal').classList.add('show'); }
-  function closeModal() { $('#modal').classList.remove('show'); }
+  function closeModal() { $('#modal').classList.remove('show'); setTimeout(() => { if (!$('#modal').classList.contains('show')) $('#modalInner').innerHTML = ''; }, 260); }
   function bindGo() {
     $$('[data-go]').forEach(el => el.onclick = (e) => {
       if (e.target.closest('a[href]')) return;
@@ -775,7 +776,7 @@ ${JSON.stringify(p, null, 2)}`;
   /* ---------------- boot ---------------- */
   async function boot() {
     S.session = readJSON(LS.session, null);
-    if (S.session && S.session.user) S.profileName = (S.session.user.user_metadata || {}).display_name || '';
+    if (S.session && S.session.user) S.profileName = (S.session.user.user_metadata || {}).display_name || (S.session.user.email || '').split('@')[0];
     await loadContent(false);
     await loadUser();
     if (S.session) {
