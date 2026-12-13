@@ -652,7 +652,7 @@ ${JSON.stringify(p, null, 2)}`;
     $('#addProject').onclick = () => projectModal(null);
     $$('[data-edit]').forEach(b => b.onclick = () => projectModal(S.projects.find(p => p.id === b.dataset.edit)));
     $('#exp2').onclick = exportJSON;
-    $('#signout').onclick = async () => { clearSession(); S.projects = []; S.weak = []; S.runs = []; S.daily = []; toast('로그아웃했어요'); location.hash = '#/home'; };
+    $('#signout').onclick = async () => { clearSession(); S.projects = []; S.weak = []; S.runs = []; S.daily = []; localStorage.removeItem('islet.project'); toast('로그아웃했어요'); location.hash = '#/home'; };
     $('#wipe').onclick = async () => {
       if (!confirm('학습 기록(검증·약점)만 지웁니다. 프로젝트 설정은 남습니다. 진행할까요?')) return;
       const p = activeProject(); if (!p) return;
@@ -664,7 +664,7 @@ ${JSON.stringify(p, null, 2)}`;
       if (!confirm('계정과 모든 학습 데이터를 되돌릴 수 없이 삭제합니다. 계속할까요?')) return;
       if (!confirm('마지막 확인입니다. 정말 삭제할까요?')) return;
       const r = await api('/rest/v1/rpc/mv_delete_me', { method: 'POST', body: {} });
-      if (r.ok) { clearSession(); toast('삭제가 완료되었습니다'); location.hash = '#/home'; }
+      if (r.ok) { clearSession(); S.projects = []; S.weak = []; S.runs = []; S.daily = []; localStorage.removeItem('islet.project'); toast('삭제가 완료되었습니다'); location.hash = '#/home'; }
       else toast('삭제 요청을 처리하지 못했어요: ' + (r.data && r.data.message ? r.data.message : r.status));
     };
   }
