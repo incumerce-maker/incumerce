@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISLET 개인정보 처리방침</title>
+<link rel="stylesheet" href="./styles.css">
+<style>main{padding:20px 18px 60px;max-width:720px;margin:0 auto}h1{font-size:24px}h2{font-size:17px;margin:26px 0 8px}p,li{color:var(--ink-2);font-size:14.5px;line-height:1.7}ul{padding-left:18px}</style>
+</head>
+<body>
+<main>
+  <a href="./" class="pill sea" style="text-decoration:none">← ISLET으로</a>
+  <h1>개인정보 처리방침</h1>
+  <p class="muted small">시행일 2026-12-13 · 버전 1.0</p>
+
+  <h2>1. 무엇을 저장하나요</h2>
+  <ul>
+    <li><b>계정</b>: 이메일 주소와 비밀번호(비밀번호는 Supabase Auth가 단방향 암호화로 보관하며 운영자는 볼 수 없습니다).</li>
+    <li><b>학습 설정</b>: 프로젝트 이름, 주제, 내 수준(입문·실전·고수), 선호 엔진, 학습 목표.</li>
+    <li><b>학습 기록</b>: 카드별 검증 응답, 정오답, 체감 난이도, 이해도 점수, 약점 노트, 학습 날짜.</li>
+  </ul>
+  <p>위치·연락처·사진·광고 식별자 등 다른 개인정보는 수집하지 않습니다.</p>
+
+  <h2>2. 어디에 저장되나요</h2>
+  <p>Supabase(PostgreSQL)에 저장되며, 행 수준 보안(RLS)으로 <b>본인 계정의 데이터만</b> 읽고 쓸 수 있습니다. 브리핑 카드·문항 같은 공용 콘텐츠는 로그인 없이도 읽을 수 있습니다.</p>
+
+  <h2>3. 누가 볼 수 있나요</h2>
+  <p>학습 기록과 약점 노트는 본인만 조회할 수 있습니다. 운영자는 개별 학습 내용을 열람하지 않습니다. 다만 장애 대응을 위한 최소한의 시스템 로그가 남을 수 있습니다.</p>
+
+  <h2>4. 외부 AI로 내보내기</h2>
+  <p>약점 노트의 ‘AI에게 보충 요청’은 <b>사용자가 직접 복사해</b> 원하는 AI에 붙여넣는 방식입니다. 앱이 자동으로 외부 AI에 데이터를 보내지 않습니다. 붙여넣은 뒤의 처리는 해당 AI 서비스의 정책을 따릅니다.</p>
+
+  <h2>5. 보관 기간과 삭제</h2>
+  <ul>
+    <li>설정 → ‘계정과 모든 데이터 삭제’를 누르면 계정과 학습 기록이 즉시 삭제됩니다.</li>
+    <li>‘내 학습 기록만 초기화’는 프로젝트 설정을 남기고 검증·약점 기록만 지웁니다.</li>
+    <li>삭제된 데이터는 복구할 수 없습니다.</li>
+  </ul>
+
+  <h2>6. 아동</h2>
+  <p>만 14세 미만 아동의 가입은 권장하지 않으며, 보호자 동의 없이 수집된 것으로 확인되면 삭제합니다.</p>
+
+  <h2>7. 문의</h2>
+  <p>incumerce@gmail.com</p>
+
+  <h2>8. 변경</h2>
+  <p>방침이 바뀌면 이 페이지에 시행일과 함께 게시합니다.</p>
+</main>
+</body>
+</html>

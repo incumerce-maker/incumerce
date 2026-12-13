@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F5C6B">
+<title>ISLET — 나만의 지식 보물섬</title>
+<meta name="description" content="AI는 바뀌어도 내 지식은 남는다. 3AI 교차 검증 브리핑을 내 수준에 맞게 읽고, 진짜 이해했는지 검증하는 개인 학습 앱.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <a href="#/home" class="logo" style="color:inherit">
+      <span class="mark"></span>
+      <span>ISLET <small>지식 보물섬</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="syncBtn" title="동기화 상태" aria-label="동기화 상태">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3.5-7.1"/><path d="M21 3v6h-6"/></svg>
+    </button>
+    <button class="icon-btn" id="meBtn" title="내 프로필" aria-label="내 프로필">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4S18.1 16.4 19.5 20"/></svg>
+    </button>
+  </header>
+  <div id="banner"></div>
+  <main id="main"></main>
+  <nav class="tabbar" id="tabbar">
+    <a href="#/home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg><span>홈</span></a>
+    <a href="#/learn" data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5h6a2 2 0 0 1 2 2V20a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V20a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg><span>배우기</span></a>
+    <a href="#/verify" data-tab="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 12.5l2.2 2.2L16 10"/><circle cx="12" cy="12" r="8.5"/></svg><span>검증</span></a>
+    <a href="#/weak" data-tab="weak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3.5 20.5 19h-17z"/><path d="M12 9v4.5"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg><span>약점</span></a>
+    <a href="#/map" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6.5 9 4l6 2.5L20 4v13.5L15 20l-6-2.5L4 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>지도</span></a>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<div class="sheet-modal" id="modal"><div class="inner" id="modalInner"></div></div>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
