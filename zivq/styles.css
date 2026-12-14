@@ -81,6 +81,7 @@ input,textarea,select{font-family:inherit;font-size:inherit}
 .note.guard{background:rgba(255,107,74,.10);border-color:rgba(255,107,74,.4);color:#FFC0AF}
 .note.ok{background:rgba(53,208,160,.10);border-color:rgba(53,208,160,.35);color:#A9F0D9}
 .note b{color:var(--ivory)}
+.note svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;color:var(--amber)}
 
 /* ---------- main ---------- */
 main{padding:16px 16px 8px}

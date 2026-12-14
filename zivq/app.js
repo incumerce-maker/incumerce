@@ -379,7 +379,7 @@
       return `<a class="task" data-state="${s.key}" href="#/tasks/${t.id}">
               <div class="t-head"><span class="t-seq">${t.seq}</span><span class="t-title">${esc(t.title)}</span></div>
               <div class="row wrap" style="margin-top:8px">${gateBadge(s.key, s.label)}
-                <span class="t-cost">${s.q.cost_class === 'zero' ? '<b>0</b>크레딧' : '예상 <b>' + num(s.q.est) + '</b>크레딧'}</span></div>
+                <span class="t-cost">${s.q.cost_class === 'zero' ? '' : s.q.cost_class === 'unknown' ? '단가 <b>미확인</b>' : '예상 <b>' + num(s.q.est) + '</b>크레딧'}</span></div>
             </a>`;
     }).join('') : `<div class="empty">오늘 할 작업이 비어 있어요. 위에 한 줄로 시키면 카드로 나눕니다.</div>`}
       </div>
@@ -465,7 +465,7 @@
                 <div class="t-head"><span class="t-seq">${t.seq}</span><span class="t-title">${esc(t.title)}</span></div>
                 <div class="row wrap" style="margin-top:8px">
                   ${gateBadge(s.key, s.label)}
-                  <span class="t-cost">${s.q.cost_class === 'zero' ? '<b>0</b>크레딧' : s.q.cost_class === 'unknown' ? '단가 <b>미확인</b>' : '예상 <b>' + num(s.q.est) + '</b>'}</span>
+                  <span class="t-cost">${s.q.cost_class === 'zero' ? '<b>0</b>크레딧' : s.q.cost_class === 'unknown' ? '단가 <b>미확인 · 0으로 안 봄</b>' : '예상 <b>' + num(s.q.est) + '</b>크레딧'}</span>
                 </div>
               </a>`;
       }).join('')}
