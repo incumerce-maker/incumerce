@@ -1,4 +1,4 @@
-/* ZivQ — 지브큐 (v1 프로토타입)
+/* ZivQ — 지브큐 (v2 지휘실 콘솔 프로토타입)
    한 줄 지시 → 작업 카드 → 견적·크레딧 가드 → 큐사인(승인) → 모드1 핸드오프(복사) → 결과 등록 → Vault
    - zq_* 테이블은 프로토타입 동안 localStorage에 같은 필드로 모의한다 (공유 Supabase 무접촉).
    - ISLET 학습·검증은 mv_cards / mv_questions를 publishable 키로 '읽기 전용' 사용한다. */
@@ -1138,7 +1138,7 @@
         ['zq_projects', n(S.db.projects)],
         ['zq_tasks', n(S.db.tasks)],
         ['zq_runs', n(S.db.runs)],
-        ['zq_quotes·zq_approvals', n(S.db.approvals)],
+        ['zq_quotes · zq_approvals', n(S.db.approvals)],
         ['zq_ledger', n(S.db.ledger)],
         ['zq_memories', n(S.db.memories)],
         ['zq_assets', n(S.db.assets)],
@@ -1157,13 +1157,13 @@
     const plan = deletePlan();
     openModal(`
       <h3>ZivQ 탈퇴</h3>
-      <p class="lead">v1에는 ZivQ 자체 계정이 없습니다. 그래서 이 동작은 <b>이 기기의 ZivQ 기록 초기화</b>이고, 로그인 계정과 다른 앱 데이터는 그대로 둡니다.</p>
+      <p class="lead">v2 콘솔에는 ZivQ 자체 계정이 없습니다. 그래서 이 동작은 <b>이 기기의 ZivQ 기록 초기화</b>이고, 로그인 계정과 다른 앱 데이터는 그대로 둡니다.</p>
       <ul class="dlist">
         ${plan.del.map(([t, c]) => `<li><span class="t">${esc(t)}</span><span class="v"><del>${c}건 삭제</del></span></li>`).join('')}
       </ul>
       <div class="divider"></div>
       <ul class="dlist">
-        ${plan.keep.map(([t, c]) => `<li><span class="t">${esc(t)}<br><span class="tiny muted">${esc(c)}</span></span><span class="v keep">유지</span></li>`).join('')}
+        ${plan.keep.map(([t, c]) => `<li><span class="t"><span>${esc(t)}</span><span class="tiny muted">${esc(c)}</span></span><span class="v keep">유지</span></li>`).join('')}
       </ul>
       <p class="tiny muted" style="margin:12px 0 0">auth.users를 지우는 경로는 이 앱에 없습니다. 계정 삭제는 Doogoon·ISLET 통합 계정 관리에서만 합니다.</p>
       <input class="confirm-word" id="dWord" placeholder="계속하려면 '탈퇴' 입력" aria-label="확인 문구">
@@ -1181,7 +1181,7 @@
       writeJSON(LS.db, emptyDB());
       S.db = loadDB();
       closeModal();
-      location.hash = '#/today';
+      location.hash = '#/console';
       toast('ZivQ 탈퇴 완료 · 계정과 ISLET 기록은 그대로');
       setTimeout(() => openModal(`
         <h3>탈퇴했어요</h3>

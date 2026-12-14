@@ -369,7 +369,7 @@ h3{font-size:15px;margin:0;font-weight:600}
 .dlist{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px}
 .dlist li{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--zv-line-soft)}
 .dlist li:last-child{border-bottom:0}
-.dlist .t{flex:1}
+.dlist .t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .dlist .v{font-weight:800;font-size:13px}
 .dlist del{color:#FFC9C2;text-decoration:none;font-weight:800}
 .dlist ins{color:#B8F3CE;text-decoration:none;font-weight:800}
