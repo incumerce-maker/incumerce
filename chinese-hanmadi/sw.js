@@ -1,6 +1,6 @@
 'use strict';
-const name='hanmadi-offline-v5';
-const paths=['./','./style.css','./words.js','./sentences.js','./topics.js','./pictures.js','./situations.js','./account.js','./app.js','./practice.js','./workbook.js','./hsk-words.js','./mnemonics.js','./hsk-study.js','./translate.js','./speech-index.js','./speech-player.js'];
+const name='hanmadi-offline-v6';
+const paths=['./','./style.css','./words.js','./sentences.js','./topics.js','./pictures.js','./situations.js','./account.js','./app.js','./practice.js','./workbook.js','./hsk-words.js','./mnemonics.js','./hsk-study.js','./translate.js','./course.js','./course.css','./speech-index.js','./speech-player.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(paths)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hanmadi-offline-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
