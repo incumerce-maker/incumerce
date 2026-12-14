@@ -152,6 +152,31 @@
     return fpHash({ tool: t.tool, cuts: q.cuts, unit: q.unit, retry: q.retry, mode: t.mode || 1 });
   }
 
+  function lastApproval(t) {
+    return S.db.approvals.filter(a => a.task_id === t.id && !a.revoked_at)
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0];
+  }
+
+  // 견적 TTL 만료 → 동일 조건·같은 지문·한도 이내면 재서명 없이 갱신 (상한 초과·단가 변경·범위 확대만 재승인)
+  function renewIfSame(t) {
+    if (t.status !== 'approved') return null;
+    const ap = lastApproval(t);
+    if (!ap) return null;
+    const q = taskQuote(t);
+    const sameScope = fingerprintOf(t) === ap.scope_hash && q.est <= Number(ap.limit_credits);
+    if (!sameScope) return null;
+    ap.created_at = now();
+    ap.expires_at = new Date(Date.now() + 48 * 3600e3).toISOString();
+    ap.renewed_at = ap.renewed_at || now();
+    save();
+    return ap;
+  }
+  function ensureApprovals() {
+    S.db.tasks.filter(t => t.status === 'approved').forEach(t => {
+      if (!activeApproval(t)) renewIfSame(t);
+    });
+  }
+
   function activeApproval(t) {
     const list = S.db.approvals.filter(a => a.task_id === t.id && !a.revoked_at)
       .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
@@ -164,7 +189,13 @@
   function stateOf(t) {
     const q = taskQuote(t);
     const b = budget(t.project_id);
-    if (t.status === 'done') return { key: 'result', label: '실행 결과 확인', q, b };
+    if (t.status === 'done') {
+      const ap = lastApproval(t);
+      if (ap && Number(t.reported_credits || 0) > Number(ap.limit_credits || 0)) {
+        return { key: 'warn', label: '예상치 초과 정산', q, b };
+      }
+      return { key: 'result', label: '실행 결과 확인', q, b };
+    }
     if (t.status === 'running') return { key: 'approved', label: '실행 중 · 결과 대기', q, b };
     if (t.status === 'approved') {
       const ap = activeApproval(t);
@@ -334,7 +365,7 @@
 
   /* ------------------------------------------------------------------ views */
   function gateBadge(key, label) {
-    const cls = { needs: 'needs', approved: 'approved', result: 'result', lock: 'lock', zero: 'zero' }[key] || 'zero';
+    const cls = { needs: 'needs', approved: 'approved', result: 'result', warn: 'warn', lock: 'lock', zero: 'zero' }[key] || 'zero';
     return `<span class="gate ${cls}">${GATE}${esc(label)}</span>`;
   }
 
@@ -478,7 +509,7 @@
     const t = S.db.tasks.find(x => x.id === id);
     if (!t) { location.hash = '#/tasks'; return; }
     const s = stateOf(t), q = s.q, b = s.b, tool = toolOf(t.tool);
-    const ap = activeApproval(t);
+    const ap = t.status === 'approved' ? activeApproval(t) : lastApproval(t);
     const w = warnOf(t);
     const ledger = S.db.ledger.filter(l => l.task_id === t.id);
     const mem = S.db.memories.filter(m => m.project_id === t.project_id).slice(0, 2);
@@ -494,6 +525,7 @@
       </div>
 
       ${s.key === 'lock' ? `<div class="note guard">${GATE}<div><b>상한 도달 · 잠금.</b> 이 카드는 예상 ${num(q.est)}크레딧으로, 프로젝트 상한 ${num(b.cap)} 중 남은 ${num(Math.max(0, b.remaining))}을 넘습니다. 상한을 올려 <b>재승인</b>하기 전에는 복사 카드가 열리지 않습니다.</div></div>` : ''}
+      ${s.key === 'warn' ? `<div class="note">${GATE}<div><b>예상치 초과 정산.</b> 보고된 실사용 ${num(t.reported_credits)}크레딧이 승인 한도 ${num(ap ? ap.limit_credits : q.est)}를 넘었습니다. 원장에는 정정 이벤트로 남았고, 다음 견적의 근거가 됩니다.</div></div>` : ''}
       ${q.cost_class === 'unknown' ? `<div class="note">${GATE}<div><b>단가 확인 불가.</b> 회당 단가가 확인되지 않아 0으로 계산하지 않습니다. 단가를 넣으면 견적이 만들어집니다.</div></div>` : ''}
       ${w.on && s.key === 'needs' ? `<div class="note">${GATE}<div><b>예상치 초과.</b> 예상 ${num(w.est)}크레딧은 상한의 80%(${num(Math.round(w.cap * 0.8))})를 넘습니다. 승인은 가능하지만 재시도를 줄이는 편이 좋아요.</div></div>` : ''}
 
@@ -520,7 +552,7 @@
       <div class="btn-group">
         ${s.key === 'approved'
         ? `<button class="btn ghost" id="revokeBtn">승인 철회</button><button class="btn gold" id="copyBtn">복사 카드 열기</button>`
-        : s.key === 'result'
+        : s.key === 'result' || s.key === 'warn'
           ? `<a class="btn gold block" href="${esc(t.result_url || '#/vault')}" ${t.result_url ? 'target="_blank" rel="noopener"' : ''}>결과 보기</a>`
           : s.key === 'lock'
             ? `<button class="btn ghost" id="capBtn">상한 올려 재승인</button><button class="btn gold" id="copyBtn" disabled>복사 카드 잠김</button>`
@@ -984,6 +1016,7 @@
   function render() {
     const r = parse();
     S.route = r;
+    ensureApprovals();
     const tabs = { today: 'today', tasks: 'tasks', vault: 'vault', learn: 'vault', settings: 'settings' };
     $$('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === (tabs[r.page] || 'today')));
 

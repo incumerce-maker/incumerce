@@ -128,6 +128,7 @@ h3{font-size:14px;margin:0}
 .gate.result{background:rgba(247,241,228,.08);border-color:rgba(247,241,228,.28);color:var(--ivory-2)}
 .gate.lock{background:rgba(255,107,74,.13);border-color:rgba(255,107,74,.45);color:#FFC0AF}
 .gate.zero{background:rgba(110,120,138,.16);border-color:rgba(110,120,138,.4);color:#C6CEDC}
+.gate.warn{background:rgba(255,176,32,.16);border-color:rgba(255,176,32,.55);color:#FFE0A3}
 
 /* ---------- buttons ---------- */
 .btn{
