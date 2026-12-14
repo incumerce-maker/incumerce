@@ -462,10 +462,10 @@
 
     let state = 'safe', label = '대기 · 상한 내 안전', line = `<b>상한 ${num(cap)}cr</b> 안에서 승인한 카드만 실행합니다. 결제 없음 · 모드1 핸드오프.`;
     if (locked.length) {
-      state = 'locked'; label = '정지 ' + locked.length + '건';
+      state = 'locked'; label = '복사 잠금 ' + locked.length + '건';
       const p0 = S.db.projects.find(p => p.id === locked[0].project_id) || {};
       const d0 = (DOMAINS[p0.domain] || DOMAINS.app).name;
-      line = `<b>정지 ${locked.length}건</b> · ${esc(d0)} 프로젝트 상한 ${num(p0.cap || 0)}cr을 넘는 카드는 실행하지 않습니다. 외부 호출·과금 없음.`;
+      line = `<b>복사 잠금 ${locked.length}건</b> · ${esc(d0)} 프로젝트 상한 ${num(p0.cap || 0)}cr을 넘는 카드는 복사·실행하지 않습니다. 외부 호출·과금 없음.`;
     } else if (held > 0) {
       state = 'needs'; label = '승인 대기';
       line = `<b>${num(held)}cr</b> 큐사인 대기 · 승인 전에는 아무것도 실행되지 않습니다.`;
@@ -506,7 +506,7 @@
     const pr = S.db.projects.find(p => p.id === t.project_id);
     const costCls = s.q.cost_class === 'zero' ? 'zero' : s.q.cost_class === 'unknown' ? 'unknown' : '';
     const costTxt = s.q.cost_class === 'zero' ? '0cr' : s.q.cost_class === 'unknown' ? '단가 미확인' : num(s.q.est) + 'cr 예상';
-    const cta = s.key === 'lock' ? '<span class="cta lock">잠금</span>'
+    const cta = s.key === 'lock' ? '<span class="cta lock">복사 잠금</span>'
       : (s.key === 'approved' || s.key === 'result') ? '<span class="cta">이어서</span>'
         : '<span class="cta gold">큐사인</span>';
     return `<a class="zv-card" data-state="${s.key}" href="#/tasks/${t.id}">
@@ -649,7 +649,7 @@
     if (!chip || !tx) return;
     const g = guardSummary();
     chip.className = 'top-status' + (g.state === 'locked' ? ' lock' : g.state === 'needs' ? ' warn' : '');
-    tx.textContent = g.state === 'locked' ? '정지 ' + g.locked : (g.held ? '승인 대기' : g.state === 'needs' ? g.needs + '건 확인' : '방어 ON');
+    tx.textContent = g.state === 'locked' ? '복사 잠금 ' + g.locked : (g.held ? '승인 대기' : g.state === 'needs' ? g.needs + '건 확인' : '방어 ON');
   }
 
   function renderTasks() {
