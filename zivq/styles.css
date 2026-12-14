@@ -213,10 +213,10 @@ h3{font-size:15px;margin:0;font-weight:600}
   font-size:12px;font-weight:800;letter-spacing:.03em;
   background:rgba(247,241,228,.07);border:1px solid rgba(247,241,228,.16);color:var(--zv-ink-2);
 }
-.zv-dom.app{background:rgba(99,140,255,.14);border-color:rgba(99,140,255,.4);color:#C6D6FF}
-.zv-dom.doc{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.38);color:#B8F3CE}
-.zv-dom.vid{background:rgba(255,176,32,.14);border-color:rgba(255,176,32,.45);color:var(--zv-amber-2)}
-.zv-dom.mkt{background:rgba(214,140,255,.14);border-color:rgba(214,140,255,.38);color:#EBD3FF}
+.zv-dom.zv-d-app{background:rgba(99,140,255,.14);border-color:rgba(99,140,255,.4);color:#C6D6FF}
+.zv-dom.zv-d-doc{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.38);color:#B8F3CE}
+.zv-dom.zv-d-vid{background:rgba(255,176,32,.14);border-color:rgba(255,176,32,.45);color:var(--zv-amber-2)}
+.zv-dom.zv-d-mkt{background:rgba(214,140,255,.14);border-color:rgba(214,140,255,.38);color:#EBD3FF}
 .zv-card .proj{font-size:13px;color:var(--zv-muted);margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:58%}
 .zv-card .title{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin:0 0 6px}
 .zv-card .who{font-size:13px;color:var(--zv-muted);margin:0 0 10px}

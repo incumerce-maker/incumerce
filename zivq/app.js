@@ -510,7 +510,7 @@
       : (s.key === 'approved' || s.key === 'result') ? '<span class="cta">이어서</span>'
         : '<span class="cta gold">큐사인</span>';
     return `<a class="zv-card" data-state="${s.key}" href="#/tasks/${t.id}">
-        <div class="top-row"><span class="zv-dom ${domainOf(t)}">${d.code}</span><span class="proj">${esc(pr ? pr.title : '')}</span></div>
+        <div class="top-row"><span class="zv-dom zv-d-${domainOf(t)}">${d.code}</span><span class="proj">${esc(pr ? pr.title : '')}</span></div>
         <p class="title">${esc(t.title)}</p>
         <p class="who">${esc(tool.name)} · ${esc(tool.kind)} · ${esc(s.label)}</p>
         <div class="foot"><span class="cost ${costCls}">${costTxt}</span>${cta}</div>

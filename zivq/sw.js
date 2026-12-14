@@ -1,6 +1,6 @@
 /* ZivQ shell cache — 네트워크 우선, 실패 시 캐시(오프라인 셸). 데이터는 localStorage와 Supabase 읽기 전용. */
-const CACHE = 'zivq-v2-baton-11';
-const ASSETS = ['./', './index.html', './styles.css?v=11', './app.js?v=11', './config.js?v=11', './manifest.webmanifest?v=baton2', './icons/zivq-wordmark-dark.svg', './icons/baton-maskable-512.png', './icons/baton-192.png', './icons/baton-512.png'];
+const CACHE = 'zivq-v2-baton-12';
+const ASSETS = ['./', './index.html', './styles.css?v=12', './app.js?v=12', './config.js?v=12', './manifest.webmanifest?v=baton2', './icons/zivq-wordmark-dark.svg', './icons/baton-maskable-512.png', './icons/baton-192.png', './icons/baton-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
