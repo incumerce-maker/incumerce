@@ -56,9 +56,9 @@ input,textarea,select{font-family:inherit;font-size:14px}
   background:rgba(11,16,32,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--zv-border);
 }
-.brand{display:flex;align-items:center;gap:9px;min-height:44px}
-.brand .mark{width:24px;height:24px;flex:0 0 auto}
-.brand .word{font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1}
+.brand{display:flex;align-items:center;gap:6px;min-height:44px}
+.brand .mark{width:26px;height:26px;flex:0 0 auto}
+.brand .word{font-weight:800;font-size:23px;letter-spacing:-.03em;line-height:1;color:var(--zv-ink)}
 .brand .word em{font-style:normal;color:var(--zv-amber)}
 .top .spacer{flex:1}
 .top-status{
