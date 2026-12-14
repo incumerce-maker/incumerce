@@ -34,7 +34,7 @@ const hTips={
  '上':['书在桌子上。','Shū zài zhuōzi shàng.','책이 탁자 위에 있어요.','위치는 명사 뒤에 上을 붙여 나타낼 수 있어요.'],
  '下':['书在桌子下。','Shū zài zhuōzi xià.','책이 탁자 아래에 있어요.','上과 반대예요. 下车에서는 차에서 내린다는 동작이에요.']
 };
-function hSave(){hm.i=hi;try{localStorage.setItem(hk,JSON.stringify(hm));}catch{}}
+function hSave(){hm.i=hi;try{if(typeof window.hanmadiStore==='function')window.hanmadiStore('hsk',hm);else localStorage.setItem(hk,JSON.stringify(hm));}catch{}}
 function hSearch(){const q=hl.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');return hskLevel1.map((r,i)=>[r,i]).filter(([d])=>!q||d.slice(0,3).some(x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes(q)));}
 function hKnow(ok,now=Date.now()){const han=hskLevel1[hi][0], b=hm.words[han]||{}, l=ok?Math.min((b.l||0)+1,5):0;hm.words[han]={l,due:now+(ok?intervals[l-1]*DAY:0)};return l;}
 function setH(i){hi=i;hh=false;hSave();drawHskWords();}
@@ -45,12 +45,12 @@ function hDetails(han){
  else if(t){ex=t;}
  else if(u){z='<strong>'+esc(u.parts)+'</strong>';ex=[u.example,u.epy,u.translation,u.tip];}
  else if(lex[han]){z='<strong>'+esc(lex[han].form)+'</strong><p>'+esc(lex[han].use)+'</p>';}
- return memoryVisual(han)+(z?'<div class="explain">'+z+'</div>':'')+(ex&&ex[0]?'<div class="example"><p class="cn" lang="zh-CN">'+esc(ex[0])+'</p><span>'+esc(ex[1])+'</span><p>'+esc(ex[2])+'</p><p>'+esc(ex[3])+'</p>'+B('hz-example','예문 듣기')+'</div>':'');
+ return (typeof hskMnemonic==='function'?hskMnemonic(han):'')+memoryVisual(han)+(z?'<div class="explain">'+z+'</div>':'')+(ex&&ex[0]?'<div class="example"><p class="cn" lang="zh-CN">'+esc(ex[0])+'</p><span>'+esc(ex[1])+'</span><p>'+esc(ex[2])+'</p><p>'+esc(ex[3])+'</p>'+B('hz-example','예문 듣기')+'</div>':'');
 }
 function hSoundExample(){const han=hskLevel1[hi][0], w=lessonRows.find(r=>r[0]===han), u=deck.find(r=>r.han===han);const e=w?.[7]||hTips[han]?.[0]||u?.example;if(e)say(e);}
 function drawHskWords(note=''){
  const [han,py,ko,type]=hskLevel1[hi], dueNow=Object.values(hm.words).filter(x=>x.due<=Date.now()).length, options=hSearch();
- extra.innerHTML='<article class="card workbook"><p class="step">HSK 3.0 · 1급 어휘 전체</p><h2>신HSK 단어</h2><p>하루 새 단어 5개를 목표로, 복습부터 시작해 보세요.</p><div class="actions">'+B('hz-due','오늘 복습 '+dueNow,dueNow?'primary':'')+B('hz-new','다음 새 단어')+B('hz-how','기억 학습법')+'</div><p class="step">한 번 이상 채점 '+Object.keys(hm.words).length+' / 300 · 이 브라우저에 저장</p>'+(note?'<p role="status">'+esc(note)+'</p>':'')+
+ extra.innerHTML='<article class="card workbook"><p class="step">HSK 3.0 · 1급 어휘 전체</p><h2>신HSK 단어</h2><p>하루 새 단어 5개를 목표로, 복습부터 시작해 보세요.</p><div class="actions">'+B('hz-due','오늘 복습 '+dueNow,dueNow?'primary':'')+B('hz-new','다음 새 단어')+B('hz-how','기억 학습법')+'</div><p class="step">한 번 이상 채점 '+Object.keys(hm.words).length+' / 300 · 로그인하면 기기 간 동기화</p>'+(note?'<p role="status">'+esc(note)+'</p>':'')+
  '<form id="hsk-search-form"><label for="hsk-query">단어 찾기</label><div class="actions"><input id="hsk-query" maxlength="35" value="'+esc(hl)+'" placeholder="한자 · 병음 · 한국어"><button type="submit">찾기</button></div></form><div class="work-pick"><label for="hsk-pick">'+(hq?'복습 '+(hp+1)+' / '+hq.length:'목록 '+options.length+'개')+'</label><select id="hsk-pick" '+(!options.length?'disabled':'')+'>'+options.map(([r,i])=>'<option value="'+i+'"'+(i===hi?' selected':'')+'>'+(i+1)+'. '+esc(r[0])+'</option>').join('')+'</select></div>'+
  '<p class="step">'+(hi+1)+' / 300</p><div class="actions">'+B('hz-zh','한자 → 뜻',hway==='zh'?'primary':'')+B('hz-ko','뜻 → 중국어',hway==='ko'?'primary':'')+'</div>'+
  (hway==='zh'||hh?wGlyphs(han)+'<p class="py">'+esc(py)+'</p>'+B('hz-say','단어 듣기'):'')+

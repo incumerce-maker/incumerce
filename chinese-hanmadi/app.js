@@ -7,16 +7,16 @@ const make=(w,i)=>({i,group:w[0],han:w[1],py:w[2],pron:w[3],meaning:w[4],parts:w
 const deck=words.map(make);
 let mode='learn', group='family', pos=0, reviewIds=null, phase='lesson', solved=null, spokenStatus='';
 const due=()=>deck.filter(w=>progress[w.han]&&progress[w.han].due<=Date.now());
-function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{storageOK=false;}}
+function save(){try{if(typeof window.hanmadiStore==='function'){if(!window.hanmadiStore('words',progress))storageOK=false;}else localStorage.setItem(KEY,JSON.stringify(progress));}catch{storageOK=false;}}
 function grade(w,correct){const prev=progress[w.han]?.level||0;const level=correct?Math.min(prev+1,intervals.length):0;const wait=correct?intervals[level-1]*DAY:0;progress[w.han]={level,due:Date.now()+wait};save();return correct?intervals[level-1]:0;}
 function list(){return mode==='learn'?deck.filter(w=>w.group===group):(reviewIds||[]).map(i=>deck[i]);}
 function quizOptions(w){const same=deck.filter(x=>x.group===w.group&&x.i!==w.i);const a=[w,same[(w.i+2)%same.length],same[(w.i+5)%same.length]];const n=w.i%3;return a.slice(n).concat(a.slice(0,n));}
-function say(content){if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){notice('이 브라우저에서는 음성 재생이 지원되지 않아요. 병음의 성조를 참고해 주세요.');return;}
+function say(content){if(window.hanmadiPlay?.(content))return;if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){notice('이 브라우저에서는 음성 재생이 지원되지 않아요. 병음의 성조를 참고해 주세요.');return;}
 const synth=window.speechSynthesis, voices=synth.getVoices(), voice=voices.find(v=>/^zh[-_]CN/i.test(v.lang))||voices.find(v=>/^cmn/i.test(v.lang));if(voices.length&&!voice){notice('기기에서 중국어(중국) 음성을 찾지 못했어요. 기기 음성 설정에서 추가할 수 있어요.');return;}
 synth.cancel();const u=new SpeechSynthesisUtterance(content);u.lang='zh-CN';u.rate=.78;if(voice)u.voice=voice;u.onstart=()=>notice('중국어 음성을 재생하고 있어요.');u.onend=()=>notice('');u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')notice('중국어 음성을 재생하지 못했어요. 음성 설정을 확인하거나 병음을 참고해 주세요.');};synth.speak(u);}
 function notice(t){spokenStatus=t;$('#status').textContent=t;}
 function begin(m){mode=m;pos=0;phase=m==='review'?'quiz':'lesson';solved=null;reviewIds=m==='review'?due().map(w=>w.i):null;render();}
-function render(focus=false){const todo=due().length,seen=deck.filter(w=>progress[w.han]).length;$('#summary').textContent='전체 '+deck.length+'개 · 연습 '+seen+'개 · 복습 '+todo+'개'+(storageOK?' · 이 브라우저에 기록 저장':' · 기록을 저장할 수 없는 브라우저');
+function render(focus=false){const todo=due().length,seen=deck.filter(w=>progress[w.han]).length;$('#summary').textContent='상황 표현 '+deck.length+'개 · 연습 '+seen+'개 · 복습 '+todo+'개'+(storageOK?' · 이 브라우저에 기록 저장':' · 기록을 저장할 수 없는 브라우저');
 $('#badge').textContent=todo?todo:'';$('#tab-learn').setAttribute('aria-pressed',String(mode==='learn'));$('#tab-review').setAttribute('aria-pressed',String(mode==='review'));notice('');
 const topics=mode==='learn'?'<div class="topics">'+groups.map(g=>'<button type="button" class="topic" data-group="'+g.key+'" aria-pressed="'+(group===g.key)+'"><b lang="zh-CN">'+g.icon+'</b><span>'+g.name+'</span><small>'+g.desc+'</small></button>').join('')+'</div>':'';
 const items=list(),w=items[pos];if(!w){$('#panel').innerHTML=topics+'<div class="card"><h2 tabindex="-1" id="card-title">'+(reviewIds?.length?'이번 복습을 끝냈어요':'지금 복습할 단어가 없어요')+'</h2><p>'+(todo?'다시 볼 단어만 골라서 한 번 더 연습할 수 있어요.':'단어를 배우고 문제를 풀면 다음 복습 날짜가 정해져요.')+'</p><div class="actions">'+(todo?'<button data-act="review" class="primary">남은 단어 복습하기</button>':'')+'<button data-act="learn">단어 배우러 가기</button></div></div>';if(focus)$('#card-title').focus();return;}
