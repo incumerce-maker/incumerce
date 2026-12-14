@@ -465,7 +465,7 @@
                 <div class="t-head"><span class="t-seq">${t.seq}</span><span class="t-title">${esc(t.title)}</span></div>
                 <div class="row wrap" style="margin-top:8px">
                   ${gateBadge(s.key, s.label)}
-                  <span class="t-cost">${s.q.cost_class === 'zero' ? '<b>0</b>크레딧' : s.q.cost_class === 'unknown' ? '단가 <b>미확인 · 0으로 안 봄</b>' : '예상 <b>' + num(s.q.est) + '</b>크레딧'}</span>
+                  <span class="t-cost">${s.q.cost_class === 'zero' ? '' : s.q.cost_class === 'unknown' ? '단가 <b>미확인 · 0으로 안 봄</b>' : '예상 <b>' + num(s.q.est) + '</b>크레딧'}</span>
                 </div>
               </a>`;
       }).join('')}
@@ -495,7 +495,7 @@
 
       ${s.key === 'lock' ? `<div class="note guard">${GATE}<div><b>상한 도달 · 잠금.</b> 이 카드는 예상 ${num(q.est)}크레딧으로, 프로젝트 상한 ${num(b.cap)} 중 남은 ${num(Math.max(0, b.remaining))}을 넘습니다. 상한을 올려 <b>재승인</b>하기 전에는 복사 카드가 열리지 않습니다.</div></div>` : ''}
       ${q.cost_class === 'unknown' ? `<div class="note">${GATE}<div><b>단가 확인 불가.</b> 회당 단가가 확인되지 않아 0으로 계산하지 않습니다. 단가를 넣으면 견적이 만들어집니다.</div></div>` : ''}
-      ${w.on ? `<div class="note">${GATE}<div><b>예상치 초과.</b> 예상 ${num(w.est)}크레딧은 상한의 80%(${num(Math.round(w.cap * 0.8))})를 넘습니다. 승인은 가능하지만 재시도를 줄이는 편이 좋아요.</div></div>` : ''}
+      ${w.on && s.key === 'needs' ? `<div class="note">${GATE}<div><b>예상치 초과.</b> 예상 ${num(w.est)}크레딧은 상한의 80%(${num(Math.round(w.cap * 0.8))})를 넘습니다. 승인은 가능하지만 재시도를 줄이는 편이 좋아요.</div></div>` : ''}
 
       <div class="card">
         <div class="spread"><h3>견적</h3><span class="tiny muted">TTL 48시간</span></div>
@@ -868,7 +868,7 @@
       <p class="lead">예상 ${num(q.est)}크레딧이 남은 상한 ${num(Math.max(0, b.remaining))}을 넘습니다. 상한을 바꾸면 이 카드만 다시 승인합니다.</p>
       <table class="kv">
         <tr><th>현재 상한</th><td>${num(p.cap)}</td></tr>
-        <tr><th>필요 금액</th><td>${num(Math.round(need))}</td></tr>
+        <tr><th>필요 상한(누적)</th><td>${num(Math.round(need))}</td></tr>
         <tr><th>이번 승인 한도</th><td>${num(q.est)}</td></tr>
       </table>
       <input class="confirm-word" id="newCap" inputmode="numeric" value="${Math.max(p.cap, Math.ceil(need))}" aria-label="새 상한">
