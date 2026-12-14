@@ -42,6 +42,39 @@
 
   const GATE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5.5 20V9.5a6.5 6.5 0 0 1 13 0V20"/><path d="M3.5 15.5h17"/></svg>';
 
+  /* ------------------------------------------------------- domains & brains */
+  const DOMAINS = {
+    app: { code: 'APP', name: '앱', long: '앱 개발' },
+    doc: { code: 'DOC', name: '문서', long: '문서·제안서' },
+    vid: { code: 'VID', name: '영상', long: '영상' },
+    mkt: { code: 'MKT', name: '마케팅', long: '마케팅(SNS)' }
+  };
+  const DOMAIN_ORDER = ['app', 'doc', 'mkt', 'vid'];
+  const domainOf = (t) => { const p = S.db.projects.find(x => x.id === t.project_id); return (p && p.domain) || 'app'; };
+
+  const BRAINS = [
+    { key: 'chatgpt', name: 'GPT', role: '기획·구조' },
+    { key: 'gemini', name: 'Gemini', role: '조사·멀티모달' },
+    { key: 'claude', name: 'Claude', role: '코드·문서' }
+  ];
+  function trioInfo() {
+    const open = S.db.tasks.filter(t => t.status !== 'done');
+    return BRAINS.map(b => {
+      const mine = S.db.tasks.filter(t => t.tool === b.key);
+      const myOpen = open.filter(t => t.tool === b.key);
+      const done = mine.filter(t => t.status === 'done').length;
+      const est = myOpen.reduce((a, t) => a + (taskQuote(t).est || 0), 0);
+      const blocked = myOpen.some(t => stateOf(t).key === 'lock');
+      const unknown = myOpen.some(t => taskQuote(t).cost_class === 'unknown');
+      let st = 'idle', label = '대기';
+      if (blocked) { st = 'blocked'; label = '차단됨'; }
+      else if (myOpen.length) { st = 'assigned'; label = '배분 ' + myOpen.length; }
+      else if (done) { st = 'done'; label = '완료 ' + done; }
+      const cost = blocked || unknown ? '단가 확인 전' : est > 0 ? num(est) + 'cr 예상' : '0cr · 텍스트';
+      return { key: b.key, name: b.name, role: b.role, st, label, cost };
+    });
+  }
+
   /* ------------------------------------------------------------------ state */
   const S = {
     db: null, cards: [], questions: {}, learnLoading: false, learnError: '',
@@ -49,53 +82,77 @@
   };
 
   function seed() {
-    const pid = uuid();
-    const t = (o) => Object.assign({
-      id: uuid(), project_id: pid, mode: 1, status: 'draft',
-      reuse_checked: false, crosscheck_done: false, created_at: now()
-    }, o);
+    const mk = (pid, seq, title, tool, cuts, unit, handoff, note) => ({
+      id: uuid(), project_id: pid, seq, title, tool, cut_count: cuts, unit_cost: unit, mode: 1,
+      status: 'draft', reuse_checked: false, crosscheck_done: false, handoff, note, created_at: now()
+    });
+    const P = (domain, title, kind, cap) => ({ id: uuid(), domain, title, kind, mode: 1, cap, demo: true, created_at: now(), updated_at: now() });
+
+    /* 두뇌 3종이 실제로 나눠 맡는 4도메인 예시 — 영상은 한 칸뿐이다. */
+    const app = P('app', 'ZivQ v2 콘솔 · 스펙 확정', 'app', 120);
+    const doc = P('doc', 'B2G 제안서 목차·초안', 'doc', 120);
+    const vid = P('vid', 'Thunder in My Bones · 15초 숏츠', 'vid', 120);
+    const mkt = P('mkt', '인스타 릴스 카피 5종 + 카드뉴스', 'mkt', 120);
+
     const tasks = [
-      t({
-        seq: 1, title: '기존 컷 후보 찾기', tool: 'gemini', cut_count: 0, unit_cost: 0,
-        handoff: 'OHVENNA ‘Thunder in My Bones’ 15초 쇼츠용 기존 컷 후보를 찾아줘.\n풀MV: https://youtu.be/vd9DoK-CU5s\n기존 쇼츠(중복 비교): https://youtu.be/Y7degFlqeHo\n1. 첫 1.5초에 화면·소리로 시선을 잡는 구간 3개를 타임코드로.\n2. 9:16에서 얼굴·동작이 잘리는지, 기존 쇼츠와 겹치는지.\n3. 1순위와 이유 한 줄.\n새 컷 생성·크레딧 사용·업로드 금지. 0원 작업.',
-        note: '재사용으로 크레딧을 피하는 카드'
-      }),
-      t({
-        seq: 2, title: '새 컷 2개 생성', tool: 'kling', cut_count: 2, unit_cost: 30,
-        handoff: '9:16 세로, 15초 쇼츠용 컷 2개를 만들어줘.\n컷1(0–3초): 어두운 홀 중앙, 마이크 스탠드 앞 전신, 등 뒤로 황금빛 먼지가 날개처럼 터짐. 역광.\n컷2(11–15초): 장갑 낀 손이 전력 스위치를 내리며 스파크. 가사 “cut the sound” 지점.\n카메라: 느린 달리인 → 고정. 색: 앰버 키라이트 + 딥 잉크 그림자. 인물 얼굴 정면 유지, 크롭 여유 15%.\n금지: 텍스트·자막·로고·기존 쇼츠와 같은 오프닝.',
-        note: '2컷 × 30크레딧 × 재시도 1.8 = 예상 108'
-      }),
-      t({
-        seq: 3, title: '추가 컷 2개 생성 (고품질)', tool: 'flow', cut_count: 2, unit_cost: 60,
-        handoff: '9:16, 15초 쇼츠용 고품질 컷 2개.\n컷A: 빗속 역광, 스탠드 마이크 두 손으로 쥔 정면 가창, 등 뒤 앙상블 실루엣 10인.\n컷B: 빈 경기장 터널로 걸어 나가는 뒷모습(클리프행어).\n광량·립싱크 기준: 원곡 오디오에 맞춰 입모양 유지. 텍스트·로고 금지.',
-        note: '상한을 넘는 카드 — 잠금 예시'
-      }),
-      t({
-        seq: 4, title: '음원 1곡 다운로드', tool: 'suno', cut_count: 1, unit_cost: null,
-        handoff: '완성된 곡 1곡을 WAV로 다운로드한다. (다운로드 크레딧 단가 미확인)',
-        note: '단가 확인 불가 — 0으로 간주하지 않음'
-      }),
-      t({
-        seq: 5, title: '편집·자막·9:16 크롭', tool: 'ffmpeg', cut_count: 0, unit_cost: 0,
-        handoff: '컷 순서: 폭발 풀샷 → 가창 클로즈업 → 스위치 스파크 → 엔딩 1초 “Full MV on YouTube”.\n원곡 오디오 연속 사용. 자막은 하단 12% 안전영역. 관련 동영상·설명란 첫 줄·고정 댓글에 풀MV(vd9DoK-CU5s) 연결.',
-        note: '기기 안 편집 — 0크레딧'
-      })
+      mk(app.id, 1, '요구사항·IA 확정', 'chatgpt', 0, 0,
+        '이번 주 안에 확정할 요구사항만 골라 3줄로 정리해줘.\n1. 첫 화면에서 반드시 보여야 하는 것 3개\n2. 이번에 빼는 것 3개\n3. 결정이 필요한 항목(결정권자·기한)\n코드·수정·결제 없음. 텍스트만.',
+        '기획·구조 — 0크레딧'),
+      mk(app.id, 2, '화면 구조 초안 작성', 'claude', 0, 0,
+        '위 IA를 390px 모바일 한 화면 구조로 옮겨줘.\n- 섹션 순서와 각 섹션에 들어갈 정보 개수\n- 상태 4종(대기·승인 필요·정지·완료) 문구\n- 접근성: 본문 13px 이상, 터치 44px\n코드는 초안 수준이면 충분. 배포·결제 없음.',
+        '코드·문서 — 0크레딧'),
+      mk(app.id, 3, '배포·캐시 점검', 'ffmpeg', 0, 0,
+        '정적 배포 후 캐시 버전만 올리고, 기존 /islet/ 경로가 그대로 열리는지 확인한다. 기기 안 작업이라 0크레딧.',
+        '0크레딧 마무리'),
+
+      mk(doc.id, 1, '발주처 요구사항 조사', 'gemini', 0, 0,
+        '공고문·과업지시서에서 평가 배점과 필수 제출물만 뽑아 표로 정리해줘. 추정·창작 금지, 원문 인용 위주. 0원 작업.',
+        '조사·멀티모달 — 0크레딧'),
+      mk(doc.id, 2, '목차·본문 초안', 'claude', 0, 0,
+        '평가 배점 순서대로 목차를 세우고, 각 장 3문장 초안을 써줘. 수치·실적은 비워두고 [확인 필요]로 남긴다.',
+        '코드·문서 — 0크레딧'),
+      mk(doc.id, 3, '3AI 교차 검수', 'chatgpt', 0, 0,
+        '초안에서 근거 없는 주장·과장·법적 리스크(의료법·개인정보)만 지적해줘. 문장 다듬기는 하지 않는다.',
+        '검수 — 0크레딧'),
+
+      mk(vid.id, 1, '기존 컷 후보 찾기', 'gemini', 0, 0,
+        'OHVENNA ‘Thunder in My Bones’ 15초 숏츠용 기존 컷 후보를 찾아줘.\n풀MV: https://youtu.be/vd9DoK-CU5s\n1. 첫 1.5초에 시선을 잡는 구간 3개(타임코드)\n2. 9:16 크롭에서 얼굴·동작이 잘리는지\n3. 1순위와 이유 한 줄\n새 컷 생성·크레딧 사용·업로드 금지. 0원 작업.',
+        '재사용으로 크레딧을 피하는 카드'),
+      mk(vid.id, 2, '새 컷 2개 생성', 'kling', 2, 30,
+        '9:16 세로, 15초 숏츠용 컷 2개.\n컷1(0–3초): 어두운 홀 중앙, 마이크 앞 전신, 등 뒤로 황금빛 먼지.\n컷2(11–15초): 장갑 낀 손이 전력 스위치를 내리며 스파크.\n카메라 느린 달리인 → 고정, 앰버 키라이트. 텍스트·자막·로고 금지.',
+        '2컷 × 30 × 재시도 1.8 = 예상 108'),
+      mk(vid.id, 3, '추가 컷 2개 생성 (고품질)', 'flow', 2, 60,
+        '9:16, 15초 숏츠용 고품질 컷 2개.\n컷A: 빗속 역광, 스탠드 마이크를 쥔 정면 가창.\n컷B: 빈 경기장 터널로 걸어 나가는 뒷모습.\n원곡 오디오에 맞춰 입모양 유지. 텍스트·로고 금지.',
+        '상한을 넘는 카드 — 잠금 예시'),
+      mk(vid.id, 4, '음원 1곡 다운로드', 'suno', 1, null,
+        '완성된 곡 1곡을 WAV로 다운로드한다. (다운로드 크레딧 단가 미확인)',
+        '단가 확인 불가 — 0으로 간주하지 않음'),
+      mk(vid.id, 5, '편집·자막·9:16 크롭', 'ffmpeg', 0, 0,
+        '컷 순서: 폭발 풀샷 → 가창 클로즈업 → 스위치 스파크 → 엔딩 1초.\n원곡 오디오 연속 사용, 자막은 하단 12% 안전영역. 기기 안 편집 — 0크레딧.',
+        '0크레딧 마무리'),
+
+      mk(mkt.id, 1, '후킹 카피 5종', 'chatgpt', 0, 0,
+        '인스타 릴스 첫 1.5초에 붙일 한국어 후킹 카피 5종. 상표명·과장 표현 금지, 12자 안쪽 위주로.',
+        '기획·구조 — 0크레딧'),
+      mk(mkt.id, 2, '카드뉴스 이미지 브리프', 'gemini', 0, 0,
+        '위 카피 중 5개를 카드뉴스 5장으로 옮길 때의 장면·색·여백 지시. 캡처·로고 넣지 않기.',
+        '조사·멀티모달 — 0크레딧'),
+      mk(mkt.id, 3, '예약 발행 점검', 'ffmpeg', 0, 0,
+        '업로드 시간대를 하루 1~2편으로 나눠 예약하는지 점검. 발행 자체는 사람이 확인 후.',
+        '0크레딧 마무리')
     ];
+
     return {
       version: 1,
-      projects: [{
-        id: pid, title: 'Thunder in My Bones · 15초 쇼츠', kind: 'shorts15', mode: 1,
-        cap: 120, demo: true, created_at: now(), updated_at: now()
-      }],
+      projects: [app, doc, mkt, vid],
       tasks, runs: [], quotes: [], approvals: [], ledger: [],
       memories: [
-        { id: uuid(), project_id: pid, kind: 'reuse', title: '풀MV 01:56–02:11은 0크레딧 후보', body: '기존 쇼츠(02:25–02:50)와 겹치지 않고 9:16 크롭이 안정적. 새 컷을 만들기 전에 이 구간을 먼저 쓴다.', source: '3AI 교차 검수 · 2026-12-14', created_at: now() },
-        { id: uuid(), project_id: pid, kind: 'decision', title: '음원 다운로드 단가는 확인 전까지 잠금', body: 'Suno 다운로드 크레딧 단가가 확인되지 않으면 0으로 계산하지 않고 카드를 잠근다. 결제 전 확인 원칙.', source: '규칙 · 크레딧 가드', created_at: now() },
-        { id: uuid(), project_id: pid, kind: 'cost_report', title: '텍스트 단계는 0크레딧으로 충분했다', body: '후보 선정·검수·편집안은 GPT·Gemini·Claude 텍스트로만 처리. 영상 생성 전에 결정을 끝내 재시도를 줄인다.', source: '보고값', created_at: now() }
+        { id: uuid(), project_id: vid.id, kind: 'reuse', title: '풀MV 01:56–02:11은 0크레딧 후보', body: '기존 숏츠(02:25–02:50)와 겹치지 않고 9:16 크롭이 안정적. 새 컷을 만들기 전에 이 구간을 먼저 쓴다.', source: '3AI 교차 검수 · 2026-12-14', created_at: now() },
+        { id: uuid(), project_id: vid.id, kind: 'decision', title: '음원 다운로드 단가는 확인 전까지 잠금', body: 'Suno 다운로드 크레딧 단가가 확인되지 않으면 0으로 계산하지 않고 카드를 잠근다. 결제 전 확인 원칙.', source: '규칙 · 크레딧 가드', created_at: now() },
+        { id: uuid(), project_id: app.id, kind: 'cost_report', title: '텍스트 단계는 0크레딧으로 충분했다', body: '후보 선정·검수·편집안은 GPT·Gemini·Claude 텍스트로만 처리. 영상 생성 전에 결정을 끝내 재시도를 줄인다.', source: '보고값', created_at: now() }
       ],
       assets: [
-        { id: uuid(), project_id: pid, kind: 'link', url: 'https://youtu.be/vd9DoK-CU5s', label: 'Thunder in My Bones 풀MV', created_at: now() },
-        { id: uuid(), project_id: pid, kind: 'link', url: 'https://youtu.be/Y7degFlqeHo', label: '기존 쇼츠 (중복 비교)', created_at: now() }
+        { id: uuid(), project_id: vid.id, kind: 'link', url: 'https://youtu.be/vd9DoK-CU5s', label: 'Thunder in My Bones 풀MV', created_at: now() }
       ],
       review_notes: [], vault_links: []
     };
@@ -107,7 +164,12 @@
 
   function loadDB() {
     const d = readJSON(LS.db, null);
-    if (d && d.version === 1 && Array.isArray(d.tasks)) return d;
+    if (d && d.version === 1 && Array.isArray(d.tasks)) {
+      // v1 예시 데이터만 있으면(사용자가 만든 기록 0건) v2 예시로 한 번 바꾼다. 사용자 기록은 건드리지 않는다.
+      const onlyDemo = d.projects.length > 0 && d.projects.every(p => p.demo && !p.domain)
+        && d.runs.length === 0 && d.ledger.length === 0 && d.approvals.length === 0;
+      if (!onlyDemo) return d;
+    }
     const s = seed(); writeJSON(LS.db, s); return s;
   }
   const save = () => writeJSON(LS.db, S.db);
@@ -377,102 +439,219 @@
     return `<span class="gate ${cls}">${GATE}${esc(label)}</span>`;
   }
 
-  function renderToday() {
-    const tasks = S.db.projects.flatMap(p => tasksOf(p.id));
-    const open = tasks.filter(t => t.status !== 'done');
-    const pend = tasks.filter(t => stateOf(t).key === 'needs' || stateOf(t).key === 'lock').length;
+  /* ------------------------------------------------------------- 지휘실 (v2) */
+  const CMD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18V6"/><path d="M12 18V9"/><path d="M20 18v-5"/><circle cx="4" cy="4.5" r="1.6"/><circle cx="12" cy="7" r="1.6"/><circle cx="20" cy="11" r="1.6"/></svg>';
+  const LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+  const SAFE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3.5 19 6v6c0 4.2-2.8 7.2-7 8.5-4.2-1.3-7-4.3-7-8.5V6z"/><path d="M9 12.2l2.2 2.2L15.4 10"/></svg>';
+
+  const SAMPLES = {
+    app: 'ZivQ 콘솔에 크레딧 가드 위젯 붙이는 스펙 정리해줘',
+    doc: 'B2G 제안서 목차와 각 장 3문장 초안 써줘',
+    vid: '썬더 15초 숏츠, 기존 컷 우선으로',
+    mkt: '이번 주 릴스 카피 5종 뽑아줘'
+  };
+
+  let uiFilter = 'all';
+  let uiDomain = 'app';
+
+  function guardSummary() {
     const cap = S.db.projects.reduce((a, p) => a + Number(p.cap || 0), 0);
     const used = S.db.projects.reduce((a, p) => { const b = budget(p.id); return a + b.used; }, 0);
     const held = S.db.projects.reduce((a, p) => { const b = budget(p.id); return a + b.held; }, 0);
-    const card = learnTop(1)[0];
+    const left = Math.max(0, cap - used - held);
+    const open = S.db.tasks.filter(t => t.status !== 'done');
+    const locked = open.filter(t => stateOf(t).key === 'lock');
+    const needs = open.filter(t => ['needs', 'zero'].includes(stateOf(t).key));
+    const pct = cap ? Math.min(100, Math.round((used + held) / cap * 100)) : 0;
+
+    let state = 'safe', label = '대기 · 상한 내 안전', line = `<b>상한 ${num(cap)}cr</b> 안에서 승인한 카드만 실행합니다. 결제 없음 · 모드1 핸드오프.`;
+    if (locked.length) {
+      state = 'locked'; label = '정지 ' + locked.length + '건';
+      line = `<b>정지 ${locked.length}건</b> · 상한을 넘는 카드는 실행하지 않습니다. 외부 호출·과금 없음 · 큐사인 전 정지.`;
+    } else if (held > 0) {
+      state = 'needs'; label = '승인 대기';
+      line = `<b>${num(held)}cr</b> 큐사인 대기 · 승인 전에는 아무것도 실행되지 않습니다.`;
+    } else if (needs.length) {
+      state = 'needs'; label = needs.length + '건 확인';
+      line = `<b>${needs.length}건</b>이 견적·단가 확인을 기다립니다. 단가가 확인되지 않은 카드는 0으로 계산하지 않습니다.`;
+    }
+    return { cap, used, held, left, pct, state, label, line, locked: locked.length, needs: needs.length };
+  }
+
+  function pickQueue(filter) {
+    const open = S.db.tasks.filter(t => t.status !== 'done');
+    if (filter !== 'all') {
+      return open.filter(t => domainOf(t) === filter).sort((a, b) => a.seq - b.seq).slice(0, 3);
+    }
+    const by = {};
+    open.forEach(t => { const d = domainOf(t); (by[d] = by[d] || []).push(t); });
+    DOMAIN_ORDER.forEach(d => { (by[d] || []).sort((a, b) => a.seq - b.seq); });
+    const out = [];
+    let guard = 0;
+    while (out.length < 3 && guard < 8) {
+      guard++;
+      let added = false;
+      DOMAIN_ORDER.forEach(d => {
+        if (out.length >= 3) return;
+        const list = by[d] || [];
+        if (!list.length) return;
+        if (d === 'vid' && out.some(x => domainOf(x) === 'vid')) return;
+        out.push(list.shift()); added = true;
+      });
+      if (!added) break;
+    }
+    return out;
+  }
+
+  function queueCard(t) {
+    const s = stateOf(t), d = DOMAINS[domainOf(t)], tool = toolOf(t.tool);
+    const pr = S.db.projects.find(p => p.id === t.project_id);
+    const costCls = s.q.cost_class === 'zero' ? 'zero' : s.q.cost_class === 'unknown' ? 'unknown' : '';
+    const costTxt = s.q.cost_class === 'zero' ? '0cr' : s.q.cost_class === 'unknown' ? '단가 미확인' : num(s.q.est) + 'cr 예상';
+    const cta = s.key === 'lock' ? '<span class="cta lock">잠금</span>'
+      : (s.key === 'approved' || s.key === 'result') ? '<span class="cta">이어서</span>'
+        : '<span class="cta gold">큐사인</span>';
+    return `<a class="zv-card" data-state="${s.key}" href="#/tasks/${t.id}">
+        <div class="top-row"><span class="zv-dom ${domainOf(t)}">${d.code}</span><span class="proj">${esc(pr ? pr.title : '')}</span></div>
+        <p class="title">${esc(t.title)}</p>
+        <p class="who">${esc(tool.name)} · ${esc(tool.kind)} · ${esc(s.label)}</p>
+        <div class="foot"><span class="cost ${costCls}">${costTxt}</span>${cta}</div>
+      </a>`;
+  }
+
+  function renderConsole() {
+    const g = guardSummary();
+    const trio = trioInfo();
+    const openAll = S.db.tasks.filter(t => t.status !== 'done');
+    const counts = { all: openAll.length };
+    DOMAIN_ORDER.forEach(k => counts[k] = openAll.filter(t => domainOf(t) === k).length);
+    const queue = pickQueue(uiFilter);
+    const reuse = S.db.memories.find(m => m.kind === 'reuse');
 
     $('#main').innerHTML = `
       <div class="page-head">
-        <div class="eyebrow">${esc(dayLabel())} · 프로토타입</div>
-        <h1>오늘의 큐</h1>
-        <p class="sub">준비는 AI가, 큐는 당신이. 승인한 만큼만 실행합니다.</p>
+        <div class="eyebrow">${esc(dayLabel())} · 지휘실</div>
+        <h1>준비는 AI가, 큐는 당신이.</h1>
+        <p class="sub">멀티 AI가 초안을 짜고, 크레딧 상한 안에서 당신의 큐사인으로만 실행합니다.</p>
       </div>
 
-      <div class="stats">
-        <div class="stat ${pend ? 'warn' : ''}"><div class="k">승인 대기</div><div class="v">${pend}<small>건</small></div></div>
-        <div class="stat"><div class="k">사용</div><div class="v">${num(used)}<small>크레딧</small></div></div>
-        <div class="stat"><div class="k">예약</div><div class="v">${num(held)}<small>크레딧</small></div></div>
-      </div>
-      <p class="tiny muted" style="margin:-4px 0 14px">상한 ${num(cap)}크레딧 · 남은 ${num(Math.max(0, cap - used - held))} · 결제 없음(모드1 핸드오프)</p>
-
-      <div class="command">
-        <textarea id="cmd" placeholder="한 줄로 시키세요. 예) 썬더 15초 쇼츠, 기존 컷 우선으로"></textarea>
-        <div class="chips">
-          <button class="chip" data-fill="썬더 15초 쇼츠, 기존 컷 우선으로">15초 쇼츠 · 기존 컷 우선</button>
-          <button class="chip" data-fill="이번 주 릴스 3편, 카드뉴스는 음악 붙여서">릴스 3편 · 음악 카드뉴스</button>
-          <button class="chip" data-fill="새 영상 2컷만 생성하고 나머지는 재사용">새 컷 최소 생성</button>
+      <section class="zv-prompt" aria-label="한 줄 지시">
+        <p class="lbl">${CMD_ICON}한 줄 지시</p>
+        <textarea id="cmd" placeholder="앱·문서·영상·마케팅 지시를 한 줄로 입력하세요" aria-label="한 줄 지시"></textarea>
+        <div class="acts"><button class="btn gold" id="planBtn">큐에 올리기</button></div>
+        <div class="zv-cats">
+          ${DOMAIN_ORDER.map(k => `<button class="zv-cat" data-domain="${k}" data-fill="${esc(SAMPLES[k])}"><span class="code">${DOMAINS[k].code}</span>${esc(DOMAINS[k].name)}</button>`).join('')}
         </div>
-        <button class="btn gold block" id="planBtn">작업 카드로 나누기</button>
-      </div>
-      <p class="tiny muted" style="margin:8px 2px 0">지시 → 카드 분해 → 견적 → 큐사인. 유료 카드는 승인 전에 잠깁니다.</p>
+      </section>
 
-      <div class="section">
-        <div class="section-head"><h2>이어서 할 작업</h2><span class="count">${open.length}건</span></div>
-        ${open.length ? open.slice(0, 4).map(t => {
-      const s = stateOf(t);
-      return `<a class="task" data-state="${s.key}" href="#/tasks/${t.id}">
-              <div class="t-head"><span class="t-seq">${t.seq}</span><span class="t-title">${esc(t.title)}</span></div>
-              <div class="row wrap" style="margin-top:8px">${gateBadge(s.key, s.label)}
-                <span class="t-cost">${s.q.cost_class === 'zero' ? '' : s.q.cost_class === 'unknown' ? '단가 <b>미확인</b>' : '예상 <b>' + num(s.q.est) + '</b>크레딧'}</span></div>
-            </a>`;
-    }).join('') : `<div class="empty">오늘 할 작업이 비어 있어요. 위에 한 줄로 시키면 카드로 나눕니다.</div>`}
-      </div>
+      <section class="zv-gauge" data-state="${g.state}" aria-label="크레딧 가드">
+        <div class="head"><h2>크레딧 가드</h2><span class="st">${esc(g.label)}</span></div>
+        <div class="zv-nums">
+          <div class="zv-num"><div class="k">상한</div><div class="v">${num(g.cap)}<small>cr</small></div></div>
+          <div class="zv-num"><div class="k">사용</div><div class="v">${num(g.used)}<small>cr</small></div></div>
+          <div class="zv-num ${g.held ? 'warn' : ''}"><div class="k">예약</div><div class="v">${num(g.held)}<small>cr</small></div></div>
+          <div class="zv-num ${g.state === 'locked' ? 'lock' : ''}"><div class="k">남은</div><div class="v">${num(g.left)}<small>cr</small></div></div>
+        </div>
+        <div class="meter ${g.state === 'locked' ? 'lock' : g.state === 'needs' ? 'warn' : ''}"><i style="width:${Math.max(2, g.pct)}%"></i></div>
+        <div class="state-line">${g.state === 'locked' || g.held ? LOCK_ICON : SAFE_ICON}<span>${g.line}</span></div>
+      </section>
 
-      <div class="section">
-        <div class="section-head"><h2>오늘의 복습 카드</h2><span class="count">ISLET</span></div>
-        ${card ? `<a class="lcard" href="#/learn/${card.id}">
-            <div class="row"><span class="pill t${card.tier}">${card.tier === 1 ? '입문' : card.tier === 2 ? '실전' : '고수'}</span>
-            <span class="kicker" style="margin-left:auto">${esc(card.kicker || '')}</span></div>
-            <p class="head">${esc(card.headline)}</p>
-            <p class="sum">${esc((card.summary || '').split('\n')[0])}</p>
-          </a>
-          <a class="btn ghost block" href="#/learn/${card.id}/verify">검증 카드 열기</a>`
-        : `<div class="empty">${S.learnLoading ? '<span class="spin"></span> 학습 카드를 불러오는 중…' : esc(S.learnError || '카드를 불러오는 중입니다.')}</div>`}
-      </div>
+      <section class="zv-trio-wrap" aria-label="AI 배분">
+        <div class="section-head"><h2>AI 배분</h2><span class="count">두뇌 3 · 텍스트 0cr</span></div>
+        <div class="zv-trio">
+          ${trio.map(b => `<div class="zv-ai" data-st="${b.st}">
+              <div class="nm"><span class="dot"></span>${esc(b.name)}</div>
+              <div class="role">${esc(b.role)}</div>
+              <div class="st"><span class="dot"></span>${esc(b.label)}</div>
+              <div class="cost">${esc(b.cost)}</div>
+            </div>`).join('')}
+        </div>
+      </section>
 
-      <div class="section">
-        <div class="section-head"><h2>Vault가 아낀 것</h2><span class="count">기억</span></div>
-        ${S.db.memories.filter(m => m.kind === 'reuse').slice(0, 1).map(m => `
-          <div class="mem zero"><div class="k">재사용 근거</div><div class="t">${esc(m.title)}</div><div class="b">${esc(m.body)}</div></div>`).join('') || '<div class="empty">아직 없음</div>'}
-        <a class="btn ghost block" href="#/vault">Vault 열기</a>
-      </div>
+      <section class="zv-queue" aria-label="지휘 대기">
+        <div class="section-head"><h2>지휘 대기</h2><span class="count">${counts[uiFilter] || 0}건</span></div>
+        <div class="zv-filters">
+          <button class="zv-filter ${uiFilter === 'all' ? 'on' : ''}" data-f="all">전체 <span class="n">${counts.all}</span></button>
+          ${DOMAIN_ORDER.map(k => `<button class="zv-filter ${uiFilter === k ? 'on' : ''}" data-f="${k}">${esc(DOMAINS[k].name)} <span class="n">${counts[k]}</span></button>`).join('')}
+        </div>
+        ${queue.length ? queue.map(queueCard).join('') : `<div class="empty">아직 지휘 대기 중인 작업이 없습니다. 위 입력창에 첫 지시를 적어 큐를 세우세요.</div>`}
+        <a class="btn ghost block" href="#/tasks">작업 전체 보기</a>
+      </section>
+
+      ${reuse ? `<a class="zv-vault-strip" href="#/vault">
+          <div><div class="k">VAULT · 재사용 근거</div><div class="t">${esc(reuse.title)}</div></div>
+          <span class="go">열기</span>
+        </a>` : ''}
     `;
 
-    $$('.chip', $('#main')).forEach(c => c.onclick = () => { const ta = $('#cmd'); ta.value = c.dataset.fill; ta.focus(); });
+    $$('.zv-cat').forEach(c => c.onclick = () => {
+      const ta = $('#cmd'); if (!ta) return;
+      ta.value = c.dataset.fill; ta.focus();
+      uiDomain = c.dataset.domain;
+      toast(DOMAINS[c.dataset.domain].long + ' 지시를 넣었어요');
+    });
+    $$('.zv-filter').forEach(b => b.onclick = () => { uiFilter = b.dataset.f; renderConsole(); });
     $('#planBtn').onclick = () => {
-      const text = ($('#cmd').value || '').trim() || '썬더 15초 쇼츠, 기존 컷 우선으로';
-      planFromCommand(text);
+      const ta = $('#cmd');
+      const text = ((ta && ta.value) || '').trim();
+      if (!text) { toast('한 줄 지시를 먼저 적어 주세요'); if (ta) ta.focus(); return; }
+      planFromCommand(text, guessDomain(text, uiDomain));
     };
   }
+  function guessDomain(text, fallback) {
+    if (/쇼츠|숏츠|영상|컷|뮤비|립싱크|립싱|모션/.test(text)) return 'vid';
+    if (/제안서|문서|보고서|공고|목차|계약|이력서|발표/.test(text)) return 'doc';
+    if (/릴스|인스타|카피|마케팅|카드뉴스|광고|해시태그|썸네일/.test(text)) return 'mkt';
+    if (/앱|웹|화면|UI|코드|배포|버그|스펙/.test(text)) return 'app';
+    return DOMAINS[fallback] ? fallback : 'app';
+  }
 
-  function planFromCommand(text) {
+  function planFromCommand(text, domain) {
+    const d = DOMAINS[domain] ? domain : 'app';
     const pid = uuid();
-    const toolHint = /릴스|카드뉴스/.test(text) ? 'flow' : 'kling';
     S.db.projects.push({
-      id: pid, title: text.length > 34 ? text.slice(0, 34) + '…' : text, kind: 'shorts15', mode: 1,
-      cap: 120, created_at: now(), updated_at: now()
+      id: pid, domain: d, title: text.length > 34 ? text.slice(0, 34) + '…' : text,
+      kind: d, mode: 1, cap: 120, created_at: now(), updated_at: now()
     });
     const mk = (seq, title, tool, cuts, unit, handoff, note) => S.db.tasks.push({
       id: uuid(), project_id: pid, seq, title, tool, cut_count: cuts, unit_cost: unit, mode: 1,
       status: 'draft', reuse_checked: false, crosscheck_done: false, handoff, note, created_at: now()
     });
-    mk(1, '기존 자산으로 가능한지 확인', 'gemini', 0, 0,
-      `지시: ${text}\n이미 가진 컷·이미지·음원으로 해결 가능한지 먼저 판정해줘. 가능하면 새 생성 없이 편집 카드로 끝낸다. 0원 작업.`,
-      '재사용 판정 — 크레딧 0');
-    mk(2, '새 컷 2개 생성', toolHint, 2, toolHint === 'flow' ? 60 : 30,
-      `지시: ${text}\n9:16 세로, 훅 1.5초 안에 시선을 잡는 컷 2개. 얼굴·손 중심, 크롭 여유 15%. 텍스트·로고 금지.`,
-      '상한 대비 예상 견적을 먼저 확인');
-    mk(3, '편집·자막·연결', 'ffmpeg', 0, 0,
-      `지시: ${text}\n컷 순서·원곡 싱크·자막 안전영역, 엔딩 1초 연결 문구까지. 기기 안 편집이라 0크레딧.`,
-      '0크레딧 마무리');
+    const head = `지시: ${text}`;
+    const plans = {
+      app: [
+        ['요구사항·범위 정리', 'chatgpt', 0, 0, `${head}\n이번에 만들 것 / 만들지 않을 것 / 결정이 필요한 항목으로 3줄 정리. 코드·결제 없음.`, '기획 — 0크레딧'],
+        ['구조·화면 초안', 'claude', 0, 0, `${head}\n390px 화면 구조와 컴포넌트 목록, 상태 4종(대기·승인 필요·정지·완료) 문구까지 초안. 배포 없음.`, '코드·문서 — 0크레딧'],
+        ['배포 전 점검', 'ffmpeg', 0, 0, `${head}\n정적 배포 체크리스트(캐시 버전·기존 경로·콘솔 에러)만 확인.`, '0크레딧 마무리']
+      ],
+      doc: [
+        ['자료 조사·근거 수집', 'gemini', 0, 0, `${head}\n공고·원문에서 평가 배점과 필수 제출물만 표로. 추정·창작 금지, 인용 위주. 0원 작업.`, '조사·멀티모달 — 0크레딧'],
+        ['목차·본문 초안', 'claude', 0, 0, `${head}\n배점 순서대로 목차를 세우고 각 장 3문장 초안. 수치·실적은 [확인 필요]로 남긴다.`, '코드·문서 — 0크레딧'],
+        ['3AI 교차 검수', 'chatgpt', 0, 0, `${head}\n근거 없는 주장·과장·법적 리스크만 지적. 문장 다듬기는 하지 않는다.`, '검수 — 0크레딧']
+      ],
+      vid: [
+        ['기존 자산으로 가능한지 확인', 'gemini', 0, 0, `${head}\n이미 가진 컷·이미지·음원으로 해결 가능한지 먼저 판정. 가능하면 새 생성 없이 편집 카드로 끝낸다. 0원 작업.`, '재사용 판정 — 0크레딧'],
+        ['새 컷 2개 생성', 'kling', 2, 30, `${head}\n9:16 세로, 훅 1.5초 안에 시선을 잡는 컷 2개. 얼굴·손 중심, 크롭 여유 15%. 텍스트·로고 금지.`, '2컷 × 30 × 1.8 = 예상 108'],
+        ['편집·자막·연결', 'ffmpeg', 0, 0, `${head}\n컷 순서·원곡 싱크·자막 안전영역, 엔딩 1초 연결 문구까지. 기기 안 편집이라 0크레딧.`, '0크레딧 마무리']
+      ],
+      mkt: [
+        ['후킹 카피·문구 5종', 'chatgpt', 0, 0, `${head}\n첫 1.5초에 붙일 한국어 카피 5종. 상표명·과장 금지, 12자 안쪽 위주.`, '기획 — 0크레딧'],
+        ['이미지·구성 브리프', 'gemini', 0, 0, `${head}\n카드뉴스 5장 장면·색·여백 지시. 캡처·로고 넣지 않기.`, '조사·멀티모달 — 0크레딧'],
+        ['발행 점검(사람 확인)', 'ffmpeg', 0, 0, `${head}\n업로드 시간대를 하루 1~2편으로 나눠 예약하는지 점검. 발행 자체는 사람이 확인 후.`, '0크레딧 마무리']
+      ]
+    };
+    plans[d].forEach((r, i) => mk(i + 1, r[0], r[1], r[2], r[3], r[4], r[5]));
     save();
     location.hash = '#/tasks';
-    toast('작업 카드 3장을 만들었어요');
+    toast(DOMAINS[d].long + ' 카드 3장을 만들었어요');
+  }
+
+  function paintStatus() {
+    const chip = $('#statusChip'), tx = $('#statusText');
+    if (!chip || !tx) return;
+    const g = guardSummary();
+    chip.className = 'top-status' + (g.state === 'locked' ? ' lock' : g.state === 'needs' ? ' warn' : '');
+    tx.textContent = g.state === 'locked' ? '정지 ' + g.locked : (g.held ? '승인 대기' : g.state === 'needs' ? g.needs + '건 확인' : '방어 ON');
   }
 
   function renderTasks() {
@@ -491,7 +670,7 @@
           <div class="card-head">
             <div class="grow">
               <p class="card-title">${esc(p.title)}</p>
-              <p class="card-meta">모드 ${p.mode} · 핸드오프 · 15초 쇼츠${p.demo ? ' · 예시' : ''}</p>
+              <p class="card-meta">${esc((DOMAINS[p.domain] || DOMAINS.app).long)} · 모드 ${p.mode} · 핸드오프${p.demo ? ' · 예시' : ''}</p>
             </div>
             <span class="pill">상한 ${num(p.cap)}</span>
           </div>
@@ -1016,26 +1195,28 @@
 
   /* ------------------------------------------------------------------ router */
   function parse() {
-    const h = (location.hash || '#/today').replace(/^#\/?/, '');
+    const h = (location.hash || '#/console').replace(/^#\/?/, '');
     const parts = h.split('/').filter(Boolean);
-    return { page: parts[0] || 'today', id: parts[1] || null, sub: parts[2] || null };
+    const page = parts[0] === 'today' ? 'console' : (parts[0] || 'console');
+    return { page, id: parts[1] || null, sub: parts[2] || null };
   }
 
   function render() {
     const r = parse();
     S.route = r;
     ensureApprovals();
-    const tabs = { today: 'today', tasks: 'tasks', vault: 'vault', learn: 'vault', settings: 'settings' };
-    $$('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === (tabs[r.page] || 'today')));
+    const tabs = { console: 'console', tasks: 'tasks', vault: 'vault', learn: 'vault', settings: 'settings' };
+    $$('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === (tabs[r.page] || 'console')));
+    paintStatus();
 
-    if (r.page === 'today') renderToday();
+    if (r.page === 'console') renderConsole();
     else if (r.page === 'tasks' && r.id) renderTask(r.id);
     else if (r.page === 'tasks') renderTasks();
     else if (r.page === 'vault') renderVault(r.id);
     else if (r.page === 'learn' && r.id && r.sub === 'verify') renderVerify(r.id);
     else if (r.page === 'learn' && r.id) renderLearn(r.id);
     else if (r.page === 'settings') renderSettings();
-    else renderToday();
+    else renderConsole();
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
 
@@ -1043,7 +1224,7 @@
   function init() {
     S.db = loadDB();
     // 프로토타입 고지
-    $('#banner').innerHTML = `<div class="note">${GATE}<div><b>v1 프로토타입.</b> 기록은 이 기기(localStorage)에만 남고, 크레딧은 모의 계산입니다. 결제·외부 실행 없음. <a class="link" href="#/settings">자세히</a></div></div>`;
+    $('#banner').innerHTML = `<div class="note">${GATE}<div><b>v2 콘솔 프로토타입.</b> 기록은 이 기기(localStorage)에만 남고, 크레딧은 모의 계산입니다. 결제·외부 실행 없음. <a class="link" href="#/settings">자세히</a></div></div>`;
     $('#meBtn').onclick = () => { location.hash = '#/settings'; };
     $('#consentBtn').onclick = () => {
       const k = Object.keys(TOOLS).find(x => TOOLS[x].sends.length > 0);
@@ -1053,7 +1234,7 @@
     window.addEventListener('hashchange', render);
     render();
     loadLearn().then(() => {
-      if (['today', 'vault', 'learn'].includes(parse().page)) render();
+      if (['console', 'vault', 'learn'].includes(parse().page)) render();
     });
     // 서비스 워커 (오프라인 셸)
     if ('serviceWorker' in navigator && location.protocol === 'https:') {

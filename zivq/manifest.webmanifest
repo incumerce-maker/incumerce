@@ -1,8 +1,8 @@
 {
   "name": "ZivQ — 지브큐",
   "short_name": "ZivQ",
-  "description": "한 줄 지시를 작업 카드로, 승인한 만큼만 실행. 준비는 AI가, 큐는 당신이.",
-  "start_url": "./index.html#/today",
+  "description": "GPT·Gemini·Claude가 나눠 설계하고, 크레딧 상한 안에서 큐사인한 만큼만 실행하는 멀티 AI 지휘 · 과금 방어 컨트롤 타워.",
+  "start_url": "./index.html#/console",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0B1020",

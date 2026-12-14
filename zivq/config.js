@@ -3,7 +3,7 @@ window.ZIVQ_CONFIG = {
   supabaseUrl: 'https://ebzqofehigpgmigdzpca.supabase.co',
   supabaseKey: 'sb_publishable_2EocJ5fEQ6PKPFVThvgtsg_fsAJhSSl',
   isletApp: 'https://incumerce-maker.github.io/incumerce/islet/',
-  version: '1.0.0-prototype',
+  version: '2.0.0-console',
   // 프로토타입: zq_* 테이블은 만들지 않고 localStorage에 같은 필드로 모의한다.
   backend: 'local'
 };
