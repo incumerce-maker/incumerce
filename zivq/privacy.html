@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1020">
+<title>ZivQ 개인정보 처리방침 (v1 프로토타입)</title>
+<style>
+  body{margin:0;background:#0B1020;color:#F7F1E4;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.7}
+  main{max-width:640px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+  h2{font-size:16px;margin:28px 0 8px;color:#FFB020}
+  p,li{font-size:14px;color:#DCD5C5}
+  .lead{color:#96A0B4;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:13px}
+  th,td{border-bottom:1px solid #26304D;padding:8px 0;text-align:left;vertical-align:top}
+  th{color:#6E788A;font-weight:600;width:34%}
+  code{background:#131A2E;border:1px solid #26304D;border-radius:6px;padding:1px 5px;font-size:12px;color:#FFD27A}
+  .box{border:1px solid #26304D;border-radius:14px;padding:14px 16px;background:#131A2E;margin:14px 0}
+  a{color:#FFB020}
+</style>
+</head>
+<body>
+<main>
+  <h1>ZivQ 개인정보 처리방침</h1>
+  <p class="lead">v1 프로토타입 · 2026-12-14 · ZivQ(지브큐)</p>
+
+  <div class="box">
+    <p><b>한 줄 요약.</b> ZivQ는 사용자의 지시를 작업 카드로 바꾸고, 예상 크레딧과 상한을 보여준 뒤 승인한 범위만 남깁니다. 이 프로토타입은 기록을 <b>사용자 기기 안(localStorage)</b>에만 두고, 어떤 결제도 실행하지 않으며, 원본 미디어를 서버에 올리지 않습니다.</p>
+  </div>
+
+  <h2>1. 무엇을 저장하나</h2>
+  <table>
+    <tr><th>이 기기(localStorage)</th><td>프로젝트, 작업 카드, 견적, 승인(큐사인), 원장, 기억(zq_memories), 자산 링크, 툴별 동의 시각</td></tr>
+    <tr><th>저장하지 않는 것</th><td>비밀번호, API 키, 카드 정보, 정답표, 원본 영상·음원 파일</td></tr>
+    <tr><th>ISLET 학습 데이터</th><td><code>mv_cards</code>·<code>mv_questions</code>를 <b>읽기 전용</b>으로 표시. 수정·삭제하지 않음. 학습 기록(<code>mv_runs</code>·<code>mv_weak</code>)은 ISLET 계정에 그대로 남습니다.</td></tr>
+  </table>
+
+  <h2>2. 제3자 AI로 나가는 데이터 (App Store 5.1.2(i))</h2>
+  <p>유료 툴을 처음 쓰는 순간, 무엇이 어디로 가는지 화면으로 보여주고 동의를 받습니다. 동의는 툴별로 한 번이며 설정에서 철회할 수 있습니다.</p>
+  <table>
+    <tr><th>Kling · Flow</th><td>콘티 텍스트, 참조 이미지 링크, 스타일 지시</td></tr>
+    <tr><th>Suno</th><td>가사 텍스트, 분위기 지시</td></tr>
+    <tr><th>공통 제외</th><td>Vault 사진·파일, 계정 비밀번호·키, 정답표는 보내지 않습니다.</td></tr>
+  </table>
+
+  <h2>3. 미디어</h2>
+  <p>ZivQ는 미디어를 자체 저장소에 올리지 않습니다. 링크, 종류, 프리뷰 표시만 DB에 남깁니다.</p>
+
+  <h2>4. 계정과 탈퇴</h2>
+  <p>ZivQ 탈퇴는 <code>zq_*</code> 기록만 정리합니다. <b><code>auth.users</code>를 지우는 경로는 이 앱에 없습니다.</b> 로그인 계정은 Doogoon·ISLET과 공유되므로, 계정 자체 삭제는 통합 계정 관리에서만 이뤄집니다. ISLET 학습 기록과 Doogoon 데이터는 ZivQ 탈퇴로 삭제되지 않습니다.</p>
+
+  <h2>5. 결제</h2>
+  <p>이 프로토타입은 결제·충전·자동 실행을 하지 않습니다. 표시되는 크레딧은 모의 계산이며, 실제 실행은 사용자가 본인 툴에서 직접 합니다(BYOK · 모드 1 핸드오프).</p>
+
+  <h2>6. 문의</h2>
+  <p>앱 안 <b>설정 → 정보</b>에서 버전과 연결 상태를 확인할 수 있습니다. ISLET 원본 앱은 <a href="https://incumerce-maker.github.io/incumerce/islet/">여기</a>에 그대로 있습니다.</p>
+</main>
+</body>
+</html>
