@@ -165,6 +165,9 @@
     const q = taskQuote(t);
     const sameScope = fingerprintOf(t) === ap.scope_hash && q.est <= Number(ap.limit_credits);
     if (!sameScope) return null;
+    // BYOK·핸드오프에서는 벤더 단가를 앱이 확인할 수 없다. 단가를 확인한 지 7일이 지나면 자동 갱신하지 않고 재승인을 받는다.
+    const checked = t.price_checked_at ? new Date(t.price_checked_at).getTime() : 0;
+    if (!checked || Date.now() - checked > 7 * 24 * 3600e3) return null;
     ap.created_at = now();
     ap.expires_at = new Date(Date.now() + 48 * 3600e3).toISOString();
     ap.renewed_at = ap.renewed_at || now();
@@ -203,14 +206,15 @@
       return { key: 'approved', label: '승인 완료', q, b };
     }
     if (q.cost_class === 'unknown') return { key: 'needs', label: '단가 확인 필요', q, b };
-    if (q.cost_class === 'zero') return { key: 'zero', label: '0크레딧 · 승인 불필요', q, b };
+    if (q.cost_class === 'zero') return { key: 'zero', label: '큐사인 대기 · 0크레딧', q, b };
     if (q.est > b.remaining) return { key: 'lock', label: '상한 도달 · 잠금', q, b };
     return { key: 'needs', label: '견적 확인 필요', q, b };
   }
 
+  // 경고는 '승인 예상치를 넘는 사용 보고'에서만 쓴다. 상한 도달은 잠금(LOCKED)이며 기준이 다르다.
   const warnOf = (t) => {
     const s = stateOf(t);
-    return { on: s.q.cost_class === 'consumable' && s.q.est > s.b.cap * 0.8 && s.key !== 'lock', est: s.q.est, cap: s.b.cap };
+    return { on: false, est: s.q.est, cap: s.b.cap };
   };
 
   /* ------------------------------------------------------------- mutations */
@@ -230,6 +234,7 @@
     if (q.est > 0) addLedger(t.project_id, t.id, 'reserve', q.est, '큐사인 · 승인 ' + num(q.est) + '크레딧');
     t.status = 'approved';
     t.approved_at = now();
+    t.price_checked_at = now();
     save(); render();
     toast(`큐사인 완료 · ${num(q.est)}크레딧 예약`);
   }
@@ -255,8 +260,8 @@
     const ap = activeApproval(t);
     const limit = ap ? ap.limit_credits : q.est;
     if (Number(credits) > limit) {
-      // 승인 한도보다 많이 쓴 경우: 원장에 정정으로 남기고 잠금 안내
-      addLedger(t.project_id, t.id, 'adjust', Number(credits) - limit, '한도 초과 집행 · 정정');
+      // 승인 한도를 넘는 실행: '정정'과 섞지 않고 초과 집행(overrun)으로 따로 남긴다.
+      addLedger(t.project_id, t.id, 'overrun', Number(credits) - limit, '승인 한도 초과 집행 · 보고값');
     }
     if (q.est > 0) addLedger(t.project_id, t.id, 'release', q.est, '집행 후 예약 해제');
     if (Number(credits) > 0) addLedger(t.project_id, t.id, 'spend', Number(credits), '산출 실비(보고값)');
@@ -276,13 +281,16 @@
 
   /* ---------------------------------------------------------------- consent */
   function consents() { return readJSON(LS.consent, {}); }
+  const scopeOf = (tool) => ((TOOLS[tool] && TOOLS[tool].sends) || []).join('|');
   function hasConsent(tool) {
     const c = consents()[tool];
-    return !!(c && c.agreed);
+    return !!(c && c.agreed && c.scope === scopeOf(tool));
   }
   function setConsent(tool, agreed) {
     const c = consents();
-    c[tool] = agreed ? { agreed: true, at: now() } : { agreed: false, at: now() };
+    c[tool] = agreed
+      ? { agreed: true, at: now(), scope: scopeOf(tool) }
+      : { agreed: false, at: now(), scope: scopeOf(tool) };
     writeJSON(LS.consent, c);
   }
   function needsConsent(t) {
@@ -576,7 +584,7 @@
 
       <div class="card">
         <div class="spread"><h3>원장 · zq_ledger</h3><span class="tiny muted">덮어쓰기 없음</span></div>
-        ${ledger.length ? `<ul class="ledger">${ledger.map(l => `<li><span class="kind ${l.kind}">${l.kind === 'reserve' ? '예약' : l.kind === 'spend' ? '집행' : l.kind === 'release' ? '해제' : '정정'}</span><span class="muted tiny">${esc(l.note)}</span><span class="amt">${l.kind === 'release' ? '−' : ''}${num(l.amount)}</span></li>`).join('')}</ul>`
+        ${ledger.length ? `<ul class="ledger">${ledger.map(l => `<li><span class="kind ${l.kind}">${l.kind === 'reserve' ? '예약' : l.kind === 'spend' ? '집행' : l.kind === 'release' ? '해제' : l.kind === 'overrun' ? '초과 집행' : '정정'}</span><span class="muted tiny">${esc(l.note)}</span><span class="amt">${l.kind === 'release' ? '−' : ''}${num(l.amount)}</span></li>`).join('')}</ul>`
         : '<p class="sub" style="margin:8px 0 0">아직 기록이 없습니다. 승인하면 예약이 남습니다.</p>'}
       </div>
 
@@ -778,7 +786,7 @@
 
   function renderSettings() {
     const cs = consents();
-    const paid = Object.keys(TOOLS).filter(k => TOOLS[k].paid);
+    const paid = Object.keys(TOOLS).filter(k => TOOLS[k].sends.length > 0);
     $('#main').innerHTML = `
       <div class="page-head">
         <div class="eyebrow">설정</div>
@@ -800,7 +808,7 @@
           <div class="spread"><div><p class="card-title">${esc(p.title)}</p><p class="card-meta">사용 ${num(budget(p.id).used)} · 예약 ${num(budget(p.id).held)}</p></div>
           <div class="row"><input class="confirm-word" style="margin:0;width:92px;text-align:right" inputmode="numeric" value="${p.cap}" data-cap="${p.id}"><span class="tiny muted">크레딧</span></div></div>
         </div>`).join('')}
-        <p class="tiny muted" style="margin:6px 2px 0">예상치가 상한의 80%를 넘으면 경고, 남은 상한을 넘으면 잠금입니다. 경고와 잠금은 다른 기준입니다.</p>
+        <p class="tiny muted" style="margin:6px 2px 0">경고 = 보고된 사용액이 승인 예상치를 넘었을 때, 잠금 = 남은 상한을 넘는 새 유료 실행일 때. 두 기준은 다릅니다.</p>
       </div>
 
       <div class="section">
@@ -873,15 +881,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="row" style="margin-bottom:8px">${gateBadge('needs', '제3자 AI 전송')}</div>
-      <h3>${esc(t.name)}(으)로 데이터가 전송됩니다</h3>
-      <p class="lead">이 작업을 실행하려면 아래 내용이 ZivQ 밖의 AI 서비스로 나갑니다. 툴마다 처음 한 번만 묻습니다.</p>
+      <h3>${esc(t.name)}에 붙여넣으면 데이터가 나갑니다</h3>
+      <p class="lead">모드 1은 ZivQ가 전송하지 않습니다. 아래 <b>복사 카드</b>를 ${esc(t.name)}에 직접 붙여넣는 순간 그 서비스로 나갑니다. 툴마다 처음 한 번만 묻습니다.</p>
       <table class="kv">
         <tr><th>받는 곳</th><td>${esc(t.name)}</td></tr>
-        <tr><th>보내는 것</th><td style="text-align:right">${t.sends.map(esc).join('<br>') || '없음'}</td></tr>
-        <tr><th>보내지 않는 것</th><td style="text-align:right">Vault 사진·파일<br>계정 비밀번호·키<br>정답표</td></tr>
+        <tr><th>나가는 것</th><td style="text-align:right">${t.sends.map(esc).join('<br>') || '없음'}</td></tr>
+        <tr><th>나가지 않는 것</th><td style="text-align:right">Vault 사진·파일<br>계정 비밀번호·키<br>정답표</td></tr>
         <tr><th>목적</th><td style="text-align:right">작업 카드 실행</td></tr>
       </table>
-      <p class="tiny muted" style="margin:10px 0 0">동의는 이 기기에만 저장되고, 설정에서 언제든 철회할 수 있습니다. (App Store 5.1.2(i))</p>
+      <p class="tiny muted" style="margin:10px 0 0">붙여넣기 전에 카드 본문을 확인하세요. 개인정보·계약 정보·얼굴이 담긴 링크는 빼고 복사할 수 있습니다. 카드에 실리는 범위가 바뀌면 다시 묻습니다. 동의는 이 기기에만 저장되고 설정에서 철회할 수 있습니다. (App Store 5.1.2(i))</p>
       <div class="btn-group">
         <button class="btn ghost" id="mNo">동의 안 함</button>
         <button class="btn gold" id="mYes">동의하고 계속</button>
@@ -972,7 +980,7 @@
     const plan = deletePlan();
     openModal(`
       <h3>ZivQ 탈퇴</h3>
-      <p class="lead">앱 안의 기록만 지웁니다. 로그인 계정과 다른 앱 데이터는 그대로 둡니다.</p>
+      <p class="lead">v1에는 ZivQ 자체 계정이 없습니다. 그래서 이 동작은 <b>이 기기의 ZivQ 기록 초기화</b>이고, 로그인 계정과 다른 앱 데이터는 그대로 둡니다.</p>
       <ul class="dlist">
         ${plan.del.map(([t, c]) => `<li><span class="t">${esc(t)}</span><span class="v"><del>${c}건 삭제</del></span></li>`).join('')}
       </ul>
@@ -1038,7 +1046,7 @@
     $('#banner').innerHTML = `<div class="note">${GATE}<div><b>v1 프로토타입.</b> 기록은 이 기기(localStorage)에만 남고, 크레딧은 모의 계산입니다. 결제·외부 실행 없음. <a class="link" href="#/settings">자세히</a></div></div>`;
     $('#meBtn').onclick = () => { location.hash = '#/settings'; };
     $('#consentBtn').onclick = () => {
-      const k = Object.keys(TOOLS).find(x => TOOLS[x].paid);
+      const k = Object.keys(TOOLS).find(x => TOOLS[x].sends.length > 0);
       openConsentModal(k, null, true);
       const close = $('#mNo'); if (close) close.textContent = '닫기';
     };
