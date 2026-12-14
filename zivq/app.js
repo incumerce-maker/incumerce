@@ -983,7 +983,7 @@
         <div class="section-head"><h2>프로젝트 상한</h2><span class="count">크레딧</span></div>
         ${S.db.projects.map(p => `<div class="card tight">
           <div class="spread"><div><p class="card-title">${esc(p.title)}</p><p class="card-meta">사용 ${num(budget(p.id).used)} · 예약 ${num(budget(p.id).held)}</p></div>
-          <div class="row"><input class="confirm-word" style="margin:0;width:92px;text-align:right" inputmode="numeric" value="${p.cap}" data-cap="${p.id}"><span class="tiny muted">크레딧</span></div></div>
+          <div class="cap-row"><input class="confirm-word" inputmode="numeric" value="${p.cap}" data-cap="${p.id}" aria-label="${esc(p.title)} 크레딧 상한"><span class="unit">cr</span></div></div>
         </div>`).join('')}
         <p class="tiny muted" style="margin:6px 2px 0">경고 = 보고된 사용액이 승인 예상치를 넘었을 때, 잠금 = 남은 상한을 넘는 새 유료 실행일 때. 두 기준은 다릅니다.</p>
       </div>
