@@ -463,7 +463,9 @@
     let state = 'safe', label = '대기 · 상한 내 안전', line = `<b>상한 ${num(cap)}cr</b> 안에서 승인한 카드만 실행합니다. 결제 없음 · 모드1 핸드오프.`;
     if (locked.length) {
       state = 'locked'; label = '정지 ' + locked.length + '건';
-      line = `<b>정지 ${locked.length}건</b> · 상한을 넘는 카드는 실행하지 않습니다. 외부 호출·과금 없음 · 큐사인 전 정지.`;
+      const p0 = S.db.projects.find(p => p.id === locked[0].project_id) || {};
+      const d0 = (DOMAINS[p0.domain] || DOMAINS.app).name;
+      line = `<b>정지 ${locked.length}건</b> · ${esc(d0)} 프로젝트 상한 ${num(p0.cap || 0)}cr을 넘는 카드는 실행하지 않습니다. 외부 호출·과금 없음.`;
     } else if (held > 0) {
       state = 'needs'; label = '승인 대기';
       line = `<b>${num(held)}cr</b> 큐사인 대기 · 승인 전에는 아무것도 실행되지 않습니다.`;
@@ -548,7 +550,7 @@
           <div class="zv-num ${g.held ? 'warn' : ''}"><div class="k">예약</div><div class="v">${num(g.held)}<small>cr</small></div></div>
           <div class="zv-num ${g.state === 'locked' ? 'lock' : ''}"><div class="k">남은</div><div class="v">${num(g.left)}<small>cr</small></div></div>
         </div>
-        <div class="meter ${g.state === 'locked' ? 'lock' : g.state === 'needs' ? 'warn' : ''}"><i style="width:${Math.max(2, g.pct)}%"></i></div>
+        <div class="meter ${g.state === 'locked' ? 'lock' : g.state === 'needs' ? 'warn' : ''}"><i style="width:${g.pct}%"></i></div>
         <div class="state-line">${g.state === 'locked' || g.held ? LOCK_ICON : SAFE_ICON}<span>${g.line}</span></div>
       </section>
 
