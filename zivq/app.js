@@ -6,7 +6,7 @@
   'use strict';
 
   const CFG = window.ZIVQ_CONFIG || {};
-  const LS = { db: 'zivq.db.v1', cache: 'zivq.cache.v1', consent: 'zivq.consent.v1' };
+  const LS = { db: 'zivq.db.v2', cache: 'zivq.cache.v1', consent: 'zivq.consent.v1' };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -164,12 +164,8 @@
 
   function loadDB() {
     const d = readJSON(LS.db, null);
-    if (d && d.version === 1 && Array.isArray(d.tasks)) {
-      // v1 예시 데이터만 있으면(사용자가 만든 기록 0건) v2 예시로 한 번 바꾼다. 사용자 기록은 건드리지 않는다.
-      const onlyDemo = d.projects.length > 0 && d.projects.every(p => p.demo && !p.domain)
-        && d.runs.length === 0 && d.ledger.length === 0 && d.approvals.length === 0;
-      if (!onlyDemo) return d;
-    }
+    // v2는 새 키(zivq.db.v2)를 쓴다. v1 키는 지우지 않고 그대로 둔다(되돌릴 수 있게 보존).
+    if (d && Array.isArray(d.tasks) && d.projects && d.projects.some(p => p.domain)) return d;
     const s = seed(); writeJSON(LS.db, s); return s;
   }
   const save = () => writeJSON(LS.db, S.db);
