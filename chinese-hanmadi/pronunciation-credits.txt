@@ -1,0 +1,3 @@
+Mandarin audio: synthetic audio from the Piper Chaowen Mandarin model, not a human recording. No audio or phrase is sent from the app to a TTS service.
+Model and dataset: https://huggingface.co/rhasspy/piper-voices/blob/main/zh/zh_CN/chaowen/medium/MODEL_CARD (dataset CC0; fine-tuned from U.S. English Hi-Fi TTS 92, originally under CC BY 4.0; no training audio is redistributed).
+Hi-Fi TTS credit: Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg, Yang Zhang, "Hi-Fi Multi-Speaker English TTS Dataset"; https://www.openslr.org/109/

@@ -28,7 +28,7 @@ let wSaved={}; try{wSaved=JSON.parse(localStorage.getItem(wKey)||'{}')||{};}catc
 if(typeof wSaved!=='object'||Array.isArray(wSaved))wSaved={};
 let wAt=Number.isInteger(wSaved.pos)&&wSaved.pos>=0&&wSaved.pos<lessonRows.length?wSaved.pos:0,wReveal=false,wFilter=false,wDone=false;
 if(!wSaved.marks||typeof wSaved.marks!=='object'||Array.isArray(wSaved.marks))wSaved.marks={};
-function keepLesson(){wSaved.pos=wAt;try{localStorage.setItem(wKey,JSON.stringify(wSaved));}catch{notice('이 브라우저에는 워크시트 진행을 저장할 수 없어요.');}}
+function keepLesson(){wSaved.pos=wAt;try{if(typeof window.hanmadiStore==='function'){if(!window.hanmadiStore('lesson',wSaved))throw Error('storage');}else localStorage.setItem(wKey,JSON.stringify(wSaved));}catch{notice('이 브라우저에는 워크시트 진행을 저장할 수 없어요.');}}
 function wQueue(){return lessonRows.map((_,i)=>i).filter(i=>!wFilter||wSaved.marks[i]==='again');}
 function changeW(num){wAt=num;wReveal=false;wDone=false;keepLesson();drawWorkbook();}
 function wGlyphs(han){return '<div class="glyphs" aria-label="글자 모양">'+Array.from(han).map(c=>'<div class="glyph" lang="zh-CN">'+esc(c)+'</div>').join('')+'</div>';}
