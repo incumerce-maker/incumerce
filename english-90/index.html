@@ -474,6 +474,12 @@ a { color: inherit; text-decoration: none; }
 .mw-ko { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
 .mw-scene { margin-top: 14px; background: var(--violet-soft); color: var(--violet); border-radius: 16px; padding: 13px 14px; font-size: 16px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; }
 .mw-scene small { display: block; font-size: 11.5px; font-weight: 700; opacity: .8; margin-bottom: 4px; }
+.mw-scene-img { display: block; width: 100%; max-width: 300px; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 14px; margin: 2px auto 10px; background: #fff; box-shadow: 0 6px 16px rgba(124,58,237,.18); }
+.sp-scene-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.sp-scene-img { display: block; width: 128px; height: 128px; flex-shrink: 0; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; margin: 0; background: #fff; box-shadow: 0 6px 16px rgba(124,58,237,.18); }
+.sp-scene-txt { flex: 1; min-width: 0; }
+.sp-scene-txt .sp-hint { font-size: 17px; margin-top: 0; }
+.sp-scene-txt .sp-sound { margin-top: 8px; }
 .mw-ex { margin-top: 12px; background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
 .mw-ex-txt { flex: 1; min-width: 0; }
 .mw-ex-en { font-size: 14px; font-weight: 800; line-height: 1.35; }
@@ -2262,7 +2268,7 @@ body.mg-mode .audio-status { display: none; }
         '<div class="mw-top"><span class="tag blue">법칙 A · 웃긴 장면 연결</span><span class="mw-count">' + (mgSceneIdx + 1) + ' / ' + MW_SCENES.length + '</span></div>' +
         '<button class="mw-word" data-say="' + escapeHtml(s.word) + '" data-rate="0.85" aria-label="' + escapeHtml(s.word) + ' 듣기"><span>' + escapeHtml(s.word) + '</span><svg class="glyph"><use href="#glyph-volume"></use></svg></button>' +
         '<div class="mw-sound-row"><span class="mw-sound">' + escapeHtml(s.sound) + '</span><span class="mw-arrow">→</span><span class="mw-ko">' + escapeHtml(s.ko) + '</span></div>' +
-        '<div class="mw-scene"><small>머릿속에 장면 한 컷 🎬</small>"' + escapeHtml(s.scene) + '"</div>' +
+        '<div class="mw-scene"><small>머릿속에 장면 한 컷 🎬</small><img class="mw-scene-img" src="img/mw/' + encodeURIComponent(s.word) + '.webp" alt="' + escapeHtml(s.word) + ' 웃긴 장면" width="512" height="512" loading="eager" decoding="async">"' + escapeHtml(s.scene) + '"</div>' +
         '<div class="mw-ex"><div class="mw-ex-txt"><div class="mw-ex-en">' + escapeHtml(s.ex) + '</div><div class="mw-ex-ko">' + escapeHtml(s.exKo) + '</div></div>' +
           '<button class="mw-play" data-say="' + escapeHtml(s.ex) + '" data-rate="0.88" aria-label="예문 듣기"><svg class="glyph"><use href="#glyph-play"></use></svg></button></div>' +
         '<div class="mw-actions">' +
@@ -2275,6 +2281,11 @@ body.mg-mode .audio-status { display: none; }
         '<span class="mw-count">' + (mgSceneIdx + 1) + ' / ' + MW_SCENES.length + '</span>' +
         '<button class="mw-nav" data-mw-scene-next="1">다음 →</button>' +
       '</div>';
+    // Prefetch neighbor scene illustrations so prev/next feels instant
+    [(mgSceneIdx + 1) % MW_SCENES.length, (mgSceneIdx - 1 + MW_SCENES.length) % MW_SCENES.length].forEach(function (i) {
+      var nx = MW_SCENES[i];
+      if (nx) { var pre = new Image(); pre.decoding = 'async'; pre.src = 'img/mw/' + encodeURIComponent(nx.word) + '.webp'; }
+    });
   }
 
   // ---------- 법칙 B · 뿌리 쪼개기 카드 ----------
@@ -2371,8 +2382,13 @@ body.mg-mode .audio-status { display: none; }
     let html = '';
     if (q.type === 'scene') {
       html += '<span class="sp-qtag">① 웃긴 장면 → 뜻 고르기</span>' +
-        '<div class="sp-hint" style="margin-top:10px">🎬 "' + escapeHtml(q.scene) + '"</div>' +
-        '<div class="sp-sound">소리 · ' + escapeHtml(q.sound) + '</div>';
+        '<div class="sp-scene-row">' +
+          '<img class="sp-scene-img" src="img/mw/' + encodeURIComponent(q.word) + '.webp" alt="웃긴 장면" width="512" height="512" loading="eager" decoding="async">' +
+          '<div class="sp-scene-txt">' +
+            '<div class="sp-hint">🎬 "' + escapeHtml(q.scene) + '"</div>' +
+            '<div class="sp-sound">소리 · ' + escapeHtml(q.sound) + '</div>' +
+          '</div>' +
+        '</div>';
     } else if (q.type === 'root') {
       html += '<span class="sp-qtag">② 뿌리 조립 — 빈칸에 들어갈 단어는?</span>' +
         '<div class="mw-split" style="margin-top:12px;gap:8px">' +
@@ -2443,6 +2459,8 @@ body.mg-mode .audio-status { display: none; }
     speedRun = { phase: 'run', score: 0, combo: 0, maxCombo: 0, correct: 0, wrong: 0, timeLeft: 30000, endAt: Date.now() + 30000, running: true, locked: false, q: null, recent: [] };
     renderMagicSpeed();
     makeSpeedQuestion();
+    const spc = document.querySelector('.sp-card');
+    if (spc && spc.scrollIntoView) { try { spc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { spc.scrollIntoView(); } }
     speedTimer = setInterval(() => {
       if (!speedRun || !speedRun.running) return;
       speedRun.timeLeft = Math.max(0, speedRun.endAt - Date.now());
