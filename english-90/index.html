@@ -338,6 +338,27 @@ a { color: inherit; text-decoration: none; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* ---------- Audio playing status ---------- */
+.audio-status {
+  position: fixed; left: 50%; bottom: calc(130px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(8px);
+  background: var(--key); color: var(--on-key); font-size: 12.5px; font-weight: 800;
+  padding: 8px 14px; border-radius: 999px; box-shadow: var(--shadow-float);
+  opacity: 0; pointer-events: none; transition: opacity 150ms ease-out, transform 150ms ease-out;
+  z-index: 91; max-width: 92vw; align-items: center; gap: 7px;
+  display: flex; white-space: nowrap; overflow: hidden;
+}
+.audio-status.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.audio-status .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; flex-shrink: 0; }
+.audio-status .eq i { width: 2.5px; background: currentColor; border-radius: 1px; animation: eqbar 700ms ease-in-out infinite; }
+.audio-status .eq i:nth-child(1) { height: 5px; animation-delay: 0ms; }
+.audio-status .eq i:nth-child(2) { height: 11px; animation-delay: 120ms; }
+.audio-status .eq i:nth-child(3) { height: 7px; animation-delay: 240ms; }
+@keyframes eqbar { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+.audio-status #audioStatusText { overflow: hidden; text-overflow: ellipsis; }
+.ph-word.is-playing { background: var(--key); color: var(--on-key); }
+.ph-word.is-playing span { color: var(--on-key); opacity: .82; }
+
 /* ---------- Modals / bottom sheets ---------- */
 .modal-mask { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .48); display: flex; align-items: flex-end; justify-content: center; }
 @media (min-width: 600px) { .modal-mask { align-items: center; padding: 24px; } }
@@ -657,6 +678,7 @@ a { color: inherit; text-decoration: none; }
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
+<div class="audio-status" id="audioStatus" role="status" aria-live="polite"><span class="eq"><i></i><i></i><i></i></span><span id="audioStatusText">🔊 재생 중…</span></div>
 
 <!-- ========== AUTH MODAL ========== -->
 <div class="modal-mask hidden" id="authModal">
@@ -913,19 +935,216 @@ a { color: inherit; text-decoration: none; }
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  function speak(text, rate) {
-    if (!('speechSynthesis' in window)) {
-      showToast('이 브라우저에서는 소리 재생이 안 돼요. 직접 소리 내어 따라 해 보세요!');
+  // =====================================================================
+  // Audio engine
+  //   1순위: 번들 MP3 (audio/<hash>.mp3) — 인앱 웹뷰·TTS 없는 기기에서도 재생
+  //   2순위: 단어만 사전 오디오(dictionaryapi.dev)
+  //   3순위: speechSynthesis (en-US 보이스 선택 + 무음 실패 감지 안내)
+  // =====================================================================
+  const AUDIO_BASE = 'audio/';
+  const NO_AUDIO_MSG = '소리가 안 들려요. 미디어 볼륨을 올리거나 크롬·삼성 인터넷에서 다시 열어 주세요.';
+
+  // FNV-1a 32bit over UTF-8 bytes (build script와 동일) → 8자리 hex 파일명
+  function audioHash(text) {
+    const s = String(text);
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) {
+      let cp = s.charCodeAt(i);
+      if (cp >= 0xD800 && cp <= 0xDBFF && i + 1 < s.length) {
+        const lo = s.charCodeAt(i + 1);
+        if (lo >= 0xDC00 && lo <= 0xDFFF) { cp = ((cp - 0xD800) << 10) + (lo - 0xDC00) + 0x10000; i++; }
+      }
+      const bytes = cp < 0x80 ? [cp]
+        : cp < 0x800 ? [0xC0 | (cp >> 6), 0x80 | (cp & 63)]
+        : cp < 0x10000 ? [0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)]
+        : [0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)];
+      for (let k = 0; k < bytes.length; k++) { h ^= bytes[k]; h = Math.imul(h, 16777619) >>> 0; }
+    }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+
+  let audioPlayer = null;
+  let audioToken = 0;
+  let audioWatchdog = null;
+  let playUI = { btn: null, html: null };
+  let voices = [];
+
+  function refreshVoices() {
+    try { voices = ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : []; } catch { voices = []; }
+    return voices;
+  }
+  function pickEnVoice() {
+    if (!voices.length) refreshVoices();
+    const en = voices.filter(v => /^en([-_]|$)/i.test(v.lang || ''));
+    if (!en.length) return null;
+    return en.find(v => /^en[-_]US$/i.test(v.lang || '') && /google|natural|samantha|aria|jenny/i.test(v.name || ''))
+      || en.find(v => /^en[-_]US$/i.test(v.lang || ''))
+      || en[0];
+  }
+
+  function setPlayingUI(btn, text) {
+    clearPlayingUI(true);
+    const st = document.getElementById('audioStatus');
+    const tx = document.getElementById('audioStatusText');
+    if (st && tx) {
+      const t = String(text);
+      tx.textContent = '🔊 재생 중… ' + (t.length > 30 ? t.slice(0, 29) + '…' : t);
+      st.classList.add('show');
+    }
+    if (btn && btn.classList) {
+      btn.classList.add('is-playing');
+      if (!btn.querySelector('b, span')) {
+        playUI.btn = btn; playUI.html = btn.innerHTML;
+        btn.innerHTML = '🔊 재생 중…';
+      } else {
+        playUI.btn = btn; playUI.html = null;
+      }
+    }
+    clearTimeout(audioWatchdog);
+    audioWatchdog = setTimeout(() => { clearPlayingUI(false); }, 15000);
+  }
+  function clearPlayingUI(keepStatus) {
+    clearTimeout(audioWatchdog);
+    if (playUI.btn) {
+      try {
+        playUI.btn.classList.remove('is-playing');
+        if (playUI.html !== null) playUI.btn.innerHTML = playUI.html;
+      } catch {}
+    }
+    playUI = { btn: null, html: null };
+    if (!keepStatus) {
+      const st = document.getElementById('audioStatus');
+      if (st) st.classList.remove('show');
+    }
+  }
+  function stopCurrentAudio() {
+    try { if (audioPlayer) { audioPlayer.onended = null; audioPlayer.onerror = null; audioPlayer.pause(); } } catch {}
+    try {
+      const ss = window.speechSynthesis;
+      if (ss && (ss.speaking || ss.pending)) ss.cancel();
+    } catch {}
+    clearPlayingUI(false);
+  }
+
+  function speak(text, rate, btn) {
+    text = String(text == null ? '' : text).trim();
+    if (!text) return;
+    rate = (typeof rate === 'number' && isFinite(rate) && rate > 0) ? rate : 0.9;
+    const token = ++audioToken;
+    stopCurrentAudio();
+    // 1순위: 번들 MP3
+    try {
+      if (!audioPlayer) {
+        audioPlayer = new Audio();
+        audioPlayer.preload = 'auto';
+      }
+      audioPlayer.onended = null; audioPlayer.onerror = null;
+      audioPlayer.src = AUDIO_BASE + audioHash(text) + '.mp3';
+      audioPlayer.defaultPlaybackRate = rate;
+      audioPlayer.playbackRate = rate;
+      try { audioPlayer.preservesPitch = true; audioPlayer.mozPreservesPitch = true; audioPlayer.webkitPreservesPitch = true; } catch {}
+      let fellBack = false;
+      const onFail = (err) => {
+        if (fellBack || token !== audioToken) return;
+        fellBack = true;
+        try { audioPlayer.onerror = null; audioPlayer.onended = null; } catch {}
+        if (err && err.name === 'AbortError') { clearPlayingUI(false); return; }
+        speakFallback(text, rate, btn, token);
+      };
+      audioPlayer.onerror = () => onFail(null);
+      audioPlayer.onended = () => { if (token === audioToken) clearPlayingUI(false); };
+      const p = audioPlayer.play();
+      setPlayingUI(btn, text);
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (token !== audioToken) return;
+          try { audioPlayer.playbackRate = rate; } catch {}
+        }).catch(onFail);
+      }
+      return;
+    } catch (e) {
+      speakFallback(text, rate, btn, token);
+    }
+  }
+
+  function speakFallback(text, rate, btn, token) {
+    if (token !== audioToken) return;
+    // 2순위(단어만): 사전 오디오
+    if (/^[A-Za-z][A-Za-z'\u2019-]*$/.test(text)) {
+      const w = text.toLowerCase().replace(/\u2019/g, "'");
+      fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w))
+        .then(r => r.ok ? r.json() : null)
+        .then(list => {
+          if (token !== audioToken) return;
+          let url = '';
+          if (Array.isArray(list)) {
+            for (const e of list) {
+              for (const ph of (e.phonetics || [])) { if (ph && ph.audio) { url = ph.audio; break; } }
+              if (url) break;
+            }
+          }
+          if (url) playExternalAudio(url, text, rate, btn, token);
+          else speakWithSynthesis(text, rate, btn, token);
+        })
+        .catch(() => { if (token === audioToken) speakWithSynthesis(text, rate, btn, token); });
+      return;
+    }
+    speakWithSynthesis(text, rate, btn, token);
+  }
+
+  function playExternalAudio(url, text, rate, btn, token) {
+    let done = false;
+    const next = () => { if (done || token !== audioToken) return; done = true; speakWithSynthesis(text, rate, btn, token); };
+    try {
+      if (!audioPlayer) { audioPlayer = new Audio(); audioPlayer.preload = 'auto'; }
+      audioPlayer.onended = null; audioPlayer.onerror = null;
+      audioPlayer.src = url;
+      audioPlayer.defaultPlaybackRate = rate;
+      audioPlayer.playbackRate = rate;
+      audioPlayer.onerror = next;
+      audioPlayer.onended = () => { if (token === audioToken) clearPlayingUI(false); };
+      const p = audioPlayer.play();
+      setPlayingUI(btn, text);
+      if (p && typeof p.then === 'function') p.catch(next);
+    } catch (e) { next(); }
+  }
+
+  function speakWithSynthesis(text, rate, btn, token) {
+    if (token !== audioToken) return;
+    const ss = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    if (!ss || typeof SpeechSynthesisUtterance === 'undefined') {
+      clearPlayingUI(false);
+      showToast(NO_AUDIO_MSG);
       return;
     }
     try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text));
-      u.lang = 'en-US';
-      u.rate = rate || 0.9;
-      window.speechSynthesis.speak(u);
-    } catch {
-      showToast('소리를 재생할 수 없어요. 직접 소리 내어 따라 해 보세요!');
+      refreshVoices();
+      if (ss.speaking || ss.pending) ss.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickEnVoice();
+      if (v) u.voice = v;
+      u.lang = v ? (v.lang || 'en-US') : 'en-US';
+      u.rate = rate;
+      let started = false;
+      u.onstart = () => { started = true; if (token === audioToken) setPlayingUI(btn, text); };
+      u.onend = () => { if (token === audioToken) clearPlayingUI(false); };
+      u.onerror = (ev) => {
+        if (token !== audioToken) return;
+        const code = ev && ev.error;
+        clearPlayingUI(false);
+        if (code === 'interrupted' || code === 'canceled') return;
+        showToast(voices.length ? NO_AUDIO_MSG : '기기에 영어 음성(TTS)이 없어요. 기기 설정의 Text-to-speech를 켜거나 크롬·삼성 인터넷에서 열어 주세요.');
+      };
+      ss.speak(u);
+      setTimeout(() => {
+        if (token !== audioToken || started) return;
+        if (ss.speaking || ss.pending) { setPlayingUI(btn, text); return; }
+        clearPlayingUI(false);
+        showToast(voices.length ? NO_AUDIO_MSG : '기기에 영어 음성(TTS)이 없어요. 기기 설정의 Text-to-speech를 켜거나 크롬·삼성 인터넷에서 열어 주세요.');
+      }, 800);
+    } catch (e) {
+      clearPlayingUI(false);
+      showToast(NO_AUDIO_MSG);
     }
   }
 
@@ -1819,6 +2038,8 @@ a { color: inherit; text-decoration: none; }
   function stopTimer() { clearInterval(timerId); timerId = null; updateTimerUI(); }
 
   function switchTab(tab) {
+    audioToken++;
+    stopCurrentAudio();
     currentTab = tab;
     ['today', 'phonics', 'patterns', 'roadmap', 'sources'].forEach(t => {
       document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
@@ -1981,7 +2202,7 @@ a { color: inherit; text-decoration: none; }
     if (btn.id === 'phQuizBtn') { startQuiz(); return; }
     if (btn.dataset.quizOpt) { quizPick(btn.dataset.quizOpt); return; }
     if (btn.dataset.quizReplay) {
-      if (quizState && !quizState.done) speak(quizState.items[quizState.idx].say, 0.85);
+      if (quizState && !quizState.done) speak(quizState.items[quizState.idx].say, 0.85, btn);
       return;
     }
     if (btn.dataset.quizNext) { quizNext(); return; }
@@ -1997,7 +2218,7 @@ a { color: inherit; text-decoration: none; }
     }
     if (btn.dataset.say) {
       const rate = parseFloat(btn.dataset.rate || '0.9');
-      speak(btn.dataset.say, Number.isFinite(rate) ? rate : 0.9);
+      speak(btn.dataset.say, Number.isFinite(rate) ? rate : 0.9, btn);
       return;
     }
     if (btn.dataset.shId) {
@@ -2115,6 +2336,10 @@ a { color: inherit; text-decoration: none; }
   updateAuthUI();
   renderToday();
   initAuth();
+  if ('speechSynthesis' in window) {
+    refreshVoices();
+    try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch {}
+  }
 })();
 </script>
 </body>
