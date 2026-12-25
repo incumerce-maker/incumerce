@@ -1246,7 +1246,7 @@ a { color: inherit; text-decoration: none; }
   // =====================================================================
   // 5. AI teacher (Gemini) — adapter + prompts + settings
   // =====================================================================
-  const COACH_SYSTEM = '너는 영어를 처음 배우는 한국인을 가르치는 친절한 선생님이야. 아주 쉬운 한국어로, 발음기호([æ] 같은 기호)는 쓰지 말고 한글 소리와 입모양으로 설명해 줘. 짧고 다정하게, 존댓말로 답해.';
+  const COACH_SYSTEM = '너는 영어를 처음 배우는 한국인을 가르치는 친절한 선생님이야. 아주 쉬운 한국어로, 발음기호(대괄호로 쓰는 기호)는 쓰지 말고 한글 소리와 입모양으로 설명해 줘. 짧고 다정하게, 존댓말로 답해.';
   const AI_MODES = { copy: 'Gemini 앱으로 복사 (0원)', api: '내 Gemini API 키로 바로 답변' };
 
   function getAIMode() { return getStore('eng90_ai_mode', 'copy') === 'api' ? 'api' : 'copy'; }
