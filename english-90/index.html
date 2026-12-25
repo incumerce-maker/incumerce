@@ -701,6 +701,46 @@ body.mg-mode .audio-status { display: none; }
 .rf-combo b { font-size: 12.5px; display: block; }
 .rf-combo span { font-size: 12.5px; font-weight: 800; color: var(--blue); }
 
+
+/* ============ 직진 읽기 (김지영 직독직해) — Tap-to-Reveal ============ */
+.sr-rules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sr-rule { font-size: 11.5px; font-weight: 800; padding: 5px 8px; border-radius: 999px; }
+.sr-rule.who { background: var(--violet-soft); color: var(--violet); }
+.sr-rule.thing { background: var(--blue-soft); color: var(--blue); }
+.sr-rule.place { background: var(--green-soft); color: var(--green); }
+.sr-list { display: flex; flex-direction: column; gap: 8px; }
+.sr-item { display: flex; gap: 10px; align-items: center; text-align: left; background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--fill); }
+.sr-item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sr-item-tag { font-size: 11px; font-weight: 800; color: var(--violet); }
+.sr-item b { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.sr-item-ko { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+.sr-num { width: 30px; height: 30px; border-radius: 999px; background: var(--fill); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+.sr-card { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+.sr-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.sr-intro { font-size: 13px; font-weight: 700; color: var(--quiet); background: var(--fill); border-radius: 12px; padding: 10px 12px; line-height: 1.5; margin-bottom: 10px; text-align: center; }
+.sr-chunks { display: flex; flex-direction: column; gap: 8px; }
+.sr-chunk { border-radius: 14px; background: var(--fill); padding: 11px 13px; animation: srIn .25s ease-out; }
+.sr-chunk.link { background: var(--violet-soft); box-shadow: inset 0 0 0 1.5px rgba(124, 58, 237, .35); }
+.sr-chunk.locked { background: transparent; box-shadow: inset 0 0 0 1.5px var(--fill-strong); color: var(--faint); text-align: center; }
+.sr-chunk.locked.dim { box-shadow: none; border: 1px dashed var(--fill-strong); background: transparent; }
+.sr-en { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+.sr-chunk.link .sr-en { color: var(--violet); }
+.sr-ko { font-size: 15px; font-weight: 700; color: var(--quiet); margin-top: 3px; animation: srKoIn .35s ease-out .9s both; }
+@keyframes srIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes srKoIn { from { opacity: 0; } to { opacity: 1; } }
+.sr-main-btn { width: 100%; min-height: 56px; border-radius: 16px; background: var(--key); color: var(--on-key); font-size: 16.5px; font-weight: 800; margin-top: 14px; padding: 0 10px; }
+.sr-main-btn small { font-size: 12px; font-weight: 700; opacity: .75; }
+.sr-sub-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.sr-sub-btns button { min-height: 42px; border-radius: 12px; background: var(--fill); font-size: 12.5px; font-weight: 800; }
+.sr-answer { margin-top: 12px; border-top: 2px dashed var(--fill-strong); padding-top: 12px; }
+.sr-answer-label { font-size: 11.5px; font-weight: 800; color: var(--violet); margin-bottom: 6px; }
+.sr-answer-en { font-size: 16px; font-weight: 800; }
+.sr-answer-ko { font-size: 13.5px; font-weight: 700; color: var(--quiet); margin-top: 3px; line-height: 1.45; }
+.sr-note { font-size: 11.5px; font-weight: 700; color: var(--faint); margin-top: 8px; line-height: 1.4; }
+.sr-dots { display: flex; gap: 4px; align-items: center; }
+.sr-dots i { width: 7px; height: 7px; border-radius: 999px; background: var(--fill-strong); }
+.sr-dots i.on { background: var(--violet); }
+
 </style>
 </head>
 <body>
@@ -775,6 +815,11 @@ body.mg-mode .audio-status { display: none; }
       <button class="corner-btn" id="builderBanner">🧱 문장<br>조립기</button>
       <button class="corner-btn" id="statesBanner">🪄 상태 표현<br>10</button>
     </div>
+
+    <button class="magic-banner" id="straightBanner" style="background:linear-gradient(135deg,#7C3AED,#2563EB);margin-bottom:10px">
+      <span><b>➡️ 직진 읽기 8문장 <small style="font-weight:700">· 2단계 코너</small></b><small>거꾸로 읽지 마세요 · 나온 순서대로 붙이면 끝 · 미리 해보기 가능!</small></span>
+      <span class="mb-go">미리 해보기 →</span>
+    </button>
 
     <button class="intro-banner" id="sourcesLinkBtn" style="margin-bottom:10px">
       <span>📚 유튜브·인스타 영어 채널 40곳 분석 자료</span>
@@ -883,6 +928,7 @@ body.mg-mode .audio-status { display: none; }
       <button class="chip" data-pmode="best20">⭐ 말하기 베스트 20</button>
       <button class="chip" data-pmode="builder">🧱 문장 조립기</button>
       <button class="chip" data-pmode="states">🪄 상태 10</button>
+      <button class="chip" data-pmode="straight">➡️ 직진 읽기</button>
     </div>
     <div class="chips" id="patternCatChips">
       <button class="chip active" data-pcat="all">전체</button>
@@ -1084,6 +1130,7 @@ body.mg-mode .audio-status { display: none; }
 
 <script src="data.js"></script>
 <script src="data_600.js"></script>
+<script src="straight_read.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -2374,6 +2421,7 @@ body.mg-mode .audio-status { display: none; }
     if (pMode === 'best20') { container.innerHTML = renderBest20(); return; }
     if (pMode === 'states') { container.innerHTML = renderStates10(); return; }
     if (pMode === 'builder') { container.innerHTML = renderBuilder(); return; }
+    if (pMode === 'straight') { container.innerHTML = renderStraight(); return; }
     if (pMode === 'patterns') {
       const list = DATA.patterns.filter(p => pCat === 'all' || p.category === pCat);
       const sits = W600.patternSit || {};
@@ -2432,7 +2480,7 @@ body.mg-mode .audio-status { display: none; }
     document.getElementById('roadmapMonths').innerHTML = months.map(m =>
       '<div style="padding:10px 0;border-top:1px solid var(--fill)"><div style="font-size:14px;font-weight:800">' + esc(m.label) + ' — ' + esc(m.data.title || m.data.theme || '') + '</div>' +
       '<div style="font-size:13px;color:var(--quiet);margin-top:4px;line-height:1.45">' + esc(m.data.goal || m.data.milestone || '') + '</div></div>'
-    ).join('');
+    ).join('') + roadmapStraightCard();
 
     const days = DATA.days.filter(d => calMonth === 'all' || String(d.month) === calMonth);
     document.getElementById('calGrid').innerHTML = days.map(d => {
@@ -3282,8 +3330,185 @@ body.mg-mode .audio-status { display: none; }
 
   function setPMode(mode) {
     pMode = mode;
+    if (mode === 'straight') { straightOpen = false; straightDoneAll = false; straightStep = 0; }
     document.querySelectorAll('#patternModeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.pmode === pMode));
     renderPatterns();
+  }
+
+  // =====================================================================
+  // 8.7 직진 읽기 (김지영 직독직해) — 2단계 코너 · Tap-to-Reveal
+  // =====================================================================
+  const SR = window.STRAIGHT_READ_DATA || { sentences: [], extras: [], bonus: [], intro: '', note: '' };
+  const SR_MAIN = SR.sentences || [];
+  const SR_EXTRA = SR.extras || [];
+  const SR_BONUS = SR.bonus || [];
+  const SR_ALL = SR_MAIN.concat(SR_EXTRA, SR_BONUS);
+  const SR_KEY = 'v6:straight';
+  function readSR() { try { const o = JSON.parse(getStore(SR_KEY, '{}')); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch { return {}; } }
+  let srProg = readSR();
+  function saveSR() { setStore(SR_KEY, JSON.stringify(srProg)); }
+  function srStage(id) { const r = srProg[id]; return Array.isArray(r) ? r[0] : -1; }
+  function srRate(id, rating) {
+    const today = TODAY();
+    const cur = srProg[id];
+    const stage = Array.isArray(cur) ? cur[0] : -1;
+    let ns, due;
+    if (rating === 'again') { ns = 0; due = today + 1; }
+    else if (rating === 'hard') { ns = 1; due = today + 3; }
+    else { ns = stage < 2 ? 2 : 3; due = today + (ns === 3 ? 21 : 7); }
+    srProg[id] = [ns, due];
+    saveSR();
+  }
+  function srStatus(id) {
+    const r = srProg[id];
+    if (!Array.isArray(r)) return { label: '새 문장', cls: '' };
+    const st = r[0], due = r[1], today = TODAY();
+    if (st === 0) return { label: '몰랐음 · ' + (due <= today ? '오늘 다시' : '내일 다시'), cls: 'red' };
+    if (st === 1) return { label: '애매 · 3일 뒤', cls: 'amber' };
+    if (st === 2) return { label: '바로 말함 · 7일 간격', cls: 'blue' };
+    return { label: '🏆 마스터 · 21일 간격', cls: 'green' };
+  }
+  function srTagKo(tag) {
+    return tag === 'who' ? '사람(who)' : tag === 'where' ? '장소(where)' : tag === 'that_object' ? '것(that) · 목적격' : tag === 'prep_which' ? '보너스' : '것(' + tag + ')';
+  }
+  function srOpenedCount() { return W_WORDS.filter(w => v6Stage(w.word) >= 1).length; }
+
+  let straightOpen = false;
+  let straightIdx = 0;
+  let straightStep = 0;   // 0 소리 먼저 · 1..3 조각 · 4 따라 말하기 · 5 확인(3버튼)
+  let straightDoneAll = false;
+
+  function openStraight(idx) {
+    straightIdx = Math.max(0, Math.min(SR_ALL.length - 1, idx));
+    straightStep = 0;
+    straightDoneAll = false;
+    straightOpen = true;
+    if (currentTab !== 'patterns') switchTab('patterns');
+    pMode = 'straight';
+    document.querySelectorAll('#patternModeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.pmode === 'straight'));
+    renderPatterns();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    const s = SR_ALL[straightIdx];
+    if (s) speak(s.en, 0.86);
+  }
+
+  function srRatingButtons(id) {
+    const stage = srStage(id);
+    const mk = (k, main, sub) => {
+      const sel = k === 'again' ? stage === 0 : k === 'hard' ? stage === 1 : stage >= 2;
+      return '<button class="rating-btn ' + k + (sel ? ' selected' : '') + '" data-srrate="' + id + '" data-rating="' + k + '">' + main + '<small>' + sub + '</small></button>';
+    };
+    return mk('again', '몰랐음', '내일') + mk('hard', '애매', '3일') + mk('good', '바로 말함', '7→21일');
+  }
+
+  function srListHtml() {
+    const opened = srOpenedCount();
+    let h = '<div class="card" style="padding:14px 16px;margin-bottom:12px">' +
+      '<div class="section-title">➡️ 직진 읽기</div>' +
+      '<div class="section-sub" style="margin-top:4px;line-height:1.45">' + escapeHtml(SR.intro || '거꾸로 읽지 마세요. 나온 순서대로 붙이면 끝.') + '</div>' +
+      '<div class="bld-tip" style="background:var(--blue-soft);color:var(--blue)">🔓 2단계 코너 · 기초 120단어를 익히면 정식 해금! (애매 이상 ' + opened + ' / ' + W_TOTAL + ') — 지금 <b>미리 해보기</b>로 언제든 체험할 수 있어요.</div>' +
+      '<div class="sr-rules"><span class="sr-rule who">who → 근데 걔가 (사람)</span><span class="sr-rule thing">which · that → 근데 그게 / 그걸</span><span class="sr-rule place">where → 근데 거기서</span></div>' +
+      '<button class="sp-big" style="margin-top:10px" data-sr-open="0">▶ 1번 문장부터 미리 해보기</button>' +
+      '</div>';
+    const item = (s, i, label) => {
+      const st = srStatus(s.id);
+      const gi = SR_ALL.indexOf(s);
+      return '<button class="sr-item" data-sr-open="' + gi + '">' +
+        '<span class="sr-num">' + (gi + 1) + '</span>' +
+        '<span class="sr-item-body"><span class="sr-item-tag">' + escapeHtml(label || s.scene) + ' · ' + escapeHtml(srTagKo(s.tag)) + '</span>' +
+        '<b>' + escapeHtml(s.en) + '</b>' +
+        '<span class="sr-item-ko">' + escapeHtml(s.straight_ko) + '</span></span>' +
+        '<span class="tag ' + (st.cls || '') + '">' + escapeHtml(st.label.split(' · ')[0]) + '</span>' +
+        '</button>';
+    };
+    h += '<div class="sr-list">' + SR_MAIN.map((s, i) => item(s, i)).join('') + '</div>';
+    if (SR_EXTRA.length) h += '<div class="section-head" style="padding:0 4px;margin:14px 0 8px"><div class="section-title" style="font-size:14px">➕ 예비 2문장</div><span class="section-sub">같은 규칙, 다른 장면</span></div><div class="sr-list">' + SR_EXTRA.map((s, i) => item(s, i, '예비')).join('') + '</div>';
+    if (SR_BONUS.length) h += '<div class="section-head" style="padding:0 4px;margin:14px 0 8px"><div class="section-title" style="font-size:14px">🎁 보너스 (나중에)</div><span class="section-sub">전치사+관계사는 여유 생길 때</span></div><div class="sr-list">' + SR_BONUS.map((s, i) => item(s, i, '보너스')).join('') + '</div>';
+    return h;
+  }
+
+  function srCardHtml(s, idx) {
+    const st = srStatus(s.id);
+    const chunks = s.chunks || [];
+    const shown = Math.min(straightStep, chunks.length);
+    const revealAll = straightStep >= 4;
+    let dots = '';
+    const mainIdx = SR_MAIN.findIndex(m => m.id === s.id);
+    if (mainIdx >= 0) {
+      dots = '<span class="sr-dots" aria-label="진행 ' + (mainIdx + 1) + ' / ' + SR_MAIN.length + '">' + SR_MAIN.map((m, i) => '<i class="' + (i <= mainIdx ? 'on' : '') + '"></i>').join('') + '</span>';
+    } else {
+      dots = '<span class="tag">' + (SR_EXTRA.some(x => x.id === s.id) ? '예비' : '보너스') + '</span>';
+    }
+    let h = '<div class="wp-top"><button class="wp-back" data-sr-back="1">← 직진 읽기</button><div class="wp-title">➡️ ' + escapeHtml(s.scene) + ' · ' + escapeHtml(srTagKo(s.tag)) + '</div>' + dots + '</div>';
+    h += '<article class="sr-card" data-sr-card="' + escapeHtml(s.id) + '" data-sr-step="' + straightStep + '">';
+    h += '<div class="sr-top"><span class="tag blue">' + escapeHtml(s.id + ' · ' + s.scene) + '</span><span class="tag ' + (st.cls || '') + '">' + escapeHtml(st.label) + '</span></div>';
+    if (straightStep === 0) h += '<div class="sr-intro">거꾸로 읽지 마세요. 나온 순서대로 붙이면 끝.<br>🔊 소리를 먼저 들어 보세요!</div>';
+    h += '<div class="sr-chunks">';
+    chunks.forEach((c, ci) => {
+      const open = revealAll || ci < shown;
+      if (open) {
+        h += '<div class="sr-chunk' + (c.link ? ' link' : '') + '" data-sr-chunk="' + ci + '">' +
+          '<div class="sr-en">' + escapeHtml(c.en) + '</div>' +
+          (!revealAll || straightStep === 5 ? '<div class="sr-ko">' + escapeHtml(c.ko) + '</div>' : '') +
+          '</div>';
+      } else if (ci === shown) {
+        h += '<div class="sr-chunk locked"><div class="sr-en">' + (ci === 0 ? '? ? ?' : '·····') + '</div></div>';
+      } else {
+        h += '<div class="sr-chunk locked dim"><div class="sr-en">·····</div></div>';
+      }
+    });
+    h += '</div>';
+    if (straightStep === 5) {
+      h += '<div class="sr-answer"><div class="sr-answer-label">직진 풀이 한 번에</div>' +
+        '<div class="sr-answer-en">' + escapeHtml(s.en) + '</div>' +
+        '<div class="sr-answer-ko">' + escapeHtml(s.straight_ko) + '</div>' +
+        fastTipHtml(s.en) +
+        '<div class="sr-note">' + escapeHtml(SR.note || "'근데'는 읽는 방향 표시일 뿐, 뜻이 아니에요.") + '</div></div>' +
+        '<div class="rating-row">' + srRatingButtons(s.id) + '</div>';
+    }
+    if (straightStep < 3) {
+      h += '<button class="sr-main-btn" data-sr-next="1">다음 조각 보기 <small>(' + (straightStep + 1) + ' / ' + chunks.length + ')</small></button>';
+    } else if (straightStep === 3) {
+      h += '<button class="sr-main-btn" data-sr-speak="1">🗣️ 따라 말하기</button>';
+    } else if (straightStep === 4) {
+      h += '<button class="sr-main-btn" data-sr-said="1">✅ 말했어요</button>';
+    }
+    if (straightStep < 5) {
+      h += '<div class="sr-sub-btns">' +
+        '<button data-say="' + escapeHtml(s.en) + '" data-rate="0.86">🔊 다시 듣기</button>' +
+        '<button data-say="' + escapeHtml(s.en) + '" data-rate="0.6">🐢 천천히</button>' +
+      '</div>';
+    }
+    h += '</article>';
+    return h;
+  }
+
+  function srDoneHtml() {
+    return '<div class="wp-top"><button class="wp-back" data-sr-back="1">← 직진 읽기</button><div class="wp-title">➡️ 직진 읽기 완료</div></div>' +
+      '<article class="sp-card" style="text-align:center">' +
+        '<div class="sp-result-score" style="margin-top:6px">' + SR_ALL.length + '<small style="font-size:18px;font-weight:600;color:var(--quiet)">문장</small></div>' +
+        '<div class="sp-result-lbl">직진 읽기 한 바퀴 완료! 이제 영어를 앞에서부터 읽어요</div>' +
+        '<button class="sp-big" style="margin-top:16px" data-sr-back="1">📋 직진 읽기 목록으로</button>' +
+      '</article>';
+  }
+
+  function renderStraight() {
+    if (straightDoneAll) return srDoneHtml();
+    if (!straightOpen) return srListHtml();
+    const s = SR_ALL[straightIdx];
+    if (!s) return srListHtml();
+    return srCardHtml(s, straightIdx);
+  }
+
+  function roadmapStraightCard() {
+    const opened = srOpenedCount();
+    return '<div style="padding:12px 0;border-top:1px solid var(--fill)">' +
+      '<div style="font-size:14px;font-weight:800">➡️ 2단계 · 직진 읽기 (8문장)</div>' +
+      '<div style="font-size:12.5px;color:var(--quiet);margin-top:4px;line-height:1.45">기초 120단어를 익히면 열리는 코너예요. (애매 이상 ' + opened + ' / ' + W_TOTAL + ') · 지금 <b>미리 해보기</b> 가능!</div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px">' +
+        '<button class="pill-btn" data-straight-go="list">📋 목록 보기</button>' +
+        '<button class="pill-btn primary" data-straight-go="card">▶ 미리 해보기</button>' +
+      '</div></div>';
   }
 
   // =====================================================================
@@ -3643,6 +3868,45 @@ body.mg-mode .audio-status { display: none; }
     if (btn.dataset.bobj !== undefined) { builderSel.obj = parseInt(btn.dataset.bobj, 10); builderEureka = false; renderPatterns(); speak(builderSentence(), 0.88); return; }
     if (btn.dataset.bq !== undefined) { builderSel.q = btn.dataset.bq; builderEureka = false; renderPatterns(); speak(builderSentence(), 0.88); return; }
     if (btn.dataset.beureka !== undefined) { builderEureka = !builderEureka; renderPatterns(); return; }
+
+    // 직진 읽기
+    if (btn.id === 'straightBanner') { openStraight(0); return; }
+    if (btn.dataset.srOpen !== undefined) { openStraight(parseInt(btn.dataset.srOpen, 10)); return; }
+    if (btn.dataset.srBack !== undefined) { straightOpen = false; straightDoneAll = false; straightStep = 0; renderPatterns(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    if (btn.dataset.srNext !== undefined) {
+      const s = SR_ALL[straightIdx];
+      if (!s) return;
+      straightStep = Math.min(3, straightStep + 1);
+      renderPatterns();
+      const c = (s.chunks || [])[straightStep - 1];
+      if (c) speak(c.en, 0.86);
+      return;
+    }
+    if (btn.dataset.srSpeak !== undefined) {
+      const s = SR_ALL[straightIdx];
+      if (!s) return;
+      straightStep = 4; renderPatterns(); speak(s.en, 0.86); return;
+    }
+    if (btn.dataset.srSaid !== undefined) { straightStep = 5; renderPatterns(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    if (btn.dataset.srrate) {
+      srRate(btn.dataset.srrate, btn.dataset.rating);
+      scheduleSync();
+      showToast(btn.dataset.rating === 'again' ? '몰랐음! 내일 다시 보여줄게요.' : btn.dataset.rating === 'hard' ? '애매! 3일 뒤에 다시 보여줄게요.' : '바로 말함! 7일 → 다음엔 21일 간격이에요.');
+      if (straightIdx + 1 >= SR_ALL.length) { straightDoneAll = true; renderPatterns(); }
+      else { straightIdx++; straightStep = 0; renderPatterns(); window.scrollTo({ top: 0, behavior: 'auto' }); const ns = SR_ALL[straightIdx]; if (ns) speak(ns.en, 0.86); }
+      return;
+    }
+    if (btn.dataset.straightGo) {
+      const how = btn.dataset.straightGo;
+      straightOpen = how === 'card'; straightDoneAll = false; straightStep = 0; straightIdx = 0;
+      switchTab('patterns');
+      pMode = 'straight';
+      document.querySelectorAll('#patternModeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.pmode === 'straight'));
+      renderPatterns();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (how === 'card' && SR_ALL[0]) speak(SR_ALL[0].en, 0.86);
+      return;
+    }
 
     // reset
     if (btn.id === 'resetBtn') { document.getElementById('resetConfirm').classList.remove('hidden'); return; }
