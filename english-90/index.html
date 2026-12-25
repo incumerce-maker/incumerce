@@ -754,6 +754,170 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+/* ============================================================
+   v7: 🔤 IPA 발음기호 토글 · 📌 최애 스티키 · 📒 내 노트 2탭 ·
+       🔍 6대 구조 · 📅 주 6일 리듬 · 🔄 돌려 말하기 · 🌱 뿌리 이미지
+   ============================================================ */
+/* ---- IPA 전역 토글 (기본 OFF) ---- */
+.ipa-bar { display: flex; justify-content: flex-end; margin: -2px 0 8px; }
+.ipa-toggle {
+  min-height: 40px; padding: 0 12px 0 11px; border-radius: 999px;
+  background: var(--card); box-shadow: inset 0 0 0 1px var(--fill-strong);
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12.5px; font-weight: 800; color: var(--quiet);
+}
+.ipa-toggle .ipa-sw { width: 30px; height: 18px; border-radius: 999px; background: var(--fill-strong); position: relative; display: inline-block; transition: background 140ms ease-out; flex-shrink: 0; }
+.ipa-toggle .ipa-sw i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform 140ms ease-out; }
+.ipa-toggle[aria-checked="true"] { color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); background: var(--blue-soft); }
+.ipa-toggle[aria-checked="true"] .ipa-sw { background: var(--blue); }
+.ipa-toggle[aria-checked="true"] .ipa-sw i { transform: translateX(12px); }
+.ipa-toggle-state { font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+.ipa {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-style: normal; font-weight: 500; font-size: .82em; line-height: 1.4;
+  color: #64748B; letter-spacing: .01em; word-break: break-word;
+}
+@media (prefers-color-scheme: dark) { .ipa { color: #94A3B8; } }
+.ipa.ipa-sound { display: block; text-align: center; font-size: 17px; font-weight: 700; margin: 2px 0 2px; }
+.ph-word .ipa { display: block; font-size: 10.5px; margin-top: 1px; }
+.ph-word.is-playing .ipa { color: inherit; opacity: .85; }
+.ipa.ipa-word { display: block; font-size: 15px; margin: 2px 0 4px; }
+.ipa.ipa-block { display: block; margin-top: 3px; }
+.ipa.ipa-sent { display: block; margin-top: 4px; font-size: 13px; }
+.ipa.ipa-lg { font-size: 15px; }
+.ipa.ipa-fb { display: block; margin-top: 4px; }
+.ipa.ipa-chip { display: block; font-size: 10px; margin-top: 1px; font-weight: 500; opacity: .9; }
+.ipa.ipa-sr-item { margin-top: 0; font-size: 12px; }
+.ipa.ipa-chipbtn { display: block; font-size: 11px; margin-top: 2px; opacity: .85; }
+.ipa.ipa-sticky { display: block; font-size: 12px; margin-top: 1px; color: #7A6512; }
+
+/* ---- 📌 최애 통문장 스티키 노트 ---- */
+.sticky-box {
+  background: linear-gradient(180deg, #FFF9D9 0%, #FFF0B3 100%);
+  color: #3F3208; border-radius: 18px; padding: 12px 14px; margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(180, 140, 0, .16), inset 0 0 0 1px rgba(202, 138, 4, .28);
+  position: relative;
+}
+.sticky-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sticky-title { font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+.sticky-tools { display: flex; align-items: center; gap: 6px; }
+.sticky-count { font-size: 11px; font-weight: 800; color: #7A6512; }
+.sticky-fold { min-height: 34px; padding: 0 10px; border-radius: 999px; background: rgba(255,255,255,.55); color: #5E4B0C; font-size: 11.5px; font-weight: 800; }
+.sticky-body { margin-top: 8px; display: flex; flex-direction: column; gap: 7px; }
+.sticky-item { background: rgba(255, 255, 255, .72); border-radius: 12px; padding: 8px 10px; display: flex; align-items: flex-start; gap: 8px; }
+.sticky-item-txt { flex: 1; min-width: 0; }
+.sticky-en { font-size: 15px; font-weight: 800; line-height: 1.3; }
+.sticky-ko { font-size: 11.5px; font-weight: 700; color: #7A6512; margin-top: 2px; }
+.sticky-act { width: 36px; height: 36px; border-radius: 999px; background: rgba(255,255,255,.85); display: inline-grid; place-items: center; font-size: 14px; flex-shrink: 0; }
+.sticky-unpin { width: 36px; height: 36px; border-radius: 999px; background: rgba(255,255,255,.85); color: #A16207; display: inline-grid; place-items: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+.sticky-foot { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #6B5710; line-height: 1.4; }
+
+/* ---- 📌 / 📒 카드 위 미니 버튼 + 1인극 한 줄 ---- */
+.meta-acts { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.mini-act { width: 38px; height: 38px; border-radius: 999px; background: var(--fill); display: inline-grid; place-items: center; font-size: 15px; flex-shrink: 0; }
+.mini-act.on { background: var(--amber-soft); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.mini-act.saved { background: var(--green-soft); box-shadow: inset 0 0 0 1.5px var(--green); }
+.solo-tip { margin-top: 10px; font-size: 11.5px; font-weight: 700; color: var(--quiet); background: var(--fill); border-radius: 10px; padding: 7px 10px; line-height: 1.45; }
+.pat-acts { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+/* ---- 📒 내 노트 (2탭) ---- */
+.note-lead { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.5; }
+.note-sub { font-size: 12px; color: var(--quiet); margin-top: 4px; line-height: 1.45; }
+.note-add { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+.note-add-row { display: flex; gap: 6px; }
+.note-input { flex: 1; min-width: 0; min-height: 46px; border-radius: 12px; background: var(--fill); padding: 0 12px; font-size: 14px; font-weight: 700; }
+.note-input.ko { font-size: 13px; font-weight: 600; }
+.note-add-btn { min-height: 46px; padding: 0 14px; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+.note-warn { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 5px 10px; margin-top: 8px; }
+.note-list { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+.note-item { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 8px 8px 8px 12px; text-align: left; }
+.note-item.pick { box-shadow: inset 0 0 0 2px var(--blue); background: var(--blue-soft); }
+.note-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; align-items: flex-start; }
+.note-item-en { font-size: 15px; font-weight: 800; line-height: 1.3; }
+.note-item-ko { font-size: 11.5px; color: var(--quiet); font-weight: 600; margin-top: 1px; }
+.note-item-acts { display: flex; gap: 4px; flex-shrink: 0; }
+.note-order { width: 22px; height: 22px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; flex-shrink: 0; }
+.note-empty { font-size: 12.5px; color: var(--quiet); text-align: center; padding: 14px 8px; line-height: 1.5; }
+.note-restore { display: block; margin: 10px auto 0; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 800; color: var(--quiet); }
+.lego-box { margin-top: 14px; border-top: 2px dashed var(--fill-strong); padding-top: 12px; }
+.lego-title { font-size: 14px; font-weight: 800; }
+.lego-result { margin-top: 10px; background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: inset 0 0 0 1.5px var(--blue); }
+.lego-line { font-size: 18px; font-weight: 800; line-height: 1.3; }
+.lego-ko { font-size: 12px; color: var(--quiet); margin-top: 3px; line-height: 1.4; }
+.lego-acts { display: flex; gap: 6px; margin-top: 8px; }
+.lego-hint { font-size: 12px; color: var(--quiet); margin-top: 8px; line-height: 1.45; }
+.lego-picked { font-size: 12px; font-weight: 700; color: var(--blue); margin-top: 6px; }
+
+/* ---- ✍️ 노-서치 쓰기 ---- */
+.ns-rule { display: inline-block; background: var(--red-soft); color: var(--red); font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; margin: 10px 0 2px; }
+.ns-date { font-size: 12.5px; font-weight: 800; color: var(--quiet); margin-top: 10px; }
+.ns-gauge-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--quiet); margin-top: 8px; }
+.ns-gauge { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; margin-top: 5px; }
+.ns-gauge > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #2563EB, #16A34A); transition: width 160ms ease-out; }
+.ns-text { width: 100%; min-height: 190px; border-radius: 16px; background: var(--fill); padding: 13px 14px; font-size: 15px; line-height: 1.7; font-weight: 600; resize: vertical; margin-top: 10px; display: block; }
+.ns-text::placeholder { color: var(--faint); font-weight: 600; }
+.ns-save { width: 100%; min-height: 52px; border-radius: 14px; background: var(--key); color: var(--on-key); font-size: 15px; font-weight: 800; margin-top: 10px; }
+.ns-note { font-size: 11.5px; color: var(--faint); margin-top: 7px; line-height: 1.45; }
+.ns-done { margin-top: 10px; background: var(--green-soft); color: var(--green); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; line-height: 1.5; }
+.ns-arch { margin-top: 16px; border-top: 2px dashed var(--fill-strong); padding-top: 12px; }
+.ns-arch-item { background: var(--fill); border-radius: 14px; padding: 10px 12px; margin-top: 7px; text-align: left; width: 100%; }
+.ns-arch-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
+.ns-arch-meta { font-size: 11.5px; color: var(--quiet); font-weight: 700; }
+.ns-arch-body { margin-top: 8px; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; font-weight: 600; }
+
+/* ---- 🔍 긴 글 핵심 찾기 · 6대 구조 ---- */
+.c6-card { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+.c6-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.c6-no { width: 24px; height: 24px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 800; display: inline-grid; place-items: center; flex-shrink: 0; }
+.c6-title { font-size: 16px; font-weight: 800; }
+.c6-sig { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.c6-sig span { font-size: 11.5px; font-weight: 800; color: var(--violet); background: var(--violet-soft); border-radius: 999px; padding: 5px 9px; line-height: 1.3; }
+.c6-hint { margin-top: 9px; font-size: 13.5px; font-weight: 800; line-height: 1.45; color: var(--text); }
+.c6-passage { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.c6-line { width: 100%; text-align: left; border-radius: 14px; background: var(--fill); padding: 10px 12px; font-size: 15px; font-weight: 800; line-height: 1.4; display: block; }
+.c6-line .ipa { display: block; font-size: 12px; margin-top: 2px; }
+.c6-line.right { background: var(--green-soft); box-shadow: inset 0 0 0 2px var(--green); }
+.c6-line.wrong { background: var(--red-soft); box-shadow: inset 0 0 0 1.5px var(--red); }
+.c6-fb { margin-top: 8px; border-radius: 12px; padding: 9px 11px; font-size: 12.5px; font-weight: 800; line-height: 1.5; }
+.c6-fb.ok { background: var(--green-soft); color: var(--green); }
+.c6-fb.no { background: var(--amber-soft); color: var(--amber); }
+.c6-mini { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border-radius: 16px; padding: 12px 14px; margin-top: 12px; box-shadow: inset 0 0 0 1px var(--fill); text-align: left; width: 100%; }
+.c6-mini b { display: block; font-size: 13.5px; font-weight: 800; }
+.c6-mini small { display: block; font-size: 11.5px; color: var(--quiet); margin-top: 2px; font-weight: 600; }
+.c6-mini-go { font-size: 12px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+
+/* ---- 📅 주 6일 리듬 · 추천 채널 (자료 탭) ---- */
+.wk-grid { display: flex; flex-direction: column; gap: 5px; }
+.wk-row { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 12px; padding: 8px 11px; }
+.wk-days { width: 86px; flex-shrink: 0; font-size: 12.5px; font-weight: 800; }
+.wk-what { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.ch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.ch-link { display: block; background: var(--fill); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+.ch-link b { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; }
+.ch-link span { display: block; font-size: 10.5px; color: var(--quiet); margin-top: 2px; word-break: break-all; line-height: 1.3; }
+
+/* ---- 🔄 돌려 말하기 · 🌱 뿌리 이미지 (단어 120 하단) ---- */
+.es-card { background: var(--card); border-radius: 20px; padding: 14px 16px; margin-top: 12px; }
+.es-row { background: var(--fill); border-radius: 14px; padding: 10px 12px; margin-top: 7px; }
+.es-ko { font-size: 15px; font-weight: 800; line-height: 1.35; }
+.es-reveal { min-height: 40px; padding: 0 13px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 12.5px; font-weight: 800; margin-top: 8px; }
+.es-ans { margin-top: 9px; background: var(--card); border-radius: 12px; padding: 10px 12px; box-shadow: inset 0 0 0 1.5px var(--blue); }
+.es-en { font-size: 16px; font-weight: 800; line-height: 1.35; }
+.es-tip { font-size: 11.5px; color: var(--quiet); margin-top: 4px; line-height: 1.45; font-weight: 600; }
+.ri-card { background: var(--card); border-radius: 20px; padding: 14px 16px; margin-top: 12px; }
+.ri-root { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 800; color: var(--violet); letter-spacing: -.02em; }
+.ri-sub { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-top: 4px; line-height: 1.45; }
+.ri-row { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 8px 8px 8px 12px; margin-top: 7px; }
+.ri-main { flex: 1; min-width: 0; }
+.ri-en { font-size: 15px; font-weight: 800; line-height: 1.3; }
+.ri-ko { font-size: 12px; color: var(--quiet); font-weight: 700; margin-top: 1px; }
+.bld-out .ipa { color: rgba(255,255,255,.86); }
+.bld-chip .ipa { color: inherit; opacity: .7; }
+.bld-chip.active .ipa { color: inherit; opacity: .85; }
+.c6-fb .ipa { color: inherit; }
+
+
 </style>
 </head>
 <body>
@@ -794,6 +958,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       <svg class="glyph"><use href="#glyph-user"></use></svg> 로그인
     </button>
   </header>
+
+  <div class="ipa-bar">
+    <button class="ipa-toggle" id="ipaToggle" role="switch" aria-checked="false" aria-label="발음기호(IPA) 보기 켜기·끄기">
+      <span aria-hidden="true">🔤</span><span>발음기호</span><span class="ipa-sw" aria-hidden="true"><i></i></span><span class="ipa-toggle-state" id="ipaToggleState">OFF</span>
+    </button>
+  </div>
 
   <div class="top-progress" id="wordTop" aria-label="단어 진행률">
     <div class="tp-label"><b>마스터 단어 <span id="wtMaster">0</span> / <span id="wtTotal">120</span></b><span id="wtPct">0%</span></div>
@@ -841,6 +1011,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       </div>
       <button class="hero-go" id="heroGoBtn">▶ 오늘 문장 바로 보기</button>
     </section>
+
+    <div id="stickySlot"></div>
 
     <section class="card">
       <div class="section-head">
@@ -901,6 +1073,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       <span class="mb-go">미리 해보기 →</span>
     </button>
 
+    <button class="magic-banner" id="notesBanner" style="background:linear-gradient(135deg,#D97706,#B45309);margin-bottom:10px">
+      <span><b>📒 내 노트 <small style="font-weight:700">· 2개 노트</small></b><small>🧩 2~4단어 뭉치 레고 + ✍️ 사전 없이 노-서치 쓰기</small></span>
+      <span class="mb-go">열기 →</span>
+    </button>
+
     <button class="intro-banner" id="sourcesLinkBtn" style="margin-bottom:10px">
       <span>📚 유튜브·인스타 영어 채널 40곳 분석 자료</span>
       <b>자료 40선 보기 →</b>
@@ -947,6 +1124,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       <button class="chip" data-pmode="builder">🧱 문장 조립기</button>
       <button class="chip" data-pmode="states">🪄 상태 10</button>
       <button class="chip" data-pmode="straight">➡️ 직진 읽기</button>
+      <button class="chip" data-pmode="core6">🔍 핵심 찾기</button>
+      <button class="chip" data-pmode="notes">📒 내 노트</button>
     </div>
     <div class="chips" id="patternCatChips">
       <button class="chip active" data-pcat="all">전체</button>
@@ -998,6 +1177,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   <!-- ========== SOURCES VIEW ========== -->
   <main id="view-sources" class="hidden">
     <div class="wp-top"><button class="wp-back" id="sourcesBackBtn">← 오늘로</button><div class="wp-title">📚 자료 40선</div></div>
+    <div id="sourceExtras"></div>
     <input class="search-input" id="sourceSearch" type="search" placeholder="채널명, 기법, 앱 기능 검색 (예: 따라 말하기, BBC, 퀴즈)">
     <div class="chips" id="sourceFilterChips">
       <button class="chip active" data-st="all">전체 40선</button>
@@ -1149,6 +1329,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 <script src="data.js"></script>
 <script src="data_600.js"></script>
 <script src="straight_read.js"></script>
+<script src="practice_extras.js"></script>
+<script src="ipa_map.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -1171,6 +1353,407 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   const W_MAP = Object.fromEntries(W_WORDS.map(w => [w.word, w]));
   const W_BY_PACK = {};
   W_WORDS.forEach(w => { (W_BY_PACK[w.pack] = W_BY_PACK[w.pack] || []).push(w); });
+
+  // =====================================================================
+  // 0. v7 — 🔤 IPA 발음기호(전역 토글, 기본 OFF) · 📌 스티키 · 📒 내 노트 · 🔍 6대 구조
+  // =====================================================================
+  const EXTRAS = window.ENG90_EXTRAS || { noteStarters: [], core6: [], easySay: [], rootImg: [], weekly: [], channels: [] };
+  const IPA_DATA = window.ENG90_IPA || { sentences: {}, words: {}, phonics: {} };
+  const IPA_KEY = 'eng90:showIpa';
+  const IPA_SENT_LC = {};
+  Object.keys(IPA_DATA.sentences || {}).forEach(k => { IPA_SENT_LC[k.toLowerCase()] = IPA_DATA.sentences[k]; });
+  let showIpa = false;   // boot 에서 initV7State() 로 읽는다 (getStore 는 아래 선언)
+  const NOTES_STARTERS = EXTRAS.noteStarters || [];
+  const CORE6 = EXTRAS.core6 || [];
+  const EASY_SAY = EXTRAS.easySay || [];
+  const ROOT_IMG = EXTRAS.rootImg || [];
+
+  function normEn(s) {
+    return String(s == null ? '' : s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
+  }
+  function ipaCleanToken(tok) {
+    return String(tok || '').replace(/^[^0-9A-Za-z']+|[^0-9A-Za-z']+$/g, '');
+  }
+  // 단어 하나 IPA (문장부호·따옴표 제거 후 조회) — 맵에 없으면 ''
+  function ipaWord(word) {
+    const core = ipaCleanToken(normEn(word));
+    if (!core) return '';
+    return (IPA_DATA.words || {})[core.toLowerCase()] || '';
+  }
+  // 문장/구 IPA — 맵에 정확히 있으면 그대로, 없으면 단어별 IPA를 이어 붙임(조립기·레고 결과 같은 동적 문장)
+  function ipaForText(text) {
+    const t = normEn(text);
+    if (!t) return '';
+    const direct = (IPA_DATA.sentences || {})[t] || IPA_SENT_LC[t.toLowerCase()];
+    if (direct) return direct;
+    const tokens = t.split(' ');
+    const out = [];
+    for (let i = 0; i < tokens.length; i++) {
+      const core = ipaCleanToken(tokens[i]);
+      if (!core) continue;
+      const p = ipaWord(core);
+      if (!p) return '';
+      out.push(p.replace(/^\/|\/$/g, ''));
+    }
+    if (!out.length) return '';
+    return '/' + out.join(' ') + '/';
+  }
+  function ipaHtml(text, extraCls) {
+    if (!showIpa) return '';
+    const p = ipaForText(text);
+    if (!p) return '';
+    return '<div class="ipa' + (extraCls ? ' ' + extraCls : '') + '" lang="en">' + escapeHtml(p) + '</div>';
+  }
+  function ipaSpan(text, extraCls) {
+    if (!showIpa) return '';
+    const p = ipaForText(text);
+    if (!p) return '';
+    return '<span class="ipa' + (extraCls ? ' ' + extraCls : '') + '" lang="en">' + escapeHtml(p) + '</span>';
+  }
+  function ipaSoundHtml(cardId) {
+    if (!showIpa) return '';
+    const s = (IPA_DATA.phonics || {})[cardId];
+    if (!s) return '';
+    return '<div class="ipa ipa-sound" lang="en">' + escapeHtml(s) + '</div>';
+  }
+  function updateIpaToggleUI() {
+    const btn = document.getElementById('ipaToggle');
+    const st = document.getElementById('ipaToggleState');
+    if (btn) btn.setAttribute('aria-checked', showIpa ? 'true' : 'false');
+    if (st) st.textContent = showIpa ? 'ON' : 'OFF';
+    document.body.classList.toggle('ipa-on', showIpa);
+  }
+
+  // ---- 📌 최애 통문장 스티키 노트 (v6:pins → 기존 eng90_progress JSON sync 에 그대로 포함) ----
+  const PINS_KEY = 'v6:pins';
+  const PIN_MAX = 5;
+  const pinReg = {};              // id -> { en, ko }  (렌더 때 채워 짐)
+  function readPins() {
+    try { const a = JSON.parse(getStore(PINS_KEY, '[]')); return Array.isArray(a) ? a.filter(x => x && x.id && x.en) : []; } catch { return []; }
+  }
+  let pins = [];
+  let pinFolded = false;
+  function savePins() { setStore(PINS_KEY, JSON.stringify(pins)); scheduleSync(); }
+  function isPinned(id) { return pins.some(p => p.id === id); }
+  function togglePin(id) {
+    const cur = pins.findIndex(p => p.id === id);
+    if (cur >= 0) { pins.splice(cur, 1); savePins(); showToast('스티키에서 뺐어요.'); return; }
+    const info = pinReg[id];
+    if (!info) { showToast('꽂을 문장을 찾지 못했어요.'); return; }
+    if (pins.length >= PIN_MAX) { showToast('📌 스티키 노트는 ' + PIN_MAX + '개까지 꽂을 수 있어요. 하나를 빼고 꽂아 주세요.'); return; }
+    pins.unshift({ id: id, en: info.en, ko: info.ko || '' });
+    savePins();
+    pinFolded = false; setStore('v6:pinsFolded', '0');
+    showToast('📌 최애 통문장으로 꽂았어요! (' + pins.length + ' / ' + PIN_MAX + ')');
+  }
+  function pinBtnHtml(id) {
+    const on = isPinned(id);
+    return '<button class="mini-act pin-btn' + (on ? ' on' : '') + '" data-pin-toggle="' + escapeHtml(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + (on ? '최애 통문장에서 빼기' : '최애 통문장으로 꽂기') + '">📌</button>';
+  }
+  function noteSaveBtnHtml(id) {
+    const info = pinReg[id];
+    const saved = !!(info && readNoteChunks().some(c => c.en.toLowerCase() === String(info.en).toLowerCase()));
+    return '<button class="mini-act' + (saved ? ' saved' : '') + '" data-note-save-id="' + escapeHtml(id) + '" aria-label="뭉치 노트에 담기">📒</button>';
+  }
+  function renderStickyNote() {
+    const slot = document.getElementById('stickySlot');
+    if (!slot) return;
+    if (!pins.length) { slot.innerHTML = ''; return; }
+    let h = '<section class="sticky-box" id="stickyBox" aria-label="내 최애 통문장 스티키 노트">' +
+      '<div class="sticky-head"><div class="sticky-title">📌 내 최애 통문장</div>' +
+      '<div class="sticky-tools"><span class="sticky-count">' + pins.length + ' / ' + PIN_MAX + '</span>' +
+      '<button class="sticky-fold" data-pin-fold="1" aria-expanded="' + (pinFolded ? 'false' : 'true') + '">' + (pinFolded ? '펼치기 ▾' : '접기 ▴') + '</button></div></div>';
+    if (!pinFolded) {
+      h += '<div class="sticky-body">' + pins.map(p =>
+        '<div class="sticky-item" data-pin-item="' + escapeHtml(p.id) + '">' +
+          '<div class="sticky-item-txt"><div class="sticky-en">' + escapeHtml(p.en) + '</div>' + ipaSpan(p.en, 'ipa-sticky') +
+            (p.ko ? '<div class="sticky-ko">' + escapeHtml(p.ko) + '</div>' : '') + '</div>' +
+          '<button class="sticky-act" data-say="' + escapeHtml(p.en) + '" data-rate="0.9" aria-label="소리 듣기"><svg class="glyph" style="width:16px;height:16px"><use href="#glyph-play"></use></svg></button>' +
+          '<button class="sticky-unpin" data-pin-toggle="' + escapeHtml(p.id) + '" aria-label="스티키에서 빼기">✕</button>' +
+        '</div>').join('') + '</div>' +
+        '<div class="sticky-foot">🎭 혼자 1인극: 이 말 언제 쓸지 3초 떠올리고 소리 내서 한 번 뱉어 봐!</div>';
+    }
+    h += '</section>';
+    slot.innerHTML = h;
+  }
+
+  // ---- 📒 내 노트 ① 🧩 뭉치 노트 ② ✍️ 노-서치 쓰기 (v6:notes:* → 기존 sync JSON 에 그대로 포함) ----
+  const NOTE_CHUNKS_KEY = 'v6:notes:chunks';
+  const NOTE_WRITES_KEY = 'v6:notes:writes';
+  const NOTE_DRAFT_KEY = 'v6:notes:draft';
+  const NOTE_MAX_WORDS = 4;
+  let notesTab = 'chunk';       // chunk | write
+  let notePick = [];            // 레고 조합에 고른 뭉치 id (최대 2, 누른 순서)
+  let noteLongWarn = false;     // 방금 저장한 뭉치가 4단어 초과일 때 안내 배지
+  let nsJustSaved = false;      // '덮고 저장' 직후 완료 문구
+  let nsOpenId = null;          // 펼쳐 볼 기록 id (기본 접힘)
+  let nsDraft = '';
+  function initV7State() {
+    showIpa = getStore(IPA_KEY, '0') === '1';
+    pinFolded = getStore('v6:pinsFolded', '0') === '1';
+    pins = readPins();
+    nsDraft = getStore(NOTE_DRAFT_KEY, '') || '';
+  }
+
+  function wordCount(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
+  function starterChunks() { return NOTES_STARTERS.map(x => ({ id: x.id, en: x.en, ko: x.ko })); }
+  function readNoteChunks() {
+    const raw = getStore(NOTE_CHUNKS_KEY, null);
+    if (raw === null) return starterChunks();
+    try { const a = JSON.parse(raw); return Array.isArray(a) ? a : starterChunks(); } catch { return starterChunks(); }
+  }
+  function saveNoteChunks(list) { setStore(NOTE_CHUNKS_KEY, JSON.stringify(list)); scheduleSync(); }
+  function readNoteWrites() {
+    try { const a = JSON.parse(getStore(NOTE_WRITES_KEY, '[]')); return Array.isArray(a) ? a : []; } catch { return []; }
+  }
+  function saveNoteWrites(list) { setStore(NOTE_WRITES_KEY, JSON.stringify(list)); scheduleSync(); }
+  function todayLabel() {
+    const d = new Date();
+    const wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ')';
+  }
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function nsStats(text) {
+    const t = String(text || '');
+    const lines = t.split('\n').filter(l => l.trim().length > 0).length;
+    const chars = t.replace(/\s/g, '').length;
+    return { lines: lines, chars: chars };
+  }
+  function legoJoin(a, b) {
+    // 끝·앞이 겹치면(예: 'I really need a' + 'a place to stay') 한 번만 남기고 이어 붙인다
+    const wa = a.trim().split(/\s+/).filter(Boolean);
+    const wb = b.trim().split(/\s+/).filter(Boolean);
+    let overlap = 0;
+    for (let k = Math.min(wa.length, wb.length, 3); k >= 1; k--) {
+      let same = true;
+      for (let i = 0; i < k; i++) { if (wa[wa.length - k + i].toLowerCase() !== wb[i].toLowerCase()) { same = false; break; } }
+      if (same) { overlap = k; break; }
+    }
+    return wa.concat(wb.slice(overlap)).join(' ');
+  }
+  function addChunkNote(en, ko) {
+    const e = String(en || '').trim().replace(/\s+/g, ' ');
+    const k = String(ko || '').trim();
+    if (!e) { showToast('영어 뭉치를 먼저 적어 주세요.'); return false; }
+    if (!/[A-Za-z]/.test(e)) { showToast('영어로 적어 주세요.'); return false; }
+    const list = readNoteChunks();
+    if (list.some(c => c.en.toLowerCase() === e.toLowerCase())) { showToast('이미 저장된 뭉치예요.'); return false; }
+    if (list.length >= 40) { showToast('뭉치는 40개까지 저장할 수 있어요.'); return false; }
+    list.push({ id: 'u' + Date.now().toString(36), en: e, ko: k });
+    saveNoteChunks(list);
+    noteLongWarn = wordCount(e) > NOTE_MAX_WORDS;
+    showToast(noteLongWarn ? '저장! 4단어 이하가 머리에 쏙 들어가요!' : '🧩 뭉치 저장 완료!');
+    return true;
+  }
+  function addChunkFromInputs() {
+    const enEl = document.getElementById('cnEn'), koEl = document.getElementById('cnKo');
+    if (!enEl) return;
+    const en = enEl.value, ko = koEl ? koEl.value : '';
+    if (addChunkNote(en, ko)) renderPatterns();
+  }
+  function toggleLegoPick(id) {
+    const i = notePick.indexOf(id);
+    if (i >= 0) notePick.splice(i, 1);
+    else if (notePick.length < 2) notePick.push(id);
+    else notePick = [notePick[1], id];
+    renderPatterns();
+  }
+  function saveNoSearch() {
+    const ta = document.getElementById('nsInput');
+    if (!ta) return;
+    const text = ta.value.replace(/\s+$/, '');
+    if (!text.trim()) { showToast('한 줄이라도 써 봐요. 생각나는 대로!'); ta.focus(); return; }
+    const st = nsStats(text);
+    const writes = readNoteWrites();
+    writes.push({ id: 'w' + Date.now().toString(36), d: todayKey(), label: todayLabel(), ts: Date.now(), text: text, lines: st.lines, chars: st.chars });
+    saveNoteWrites(writes);
+    nsDraft = ''; setStore(NOTE_DRAFT_KEY, '');
+    nsJustSaved = true;
+    renderPatterns();
+    showToast('📕 덮었어요! 오늘은 여기까지.');
+  }
+  function renderChunkNote() {
+    const list = readNoteChunks();
+    const picked = notePick.map(id => list.find(c => c.id === id)).filter(Boolean);
+    const startersMissing = NOTES_STARTERS.some(s => !list.some(c => c.id === s.id));
+    let h = '<section class="card" style="padding:14px 16px;margin-bottom:12px">' +
+      '<div class="section-head" style="margin-bottom:6px"><div class="section-title">🧩 2~4단어 뭉치 노트</div><span class="tag amber">' + list.length + '개</span></div>' +
+      '<div class="note-lead">긴 문장 통째로 외우지 마세요. <b>2~4단어 뭉치만 쏙 저장</b>해서 <b>레고처럼 붙이세요.</b></div>' +
+      '<div class="note-add">' +
+        '<div class="note-add-row"><input class="note-input" id="cnEn" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="영어 뭉치 (예: I really need a)" aria-label="영어 뭉치 입력"></div>' +
+        '<div class="note-add-row"><input class="note-input ko" id="cnKo" type="text" autocomplete="off" maxlength="40" placeholder="짧은 한글 뜻 (선택)" aria-label="뭉치 뜻 입력"><button class="note-add-btn" data-note-add="1">＋ 저장</button></div>' +
+      '</div>' +
+      (noteLongWarn ? '<div class="note-warn" id="noteLongWarn">4단어 이하가 머리에 쏙 들어가요!</div>' : '') +
+      '<div class="note-list" id="noteList">' +
+      (list.length ? list.map(c => {
+        const pi = notePick.indexOf(c.id);
+        const long = wordCount(c.en) > NOTE_MAX_WORDS;
+        return '<div class="note-item' + (pi >= 0 ? ' pick' : '') + '" data-note-item="' + escapeHtml(c.id) + '">' +
+          '<button class="note-item-main" data-lego-pick="' + escapeHtml(c.id) + '" aria-label="레고 조합에 고르기">' +
+            (pi >= 0 ? '<span class="note-order" style="display:inline-grid;margin-bottom:3px">' + (pi + 1) + '</span>' : '') +
+            '<span class="note-item-en">' + escapeHtml(c.en) + '</span>' + ipaSpan(c.en, 'ipa-block') +
+            (c.ko ? '<span class="note-item-ko">' + escapeHtml(c.ko) + '</span>' : '') +
+            (long ? '<span class="note-warn" style="margin-top:5px">4단어 이하가 머리에 쏙 들어가요!</span>' : '') +
+          '</button>' +
+          '<div class="note-item-acts">' +
+            '<button class="mini-act" data-say="' + escapeHtml(c.en) + '" data-rate="0.88" aria-label="소리 듣기"><svg class="glyph" style="width:15px;height:15px"><use href="#glyph-play"></use></svg></button>' +
+            '<button class="mini-act" data-note-del="' + escapeHtml(c.id) + '" aria-label="뭉치 지우기">🗑</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') : '<div class="note-empty">아직 저장한 뭉치가 없어요.<br>위 칸에 2~4단어를 적어 넣거나, 기본 뭉치를 되살려 보세요.</div>') +
+      '</div>' +
+      (startersMissing ? '<button class="note-restore" data-note-restore="1">↩ 추천 기본 뭉치 ' + NOTES_STARTERS.length + '개 되살리기</button>' : '') +
+      '</section>';
+    h += '<section class="card lego-box" style="margin-bottom:12px">' +
+      '<div class="section-head" style="margin-bottom:4px"><div class="section-title">🧱 레고 조합기</div>' +
+      (notePick.length ? '<button class="pill-btn" data-lego-clear="1">고른 것 비우기</button>' : '') + '</div>' +
+      '<div class="note-sub">저장된 뭉치 <b>2개를 탭해서</b> 이어 붙이면 한 줄 새 문장이 돼요. 누른 순서대로 붙어요.</div>' +
+      '<div class="lego-picked">' + (picked.length ? '고른 뭉치: ' + picked.map(c => escapeHtml(c.en)).join('  +  ') : '목록에서 뭉치를 2개 골라 보세요.') + '</div>';
+    if (picked.length === 2) {
+      const joined = legoJoin(picked[0].en, picked[1].en);
+      const withDot = /[.!?]$/.test(joined) ? joined : joined + '.';
+      const tooLong = wordCount(picked[0].en) > NOTE_MAX_WORDS || wordCount(picked[1].en) > NOTE_MAX_WORDS;
+      h += '<div class="lego-result" id="legoResult">' +
+        '<div class="lego-line" data-lego-en="' + escapeHtml(withDot) + '">' + escapeHtml(withDot) + '</div>' +
+        ipaSpan(withDot, 'ipa-block ipa-lg') +
+        '<div class="lego-ko">' + [picked[0].ko, picked[1].ko].filter(Boolean).map(escapeHtml).join(' · ') + '</div>' +
+        '<div class="lego-acts"><button class="pill-btn primary" data-say="' + escapeHtml(withDot) + '" data-rate="0.9">▶ 합친 문장 듣기</button></div>' +
+        (tooLong ? '<div class="note-warn">4단어 이하가 머리에 쏙 들어가요!</div>' : '') +
+        '</div>';
+    } else {
+      h += '<div class="lego-hint">💡 저장된 뭉치를 ' + (picked.length === 1 ? '하나 더' : '2개') + ' 골라 보세요. (' + picked.length + ' / 2)</div>';
+    }
+    h += '</section>';
+    return h;
+  }
+  function renderWriteNote() {
+    const st = nsStats(nsDraft);
+    const pct = Math.min(100, Math.round(Math.max(st.lines / 5, st.chars / 100) * 100));
+    const over = st.lines >= 5 || st.chars >= 100;
+    const writes = readNoteWrites().slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    let h = '<section class="card" style="padding:14px 16px;margin-bottom:12px">' +
+      '<div class="section-head" style="margin-bottom:2px"><div class="section-title">✍️ 노-서치 쓰기</div><span class="tag blue">오늘의 기록</span></div>' +
+      '<div class="ns-rule">🚫 사전 금지 · AI 금지 · 다 쓰면 첨삭 없이 그냥 덮기!</div>' +
+      '<div class="ns-date">' + todayLabel() + '</div>' +
+      '<div class="ns-gauge-row"><span>오늘 목표: 5줄 · 100자' + (over ? ' · 달성! 원하면 더 써도 돼요 ✨' : ' (부담 갖지 말고 조금씩)') + '</span><span id="nsGaugeTxt">' + st.lines + '줄 · ' + st.chars + '자</span></div>' +
+      '<div class="ns-gauge"><i id="nsGaugeBar" style="width:' + pct + '%"></i></div>' +
+      '<textarea class="ns-text" id="nsInput" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="오늘 있었던 일, 오늘 배운 문장을 생각나는 대로 써 보세요.&#10;틀려도 멈추지 말고, 사전 없이 그냥 쭉!" aria-label="노-서치 영작 입력">' + escapeHtml(nsDraft) + '</textarea>' +
+      '<button class="ns-save" data-ns-save="1">📕 덮고 저장</button>' +
+      '<div class="ns-note">적은 글은 이 기기에 저장되고, 로그인하면 내 계정에 자동 동기화돼요. 사전도 AI 첨삭도 없이 오늘 쓴 만큼만 쌓아 가요.</div>' +
+      (nsJustSaved ? '<div class="ns-done" id="nsDone">완벽해요! 오늘은 피드백 없이 덮어 두세요. 틀린 표현은 인풋을 쌓다 보면 저절로 고쳐져요.</div>' : '') +
+      '</section>';
+    h += '<section class="card ns-arch" style="margin-bottom:12px">' +
+      '<div class="section-head" style="margin-bottom:2px"><div class="section-title">📚 지난 노-서치 기록</div><span class="section-sub">기본은 닫힘 · ' + writes.length + '개</span></div>' +
+      (writes.length ? writes.map(w => {
+        const open = nsOpenId === w.id;
+        const ws = nsStats(w.text);
+        return '<button class="ns-arch-item" data-ns-open="' + escapeHtml(w.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="ns-arch-top"><span>' + escapeHtml(w.label || w.d) + '</span><span class="ns-arch-meta">' + ws.lines + '줄 · ' + ws.chars + '자 ' + (open ? '▴' : '▾') + '</span></span>' +
+          (open ? '<span class="ns-arch-body" style="display:block">' + escapeHtml(w.text) + '</span>' : '') +
+        '</button>';
+      }).join('') : '<div class="note-empty">아직 덮어 둔 기록이 없어요.<br>첫 글을 써 보고 📕 덮고 저장을 눌러 보세요.</div>') +
+      '</section>';
+    return h;
+  }
+  function renderNotes() {
+    const tabs = '<div class="chips" id="noteSubTabs">' +
+      '<button class="chip' + (notesTab === 'chunk' ? ' active' : '') + '" data-notetab="chunk">🧩 2~4단어 뭉치 노트</button>' +
+      '<button class="chip' + (notesTab === 'write' ? ' active' : '') + '" data-notetab="write">✍️ 노-서치 쓰기</button>' +
+    '</div>';
+    return tabs + (notesTab === 'write' ? renderWriteNote() : renderChunkNote());
+  }
+
+  // ---- 🔍 긴 글 핵심 찾기 · 6대 구조 ----
+  const c6Picks = {};   // cardId -> 고른 문장 index (정답을 고르면 잠김)
+  function c6MiniCardHtml() {
+    return '<button class="c6-mini" data-pmode-go="core6"><span><b>🔍 긴 글 핵심 찾기 · 6대 구조</b><small>뒤집기 · 비교 · 반복 · 예시 · 원인결과 · 강조·질문답 — 쉬운 문장으로 핵심 찾기</small></span><span class="c6-mini-go">열기 →</span></button>';
+  }
+  function renderCore6() {
+    let h = '<div class="card" style="padding:12px 14px;margin-bottom:12px"><div class="section-title">🔍 긴 글 핵심 찾기 · 6대 구조</div>' +
+      '<div class="section-sub" style="margin-top:4px;line-height:1.45">수능 지문 말고, 일상·업무의 아주 쉬운 문장으로 <b>진짜 핵심 한 문장</b>을 찾는 눈을 길러요.<br>문장을 눌러 핵심이라고 생각하는 문장을 골라 보세요!</div></div>';
+    h += CORE6.map(c => {
+      const picked = c6Picks[c.id];
+      const solved = picked === c.core;
+      let ch = '<article class="c6-card" data-c6="' + c.id + '">' +
+        '<div class="c6-head"><span class="c6-no">' + c.no + '</span><span class="c6-title">' + c.icon + ' ' + escapeHtml(c.title) + '</span></div>' +
+        '<div class="c6-sig">' + (c.signals || []).map(sg => {
+          const sp = showIpa ? ipaForText(sg) : '';
+          return '<span>' + escapeHtml(sg) + (sp ? ' <i class="ipa" style="font-size:10.5px">' + escapeHtml(sp) + '</i>' : '') + '</span>';
+        }).join('') + '</div>' +
+        '<div class="c6-hint">' + escapeHtml(c.hint) + '</div>' +
+        '<div class="c6-passage">' + c.lines.map((line, li) => {
+          let cls = 'c6-line';
+          if (solved && li === c.core) cls += ' right';
+          else if (picked !== undefined && picked === li) cls += ' wrong';
+          return '<button class="' + cls + '" data-c6-pick="' + c.id + ':' + li + '">' + escapeHtml(line) + ipaSpan(line) + '</button>';
+        }).join('') + '</div>';
+      if (picked !== undefined) {
+        ch += solved
+          ? '<div class="c6-fb ok">🎉 정답! 유레카 — ' + escapeHtml(c.why) + '</div>'
+          : '<div class="c6-fb no">아직이에요. 핵심이라고 생각한 문장을 다시 한 번 눌러 보세요!</div>';
+      }
+      ch += '</article>';
+      return ch;
+    }).join('');
+    return h;
+  }
+
+  // ---- 🔄 쉬운 말로 돌려 말하기 · 🌱 단어 뿌리 이미지 (단어 120 하단) ----
+  const easyReveal = {};
+  function renderEasySay() {
+    if (!EASY_SAY.length) return '';
+    let h = '<section class="es-card" id="easySayCard">' +
+      '<div class="section-head" style="margin-bottom:2px"><div class="section-title">🔄 쉬운 말로 돌려 말하기</div><span class="tag" style="background:var(--violet-soft);color:var(--violet)">' + EASY_SAY.length + '문장</span></div>' +
+      '<div class="section-sub" style="line-height:1.45">어려운 한국어를 1:1 번역하지 말고, <b>쉬운 영어로 풀어 말하는 감각</b>! 먼저 머릿속으로 떠올린 뒤 정답을 봐요.</div>' +
+      EASY_SAY.map(x => {
+        const open = !!easyReveal[x.id];
+        return '<div class="es-row" data-easy="' + x.id + '">' +
+          '<div class="es-ko">🇰🇷 ' + escapeHtml(x.ko) + '</div>' +
+          (open
+            ? '<div class="es-ans"><div class="es-en">' + escapeHtml(x.en) + '</div>' + ipaSpan(x.en, 'ipa-block') +
+              '<div class="es-tip">💡 ' + escapeHtml(x.tip || '') + '</div>' +
+              '<div style="margin-top:8px"><button class="pill-btn primary" data-say="' + escapeHtml(x.en) + '" data-rate="0.9">▶ 듣기</button></div></div>'
+            : '<button class="es-reveal" data-easy-reveal="' + x.id + '">👀 정답 보기</button>') +
+        '</div>';
+      }).join('') +
+      '</section>';
+    return h;
+  }
+  function renderRootImg() {
+    if (!ROOT_IMG.length) return '';
+    return ROOT_IMG.map(card =>
+      '<section class="ri-card" data-rootimg="' + card.id + '">' +
+        '<div class="section-head" style="margin-bottom:2px"><div class="section-title">🌱 ' + escapeHtml(card.title) + '</div></div>' +
+        '<div class="ri-root">' + card.icon + ' ' + escapeHtml(card.root) + '</div>' +
+        '<div class="ri-sub">' + escapeHtml(card.sub) + '</div>' +
+        '<div style="margin-top:8px">' + card.rows.map(r =>
+          '<div class="ri-row"><div class="ri-main"><div class="ri-en">' + escapeHtml(r.en) + '</div>' + ipaSpan(r.en, 'ipa-block') + '<div class="ri-ko">' + escapeHtml(r.ko) + '</div></div>' +
+          '<button class="mini-act" data-say="' + escapeHtml(r.en) + '" data-rate="0.88" aria-label="소리 듣기"><svg class="glyph" style="width:15px;height:15px"><use href="#glyph-play"></use></svg></button></div>'
+        ).join('') + '</div>' +
+      '</section>'
+    ).join('');
+  }
+
+  // ---- 📅 주 6일 추천 리듬 · 무료 추천 채널 (자료 탭 상단) ----
+  function renderSourceExtras() {
+    const wk = EXTRAS.weekly || [];
+    const ch = EXTRAS.channels || [];
+    if (!wk.length && !ch.length) return '';
+    let h = '<section class="card" id="weeklyCard" style="padding:14px 16px">';
+    if (wk.length) {
+      h += '<div class="section-head" style="margin-bottom:8px"><div class="section-title">📅 주 6일 추천 리듬</div><span class="section-sub">일요일은 휴식·복습</span></div>' +
+        '<div class="wk-grid">' + wk.map(w => '<div class="wk-row"><span class="wk-days">' + escapeHtml(w.days) + '</span><span class="wk-what">' + escapeHtml(w.what) + '</span></div>').join('') + '</div>';
+    }
+    if (ch.length) {
+      h += '<div class="section-head" style="margin:14px 0 8px"><div class="section-title">🎬 할리노트 추천 무료 채널·툴</div><span class="section-sub">바로 가기</span></div>' +
+        '<div class="ch-grid">' + ch.map(c => '<a class="ch-link" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener"><b>' + escapeHtml(c.name) + '</b><span>' + escapeHtml(c.show || c.url) + '</span></a>').join('') + '</div>';
+    }
+    h += '</section>';
+    return h;
+  }
 
   const SUPA_URL = 'https://ebzqofehigpgmigdzpca.supabase.co';
   const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVienFvZmVoaWdwZ21pZ2R6cGNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDgwODcsImV4cCI6MjExMjQ4NDA4N30.RveZ2Aqv2SW_B_jQAf3EytX46F9Rxx2Tis8bm1MOItk';
@@ -1861,6 +2444,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     v6 = readV6();
     reviewRun = null; wordView = 'home'; wordPack = null; wordIdx = 0; wordFilter = 'all'; wordExplain = {};
     speedRun = null; matchRun = null;
+    // v7: 스티키·내 노트 메모리 상태도 함께 비움
+    pins = readPins(); pinFolded = getStore('v6:pinsFolded', '0') === '1';
+    notesTab = 'chunk'; notePick = []; noteLongWarn = false; nsJustSaved = false; nsOpenId = null; nsDraft = '';
+    Object.keys(easyReveal).forEach(k => delete easyReveal[k]);
+    Object.keys(c6Picks).forEach(k => delete c6Picks[k]);
+    renderStickyNote();
   }
 
   async function doLogout() {
@@ -2160,13 +2749,14 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
     const sayAll = c.words.map(w => w[0]).join(', ');
     const wordsHtml = c.words.map(w =>
-      '<button class="ph-word" data-say="' + escapeHtml(w[0]) + '" data-rate="0.85" aria-label="' + escapeHtml(w[0]) + ' 듣기"><b>' + escapeHtml(w[0]) + '</b><span>' + escapeHtml(w[1]) + '</span></button>'
+      '<button class="ph-word" data-say="' + escapeHtml(w[0]) + '" data-rate="0.85" aria-label="' + escapeHtml(w[0]) + ' 듣기"><b>' + escapeHtml(w[0]) + '</b>' + ipaSpan(w[0]) + '<span>' + escapeHtml(w[1]) + '</span></button>'
     ).join('');
 
     document.getElementById('phCardSlot').innerHTML =
       '<article class="ph-card" data-ph-card="' + c.id + '">' +
         '<span class="ph-stage-tag">' + escapeHtml(stage.chip) + '</span>' +
         '<div class="ph-letter">' + escapeHtml(c.big) + '</div>' +
+        ipaSoundHtml(c.id) +
         '<div class="ph-badge-row"><span class="ph-badge">' + escapeHtml(c.badge) + '</span><span class="ph-badge-sub">이 소리로 읽어요</span></div>' +
         '<div class="ph-words">' + wordsHtml + '</div>' +
         '<div class="ph-tap-hint">단어를 누르면 하나씩 들려요</div>' +
@@ -2230,7 +2820,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     if (quizState.picked !== null) {
       const ok = quizState.picked === it.ans;
       fb =
-        '<div class="quiz-fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '정답이에요! ' : '아쉬워요. 정답은 <b>' + escapeHtml(it.ans) + '</b> — ') + escapeHtml(it.why) + '</div>' +
+        '<div class="quiz-fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '정답이에요! ' : '아쉬워요. 정답은 <b>' + escapeHtml(it.ans) + '</b> — ') + escapeHtml(it.why) + ipaHtml(it.ans, 'ipa-fb') + '</div>' +
         '<button class="btn-primary" data-quiz-next="1">' + (quizState.idx === n - 1 ? '결과 보기' : '다음 문제 →') + '</button>';
     }
     el.innerHTML =
@@ -2288,6 +2878,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   }
 
   function renderChunkCard(chunk, isDue = false) {
+    pinReg['chunk:' + chunk.id] = { en: chunk.en, ko: chunk.ko };
     const r = readRate(chunk.id);
     const sh = readShadow(chunk.id);
     const shown = revealState[chunk.id] || 'ko';
@@ -2303,7 +2894,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       answerHtml = '<div class="cloze-box"><div class="cloze-label">힌트 — 빈칸에 들어갈 말은?</div><div class="cloze-text">' + esc(chunk.cloze_p) + '</div>' +
         (isEarly ? '' : '<div class="tip-text">' + esc(chunk.tip) + '</div>') + '</div>';
     } else if (shown === 'full') {
-      answerHtml = '<div class="cloze-box"><div class="cloze-label">정답 문장 + 발음 팁</div><div class="cloze-text">' + esc(chunk.en) + '</div><div class="tip-text">' + esc(chunk.tip) + '</div></div>';
+      answerHtml = '<div class="cloze-box"><div class="cloze-label">정답 문장 + 발음 팁</div><div class="cloze-text">' + esc(chunk.en) + '</div>' + ipaHtml(chunk.en, 'ipa-sent') + '<div class="tip-text">' + esc(chunk.tip) + '</div></div>';
     }
 
     const dots = Array.from({ length: 8 }, (_, i) => {
@@ -2315,7 +2906,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       '<article class="chunk-card" data-chunk="' + chunk.id + '">' +
         '<div class="chunk-meta">' +
           '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag">' + esc(catLabel(chunk.category)) + '</span><span class="tag">D' + chunk.day + '</span></div>' +
-          rateTag +
+          '<div class="meta-acts">' + noteSaveBtnHtml('chunk:' + chunk.id) + pinBtnHtml('chunk:' + chunk.id) + rateTag + '</div>' +
         '</div>' +
         '<div class="step">' +
           '<span class="step-num">1</span>' +
@@ -2359,6 +2950,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
             '</div>' +
           '</div>' +
         '</div>' +
+        '<div class="solo-tip">🎭 혼자 1인극: 이 말 언제 쓸지 3초 떠올리고 소리 내서 한 번 뱉어 봐!</div>' +
       '</article>';
   }
 
@@ -2381,6 +2973,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   let todayFirstChunk = null;
   function renderToday() {
     renderOnboarding();
+    renderStickyNote();
     const dObj = DATA.days[currentDay - 1];
     const newChunks = (dObj.new_ids || []).map(id => chunkMap[id]).filter(Boolean);
     todayFirstChunk = newChunks[0] || null;
@@ -2445,6 +3038,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     if (pMode === 'states') { container.innerHTML = renderStates10(); return; }
     if (pMode === 'builder') { container.innerHTML = renderBuilder(); return; }
     if (pMode === 'straight') { container.innerHTML = renderStraight(); return; }
+    if (pMode === 'core6') { container.innerHTML = renderCore6(); return; }
+    if (pMode === 'notes') { container.innerHTML = renderNotes(); return; }
     if (pMode === 'patterns') {
       const list = DATA.patterns.filter(p => pCat === 'all' || p.category === pCat);
       const sits = W600.patternSit || {};
@@ -2466,16 +3061,23 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
           ).join('') + '</div>';
         }
         const sit = sits[p.id];
+        const pinId = p.slotGroups
+          ? ('pat:' + p.id + ':' + (Array.isArray(selectedSlots[p.id]) ? selectedSlots[p.id].join('-') : '0-0'))
+          : ('pat:' + p.id + ':' + (selectedSlots[p.id] ?? 0));
+        pinReg[pinId] = { en: preview, ko: p.ko };
         return '<article class="pattern-card">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
             '<span class="tag">' + esc(p.id) + ' · ' + esc(catLabel(p.category)) + '</span>' +
-            '<button class="pill-btn" data-say="' + escapeHtml(preview) + '" data-rate="0.9" aria-label="예문 듣기"><svg class="glyph" style="width:16px;height:16px"><use href="#glyph-play"></use></svg> 듣기</button>' +
+            '<div class="pat-acts">' + noteSaveBtnHtml(pinId) + pinBtnHtml(pinId) +
+            '<button class="pill-btn" data-say="' + escapeHtml(preview) + '" data-rate="0.9" aria-label="예문 듣기"><svg class="glyph" style="width:16px;height:16px"><use href="#glyph-play"></use></svg> 듣기</button></div>' +
           '</div>' +
           (sit ? '<div class="b20-sit" style="margin-top:8px">✨ 이럴 때 딱 써요! ' + esc(sit) + '</div>' : '') +
           '<div class="pattern-en" style="margin-top:8px">' + esc(preview) + '</div>' +
+          ipaHtml(preview, 'ipa-sent') +
           '<div class="pattern-ko">' + esc(p.ko) + '</div>' +
           fastTipHtml(preview) +
           slotsHtml +
+          '<div class="solo-tip">🎭 혼자 1인극: 이 말 언제 쓸지 3초 떠올리고 소리 내서 한 번 뱉어 봐!</div>' +
         '</article>';
       }).join('');
     } else {
@@ -2483,7 +3085,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       const rm = W600.replySit || {};
       container.innerHTML = '<div class="card" style="padding:8px 16px">' + list.map(q =>
         '<div class="reply-row">' +
-          '<div style="min-width:0"><div class="reply-en">' + escapeHtml(q.en) + '</div><div class="reply-ko">' + esc(q.ko) + '</div>' +
+          '<div style="min-width:0"><div class="reply-en">' + escapeHtml(q.en) + '</div>' + ipaHtml(q.en, 'ipa-block') + '<div class="reply-ko">' + esc(q.ko) + '</div>' +
           (rm[q.id] ? '<div class="b20-sit" style="margin-top:5px">✨ 이럴 때 딱 써요! ' + esc(rm[q.id]) + '</div>' : '') +
           fastTipHtml(q.en) +
           '<div class="reply-tip">' + esc(q.tip) + '</div></div>' +
@@ -2520,6 +3122,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   }
 
   function renderSources() {
+    const sx = document.getElementById('sourceExtras');
+    if (sx && !sx.dataset.built) { sx.innerHTML = renderSourceExtras(); sx.dataset.built = '1'; }
     const q = sQuery.trim().toLowerCase();
     const yt = DATA.sources.youtube.map(s => ({ ...s, type: 'youtube' }));
     const ig = DATA.sources.instagram.map(s => ({ ...s, type: 'instagram' }));
@@ -2647,6 +3251,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     } else {
       html += renderGamePanel();
     }
+    html += renderEasySay() + renderRootImg();
     body.innerHTML = html;
   }
 
@@ -2661,6 +3266,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   }
 
   function renderWordExplain(w) {
+    pinReg['wex:' + w.word] = { en: w.ex_en, ko: w.ex_ko };
     let h = '';
     if (w.img) {
       h += '<div class="wcard-hero"><img class="wcard-img" src="' + escapeHtml(w.img) + '" alt="' + escapeHtml(w.word) + ' 웃긴 장면" width="512" height="512" loading="lazy" decoding="async"></div>';
@@ -2672,11 +3278,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     if (w.root) h += '<div class="wcard-root">🌱 뿌리: ' + escapeHtml(w.root) + '</div>';
     h += '<div class="wcard-ex">' +
       '<div class="wcard-ex-en">' + escapeHtml(w.ex_en) + '</div>' +
+      ipaHtml(w.ex_en, 'ipa-block') +
       '<div class="wcard-ex-ko">' + escapeHtml(w.ex_ko) + '</div>' +
       fastTipHtml(w.ex_en) +
       '<div style="display:flex;gap:6px;margin-top:8px">' +
         '<button class="btn-md primary" data-say="' + escapeHtml(w.ex_en) + '" data-rate="0.9">▶ 예문 듣기</button>' +
         '<button class="btn-md" data-say="' + escapeHtml(w.ex_en) + '" data-rate="0.6">🐢 느리게</button>' +
+        noteSaveBtnHtml('wex:' + w.word) +
       '</div></div>';
     return h;
   }
@@ -2720,6 +3328,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
         '<button class="wcard-say" data-say="' + escapeHtml(w.word) + '" data-rate="0.85" aria-label="' + escapeHtml(w.word) + ' 듣기"><svg class="glyph"><use href="#glyph-volume"></use></svg></button>' +
         '<span class="wcard-sound">' + escapeHtml(w.ko_sound) + '</span>' +
       '</div>' +
+      ipaHtml(w.word, 'ipa-word') +
       '<div class="wcard-meaning">' + escapeHtml(w.meaning) + '</div>' +
       '<div class="wcard-sit">✨ 이럴 때 딱 써요! ' + escapeHtml(w.sit) + '</div>';
     if (!showExpl) {
@@ -2807,6 +3416,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
         '<div class="wcard-word-row"><div class="wcard-word">' + escapeHtml(w.word) + '</div>' +
           '<button class="wcard-say" data-say="' + escapeHtml(w.word) + '" data-rate="0.85" aria-label="듣기"><svg class="glyph"><use href="#glyph-volume"></use></svg></button>' +
           '<span class="wcard-sound">' + escapeHtml(w.ko_sound) + '</span></div>' +
+        ipaHtml(w.word, 'ipa-word') +
         '<div class="wcard-meaning">' + escapeHtml(w.meaning) + '</div>' +
         '<div class="wcard-sit">✨ 이럴 때 딱 써요! ' + escapeHtml(w.sit) + '</div>' +
         renderWordExplain(w) +
@@ -3032,14 +3642,14 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       const pts = 10 * mult;
       r.score += pts;
       r.correct++;
-      if (fb) { fb.textContent = '정답! +' + pts + (mult >= 2 ? ' 🔥 x' + mult + ' 콤보!' : ''); fb.className = 'sp-fb ok'; }
+      if (fb) { fb.textContent = '정답! +' + pts + (mult >= 2 ? ' 🔥 x' + mult + ' 콤보!' : '') + (showIpa && ipaForText(q.word) ? '  ' + ipaForText(q.word) : ''); fb.className = 'sp-fb ok'; }
       const sc = document.getElementById('spScore'); if (sc) sc.innerHTML = r.score + '<small>점</small>';
       const cb = document.getElementById('spCombo'); if (cb) { cb.textContent = '🔥 x' + Math.max(r.combo, 1) + ' 콤보'; cb.classList.toggle('on', r.combo >= 2); }
       const ct = document.getElementById('spCorrectTxt'); if (ct) ct.textContent = '맞힌 개수 ' + r.correct;
     } else {
       r.combo = 0;
       r.wrong++;
-      if (fb) { fb.textContent = '아쉬워요! 정답: ' + q.answer; fb.className = 'sp-fb bad'; }
+      if (fb) { fb.textContent = '아쉬워요! 정답: ' + q.answer + (showIpa && ipaForText(q.word) ? '  ' + ipaForText(q.word) : ''); fb.className = 'sp-fb bad'; }
       const cb = document.getElementById('spCombo'); if (cb) cb.classList.remove('on');
     }
     speak(q.word, 0.9);
@@ -3224,6 +3834,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
             '<button class="pill-btn" data-say="' + escapeHtml(x.en) + '" data-rate="0.9" aria-label="문장 듣기"><svg class="glyph" style="width:16px;height:16px"><use href="#glyph-play"></use></svg> 듣기</button></div>' +
           '<div class="b20-sit">✨ 이럴 때 딱 써요! ' + escapeHtml(x.sit) + '</div>' +
           '<div class="b20-en">' + escapeHtml(x.en) + '</div>' +
+          ipaHtml(x.en, 'ipa-block') +
           '<div class="b20-ko">' + escapeHtml(x.ko) + '</div>' +
           '<div class="fast-tip">⚡ 빨리 말하면: ' + escapeHtml(x.fast) + '</div>' +
         '</article>'
@@ -3240,6 +3851,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
             '<button class="pill-btn" data-say="' + escapeHtml(x.en) + '" data-rate="0.9" aria-label="문장 듣기"><svg class="glyph" style="width:16px;height:16px"><use href="#glyph-play"></use></svg> 듣기</button></div>' +
           '<div class="b20-sit">✨ 이럴 때 딱 써요! ' + escapeHtml(x.sit) + '</div>' +
           '<div class="b20-en">' + escapeHtml(x.en) + '</div>' +
+          ipaHtml(x.en, 'ipa-block') +
           '<div class="b20-ko">' + escapeHtml(x.ko) + '</div>' +
           '<div class="fast-tip">⚡ 빨리 말하면: ' + escapeHtml(x.fast) + '</div>' +
         '</article>'
@@ -3316,6 +3928,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       '</div>';
     h += '<div class="bld-out" data-bld-out="' + escapeHtml(sent) + '">' +
       '<div class="bld-out-en">' + escapeHtml(sent) + '</div>' +
+      ipaHtml(sent, 'ipa-block ipa-lg') +
       '<div class="bld-out-ko">' + escapeHtml(builderKo()) + '</div>' +
       '<button class="bld-say" data-say="' + escapeHtml(sent) + '" data-rate="0.88">▶ 바로 듣기</button>' +
     '</div>';
@@ -3327,13 +3940,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     h += '</div>';
     h += '<div class="gm-card"><div class="section-head"><div class="section-title">🔁 go 하나만 바꿔 끼우기</div><span class="section-sub">9가지 변신 · 눌러서 듣기</span></div>' +
       '<div class="bld-go-grid">' + (B.goTransform || []).map(x =>
-        '<button class="bld-go-card" data-say="' + escapeHtml(x.en) + '" data-rate="0.9"><b>' + escapeHtml(x.en) + '</b><span>' + escapeHtml(x.ko) + '</span></button>'
+        '<button class="bld-go-card" data-say="' + escapeHtml(x.en) + '" data-rate="0.9"><b>' + escapeHtml(x.en) + '</b>' + ipaSpan(x.en, 'ipa-chipbtn') + '<span>' + escapeHtml(x.ko) + '</span></button>'
       ).join('') + '</div></div>';
     h += '<div class="gm-card"><div class="section-head"><div class="section-title">🍯 왕초보 꿀팁 3</div></div>' +
       (B.tips || []).map((t, i) => '<div class="bld-tip">' + (i + 1) + '. ' + escapeHtml(t) + '</div>').join('') + '</div>';
     h += '<div class="gm-card"><div class="section-head"><div class="section-title">🗣 대표 조합 문장</div><span class="section-sub">눌러서 바로 듣기</span></div>' +
       '<div class="bld-sample">' + (B.samples || []).map(x =>
-        '<button class="' + (x === sent ? 'active' : '') + '" data-say="' + escapeHtml(x) + '" data-rate="0.9">' + escapeHtml(x) + '</button>'
+        '<button class="' + (x === sent ? 'active' : '') + '" data-say="' + escapeHtml(x) + '" data-rate="0.9">' + escapeHtml(x) + ipaSpan(x, 'ipa-chipbtn') + '</button>'
       ).join('') + '</div></div>';
     return h;
   }
@@ -3350,7 +3963,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       '<div class="rf-exc-row">' + R.exceptions.map(x => '<div class="rf-exc"><b>' + escapeHtml(x.letter) + '</b>' + escapeHtml(x.sound) + '<small>' + escapeHtml(x.hint) + '</small></div>').join('') + '</div>' +
       '<div class="rf-note">💡 P와 F는 둘 다 ㅍ 소리! F는 윗니를 아랫입술에 대고 가볍게 냅니다.<br>R·T·V·W·X·Y·Z는 이름의 첫소리와 비슷해요 (R=알, T=티, V=브이…).</div>' +
       '<div class="bld-label" style="margin-top:12px">🔤 3글자 합체 — 눌러서 소리 듣기</div>' +
-      '<div class="rf-combos">' + R.combos.map(x => '<button class="rf-combo" data-say="' + escapeHtml(x.word) + '" data-rate="0.85"><b>' + escapeHtml(x.letters) + '</b><span>= ' + escapeHtml(x.ko) + ' (' + escapeHtml(x.word) + ')</span></button>').join('') + '</div>' +
+      '<div class="rf-combos">' + R.combos.map(x => '<button class="rf-combo" data-say="' + escapeHtml(x.word) + '" data-rate="0.85"><b>' + escapeHtml(x.letters) + '</b><span>= ' + escapeHtml(x.ko) + ' (' + escapeHtml(x.word) + ')</span>' + ipaSpan(x.word, 'ipa-chipbtn') + '</button>').join('') + '</div>' +
       '</section>';
   }
 
@@ -3442,7 +4055,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       return '<button class="sr-item" data-sr-open="' + gi + '">' +
         '<span class="sr-num">' + (gi + 1) + '</span>' +
         '<span class="sr-item-body"><span class="sr-item-tag">' + escapeHtml(label || s.scene) + ' · ' + escapeHtml(srTagKo(s.tag)) + '</span>' +
-        '<b>' + escapeHtml(s.en) + '</b>' +
+        '<b>' + escapeHtml(s.en) + '</b>' + ipaSpan(s.en, 'ipa-sr-item') +
         '<span class="sr-item-ko">' + escapeHtml(s.straight_ko) + '</span></span>' +
         '<span class="tag ' + (st.cls || '') + '">' + escapeHtml(st.label.split(' · ')[0]) + '</span>' +
         '</button>';
@@ -3450,10 +4063,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     h += '<div class="sr-list">' + SR_MAIN.map((s, i) => item(s, i)).join('') + '</div>';
     if (SR_EXTRA.length) h += '<div class="section-head" style="padding:0 4px;margin:14px 0 8px"><div class="section-title" style="font-size:14px">➕ 예비 2문장</div><span class="section-sub">같은 규칙, 다른 장면</span></div><div class="sr-list">' + SR_EXTRA.map((s, i) => item(s, i, '예비')).join('') + '</div>';
     if (SR_BONUS.length) h += '<div class="section-head" style="padding:0 4px;margin:14px 0 8px"><div class="section-title" style="font-size:14px">🎁 보너스 (나중에)</div><span class="section-sub">전치사+관계사는 여유 생길 때</span></div><div class="sr-list">' + SR_BONUS.map((s, i) => item(s, i, '보너스')).join('') + '</div>';
+    h += c6MiniCardHtml();
     return h;
   }
 
   function srCardHtml(s, idx) {
+    pinReg['sr:' + s.id] = { en: s.en, ko: s.straight_ko };
     const st = srStatus(s.id);
     const chunks = s.chunks || [];
     const shown = Math.min(straightStep, chunks.length);
@@ -3475,6 +4090,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       if (open) {
         h += '<div class="sr-chunk' + (c.link ? ' link' : '') + '" data-sr-chunk="' + ci + '">' +
           '<div class="sr-en">' + escapeHtml(c.en) + '</div>' +
+          ipaHtml(c.en, 'ipa-block') +
           (!revealAll || straightStep === 5 ? '<div class="sr-ko">' + escapeHtml(c.ko) + '</div>' : '') +
           '</div>';
       } else if (ci === shown) {
@@ -3487,9 +4103,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     if (straightStep === 5) {
       h += '<div class="sr-answer"><div class="sr-answer-label">직진 풀이 한 번에</div>' +
         '<div class="sr-answer-en">' + escapeHtml(s.en) + '</div>' +
+        ipaHtml(s.en, 'ipa-block') +
         '<div class="sr-answer-ko">' + escapeHtml(s.straight_ko) + '</div>' +
         fastTipHtml(s.en) +
-        '<div class="sr-note">' + escapeHtml(SR.note || "'근데'는 읽는 방향 표시일 뿐, 뜻이 아니에요.") + '</div></div>' +
+        '<div class="sr-note">' + escapeHtml(SR.note || "'근데'는 읽는 방향 표시일 뿐, 뜻이 아니에요.") + '</div>' +
+        '<div class="meta-acts" style="margin-top:8px;justify-content:flex-end">' + noteSaveBtnHtml('sr:' + s.id) + pinBtnHtml('sr:' + s.id) + '</div></div>' +
         '<div class="rating-row">' + srRatingButtons(s.id) + '</div>';
     }
     if (straightStep < 3) {
@@ -3534,7 +4152,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       '<div style="display:flex;gap:8px;margin-top:8px">' +
         '<button class="pill-btn" data-straight-go="list">📋 목록 보기</button>' +
         '<button class="pill-btn primary" data-straight-go="card">▶ 미리 해보기</button>' +
-      '</div></div>';
+      '</div>' + c6MiniCardHtml() + '</div>';
   }
 
   // =====================================================================
@@ -3623,6 +4241,69 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
     // tabs
     if (btn.dataset.tab) { switchTab(btn.dataset.tab); return; }
+
+    // 🔤 IPA 발음기호 전역 토글 (기본 OFF · localStorage eng90:showIpa)
+    if (btn.id === 'ipaToggle') {
+      showIpa = !showIpa;
+      setStore(IPA_KEY, showIpa ? '1' : '0');
+      updateIpaToggleUI();
+      refreshAllUI();
+      showToast(showIpa ? '발음기호 ON — 영어 아래 IPA를 보여 줄게요.' : '발음기호 OFF — 깔끔한 화면으로 돌아왔어요.');
+      return;
+    }
+
+    // 📌 최애 통문장 스티키 노트
+    if (btn.dataset.pinFold) { pinFolded = !pinFolded; setStore('v6:pinsFolded', pinFolded ? '1' : '0'); renderStickyNote(); return; }
+    if (btn.dataset.pinToggle) {
+      togglePin(btn.dataset.pinToggle);
+      renderStickyNote();
+      if (currentTab === 'today') renderToday(); else refreshAllUI();
+      return;
+    }
+    // 📒 내 노트 — 2~4단어 뭉치 노트
+    if (btn.dataset.noteAdd) { addChunkFromInputs(); return; }
+    if (btn.dataset.noteDel) {
+      const delId = btn.dataset.noteDel;
+      saveNoteChunks(readNoteChunks().filter(c => c.id !== delId));
+      notePick = notePick.filter(x => x !== delId);
+      noteLongWarn = false;
+      renderPatterns();
+      showToast('뭉치를 지웠어요.');
+      return;
+    }
+    if (btn.dataset.noteRestore) {
+      const cur = readNoteChunks();
+      starterChunks().forEach(st => { if (!cur.some(c => c.id === st.id)) cur.push(st); });
+      saveNoteChunks(cur);
+      renderPatterns();
+      showToast('추천 기본 뭉치를 되살렸어요.');
+      return;
+    }
+    if (btn.dataset.noteSaveId) {
+      const info = pinReg[btn.dataset.noteSaveId];
+      if (info) { if (addChunkNote(info.en, info.ko)) refreshAllUI(); }
+      return;
+    }
+    if (btn.dataset.legoPick) { toggleLegoPick(btn.dataset.legoPick); return; }
+    if (btn.dataset.legoClear) { notePick = []; renderPatterns(); return; }
+    if (btn.dataset.notetab) { notesTab = btn.dataset.notetab === 'write' ? 'write' : 'chunk'; nsJustSaved = false; renderPatterns(); return; }
+    if (btn.dataset.nsSave) { saveNoSearch(); return; }
+    if (btn.dataset.nsOpen) { nsOpenId = nsOpenId === btn.dataset.nsOpen ? null : btn.dataset.nsOpen; renderPatterns(); return; }
+    // 🔍 긴 글 핵심 찾기 · 6대 구조
+    if (btn.dataset.c6Pick) {
+      const parts = btn.dataset.c6Pick.split(':');
+      const cc = CORE6.find(x => x.id === parts[0]);
+      const li = parseInt(parts[1], 10);
+      if (!cc || c6Picks[cc.id] === cc.core) return;
+      c6Picks[cc.id] = li;
+      renderPatterns();
+      if (li === cc.core) showToast('🎉 정답! ' + cc.why);
+      else showToast('아직이에요. 다시 한 번 골라 보세요!');
+      return;
+    }
+    if (btn.dataset.pmodeGo) { setPMode(btn.dataset.pmodeGo); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    // 🔄 쉬운 말로 돌려 말하기
+    if (btn.dataset.easyReveal) { easyReveal[btn.dataset.easyReveal] = true; renderWords(); return; }
 
     // onboarding
     if (btn.dataset.onboard) {
@@ -3922,6 +4603,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     if (btn.id === 'best20Banner') { switchTab('patterns'); setPMode('best20'); return; }
     if (btn.id === 'builderBanner') { switchTab('patterns'); setPMode('builder'); return; }
     if (btn.id === 'statesBanner') { switchTab('patterns'); setPMode('states'); return; }
+    if (btn.id === 'notesBanner') { switchTab('patterns'); setPMode('notes'); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
     if (btn.id === 'sourcesLinkBtn') { switchTab('sources'); return; }
     if (btn.id === 'sourcesBackBtn') { switchTab('today'); return; }
     // builder blocks → 즉시 문장 완성 + MP3
@@ -3980,6 +4662,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       reviewRun = null; speedRun = null; matchRun = null;
       currentDay = 1;
       revealState = {};
+      pins = readPins(); notePick = []; noteLongWarn = false; nsJustSaved = false; nsOpenId = null; nsDraft = '';
+      Object.keys(easyReveal).forEach(k => delete easyReveal[k]);
+      Object.keys(c6Picks).forEach(k => delete c6Picks[k]);
+      renderStickyNote();
       document.getElementById('resetConfirm').classList.add('hidden');
       scheduleSync();
       renderRoadmap();
@@ -3991,6 +4677,23 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   document.getElementById('sourceSearch').addEventListener('input', (e) => {
     sQuery = e.target.value;
     renderSources();
+  });
+
+  // ✍️ 노-서치 쓰기 입력 → 목표 게이지 실시간 갱신 (재렌더 없이 DOM만)
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!t || t.id !== 'nsInput') return;
+    nsDraft = t.value;
+    setStore(NOTE_DRAFT_KEY, nsDraft);
+    const st = nsStats(nsDraft);
+    const pct = Math.min(100, Math.round(Math.max(st.lines / 5, st.chars / 100) * 100));
+    const bar = document.getElementById('nsGaugeBar'), txt = document.getElementById('nsGaugeTxt');
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = st.lines + '줄 · ' + st.chars + '자' + ((st.lines >= 5 || st.chars >= 100) ? ' · 목표 달성!' : '');
+  });
+  // 뭉치 입력칸에서 Enter → 저장
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && (e.target.id === 'cnEn' || e.target.id === 'cnKo')) { e.preventDefault(); addChunkFromInputs(); }
   });
 
   document.addEventListener('keydown', (e) => {
@@ -4010,6 +4713,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   // =====================================================================
   // 11. Boot
   // =====================================================================
+  initV7State();
+  updateIpaToggleUI();
   updateTimerUI();
   updateHeader();
   updateAuthUI();
