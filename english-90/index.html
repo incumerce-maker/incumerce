@@ -115,13 +115,14 @@ a { color: inherit; text-decoration: none; }
 .tp-bar { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
 .tp-bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #2563EB, #16A34A); transition: width 260ms ease-out; }
 
+.login-note #loginNoteClose { flex-shrink: 0; min-width: 32px; min-height: 32px; border-radius: 999px; background: transparent; color: inherit; font-size: 12px; font-weight: 800; opacity: .7; }
 .login-note {
   background: var(--blue-soft); color: var(--blue); border-radius: 12px;
   padding: 7px 8px 7px 12px; margin-bottom: 10px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-size: 12px; font-weight: 600; line-height: 1.4;
 }
-.login-note button { flex-shrink: 0; min-height: 32px; padding: 0 11px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; }
+.login-note button { flex-shrink: 0; min-height: 36px; padding: 0 11px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; }
 
 /* ---------- Common ---------- */
 .card { background: var(--card); border-radius: var(--radius-card); padding: 18px; margin-bottom: 14px; }
@@ -133,7 +134,7 @@ a { color: inherit; text-decoration: none; }
 .tag.amber { background: var(--amber-soft); color: var(--amber); }
 .tag.red { background: var(--red-soft); color: var(--red); }
 .tag.blue { background: var(--blue-soft); color: var(--blue); }
-.pill-btn { min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+.pill-btn { min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
 .pill-btn.primary { background: var(--key); color: var(--on-key); }
 .btn-lg {
   flex: 1; min-height: 48px; border-radius: var(--radius-sm);
@@ -198,12 +199,15 @@ a { color: inherit; text-decoration: none; }
 .hero-bar { height: 6px; background: rgba(255, 255, 255, .2); border-radius: 999px; margin-top: 14px; overflow: hidden; }
 .hero-bar > i { display: block; height: 100%; background: #FFFFFF; border-radius: 999px; transition: width 240ms ease-out; }
 .hero-note { font-size: 12px; color: rgba(255, 255, 255, .74); margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hero-go { width: 100%; min-height: 48px; margin-top: 12px; border-radius: 14px; background: #FFFFFF; color: #111214; font-size: 15px; font-weight: 800; }
+.more-practice { margin-top: 18px; }
+.more-practice .section-head { margin-bottom: 10px; }
 
 /* Day nav in hero */
 .day-nav { display: flex; align-items: center; gap: 2px; background: rgba(255, 255, 255, .14); border-radius: 999px; padding: 3px; color: #fff; }
-.day-nav .icon-btn { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; }
-.day-pill { font-size: 13px; font-weight: 800; padding: 0 6px; min-width: 58px; text-align: center; }
-.icon-btn { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: transparent; }
+.day-nav .icon-btn { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; }
+.day-pill { font-size: 13px; font-weight: 800; padding: 0 6px; min-width: 58px; min-height: 38px; text-align: center; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; background: transparent; }
 .icon-btn:hover { background: var(--fill); }
 
 /* ---------- Routine & timer ---------- */
@@ -239,7 +243,7 @@ a { color: inherit; text-decoration: none; }
 .shadow-box { background: var(--fill); border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 10px; }
 .shadow-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--quiet); margin-bottom: 8px; }
 .shadow-dots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
-.shadow-dot { height: 38px; border-radius: 10px; background: var(--card); font-size: 13px; font-weight: 800; color: var(--faint); }
+.shadow-dot { height: 44px; border-radius: 10px; background: var(--card); font-size: 13px; font-weight: 800; color: var(--faint); }
 .shadow-dot.on { background: var(--key); color: var(--on-key); }
 .rate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .rate-btn { min-height: 54px; border-radius: var(--radius-sm); padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; font-weight: 800; background: var(--fill); }
@@ -255,7 +259,7 @@ a { color: inherit; text-decoration: none; }
 .ph-quiz-btn { min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--violet); color: #fff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; min-width: 0; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: 0 0 auto; min-height: 38px; padding: 0 13px; border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.chip { flex: 0 0 auto; min-height: 40px; padding: 0 13px; border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
 .chip.active { background: var(--key); color: var(--on-key); }
 .ph-stage-head { margin-bottom: 10px; }
 .ph-stage-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
@@ -290,7 +294,7 @@ a { color: inherit; text-decoration: none; }
 .pattern-en { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
 .pattern-ko { font-size: 13px; color: var(--quiet); margin-top: 3px; }
 .slot-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.slot-chip { min-height: 36px; padding: 0 11px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 700; }
+.slot-chip { min-height: 40px; padding: 0 11px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 700; }
 .slot-chip.active { background: var(--key); color: var(--on-key); }
 .reply-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; min-height: 54px; }
 .reply-row + .reply-row { box-shadow: inset 0 1px 0 var(--fill); }
@@ -327,6 +331,10 @@ a { color: inherit; text-decoration: none; }
 .tab-btn .glyph { width: 21px; height: 21px; }
 .tab-btn.active { color: var(--text); background: var(--fill); }
 
+body:not(.tab-today) .top-progress, body:not(.tab-today) .login-note { display: none !important; }
+body.onboarding .top-progress, body.onboarding .login-note { display: none !important; }
+body.audio-on { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
@@ -340,10 +348,10 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Audio playing status ---------- */
 .audio-status {
-  position: fixed; left: 50%; bottom: calc(130px + env(safe-area-inset-bottom));
+  position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom));
   transform: translateX(-50%) translateY(8px);
-  background: var(--key); color: var(--on-key); font-size: 12.5px; font-weight: 800;
-  padding: 8px 14px; border-radius: 999px; box-shadow: var(--shadow-float);
+  background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 800;
+  padding: 6px 12px; border-radius: 999px; box-shadow: var(--shadow-float);
   opacity: 0; pointer-events: none; transition: opacity 150ms ease-out, transform 150ms ease-out;
   z-index: 91; max-width: 92vw; align-items: center; gap: 7px;
   display: flex; white-space: nowrap; overflow: hidden;
@@ -569,7 +577,7 @@ body.mg-mode .audio-status { display: none; }
 
 /* ============ 600-project (120 words live) — words tab, packs, review, games, builder, formula ============ */
 .wt-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-.wt-review-btn { min-height: 34px; padding: 0 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.wt-review-btn { min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .wt-review-btn.zero { background: var(--fill); color: var(--quiet); }
 .wt-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); white-space: nowrap; }
 
@@ -584,7 +592,7 @@ body.mg-mode .audio-status { display: none; }
 .ws-review.zero { background: var(--fill); color: var(--quiet); }
 
 .word-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--card); border-radius: 14px; padding: 4px; margin: 12px 0; }
-.word-seg button { min-height: 42px; border-radius: 10px; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+.word-seg button { min-height: 44px; border-radius: 10px; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
 .word-seg button.on { background: var(--key); color: var(--on-key); }
 
 .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -598,7 +606,7 @@ body.mg-mode .audio-status { display: none; }
 .pack-more { font-size: 11px; color: var(--faint); text-align: center; margin: 10px 0 2px; line-height: 1.45; }
 
 .wp-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.wp-back { min-height: 38px; padding: 0 12px; border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 800; box-shadow: inset 0 0 0 1px var(--fill); white-space: nowrap; }
+.wp-back { min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 800; box-shadow: inset 0 0 0 1px var(--fill); white-space: nowrap; }
 .wp-title { font-size: 17px; font-weight: 800; letter-spacing: -.01em; flex: 1; min-width: 0; line-height: 1.25; }
 .wp-prog { background: var(--card); border-radius: 16px; padding: 11px 14px; margin-bottom: 10px; }
 .wp-prog-row { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--quiet); margin-bottom: 6px; }
@@ -609,7 +617,7 @@ body.mg-mode .audio-status { display: none; }
 .wcard-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
 .wcard-word-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .wcard-word { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
-.wcard-say { width: 42px; height: 42px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; flex-shrink: 0; }
+.wcard-say { width: 44px; height: 44px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; flex-shrink: 0; }
 .wcard-say .glyph { width: 20px; height: 20px; }
 .wcard-sound { font-size: 13px; font-weight: 800; background: var(--fill); padding: 5px 9px; border-radius: 999px; color: var(--text); white-space: nowrap; }
 .wcard-meaning { font-size: 17px; font-weight: 800; margin-top: 4px; }
@@ -636,7 +644,7 @@ body.mg-mode .audio-status { display: none; }
 .wp-pager button { min-height: 40px; padding: 0 14px; border-radius: 12px; background: var(--card); font-size: 13px; font-weight: 800; box-shadow: inset 0 0 0 1px var(--fill); }
 .wp-pager span { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
 .word-jump { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.word-jump button { min-height: 36px; border-radius: 10px; background: var(--card); font-size: 11.5px; font-weight: 700; color: var(--quiet); box-shadow: inset 0 0 0 1px var(--fill); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 3px; }
+.word-jump button { min-height: 40px; border-radius: 10px; background: var(--card); font-size: 11.5px; font-weight: 700; color: var(--quiet); box-shadow: inset 0 0 0 1px var(--fill); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 3px; }
 .word-jump button.cur { background: var(--key); color: var(--on-key); }
 .word-jump button.st0 { color: var(--red); }
 .word-jump button.st1 { color: var(--amber); }
@@ -656,14 +664,14 @@ body.mg-mode .audio-status { display: none; }
 
 .gm-card { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
 .gm-scope { display: flex; gap: 6px; flex-wrap: wrap; }
-.gm-scope-btn { min-height: 36px; padding: 0 11px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 700; color: var(--quiet); }
+.gm-scope-btn { min-height: 40px; padding: 0 11px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 700; color: var(--quiet); }
 .gm-scope-btn.active { background: var(--key); color: var(--on-key); }
 .gm-scene-emoji-card { display: flex; align-items: center; gap: 14px; background: var(--fill); border-radius: 16px; padding: 14px; margin-top: 10px; }
 .gm-scene-emoji { font-size: 46px; line-height: 1; }
 .gm-scene-sound { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
 .bld-label { font-size: 12px; font-weight: 800; color: var(--quiet); margin-bottom: 6px; }
 .bld-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.bld-chip { min-height: 40px; padding: 5px 10px; border-radius: 10px; background: var(--fill); font-size: 12.5px; font-weight: 700; text-align: left; line-height: 1.2; }
+.bld-chip { min-height: 44px; padding: 5px 10px; border-radius: 10px; background: var(--fill); font-size: 12.5px; font-weight: 700; text-align: left; line-height: 1.2; }
 .bld-chip small { display: block; font-size: 10px; color: var(--quiet); font-weight: 600; }
 .bld-chip.active { background: var(--key); color: var(--on-key); }
 .bld-chip.active small { color: inherit; opacity: .85; }
@@ -693,6 +701,7 @@ body.mg-mode .audio-status { display: none; }
 .rf-cell b { display: block; font-size: 16px; }
 .rf-cell i { font-style: normal; color: var(--blue); font-size: 13px; }
 .rf-exc-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+.rf-note { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; margin-top: 8px; }
 .rf-exc { background: var(--red-soft); color: var(--red); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 11px; font-weight: 800; border: 1px solid rgba(220,38,38,.25); line-height: 1.25; }
 .rf-exc b { display: block; font-size: 16px; }
 .rf-exc small { display: block; font-size: 10px; font-weight: 700; opacity: .9; }
@@ -741,6 +750,10 @@ body.mg-mode .audio-status { display: none; }
 .sr-dots i { width: 7px; height: 7px; border-radius: 999px; background: var(--fill-strong); }
 .sr-dots i.on { background: var(--violet); }
 
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
 <body>
@@ -794,37 +807,12 @@ body.mg-mode .audio-status { display: none; }
   <div class="login-note" id="loginNote">
     <span>☁️ 로그인하면 스마트폰·PC 어디서나 내 영어 진도가 자동 저장됩니다</span>
     <button id="loginNoteBtn">로그인</button>
+    <button id="loginNoteClose" aria-label="로그인 안내 닫기">✕</button>
   </div>
 
   <!-- ========== TODAY VIEW ========== -->
   <main id="view-today">
     <div id="onboardSlot"></div>
-
-    <button class="intro-banner" id="introBanner" data-goto-phonics>
-      <span>🌱 영어가 처음이거나 발음이 헷갈리나요?</span>
-      <b>파닉스부터 시작하기 →</b>
-    </button>
-
-    <button class="magic-banner" id="wordBanner">
-      <span><b>✨ 상황별 120단어</b><small>12개 상황팩 · 장기기억 복습 · ⚡스피드 · 🃏짝 게임</small></span>
-      <span class="mb-go">단어 120 →</span>
-    </button>
-
-    <div class="today-corner">
-      <button class="corner-btn" id="best20Banner">⭐ 말하기<br>베스트 20</button>
-      <button class="corner-btn" id="builderBanner">🧱 문장<br>조립기</button>
-      <button class="corner-btn" id="statesBanner">🪄 상태 표현<br>10</button>
-    </div>
-
-    <button class="magic-banner" id="straightBanner" style="background:linear-gradient(135deg,#7C3AED,#2563EB);margin-bottom:10px">
-      <span><b>➡️ 직진 읽기 8문장 <small style="font-weight:700">· 2단계 코너</small></b><small>거꾸로 읽지 마세요 · 나온 순서대로 붙이면 끝 · 미리 해보기 가능!</small></span>
-      <span class="mb-go">미리 해보기 →</span>
-    </button>
-
-    <button class="intro-banner" id="sourcesLinkBtn" style="margin-bottom:10px">
-      <span>📚 유튜브·인스타 영어 채널 40곳 분석 자료</span>
-      <b>자료 40선 보기 →</b>
-    </button>
 
     <section class="hero">
       <div class="hero-top">
@@ -848,9 +836,10 @@ body.mg-mode .audio-status { display: none; }
       </div>
       <div class="hero-bar"><i id="heroProgress" style="width:0%"></i></div>
       <div class="hero-note">
-        <span>단어장 외우기 없이 · 통문장 + 패턴으로</span>
+        <span>오늘 15분 · 통문장 + 패턴 + 단어 120</span>
         <span id="heroPct">0%</span>
       </div>
+      <button class="hero-go" id="heroGoBtn">▶ 오늘 문장 바로 보기</button>
     </section>
 
     <section class="card">
@@ -888,6 +877,35 @@ body.mg-mode .audio-status { display: none; }
         <div id="dueChunksList"></div>
       </section>
     </div>
+
+    <section class="more-practice" id="morePractice">
+      <div class="section-head" style="padding:0 4px"><div class="section-title">🎯 더 연습하기</div><span class="section-sub">단어 120 · 직진 읽기 · 베스트 20 · 조립기 · 상태 10 · 자료 40선</span></div>
+    <button class="intro-banner" id="introBanner" data-goto-phonics>
+      <span>🌱 영어가 처음이거나 발음이 헷갈리나요?</span>
+      <b>파닉스부터 시작하기 →</b>
+    </button>
+
+    <button class="magic-banner" id="wordBanner">
+      <span><b>✨ 상황별 120단어</b><small>12개 상황팩 · 장기기억 복습 · ⚡스피드 · 🃏짝 게임</small></span>
+      <span class="mb-go">단어 120 →</span>
+    </button>
+
+    <div class="today-corner">
+      <button class="corner-btn" id="best20Banner">⭐ 말하기<br>베스트 20</button>
+      <button class="corner-btn" id="builderBanner">🧱 문장<br>조립기</button>
+      <button class="corner-btn" id="statesBanner">🪄 상태 표현<br>10</button>
+    </div>
+
+    <button class="magic-banner" id="straightBanner" style="background:linear-gradient(135deg,#7C3AED,#2563EB);margin-bottom:10px">
+      <span><b>➡️ 직진 읽기 8문장 <small style="font-weight:700">· 2단계 코너</small></b><small>거꾸로 읽지 마세요 · 나온 순서대로 붙이면 끝 · 미리 해보기 가능!</small></span>
+      <span class="mb-go">미리 해보기 →</span>
+    </button>
+
+    <button class="intro-banner" id="sourcesLinkBtn" style="margin-bottom:10px">
+      <span>📚 유튜브·인스타 영어 채널 40곳 분석 자료</span>
+      <b>자료 40선 보기 →</b>
+    </button>
+    </section>
 
     <div class="footer-note">
       무료 공개 학습용 버전 · 학습 기록은 이 기기에 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
@@ -1309,7 +1327,8 @@ body.mg-mode .audio-status { display: none; }
   }
   function hasAnyProgress() {
     const s = collectLocalState();
-    return Object.keys(s).some(k => k !== 'current_day');
+    // 'v6:migrated' is a one-time migration flag set on boot, not learner progress
+    return Object.keys(s).some(k => k !== 'current_day' && k !== 'v6:migrated');
   }
   function removeAllProgressKeys() {
     try {
@@ -1409,9 +1428,9 @@ body.mg-mode .audio-status { display: none; }
     const st = document.getElementById('audioStatus');
     const tx = document.getElementById('audioStatusText');
     if (st && tx) {
-      const t = String(text);
-      tx.textContent = '🔊 재생 중… ' + (t.length > 30 ? t.slice(0, 29) + '…' : t);
+      tx.textContent = '🔊 재생 중';
       st.classList.add('show');
+      document.body.classList.add('audio-on');
     }
     if (btn && btn.classList) {
       btn.classList.add('is-playing');
@@ -1437,6 +1456,7 @@ body.mg-mode .audio-status { display: none; }
     if (!keepStatus) {
       const st = document.getElementById('audioStatus');
       if (st) st.classList.remove('show');
+      document.body.classList.remove('audio-on');
     }
   }
   function stopCurrentAudio() {
@@ -1777,7 +1797,7 @@ body.mg-mode .audio-status { display: none; }
     } else {
       btn.innerHTML = '<svg class="glyph"><use href="#glyph-user"></use></svg><span>로그인</span>';
       btn.setAttribute('aria-label', '로그인');
-      note.classList.toggle('hidden', syncState !== 'local');
+      note.classList.toggle('hidden', syncState !== 'local' || getStore('eng90_loginnote_off', '') === '1');
     }
     // account modal
     const accEmail = document.getElementById('accEmail');
@@ -2306,10 +2326,10 @@ body.mg-mode .audio-status { display: none; }
           '<div class="step-body">' +
             '<div class="step-label">한국어를 보고, 영어로 말해 보세요</div>' +
             '<div class="chunk-ko">' + esc(chunk.ko) + '</div>' +
-            (isEarly ? '<div class="early-tip"><b>한글 발음 팁</b> ' + esc(chunk.tip) + '</div>' : '') +
             '<button class="btn-lg primary reveal-btn" data-reveal="' + chunk.id + '"><svg class="glyph"><use href="#glyph-eye"></use></svg> ' +
               (shown === 'ko' ? '힌트 보기' : shown === 'cloze' ? '정답 보기' : '다시 가리기') + '</button>' +
             answerHtml +
+            (isEarly && shown === 'cloze' ? '<div class="early-tip"><b>한글 발음 팁</b> ' + esc(chunk.tip) + '</div>' : '') +
           '</div>' +
         '</div>' +
         '<div class="step">' +
@@ -2345,6 +2365,7 @@ body.mg-mode .audio-status { display: none; }
   function renderOnboarding() {
     const slot = document.getElementById('onboardSlot');
     const show = !hasAnyProgress() && getStore('eng90_onboarded') !== '1';
+    document.body.classList.toggle('onboarding', show);
     if (!show) { slot.innerHTML = ''; document.getElementById('introBanner').classList.remove('hidden'); return; }
     document.getElementById('introBanner').classList.add('hidden');
     slot.innerHTML =
@@ -2357,10 +2378,12 @@ body.mg-mode .audio-status { display: none; }
       '</section>';
   }
 
+  let todayFirstChunk = null;
   function renderToday() {
     renderOnboarding();
     const dObj = DATA.days[currentDay - 1];
     const newChunks = (dObj.new_ids || []).map(id => chunkMap[id]).filter(Boolean);
+    todayFirstChunk = newChunks[0] || null;
     const dueChunks = getDueChunks(currentDay);
     const { mastered, seen } = countStats();
     const pct = Math.round((seen / totalChunks) * 100);
@@ -2700,7 +2723,7 @@ body.mg-mode .audio-status { display: none; }
       '<div class="wcard-meaning">' + escapeHtml(w.meaning) + '</div>' +
       '<div class="wcard-sit">✨ 이럴 때 딱 써요! ' + escapeHtml(w.sit) + '</div>';
     if (!showExpl) {
-      html += '<button class="eureka-btn" data-weureka="' + escapeHtml(w.word) + '">💡 정답 · 한 줄 설명 보기 (장면 · 예문 · 유레카!)</button>';
+      html += '<button class="eureka-btn" data-weureka="' + escapeHtml(w.word) + '">🎬 장면·예문 보기 (유레카!)</button>';
     } else {
       html += renderWordExplain(w);
       html += '<button class="eureka-btn" data-weureka="' + escapeHtml(w.word) + '">🙈 설명 다시 가리기</button>';
@@ -2756,7 +2779,7 @@ body.mg-mode .audio-status { display: none; }
     const w = r.list[r.idx];
     const kind = r.idx % 2 === 0 ? 'meaning' : 'sound';
     let html = '<div class="wp-top"><button class="wp-back" data-wnav="home">← 단어 홈</button><div class="wp-title">🔁 ' + escapeHtml(r.title) + '</div></div>';
-    html += '<div class="rv-guide">🎧 소리 먼저 듣고 → 초등학생도 아는 쉬운 뜻으로 떠올리기! (3일 누적 복습)</div>';
+    html += '<div class="rv-guide">🎧 뜻(또는 소리)을 보고 → 영어로 말해 보기! (1→3→7→21일 장기기억 복습)</div>';
     html += '<div class="wp-prog"><div class="wp-prog-row"><b>복습 ' + (r.idx + 1) + ' / ' + r.list.length + '</b><span>바로 말함 ' + r.answered.good + ' · 애매 ' + r.answered.hard + ' · 몰랐음 ' + r.answered.again + '</span></div>' +
       '<div class="tp-bar"><i style="width:' + Math.round(r.idx / r.list.length * 100) + '%"></i></div></div>';
     html += '<article class="wcard rv-card" data-rv-card="' + escapeHtml(w.word) + '" data-rv-kind="' + kind + '" data-rv-revealed="' + (r.revealed ? '1' : '0') + '">';
@@ -2943,7 +2966,9 @@ body.mg-mode .audio-status { display: none; }
         if (rl.length) {
           const t = rl[Math.floor(Math.random() * rl.length)];
           const opts = [t.word];
-          shuffle(pool).forEach(x => { if (opts.length < 3 && x.word !== t.word && opts.indexOf(x.word) < 0) opts.push(x.word); });
+          const cand = shuffle(pool.filter(x => x.word !== t.word));
+          cand.sort((a, b) => (a.pack === t.pack ? 0 : 1) - (b.pack === t.pack ? 0 : 1));
+          cand.forEach(x => { if (opts.length < 3 && opts.indexOf(x.word) < 0) opts.push(x.word); });
           q = { type: 'root', word: t.word, w: t, split: rootParts(t.root), options: shuffle(opts), answer: t.word };
         } else type = 'listen';
       }
@@ -3321,8 +3346,9 @@ body.mg-mode .audio-status { display: none; }
       '<div class="section-head"><div class="section-title">🔤 ' + escapeHtml(R.title) + '</div><span class="tag red">1단계</span></div>' +
       '<div class="rf-principle">' + escapeHtml(R.principle) + '</div>' +
       '<div class="rf-grid">' + R.normal.map(x => '<div class="rf-cell"><b>' + escapeHtml(x.letter) + '</b>' + escapeHtml(x.name) + '<br><i>' + escapeHtml(x.sound) + '</i></div>').join('') + '</div>' +
-      '<div class="bld-label" style="margin-top:12px">⚠️ 예외는 딱 4개만!</div>' +
+      '<div class="bld-label" style="margin-top:12px">⚠️ 소리가 헷갈리는 예외 4개</div>' +
       '<div class="rf-exc-row">' + R.exceptions.map(x => '<div class="rf-exc"><b>' + escapeHtml(x.letter) + '</b>' + escapeHtml(x.sound) + '<small>' + escapeHtml(x.hint) + '</small></div>').join('') + '</div>' +
+      '<div class="rf-note">💡 P와 F는 둘 다 ㅍ 소리! F는 윗니를 아랫입술에 대고 가볍게 냅니다.<br>R·T·V·W·X·Y·Z는 이름의 첫소리와 비슷해요 (R=알, T=티, V=브이…).</div>' +
       '<div class="bld-label" style="margin-top:12px">🔤 3글자 합체 — 눌러서 소리 듣기</div>' +
       '<div class="rf-combos">' + R.combos.map(x => '<button class="rf-combo" data-say="' + escapeHtml(x.word) + '" data-rate="0.85"><b>' + escapeHtml(x.letters) + '</b><span>= ' + escapeHtml(x.ko) + ' (' + escapeHtml(x.word) + ')</span></button>').join('') + '</div>' +
       '</section>';
@@ -3525,6 +3551,18 @@ body.mg-mode .audio-status { display: none; }
     document.getElementById('timerToggleBtn').textContent = timerId ? '멈춤' : '시작';
   }
   function stopTimer() { clearInterval(timerId); timerId = null; updateTimerUI(); }
+  function startRecallTimer(sec) {
+    stopTimer();
+    timerLeft = sec > 0 ? sec : 10;
+    timerLabel = '눈 감고 10초 떠올리기';
+    updateTimerUI();
+    timerId = setInterval(() => {
+      timerLeft--;
+      if (timerLeft <= 0) { stopTimer(); showToast('10초 떠올리기 완료! 잘했어요.'); return; }
+      updateTimerUI();
+    }, 1000);
+    updateTimerUI();
+  }
 
   function switchTab(tab) {
     audioToken++;
@@ -3535,6 +3573,7 @@ body.mg-mode .audio-status { display: none; }
       document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
     });
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.body.classList.toggle('tab-today', tab === 'today');
     document.body.classList.remove('mg-mode');
     if (tab === 'today') renderToday();
     else if (tab === 'phonics') renderPhonics();
@@ -3604,6 +3643,12 @@ body.mg-mode .audio-status { display: none; }
       switchTab('phonics');
       return;
     }
+    if (btn.id === 'heroGoBtn') {
+      const card = document.querySelector('#newChunksList .chunk-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else showToast('오늘 문장이 없어요.');
+      return;
+    }
 
     // account / login
     if (btn.id === 'accountBtn') {
@@ -3612,6 +3657,7 @@ body.mg-mode .audio-status { display: none; }
       return;
     }
     if (btn.id === 'loginNoteBtn') { setAuthMode('signin'); openModal('authModal'); return; }
+    if (btn.id === 'loginNoteClose') { setStore('eng90_loginnote_off', '1'); const ln = document.getElementById('loginNote'); if (ln) ln.classList.add('hidden'); return; }
     if (btn.dataset.authtab) { setAuthMode(btn.dataset.authtab); return; }
     if (btn.id === 'authSubmitBtn') { submitAuth(); return; }
     if (btn.id === 'syncNowBtn') { if (authUser) { pushNow().then(() => showToast('동기화했어요.')); } return; }
@@ -3645,9 +3691,26 @@ body.mg-mode .audio-status { display: none; }
 
     // routine / timer
     if (btn.dataset.rt) {
-      const done = toggleRoutine(currentDay, btn.dataset.rt);
+      const k = btn.dataset.rt;
+      const done = toggleRoutine(currentDay, k);
       scheduleSync();
+      if (k === 'n' && todayFirstChunk) revealState[todayFirstChunk.id] = 'cloze';
       renderToday();
+      const card = document.querySelector('#newChunksList .chunk-card');
+      if (k === 'e' && todayFirstChunk) {
+        openAI('chunk', todayFirstChunk.id);
+      } else if (k === 'm') {
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const listen = card.querySelector('.listen-row .btn-md.primary');
+          if (listen) speak(listen.dataset.say, 0.9, listen);
+        } else showToast('오늘 문장이 없어요.');
+      } else if (k === 'n') {
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else showToast('오늘 문장이 없어요.');
+      } else if (k === 's') {
+        startRecallTimer(10);
+      }
       showToast(done ? '루틴 완료 체크!' : '체크를 풀었어요.');
       return;
     }
@@ -3950,6 +4013,7 @@ body.mg-mode .audio-status { display: none; }
   updateTimerUI();
   updateHeader();
   updateAuthUI();
+  document.body.classList.add('tab-today');
   renderToday();
   initAuth();
   if ('speechSynthesis' in window) {
