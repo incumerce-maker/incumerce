@@ -438,6 +438,124 @@ a { color: inherit; text-decoration: none; }
 .mode-card b { display: block; font-size: 14px; font-weight: 800; }
 .mode-card span { display: block; font-size: 12px; color: var(--quiet); margin-top: 3px; line-height: 1.45; }
 .ai-notice { margin-top: 10px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+
+/* ---------- Magic Words (마법의 단어) ---------- */
+.magic-banner {
+  width: 100%; min-height: 60px; border-radius: 16px; margin-bottom: 14px; padding: 10px 14px;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(96, 165, 250, .55), transparent 55%), linear-gradient(135deg, #6D28D9 0%, #4F46E5 55%, #2563EB 100%);
+  color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+}
+.magic-banner b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.magic-banner small { display: block; font-size: 11.5px; opacity: .88; margin-top: 3px; font-weight: 600; }
+.magic-banner .mb-go { font-size: 12px; font-weight: 800; background: rgba(255, 255, 255, .22); padding: 7px 10px; border-radius: 999px; white-space: nowrap; }
+
+.ph-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--card); border-radius: 14px; padding: 4px; margin-bottom: 12px; }
+.ph-seg button { min-height: 44px; border-radius: 10px; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+.ph-seg button.on { background: var(--key); color: var(--on-key); }
+
+.mg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.mg-back { min-height: 38px; padding: 0 12px; border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--fill-strong); flex-shrink: 0; }
+.mg-title { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+.mg-sub { font-size: 12.5px; color: var(--quiet); margin-bottom: 10px; line-height: 1.45; }
+.mg-progress { background: var(--card); border-radius: 14px; padding: 10px 14px 12px; margin-bottom: 10px; }
+.mg-prog-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--quiet); margin-bottom: 6px; }
+.mg-prog-row b { color: var(--text); font-size: 13px; }
+.mg-prog-bar { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.mg-prog-bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #7C3AED, #2563EB); transition: width 260ms ease-out; }
+
+.mw-card { background: var(--card); border-radius: 24px; padding: 18px; margin-bottom: 12px; }
+.mw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.mw-count { font-size: 12px; font-weight: 700; color: var(--faint); white-space: nowrap; }
+.mw-word { display: inline-flex; align-items: center; gap: 8px; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; padding: 0; text-align: left; }
+.mw-word .glyph { width: 24px; height: 24px; color: var(--blue); }
+.mw-sound-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.mw-sound { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 16px; font-weight: 800; }
+.mw-arrow { color: var(--faint); font-weight: 800; }
+.mw-ko { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.mw-scene { margin-top: 14px; background: var(--violet-soft); color: var(--violet); border-radius: 16px; padding: 13px 14px; font-size: 16px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; }
+.mw-scene small { display: block; font-size: 11.5px; font-weight: 700; opacity: .8; margin-bottom: 4px; }
+.mw-ex { margin-top: 12px; background: var(--fill); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.mw-ex-txt { flex: 1; min-width: 0; }
+.mw-ex-en { font-size: 14px; font-weight: 800; line-height: 1.35; }
+.mw-ex-ko { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.mw-play { width: 44px; height: 44px; border-radius: 999px; background: var(--key); color: var(--on-key); display: grid; place-items: center; flex-shrink: 0; }
+.mw-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.mw-know { min-height: 46px; border-radius: 12px; background: var(--fill); font-size: 14px; font-weight: 800; color: var(--quiet); padding: 0 8px; }
+.mw-know.on { background: var(--green-soft); color: var(--green); box-shadow: inset 0 0 0 2px var(--green); }
+.mw-next { min-height: 46px; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 14px; font-weight: 800; padding: 0 8px; }
+.mw-pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+.mw-nav { min-height: 46px; padding: 0 16px; border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 800; box-shadow: inset 0 0 0 1px var(--fill-strong); }
+
+.mw-root-head { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 4px; }
+.mw-root-affix { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--violet); line-height: 1.1; }
+.mw-root-meaning { font-size: 19px; font-weight: 800; }
+.mw-root-tip { font-size: 12.5px; color: var(--quiet); margin-bottom: 10px; }
+.mw-root-list { display: grid; gap: 10px; }
+.mw-root-item { background: var(--fill); border-radius: 16px; padding: 11px 12px; }
+.mw-split { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mw-blk { display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px; border-radius: 10px; font-size: 17px; font-weight: 800; background: var(--fill-strong); }
+.mw-blk.a { background: var(--violet); color: #fff; }
+.mw-blk.b { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--fill-strong); }
+.mw-op { font-size: 15px; font-weight: 800; color: var(--faint); }
+.mw-res { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: var(--blue); }
+.mw-root-item .mw-ko { font-size: 13px; font-weight: 700; margin-top: 6px; }
+.mw-root-ex { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.mw-root-ex-txt { flex: 1; min-width: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.mw-root-ex-txt b { color: var(--text); font-weight: 700; display: block; font-size: 13px; }
+.mw-mini-play { width: 38px; height: 38px; border-radius: 999px; background: var(--card); color: var(--text); display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 0 0 1px var(--fill-strong); }
+.mw-know-row { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.sp-card { background: var(--card); border-radius: 24px; padding: 18px; }
+.sp-hud { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sp-score { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.sp-score small { font-size: 12px; font-weight: 700; color: var(--quiet); margin-left: 3px; }
+.sp-combo { font-size: 13px; font-weight: 800; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 5px 10px; white-space: nowrap; opacity: 0; transform: scale(.9); transition: opacity 120ms, transform 120ms; }
+.sp-combo.on { opacity: 1; transform: scale(1); }
+.sp-timebar { height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; margin-top: 10px; }
+.sp-timebar > i { display: block; height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #16A34A, #2563EB); transition: width 100ms linear; }
+.sp-timebar.low > i { background: linear-gradient(90deg, #F59E0B, #DC2626); }
+.sp-time-row { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--quiet); margin-top: 4px; }
+.sp-qtag { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--violet-soft); color: var(--violet); }
+.sp-q { margin-top: 12px; }
+.sp-hint { font-size: 19px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; }
+.sp-hint-sub { font-size: 13px; color: var(--quiet); margin-top: 6px; font-weight: 700; }
+.sp-sound { display: inline-flex; margin-top: 8px; min-height: 34px; align-items: center; padding: 0 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 15px; font-weight: 800; }
+.sp-listen { margin-top: 10px; display: flex; align-items: center; gap: 12px; }
+.sp-listen-big { width: 64px; height: 64px; border-radius: 999px; background: var(--violet); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+.sp-listen-big .glyph { width: 28px; height: 28px; }
+.sp-opts { display: grid; gap: 8px; margin-top: 14px; }
+.sp-opt { min-height: 54px; border-radius: 14px; background: var(--fill); font-size: 16px; font-weight: 800; padding: 8px 12px; box-shadow: inset 0 0 0 2px transparent; text-align: center; line-height: 1.3; }
+.sp-opt.right { background: var(--green-soft); color: var(--green); box-shadow: inset 0 0 0 2px var(--green); }
+.sp-opt.wrong { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
+.sp-fb { margin-top: 10px; min-height: 24px; font-size: 14px; font-weight: 800; text-align: center; }
+.sp-fb.ok { color: var(--green); }
+.sp-fb.bad { color: var(--red); }
+.sp-start-rules { margin: 14px 0; display: grid; gap: 8px; }
+.sp-rule { display: flex; align-items: center; gap: 10px; background: var(--fill); border-radius: 14px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+.sp-rule .n { width: 24px; height: 24px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+.sp-best { display: flex; justify-content: space-between; align-items: center; background: var(--amber-soft); color: var(--amber); border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 800; }
+.sp-big { width: 100%; min-height: 56px; border-radius: 16px; background: var(--key); color: var(--on-key); font-size: 17px; font-weight: 800; }
+.sp-result-score { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; text-align: center; line-height: 1; }
+.sp-result-lbl { text-align: center; font-size: 12px; font-weight: 700; color: var(--quiet); margin-top: 4px; }
+.sp-result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.sp-stat { background: var(--fill); border-radius: 14px; padding: 10px 6px; text-align: center; }
+.sp-stat b { display: block; font-size: 18px; font-weight: 800; }
+.sp-stat span { font-size: 11px; color: var(--quiet); font-weight: 600; }
+.sp-new { text-align: center; font-size: 13px; font-weight: 800; color: var(--green); margin-top: 6px; }
+
+.mt-hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.mt-time { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.mt-time small { font-size: 13px; color: var(--quiet); font-weight: 700; }
+.mt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.mt-col { display: grid; gap: 8px; align-content: start; }
+.mt-tile { min-height: 58px; border-radius: 14px; background: var(--fill); font-size: 14.5px; font-weight: 800; padding: 6px 8px; line-height: 1.25; box-shadow: inset 0 0 0 2px transparent; word-break: keep-all; transition: opacity 200ms ease, transform 200ms ease; }
+.mt-tile.en { font-size: 16.5px; }
+.mt-tile.sel { background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+.mt-tile.right { background: var(--green-soft); color: var(--green); box-shadow: inset 0 0 0 2px var(--green); }
+.mt-tile.bad { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 2px var(--red); animation: mtshake 260ms ease-in-out; }
+.mt-tile.gone { opacity: 0; transform: scale(.82); pointer-events: none; }
+@keyframes mtshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.mt-done { text-align: center; }
 </style>
 </head>
 <body>
@@ -496,6 +614,11 @@ a { color: inherit; text-decoration: none; }
     <button class="intro-banner" id="introBanner" data-goto-phonics>
       <span>🌱 영어가 처음이거나 발음이 헷갈리나요?</span>
       <b>파닉스부터 시작하기 →</b>
+    </button>
+
+    <button class="magic-banner" id="magicBanner">
+      <span><b>✨ 마법의 단어</b><small>웃긴 장면 연결 · 뿌리 쪼개기 · ⚡30초 스피드 게임</small></span>
+      <span class="mb-go">바로 가기 →</span>
     </button>
 
     <section class="hero">
@@ -569,6 +692,10 @@ a { color: inherit; text-decoration: none; }
 
   <!-- ========== PHONICS VIEW ========== -->
   <main id="view-phonics" class="hidden">
+    <div class="ph-seg" id="phSeg">
+      <button class="on" data-phseg="phonics">🔤 파닉스 소리</button>
+      <button data-phseg="magic">✨ 마법의 단어</button>
+    </div>
     <div class="ph-head">
       <div class="ph-head-title">파닉스 · 소리부터</div>
       <button class="ph-quiz-btn" id="phQuizBtn">🔊 소리 퀴즈</button>
@@ -604,6 +731,31 @@ a { color: inherit; text-decoration: none; }
       <button class="chip" data-pcat="b2b">비즈니스</button>
     </div>
     <div id="patternsContainer"></div>
+  </main>
+
+  <!-- ========== MAGIC WORDS VIEW ========== -->
+  <main id="view-magic" class="hidden">
+    <div class="mg-head">
+      <button class="mg-back" id="mgBackBtn">← 파닉스</button>
+      <div class="mg-title">✨ 마법의 단어</div>
+    </div>
+    <div class="mg-sub">소리 → 이미지 한 방! 웃긴 장면과 뿌리 하나로 단어가 머리에 쏙 박혀요.</div>
+    <div class="mg-progress">
+      <div class="mg-prog-row"><b id="mgProgText">익힌 단어 0 / 55</b><span id="mgProgPct">0%</span></div>
+      <div class="mg-prog-bar"><i id="mgProgBar"></i></div>
+    </div>
+    <div class="chips" id="mgModeChips">
+      <button class="chip active" data-mgmode="scenes">🎬 웃긴 장면 24</button>
+      <button class="chip" data-mgmode="roots">🌱 뿌리 쪼개기 8</button>
+      <button class="chip" data-mgmode="speed">⚡ 30초 스피드</button>
+      <button class="chip" data-mgmode="match">🃏 짝 맞히기</button>
+    </div>
+    <div id="mgBody"></div>
+    <div class="footer-note">
+      법칙 A · 웃긴 장면 연결 — 한글 소리를 장면 한 컷으로 바꿔서 기억해요.<br>
+      법칙 B · 뿌리 쪼개기 — 접두사·뿌리 하나로 단어 4개를 한 번에!<br>
+      ⚡30초 스피드·🃏짝 맞히기 최고 기록은 이 기기에 저장되고, 로그인하면 내 계정에 동기화돼요.
+    </div>
   </main>
 
   <!-- ========== ROADMAP VIEW ========== -->
@@ -804,7 +956,7 @@ a { color: inherit; text-decoration: none; }
   const SUPA_URL = 'https://ebzqofehigpgmigdzpca.supabase.co';
   const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVienFvZmVoaWdwZ21pZ2R6cGNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDgwODcsImV4cCI6MjExMjQ4NDA4N30.RveZ2Aqv2SW_B_jQAf3EytX46F9Rxx2Tis8bm1MOItk';
 
-  const PROGRESS_PREFIXES = ['rate:', 'sh:', 'rt:', 'ph:'];
+  const PROGRESS_PREFIXES = ['rate:', 'sh:', 'rt:', 'ph:', 'mw:'];
   const GEMINI_APP_URL = 'https://gemini.google.com/app';
 
   const JARGON = [
@@ -1940,17 +2092,36 @@ a { color: inherit; text-decoration: none; }
   // =====================================================================
   // 8. Patterns / roadmap / sources (same content, plain wording)
   // =====================================================================
+  function composePattern(p, sel) {
+    let out = p.pattern;
+    (p.slotGroups || []).forEach((g, gi) => {
+      const v = (sel && sel[gi] != null && g[sel[gi]] != null) ? g[sel[gi]] : g[0];
+      out = out.replace('~', v);
+    });
+    return out + '.';
+  }
+
   function renderPatterns() {
     const container = document.getElementById('patternsContainer');
     if (pMode === 'patterns') {
       const list = DATA.patterns.filter(p => pCat === 'all' || p.category === pCat);
       container.innerHTML = list.map(p => {
-        const activeIdx = selectedSlots[p.id] ?? 0;
-        const slot = p.slots[activeIdx] || '';
-        const preview = slot ? p.pattern.replace('~', slot) : p.en;
-        const slotsHtml = (p.slots || []).map((s, i) =>
-          '<button class="slot-chip ' + (i === activeIdx ? 'active' : '') + '" data-slot-pid="' + p.id + '" data-slot-idx="' + i + '">' + esc(s) + '</button>'
-        ).join('');
+        let preview, slotsHtml;
+        if (p.slotGroups) {
+          const raw = selectedSlots[p.id];
+          const sel = Array.isArray(raw) ? raw : [0, 0];
+          preview = composePattern(p, sel);
+          slotsHtml = p.slotGroups.map((g, gi) => '<div class="slot-row">' + g.map((s, i) =>
+            '<button class="slot-chip ' + (sel[gi] === i ? 'active' : '') + '" data-slot-pid="' + p.id + '" data-slot-g="' + gi + '" data-slot-idx="' + i + '">' + esc(s) + '</button>'
+          ).join('') + '</div>').join('');
+        } else {
+          const activeIdx = selectedSlots[p.id] ?? 0;
+          const slot = p.slots[activeIdx] || '';
+          preview = slot ? p.pattern.replace('~', slot) : p.en;
+          slotsHtml = '<div class="slot-row">' + (p.slots || []).map((s, i) =>
+            '<button class="slot-chip ' + (i === activeIdx ? 'active' : '') + '" data-slot-pid="' + p.id + '" data-slot-idx="' + i + '">' + esc(s) + '</button>'
+          ).join('') + '</div>';
+        }
         return '<article class="pattern-card">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
             '<span class="tag">' + esc(p.id) + ' · ' + esc(catLabel(p.category)) + '</span>' +
@@ -1958,7 +2129,7 @@ a { color: inherit; text-decoration: none; }
           '</div>' +
           '<div class="pattern-en" style="margin-top:8px">' + esc(preview) + '</div>' +
           '<div class="pattern-ko">' + esc(p.ko) + '</div>' +
-          '<div class="slot-row">' + slotsHtml + '</div>' +
+          slotsHtml +
         '</article>';
       }).join('');
     } else {
@@ -2023,6 +2194,460 @@ a { color: inherit; text-decoration: none; }
   }
 
   // =====================================================================
+  // 8.5 Magic Words (마법의 단어) — 웃긴 장면 연결 · 뿌리 쪼개기 · 스피디 게임
+  // =====================================================================
+  const MW = DATA.magic || { scenes: [], roots: [] };
+  const MW_SCENES = MW.scenes || [];
+  const MW_ROOTS = MW.roots || [];
+  const MW_MAP = {};
+  MW_SCENES.forEach(s => {
+    MW_MAP[s.word] = { word: s.word, ko: s.ko, scene: s.scene, sound: s.sound, split: null, src: 'scene' };
+  });
+  MW_ROOTS.forEach(r => r.words.forEach(w => {
+    if (!MW_MAP[w.word]) MW_MAP[w.word] = { word: w.word, ko: w.ko, scene: '', sound: '', split: w.split, src: 'root' };
+    else if (!MW_MAP[w.word].split) MW_MAP[w.word].split = w.split;
+  }));
+  const MW_WORDS = Object.keys(MW_MAP).map(k => MW_MAP[k]);
+  const MW_TOTAL = MW_WORDS.length;
+  const MW_ASSEMBLY = MW_WORDS.filter(w => w.split && w.split.length === 2);
+
+  let mgMode = 'scenes';
+  let mgSceneIdx = 0;
+  let mgRootIdx = 0;
+  let speedRun = null;
+  let speedTimer = null;
+  let speedNextTimer = null;
+  let matchRun = null;
+  let matchTimer = null;
+
+  const isMwKnown = (word) => getStore('mw:w:' + word, '') === '1';
+  const setMwKnown = (word, on) => { if (on) setStore('mw:w:' + word, '1'); else removeStore('mw:w:' + word); };
+  function mwKnownCount() { let n = 0; MW_WORDS.forEach(w => { if (isMwKnown(w.word)) n++; }); return n; }
+
+  function updateMagicProgress() {
+    const n = mwKnownCount();
+    const pct = MW_TOTAL ? Math.round((n / MW_TOTAL) * 100) : 0;
+    const t = document.getElementById('mgProgText'), p = document.getElementById('mgProgPct'), b = document.getElementById('mgProgBar');
+    if (t) t.textContent = '익힌 단어 ' + n + ' / ' + MW_TOTAL;
+    if (p) p.textContent = pct + '%';
+    if (b) b.style.width = pct + '%';
+  }
+
+  function renderMagic() {
+    updateMagicProgress();
+    document.querySelectorAll('#mgModeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.mgmode === mgMode));
+    const body = document.getElementById('mgBody');
+    if (!body) return;
+    if (mgMode === 'scenes') renderMagicScenes();
+    else if (mgMode === 'roots') renderMagicRoots();
+    else if (mgMode === 'speed') renderMagicSpeed();
+    else renderMagicMatch();
+  }
+
+  // ---------- 법칙 A · 웃긴 장면 연결 카드 ----------
+  function renderMagicScenes() {
+    const body = document.getElementById('mgBody');
+    if (!MW_SCENES.length) { body.innerHTML = '<div class="card empty-state">준비 중이에요.</div>'; return; }
+    if (mgSceneIdx >= MW_SCENES.length) mgSceneIdx = 0;
+    if (mgSceneIdx < 0) mgSceneIdx = MW_SCENES.length - 1;
+    const s = MW_SCENES[mgSceneIdx];
+    const known = isMwKnown(s.word);
+    const last = mgSceneIdx === MW_SCENES.length - 1;
+    body.innerHTML =
+      '<article class="mw-card" data-mw-card="' + escapeHtml(s.id) + '">' +
+        '<div class="mw-top"><span class="tag blue">법칙 A · 웃긴 장면 연결</span><span class="mw-count">' + (mgSceneIdx + 1) + ' / ' + MW_SCENES.length + '</span></div>' +
+        '<button class="mw-word" data-say="' + escapeHtml(s.word) + '" data-rate="0.85" aria-label="' + escapeHtml(s.word) + ' 듣기">' + escapeHtml(s.word) + '<svg class="glyph"><use href="#glyph-volume"></use></svg></button>' +
+        '<div class="mw-sound-row"><span class="mw-sound">' + escapeHtml(s.sound) + '</span><span class="mw-arrow">→</span><span class="mw-ko">' + escapeHtml(s.ko) + '</span></div>' +
+        '<div class="mw-scene"><small>머릿속에 장면 한 컷 🎬</small>"' + escapeHtml(s.scene) + '"</div>' +
+        '<div class="mw-ex"><div class="mw-ex-txt"><div class="mw-ex-en">' + escapeHtml(s.ex) + '</div><div class="mw-ex-ko">' + escapeHtml(s.exKo) + '</div></div>' +
+          '<button class="mw-play" data-say="' + escapeHtml(s.ex) + '" data-rate="0.88" aria-label="예문 듣기"><svg class="glyph"><use href="#glyph-play"></use></svg></button></div>' +
+        '<div class="mw-actions">' +
+          '<button class="mw-know ' + (known ? 'on' : '') + '" data-mw-know="' + escapeHtml(s.word) + '">' + (known ? '익혔어요 ✓' : '알겠어요 ✓') + '</button>' +
+          '<button class="mw-next" data-mw-scene-next="1">' + (last ? '처음으로 ↻' : '다음 장면 →') + '</button>' +
+        '</div>' +
+      '</article>' +
+      '<div class="mw-pager">' +
+        '<button class="mw-nav" data-mw-scene-prev="1">← 이전</button>' +
+        '<span class="mw-count">' + (mgSceneIdx + 1) + ' / ' + MW_SCENES.length + '</span>' +
+        '<button class="mw-nav" data-mw-scene-next="1">다음 →</button>' +
+      '</div>';
+  }
+
+  // ---------- 법칙 B · 뿌리 쪼개기 카드 ----------
+  function renderMagicRoots() {
+    const body = document.getElementById('mgBody');
+    if (!MW_ROOTS.length) { body.innerHTML = '<div class="card empty-state">준비 중이에요.</div>'; return; }
+    if (mgRootIdx >= MW_ROOTS.length) mgRootIdx = 0;
+    if (mgRootIdx < 0) mgRootIdx = MW_ROOTS.length - 1;
+    const r = MW_ROOTS[mgRootIdx];
+    const chips = '<div class="chips">' + MW_ROOTS.map((x, i) =>
+      '<button class="chip ' + (i === mgRootIdx ? 'active' : '') + '" data-mw-root="' + i + '">' + escapeHtml(x.affix) + '</button>'
+    ).join('') + '</div>';
+    const items = r.words.map(w => {
+      const sp = w.split || [w.word];
+      const splitHtml = sp.length === 2
+        ? '<span class="mw-blk a">' + escapeHtml(sp[0]) + '</span><span class="mw-op">+</span><span class="mw-blk b">' + escapeHtml(sp[1]) + '</span><span class="mw-op">=</span><span class="mw-res">' + escapeHtml(w.word) + '</span>'
+        : '<span class="mw-blk b">' + escapeHtml(w.word) + '</span>';
+      const known = isMwKnown(w.word);
+      return '<div class="mw-root-item" data-mw-root-word="' + escapeHtml(w.word) + '">' +
+        '<button class="mw-split" style="width:100%;text-align:left" data-say="' + escapeHtml(w.word) + '" data-rate="0.85" aria-label="' + escapeHtml(w.word) + ' 듣기">' + splitHtml +
+          '<svg class="glyph" style="width:18px;height:18px;color:var(--blue);margin-left:auto"><use href="#glyph-volume"></use></svg></button>' +
+        '<div class="mw-ko">' + escapeHtml(w.ko) + (known ? ' <span class="tag green">익힘</span>' : '') + '</div>' +
+        '<div class="mw-root-ex"><div class="mw-root-ex-txt"><b>' + escapeHtml(w.ex) + '</b>' + escapeHtml(w.exKo) + '</div>' +
+          '<button class="mw-mini-play" data-say="' + escapeHtml(w.ex) + '" data-rate="0.88" aria-label="예문 듣기"><svg class="glyph" style="width:17px;height:17px"><use href="#glyph-play"></use></svg></button></div>' +
+      '</div>';
+    }).join('');
+    const allKnown = r.words.every(w => isMwKnown(w.word));
+    body.innerHTML = chips +
+      '<article class="mw-card">' +
+        '<div class="mw-top"><span class="tag green">법칙 B · 뿌리 쪼개기</span><span class="mw-count">세트 ' + (mgRootIdx + 1) + ' / ' + MW_ROOTS.length + '</span></div>' +
+        '<div class="mw-root-head"><span class="mw-root-affix">' + escapeHtml(r.affix) + '</span><span class="mw-root-meaning">= ' + escapeHtml(r.meaning) + '</span></div>' +
+        '<div class="mw-root-tip">' + escapeHtml(r.tip) + ' · 뿌리 하나로 단어 4개를 한 번에!</div>' +
+        '<div class="mw-root-list">' + items + '</div>' +
+        '<div class="mw-know-row">' +
+          '<button class="mw-know ' + (allKnown ? 'on' : '') + '" data-mw-root-know="' + mgRootIdx + '">' + (allKnown ? '이 세트 익힘 ✓' : '이 세트 다 익혔어요 ✓') + '</button>' +
+          '<button class="mw-next" data-mw-speed-start="1">⚡ 30초 스피드 도전</button>' +
+        '</div>' +
+      '</article>';
+  }
+
+  // ---------- ⚡ 30초 스피드 도전 ----------
+  function stopSpeed() {
+    if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+    if (speedNextTimer) { clearTimeout(speedNextTimer); speedNextTimer = null; }
+    if (speedRun) speedRun.running = false;
+  }
+  function stopMatch() {
+    if (matchTimer) { clearInterval(matchTimer); matchTimer = null; }
+  }
+  function leaveMagicMode() {
+    stopSpeed(); stopMatch();
+    speedRun = null;
+    matchRun = null;
+  }
+
+  function renderMagicSpeed() {
+    const body = document.getElementById('mgBody');
+    if (!speedRun) {
+      const best = parseInt(getStore('mw:best', '0'), 10) || 0;
+      body.innerHTML =
+        '<article class="sp-card">' +
+          '<div class="sp-hud"><span class="sp-qtag">⚡ 30초 스피드 도전</span><span class="mw-count">최고 ' + best + '점</span></div>' +
+          '<div class="sp-hint" style="margin-top:12px">30초 안에 몇 문제나 맞힐 수 있나요?</div>' +
+          '<div class="sp-start-rules">' +
+            '<div class="sp-rule"><span class="n">1</span>웃긴 장면을 보고 뜻 고르기</div>' +
+            '<div class="sp-rule"><span class="n">2</span>뿌리 조립 — <b>re-</b> + <b>write</b> = ?</div>' +
+            '<div class="sp-rule"><span class="n">3</span>소리를 듣고 단어 찍기</div>' +
+            '<div class="sp-rule"><span class="n">🔥</span>연속으로 맞히면 <b>x2, x3…</b> 점수가 쑥쑥!</div>' +
+          '</div>' +
+          '<div class="sp-best"><span>🏆 최고 점수</span><span>' + best + '점</span></div>' +
+          '<button class="sp-big" style="margin-top:12px" data-sp-start="1">▶ 30초 시작!</button>' +
+        '</article>';
+      return;
+    }
+    if (speedRun.phase === 'done') { renderSpeedResult(); return; }
+    body.innerHTML =
+      '<article class="sp-card">' +
+        '<div class="sp-hud">' +
+          '<div class="sp-score" id="spScore">' + speedRun.score + '<small>점</small></div>' +
+          '<span class="sp-combo ' + (speedRun.combo >= 2 ? 'on' : '') + '" id="spCombo">🔥 x' + Math.max(speedRun.combo, 1) + ' 콤보</span>' +
+        '</div>' +
+        '<div class="sp-timebar" id="spTimeBar"><i id="spTimeFill" style="width:' + Math.round(speedRun.timeLeft / 30000 * 100) + '%"></i></div>' +
+        '<div class="sp-time-row"><span id="spTimeText">' + (speedRun.timeLeft / 1000).toFixed(1) + '초</span><span id="spCorrectTxt">맞힌 개수 ' + speedRun.correct + '</span></div>' +
+        '<div id="spQuestion" class="sp-q"></div>' +
+        '<div id="spFb" class="sp-fb"></div>' +
+      '</article>';
+    renderSpeedQuestion();
+  }
+
+  function renderSpeedQuestion() {
+    const q = speedRun && speedRun.q;
+    const el = document.getElementById('spQuestion');
+    if (!q || !el) return;
+    let html = '';
+    if (q.type === 'scene') {
+      html += '<span class="sp-qtag">① 웃긴 장면 → 뜻 고르기</span>' +
+        '<div class="sp-hint" style="margin-top:10px">🎬 "' + escapeHtml(q.scene) + '"</div>' +
+        '<div class="sp-sound">소리 · ' + escapeHtml(q.sound) + '</div>';
+    } else if (q.type === 'root') {
+      html += '<span class="sp-qtag">② 뿌리 조립 — 빈칸에 들어갈 단어는?</span>' +
+        '<div class="mw-split" style="margin-top:12px;gap:8px">' +
+          '<span class="mw-blk a">' + escapeHtml(q.split[0]) + '</span><span class="mw-op">+</span>' +
+          '<span class="mw-blk b">' + escapeHtml(q.split[1]) + '</span><span class="mw-op">=</span>' +
+          '<span class="mw-blk b" style="background:var(--blue-soft);color:var(--blue);box-shadow:none">?</span>' +
+        '</div>' +
+        '<div class="sp-hint-sub">뜻: ' + escapeHtml(q.ko) + '</div>';
+    } else {
+      html += '<span class="sp-qtag">③ 소리 듣고 단어 찍기</span>' +
+        '<div class="sp-listen"><button class="sp-listen-big" data-sp-replay="1" aria-label="다시 듣기"><svg class="glyph"><use href="#glyph-volume"></use></svg></button>' +
+        '<div><div class="sp-hint">잘 듣고 맞는 단어를 고르세요</div><div class="sp-hint-sub">잘 안 들리면 🔊 를 다시 눌러요</div></div></div>';
+    }
+    html += '<div class="sp-opts">' + q.options.map((o, i) =>
+      '<button class="sp-opt" data-sp-opt="' + i + '">' + escapeHtml(o) + '</button>'
+    ).join('') + '</div>';
+    el.innerHTML = html;
+    const fb = document.getElementById('spFb');
+    if (fb) { fb.textContent = ''; fb.className = 'sp-fb'; }
+  }
+
+  function makeSpeedQuestion() {
+    const r = speedRun;
+    if (!r) return;
+    const recent = r.recent;
+    let q = null;
+    for (let tries = 0; tries < 30 && !q; tries++) {
+      const roll = Math.random();
+      let type = roll < 0.4 ? 'scene' : roll < 0.7 ? 'root' : 'listen';
+      if (type === 'scene') {
+        const cands = MW_SCENES.filter(s => recent.indexOf('scene:' + s.word) < 0);
+        if (cands.length) {
+          const s = cands[Math.floor(Math.random() * cands.length)];
+          const opts = [s.ko];
+          shuffle(MW_WORDS).forEach(x => { if (opts.length < 3 && x.word !== s.word && opts.indexOf(x.ko) < 0) opts.push(x.ko); });
+          q = { type: 'scene', word: s.word, scene: s.scene, sound: s.sound, ko: s.ko, options: shuffle(opts), answer: s.ko };
+        } else type = 'listen';
+      }
+      if (!q && type === 'root') {
+        const cands = MW_ASSEMBLY.filter(w => recent.indexOf('root:' + w.word) < 0);
+        if (cands.length) {
+          const t = cands[Math.floor(Math.random() * cands.length)];
+          const opts = [t.word];
+          shuffle(MW_WORDS).forEach(x => { if (opts.length < 3 && x.word !== t.word && opts.indexOf(x.word) < 0) opts.push(x.word); });
+          q = { type: 'root', word: t.word, split: t.split, ko: t.ko, options: shuffle(opts), answer: t.word };
+        } else type = 'listen';
+      }
+      if (!q && type === 'listen') {
+        const cands = MW_WORDS.filter(w => recent.indexOf('listen:' + w.word) < 0);
+        const list = cands.length ? cands : MW_WORDS;
+        const t = list[Math.floor(Math.random() * list.length)];
+        const opts = [t.word];
+        shuffle(MW_WORDS).forEach(x => { if (opts.length < 3 && x.word !== t.word && opts.indexOf(x.word) < 0) opts.push(x.word); });
+        q = { type: 'listen', word: t.word, ko: t.ko, options: shuffle(opts), answer: t.word };
+      }
+    }
+    if (!q) return;
+    r.q = q;
+    r.locked = false;
+    recent.push(q.type + ':' + q.word);
+    if (recent.length > 8) recent.shift();
+    renderSpeedQuestion();
+    if (q.type === 'scene' || q.type === 'listen') speak(q.word, 0.9);
+  }
+
+  function startSpeed() {
+    stopSpeed();
+    speedRun = { phase: 'run', score: 0, combo: 0, maxCombo: 0, correct: 0, wrong: 0, timeLeft: 30000, endAt: Date.now() + 30000, running: true, locked: false, q: null, recent: [] };
+    renderMagicSpeed();
+    makeSpeedQuestion();
+    speedTimer = setInterval(() => {
+      if (!speedRun || !speedRun.running) return;
+      speedRun.timeLeft = Math.max(0, speedRun.endAt - Date.now());
+      const fill = document.getElementById('spTimeFill'), bar = document.getElementById('spTimeBar'), txt = document.getElementById('spTimeText');
+      if (fill) fill.style.width = (speedRun.timeLeft / 30000 * 100) + '%';
+      if (bar) bar.classList.toggle('low', speedRun.timeLeft <= 10000);
+      if (txt) txt.textContent = (speedRun.timeLeft / 1000).toFixed(1) + '초';
+      if (speedRun.timeLeft <= 0) finishSpeed();
+    }, 100);
+  }
+
+  function answerSpeed(i) {
+    const r = speedRun;
+    if (!r || !r.running || r.locked || !r.q) return;
+    const q = r.q;
+    r.locked = true;
+    const picked = q.options[i];
+    const ok = picked === q.answer;
+    document.querySelectorAll('#spQuestion .sp-opt').forEach((b, bi) => {
+      if (q.options[bi] === q.answer) b.classList.add('right');
+      else if (bi === i) b.classList.add('wrong');
+    });
+    const fb = document.getElementById('spFb');
+    if (ok) {
+      r.combo++;
+      r.maxCombo = Math.max(r.maxCombo, r.combo);
+      const mult = Math.min(r.combo, 5);
+      const pts = 10 * mult;
+      r.score += pts;
+      r.correct++;
+      if (fb) { fb.textContent = '정답! +' + pts + (mult >= 2 ? ' 🔥 x' + mult + ' 콤보!' : ''); fb.className = 'sp-fb ok'; }
+      const sc = document.getElementById('spScore'); if (sc) sc.innerHTML = r.score + '<small>점</small>';
+      const cb = document.getElementById('spCombo'); if (cb) { cb.textContent = '🔥 x' + Math.max(r.combo, 1) + ' 콤보'; cb.classList.toggle('on', r.combo >= 2); }
+      const ct = document.getElementById('spCorrectTxt'); if (ct) ct.textContent = '맞힌 개수 ' + r.correct;
+    } else {
+      r.combo = 0;
+      r.wrong++;
+      if (fb) { fb.textContent = '아쉬워요! 정답: ' + q.answer; fb.className = 'sp-fb bad'; }
+      const cb = document.getElementById('spCombo'); if (cb) cb.classList.remove('on');
+    }
+    speak(q.word, 0.9);
+    speedNextTimer = setTimeout(() => {
+      speedNextTimer = null;
+      if (speedRun && speedRun.running && speedRun.timeLeft > 0) makeSpeedQuestion();
+    }, ok ? 420 : 720);
+  }
+
+  function finishSpeed() {
+    if (!speedRun || !speedRun.running) return;
+    const prevBest = parseInt(getStore('mw:best', '0'), 10) || 0;
+    stopSpeed();
+    speedRun.phase = 'done';
+    speedRun.prevBest = prevBest;
+    speedRun.newBest = speedRun.score > prevBest;
+    if (speedRun.newBest) { setStore('mw:best', speedRun.score); scheduleSync(); }
+    renderSpeedResult();
+  }
+
+  function renderSpeedResult() {
+    const body = document.getElementById('mgBody');
+    const r = speedRun;
+    const best = parseInt(getStore('mw:best', '0'), 10) || 0;
+    const total = r.correct + r.wrong;
+    const acc = total ? Math.round(r.correct / total * 100) : 0;
+    body.innerHTML =
+      '<article class="sp-card">' +
+        '<div class="sp-hud"><span class="sp-qtag">⚡ 30초 스피드 결과</span><span class="mw-count">최고 ' + best + '점</span></div>' +
+        '<div class="sp-result-score" style="margin-top:14px">' + r.score + '<small style="font-size:18px;font-weight:600;color:var(--quiet)">점</small></div>' +
+        '<div class="sp-result-lbl">' + (r.newBest ? '🏆 최고 점수 갱신!' : '이번 점수') + '</div>' +
+        (r.newBest ? '<div class="sp-new">이전 최고 ' + r.prevBest + '점 → ' + r.score + '점!</div>' : '') +
+        '<div class="sp-result-stats">' +
+          '<div class="sp-stat"><b>' + r.correct + '</b><span>맞힌 개수</span></div>' +
+          '<div class="sp-stat"><b>x' + r.maxCombo + '</b><span>최대 콤보</span></div>' +
+          '<div class="sp-stat"><b>' + acc + '%</b><span>정답률</span></div>' +
+        '</div>' +
+        '<button class="sp-big" data-sp-start="1">🔁 다시 도전</button>' +
+        '<button class="btn-ghost" style="margin-top:8px" data-sp-quit="1">그만하기</button>' +
+      '</article>';
+  }
+
+  // ---------- 🃏 스피디 짝 맞히기 ----------
+  function startMatch() {
+    stopMatch();
+    const pool = shuffle(MW_WORDS);
+    const picked = [];
+    const kos = {};
+    for (let i = 0; i < pool.length && picked.length < 4; i++) {
+      const w = pool[i];
+      if (kos[w.ko]) continue;
+      kos[w.ko] = 1;
+      picked.push(w);
+    }
+    matchRun = {
+      pairs: picked,
+      left: shuffle(picked.map((w, i) => ({ id: i, word: w.word }))),
+      right: shuffle(picked.map((w, i) => ({ id: i, ko: w.ko }))),
+      matched: {},
+      sel: null,
+      t0: 0,
+      elapsed: 0,
+      done: false,
+      busy: false,
+      newBest: false
+    };
+    renderMagicMatch();
+  }
+
+  function renderMagicMatch() {
+    const body = document.getElementById('mgBody');
+    if (!matchRun) { startMatch(); return; }
+    const m = matchRun;
+    if (m.done) {
+      const best = parseInt(getStore('mw:matchBest', '0'), 10) || 0;
+      const sec = (m.elapsed / 1000).toFixed(1);
+      body.innerHTML =
+        '<article class="sp-card mt-done">' +
+          '<div class="sp-hud"><span class="sp-qtag">🃏 스피디 짝 맞히기</span></div>' +
+          '<div class="sp-result-score" style="margin-top:14px">' + sec + '<small style="font-size:18px;font-weight:600;color:var(--quiet)">초</small></div>' +
+          '<div class="sp-result-lbl">🎉 4쌍 모두 맞혔어요!</div>' +
+          (m.newBest ? '<div class="sp-new">🏆 최고 기록 갱신!</div>' : '<div class="sp-result-lbl" style="margin-top:6px">최고 기록 ' + (best / 1000).toFixed(1) + '초</div>') +
+          '<button class="sp-big" style="margin-top:16px" data-mt-again="1">🔁 다음 판</button>' +
+          '<button class="btn-ghost" style="margin-top:8px" data-mt-speed="1">⚡ 30초 스피드 도전</button>' +
+        '</article>';
+      return;
+    }
+    const left = m.left.map((it, i) => {
+      const gone = m.matched[it.id];
+      const sel = m.sel && m.sel.side === 'l' && m.sel.idx === i;
+      return '<button class="mt-tile en ' + (gone ? 'gone' : sel ? 'sel' : '') + '" data-mt-side="l" data-mt-idx="' + i + '">' + escapeHtml(it.word) + '</button>';
+    }).join('');
+    const right = m.right.map((it, i) => {
+      const gone = m.matched[it.id];
+      const sel = m.sel && m.sel.side === 'r' && m.sel.idx === i;
+      return '<button class="mt-tile ' + (gone ? 'gone' : sel ? 'sel' : '') + '" data-mt-side="r" data-mt-idx="' + i + '">' + escapeHtml(it.ko) + '</button>';
+    }).join('');
+    const doneCnt = Object.keys(m.matched).length;
+    body.innerHTML =
+      '<article class="sp-card">' +
+        '<div class="mt-hud"><span class="sp-qtag">🃏 스피디 짝 맞히기</span><span class="mw-count">' + doneCnt + ' / 4 쌍</span></div>' +
+        '<div class="mt-time" id="mtTime">' + ((m.t0 ? m.elapsed : 0) / 1000).toFixed(1) + '<small>초</small></div>' +
+        '<div class="mg-sub" style="margin:2px 0 0">영어 단어를 누르고, 맞는 한국어 뜻을 누르면 팡팡 사라져요!' + (m.t0 ? '' : ' 첫 카드를 누르면 시간이 시작돼요!') + '</div>' +
+        '<div class="mt-grid"><div class="mt-col">' + left + '</div><div class="mt-col">' + right + '</div></div>' +
+        '<button class="btn-ghost" style="margin-top:12px" data-mt-again="1">🔀 카드 새로 섞기</button>' +
+      '</article>';
+  }
+
+  function finishMatch() {
+    const m = matchRun;
+    if (!m || m.done) return;
+    stopMatch();
+    m.elapsed = Date.now() - m.t0;
+    m.done = true;
+    const best = parseInt(getStore('mw:matchBest', '0'), 10) || 0;
+    m.newBest = !best || m.elapsed < best;
+    if (m.newBest) { setStore('mw:matchBest', m.elapsed); scheduleSync(); }
+    renderMagicMatch();
+  }
+
+  function matchPick(side, idx) {
+    const m = matchRun;
+    if (!m || m.done || m.busy) return;
+    const tiles = side === 'l' ? m.left : m.right;
+    const it = tiles[idx];
+    if (!it || m.matched[it.id]) return;
+    if (side === 'l') speak(it.word, 0.9);
+    if (!m.t0) {
+      m.t0 = Date.now();
+      matchTimer = setInterval(() => {
+        if (!matchRun || matchRun.done || !matchRun.t0) return;
+        matchRun.elapsed = Date.now() - matchRun.t0;
+        const el = document.getElementById('mtTime');
+        if (el) el.innerHTML = (matchRun.elapsed / 1000).toFixed(1) + '<small>초</small>';
+      }, 100);
+    }
+    if (!m.sel) { m.sel = { side, idx }; renderMagicMatch(); return; }
+    if (m.sel.side === side) {
+      m.sel = (m.sel.idx === idx) ? null : { side, idx };
+      renderMagicMatch();
+      return;
+    }
+    const li = side === 'l' ? idx : m.sel.idx;
+    const ri = side === 'r' ? idx : m.sel.idx;
+    const lIt = m.left[li], rIt = m.right[ri];
+    const lEl = document.querySelector('.mt-tile[data-mt-side="l"][data-mt-idx="' + li + '"]');
+    const rEl = document.querySelector('.mt-tile[data-mt-side="r"][data-mt-idx="' + ri + '"]');
+    m.busy = true;
+    m.sel = null;
+    if (lIt && rIt && lIt.id === rIt.id) {
+      m.matched[lIt.id] = true;
+      if (lEl) { lEl.classList.remove('sel'); lEl.classList.add('right'); }
+      if (rEl) { rEl.classList.remove('sel'); rEl.classList.add('right'); }
+      setTimeout(() => {
+        if (!matchRun) return;
+        matchRun.busy = false;
+        if (Object.keys(matchRun.matched).length >= 4) finishMatch();
+        else renderMagicMatch();
+      }, 260);
+    } else {
+      if (lEl) { lEl.classList.remove('sel'); lEl.classList.add('bad'); }
+      if (rEl) { rEl.classList.remove('sel'); rEl.classList.add('bad'); }
+      setTimeout(() => {
+        if (!matchRun) return;
+        matchRun.busy = false;
+        if (!matchRun.done) renderMagicMatch();
+      }, 420);
+    }
+  }
+
+  // =====================================================================
   // 9. Timer + tabs + modals
   // =====================================================================
   function fmtTimer(sec) {
@@ -2040,13 +2665,15 @@ a { color: inherit; text-decoration: none; }
   function switchTab(tab) {
     audioToken++;
     stopCurrentAudio();
+    if (currentTab === 'magic' && tab !== 'magic') leaveMagicMode();
     currentTab = tab;
-    ['today', 'phonics', 'patterns', 'roadmap', 'sources'].forEach(t => {
+    ['today', 'phonics', 'patterns', 'roadmap', 'sources', 'magic'].forEach(t => {
       document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
     });
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab || (tab === 'magic' && b.dataset.tab === 'phonics')));
     if (tab === 'today') renderToday();
     else if (tab === 'phonics') renderPhonics();
+    else if (tab === 'magic') renderMagic();
     else if (tab === 'patterns') renderPatterns();
     else if (tab === 'roadmap') renderRoadmap();
     else renderSources();
@@ -2058,6 +2685,11 @@ a { color: inherit; text-decoration: none; }
     updateAuthUI();
     if (currentTab === 'today') renderToday();
     else if (currentTab === 'phonics') renderPhonics();
+    else if (currentTab === 'magic') {
+      updateMagicProgress();
+      if (mgMode === 'scenes') renderMagicScenes();
+      else if (mgMode === 'roots') renderMagicRoots();
+    }
     else if (currentTab === 'patterns') renderPatterns();
     else if (currentTab === 'roadmap') renderRoadmap();
     else renderSources();
@@ -2277,7 +2909,14 @@ a { color: inherit; text-decoration: none; }
       return;
     }
     if (btn.dataset.slotPid) {
-      selectedSlots[btn.dataset.slotPid] = parseInt(btn.dataset.slotIdx, 10);
+      const pid = btn.dataset.slotPid, sidx = parseInt(btn.dataset.slotIdx, 10);
+      if (btn.dataset.slotG !== undefined) {
+        const cur = Array.isArray(selectedSlots[pid]) ? selectedSlots[pid].slice() : [0, 0];
+        cur[parseInt(btn.dataset.slotG, 10)] = sidx;
+        selectedSlots[pid] = cur;
+      } else {
+        selectedSlots[pid] = sidx;
+      }
       renderPatterns();
       return;
     }
@@ -2293,6 +2932,48 @@ a { color: inherit; text-decoration: none; }
       renderSources();
       return;
     }
+
+    // magic words
+    if (btn.id === 'magicBanner') { switchTab('magic'); return; }
+    if (btn.dataset.phseg) { switchTab(btn.dataset.phseg === 'magic' ? 'magic' : 'phonics'); return; }
+    if (btn.id === 'mgBackBtn') { switchTab('phonics'); return; }
+    if (btn.dataset.mgmode) { leaveMagicMode(); mgMode = btn.dataset.mgmode; renderMagic(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    if (btn.dataset.mwRoot !== undefined) { mgRootIdx = parseInt(btn.dataset.mwRoot, 10) || 0; renderMagicRoots(); return; }
+    if (btn.dataset.mwSceneNext !== undefined) { mgSceneIdx = (mgSceneIdx + 1) % MW_SCENES.length; renderMagicScenes(); return; }
+    if (btn.dataset.mwScenePrev !== undefined) { mgSceneIdx = (mgSceneIdx - 1 + MW_SCENES.length) % MW_SCENES.length; renderMagicScenes(); return; }
+    if (btn.dataset.mwKnow !== undefined) {
+      const w = btn.dataset.mwKnow;
+      const next = !isMwKnown(w);
+      setMwKnown(w, next);
+      scheduleSync();
+      updateMagicProgress();
+      if (next) showToast('"' + w + '" 익힘 저장! ' + mwKnownCount() + ' / ' + MW_TOTAL);
+      renderMagicScenes();
+      return;
+    }
+    if (btn.dataset.mwRootKnow !== undefined) {
+      const r = MW_ROOTS[parseInt(btn.dataset.mwRootKnow, 10)];
+      if (r) {
+        const all = r.words.every(w => isMwKnown(w.word));
+        r.words.forEach(w => setMwKnown(w.word, !all));
+        scheduleSync();
+        updateMagicProgress();
+        showToast(!all ? '세트 4단어를 모두 익힘으로 저장!' : '익힘 표시를 해제했어요.');
+      }
+      renderMagicRoots();
+      return;
+    }
+    if (btn.dataset.mwSpeedStart !== undefined || btn.dataset.spStart !== undefined) {
+      if (mgMode !== 'speed') { leaveMagicMode(); mgMode = 'speed'; renderMagic(); }
+      startSpeed();
+      return;
+    }
+    if (btn.dataset.spOpt !== undefined) { answerSpeed(parseInt(btn.dataset.spOpt, 10)); return; }
+    if (btn.dataset.spReplay !== undefined) { if (speedRun && speedRun.q) speak(speedRun.q.word, 0.9, btn); return; }
+    if (btn.dataset.spQuit !== undefined) { leaveMagicMode(); renderMagic(); return; }
+    if (btn.dataset.mtAgain !== undefined) { startMatch(); return; }
+    if (btn.dataset.mtSpeed !== undefined) { leaveMagicMode(); mgMode = 'speed'; renderMagic(); return; }
+    if (btn.dataset.mtSide) { matchPick(btn.dataset.mtSide, parseInt(btn.dataset.mtIdx, 10)); return; }
 
     // reset
     if (btn.id === 'resetBtn') { document.getElementById('resetConfirm').classList.remove('hidden'); return; }
