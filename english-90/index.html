@@ -1560,6 +1560,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     else if (notePick.length < 2) notePick.push(id);
     else notePick = [notePick[1], id];
     renderPatterns();
+    if (notePick.length === 2) {
+      const el = document.getElementById('legoResult');
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }
   }
   function saveNoSearch() {
     const ta = document.getElementById('nsInput');
@@ -1587,7 +1591,30 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
         '<div class="note-add-row"><input class="note-input ko" id="cnKo" type="text" autocomplete="off" maxlength="40" placeholder="짧은 한글 뜻 (선택)" aria-label="뭉치 뜻 입력"><button class="note-add-btn" data-note-add="1">＋ 저장</button></div>' +
       '</div>' +
       (noteLongWarn ? '<div class="note-warn" id="noteLongWarn">4단어 이하가 머리에 쏙 들어가요!</div>' : '') +
-      '<div class="note-list" id="noteList">' +
+      '</section>';
+    // 🧱 레고 조합기 — 입력칸 바로 아래에 두어 2개를 고르면 결과가 한눈에 보인다
+    h += '<section class="card lego-box" style="margin-bottom:12px">' +
+      '<div class="section-head" style="margin-bottom:4px"><div class="section-title">🧱 레고 조합기</div>' +
+      (notePick.length ? '<button class="pill-btn" data-lego-clear="1">고른 것 비우기</button>' : '') + '</div>' +
+      '<div class="note-sub">아래 저장된 뭉치 <b>2개를 탭해서</b> 이어 붙이면 한 줄 새 문장이 돼요. 누른 순서대로 붙어요.</div>' +
+      '<div class="lego-picked">' + (picked.length ? '고른 뭉치: ' + picked.map(c => escapeHtml(c.en)).join('  +  ') : '목록에서 뭉치를 2개 골라 보세요.') + '</div>';
+    if (picked.length === 2) {
+      const joined = legoJoin(picked[0].en, picked[1].en);
+      const withDot = /[.!?]$/.test(joined) ? joined : joined + '.';
+      const tooLong = wordCount(picked[0].en) > NOTE_MAX_WORDS || wordCount(picked[1].en) > NOTE_MAX_WORDS;
+      h += '<div class="lego-result" id="legoResult">' +
+        '<div class="lego-line" data-lego-en="' + escapeHtml(withDot) + '">' + escapeHtml(withDot) + '</div>' +
+        ipaSpan(withDot, 'ipa-block ipa-lg') +
+        '<div class="lego-ko">' + [picked[0].ko, picked[1].ko].filter(Boolean).map(escapeHtml).join(' · ') + '</div>' +
+        '<div class="lego-acts"><button class="pill-btn primary" data-say="' + escapeHtml(withDot) + '" data-rate="0.9">▶ 합친 문장 듣기</button></div>' +
+        (tooLong ? '<div class="note-warn">4단어 이하가 머리에 쏙 들어가요!</div>' : '') +
+        '</div>';
+    } else {
+      h += '<div class="lego-hint">💡 저장된 뭉치를 ' + (picked.length === 1 ? '하나 더' : '2개') + ' 골라 보세요. (' + picked.length + ' / 2)</div>';
+    }
+    h += '</section>';
+    h += '<section class="card" style="padding:12px 12px 12px 12px;margin-bottom:12px">' +
+      '<div class="note-list" id="noteList" style="margin-top:0">' +
       (list.length ? list.map(c => {
         const pi = notePick.indexOf(c.id);
         const long = wordCount(c.en) > NOTE_MAX_WORDS;
@@ -1607,26 +1634,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       '</div>' +
       (startersMissing ? '<button class="note-restore" data-note-restore="1">↩ 추천 기본 뭉치 ' + NOTES_STARTERS.length + '개 되살리기</button>' : '') +
       '</section>';
-    h += '<section class="card lego-box" style="margin-bottom:12px">' +
-      '<div class="section-head" style="margin-bottom:4px"><div class="section-title">🧱 레고 조합기</div>' +
-      (notePick.length ? '<button class="pill-btn" data-lego-clear="1">고른 것 비우기</button>' : '') + '</div>' +
-      '<div class="note-sub">저장된 뭉치 <b>2개를 탭해서</b> 이어 붙이면 한 줄 새 문장이 돼요. 누른 순서대로 붙어요.</div>' +
-      '<div class="lego-picked">' + (picked.length ? '고른 뭉치: ' + picked.map(c => escapeHtml(c.en)).join('  +  ') : '목록에서 뭉치를 2개 골라 보세요.') + '</div>';
-    if (picked.length === 2) {
-      const joined = legoJoin(picked[0].en, picked[1].en);
-      const withDot = /[.!?]$/.test(joined) ? joined : joined + '.';
-      const tooLong = wordCount(picked[0].en) > NOTE_MAX_WORDS || wordCount(picked[1].en) > NOTE_MAX_WORDS;
-      h += '<div class="lego-result" id="legoResult">' +
-        '<div class="lego-line" data-lego-en="' + escapeHtml(withDot) + '">' + escapeHtml(withDot) + '</div>' +
-        ipaSpan(withDot, 'ipa-block ipa-lg') +
-        '<div class="lego-ko">' + [picked[0].ko, picked[1].ko].filter(Boolean).map(escapeHtml).join(' · ') + '</div>' +
-        '<div class="lego-acts"><button class="pill-btn primary" data-say="' + escapeHtml(withDot) + '" data-rate="0.9">▶ 합친 문장 듣기</button></div>' +
-        (tooLong ? '<div class="note-warn">4단어 이하가 머리에 쏙 들어가요!</div>' : '') +
-        '</div>';
-    } else {
-      h += '<div class="lego-hint">💡 저장된 뭉치를 ' + (picked.length === 1 ? '하나 더' : '2개') + ' 골라 보세요. (' + picked.length + ' / 2)</div>';
-    }
-    h += '</section>';
     return h;
   }
   function renderWriteNote() {
