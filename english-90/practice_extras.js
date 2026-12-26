@@ -106,5 +106,149 @@ window.ENG90_EXTRAS = {
     { "name": "Learn English with TV Series", "url": "https://www.youtube.com/@LearnEnglishWithTVSeries", "show": "youtube.com/@LearnEnglishWithTVSeries" },
     { "name": "Kurzgesagt", "url": "https://www.youtube.com/@kurzgesagt", "show": "youtube.com/@kurzgesagt" },
     { "name": "에피소든", "url": "https://episoden.com/ko", "show": "episoden.com/ko" }
-  ]
+  ],
+  "speakExamples": [
+    {
+      "id": "sp1",
+      "cat": "일상",
+      "ko": "오늘 마트에서 1+1 하더라",
+      "en": "They have a BOGO at the market.",
+      "tip": "1+1은 영어로 BOGO(보고) — buy one get one free예요."
+    },
+    {
+      "id": "sp2",
+      "cat": "일상",
+      "ko": "요즘 커피에 꽂혔어",
+      "en": "I'm so into coffee these days.",
+      "tip": "'꽂혔다'는 be into + 좋아하는 것."
+    },
+    {
+      "id": "sp3",
+      "cat": "일상",
+      "ko": "편의점에서 '수고하세요' 하고 나왔어",
+      "en": "I said \"Thank you\" and left the convenience store.",
+      "tip": "한국식 '수고하세요'는 그냥 Thank you."
+    },
+    {
+      "id": "sp4",
+      "cat": "일상",
+      "ko": "퇴근길에 동료한테 '수고했어요' 했어",
+      "en": "I said \"See you tomorrow\" to my coworker on the way out.",
+      "tip": "퇴근 인사는 See you tomorrow가 자연스러워요."
+    },
+    {
+      "id": "sp5",
+      "cat": "일상",
+      "ko": "회의가 길어져서 늦었어",
+      "en": "The meeting ran long, so I was late.",
+      "tip": "'길어지다'는 run long."
+    },
+    {
+      "id": "sp6",
+      "cat": "업무",
+      "ko": "견적서 내일 보내준다고 했어",
+      "en": "They said they'll send the quote tomorrow.",
+      "tip": "'견적서'는 quote."
+    }
+  ],
+  "ofOff": {
+    "title": "of / off 한 장 정리",
+    "off": {
+      "head": "off = 분리 (떨어져 있음)",
+      "rows": [
+        {
+          "en": "I'm off coffee.",
+          "ko": "커피 끊었어."
+        },
+        {
+          "en": "I'm off work today.",
+          "ko": "오늘 일 쉬어."
+        },
+        {
+          "en": "I'm off to bed now.",
+          "ko": "이제 자러 가! (+ to = 지금 막 출발)"
+        }
+      ]
+    },
+    "of": {
+      "head": "of = ① ~라는 ② ~에서 온 ③ ~가 없는/부족한 (off 쌍둥이)",
+      "rows": [
+        {
+          "en": "the city of New York",
+          "ko": "뉴욕이라는 도시"
+        },
+        {
+          "en": "a wine of France",
+          "ko": "프랑스에서 온 와인"
+        },
+        {
+          "en": "free of charge",
+          "ko": "무료 (돈이 없는)"
+        },
+        {
+          "en": "short of time",
+          "ko": "시간이 부족한"
+        },
+        {
+          "en": "clear of traffic",
+          "ko": "차가 없는"
+        }
+      ]
+    }
+  },
+  "modals": {
+    "title": "would / should / could 딱 3단어",
+    "rows": [
+      {
+        "k": "would",
+        "tag": "의향 — 상대 마음·뜻 묻기",
+        "en": [
+          "Would you like some coffee?",
+          "Would you help me?"
+        ],
+        "ko": [
+          "커피 좀 드실래요?",
+          "좀 도와줄래요?"
+        ]
+      },
+      {
+        "k": "should",
+        "tag": "판단 — 그게 좋을지 의견·권유",
+        "en": [
+          "Should I go now?",
+          "You should rest."
+        ],
+        "ko": [
+          "지금 갈까요?",
+          "쉬어야 해요."
+        ]
+      },
+      {
+        "k": "could",
+        "tag": "가능성 — 부드럽게 가능 여부 부탁",
+        "en": [
+          "Could you open the window?",
+          "Could you help me?"
+        ],
+        "ko": [
+          "창문 좀 열어 주실래요?",
+          "좀 도와주실 수 있어요?"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "내가 지금 갈지 판단해서 물어볼 때",
+        "a": "Should I go now?"
+      },
+      {
+        "q": "커피를 부드럽게 권할 때 (의향)",
+        "a": "Would you like some coffee?"
+      },
+      {
+        "q": "부드럽게 도움을 부탁할 때 (가능성)",
+        "a": "Could you help me?"
+      }
+    ]
+  }
 };
