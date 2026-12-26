@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 카메라 리모컨</title>
+<meta name="theme-color" content="#0c0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI 리모컨">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #0c0d10;
+    --surface: #15171c;
+    --surface-2: #1e2128;
+    --line: #2b303a;
+    --ink: #f4f5f7;
+    --muted: #9aa2b1;
+    --amber: #f5b83d;
+    --red: #ff453a;
+    --green: #32d74b;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100%; overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 720px; margin: 0 auto;
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  /* Top Camera Status Strip */
+  .hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 10px 12px;
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+  }
+  .hud-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tally {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 8px var(--green); flex-shrink: 0;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.04em; color: var(--ink); font-size: 12px; }
+  .chips-status {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0;
+  }
+  .chips-status::-webkit-scrollbar { display: none; }
+  .stat {
+    background: var(--surface-2); border: 1px solid var(--line);
+    color: var(--muted); padding: 3px 7px; border-radius: 8px; white-space: nowrap;
+  }
+  .stat b { color: var(--amber); font-weight: 600; }
+
+  /* Mode Dial (horizontal camera selector) */
+  .dial-wrap { min-width: 0; }
+  .dial {
+    display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px;
+    scrollbar-width: none;
+  }
+  .dial::-webkit-scrollbar { display: none; }
+  .mode-btn {
+    flex: 0 0 auto; min-height: 52px; padding: 8px 14px;
+    background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 14px; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: transform .08s, border-color .15s, background .15s, color .15s;
+  }
+  .mode-btn:active { transform: scale(0.95); }
+  .mode-btn.active {
+    background: #232018; border-color: var(--amber); color: var(--ink);
+  }
+  .mode-sub { font-size: 10px; font-family: "JetBrains Mono", monospace; color: var(--muted); }
+  .mode-btn.active .mode-sub { color: var(--amber); }
+
+  /* Viewfinder Screen */
+  .finder {
+    position: relative; background: #090a0d;
+    border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .finder-corner {
+    position: absolute; width: 14px; height: 14px;
+    border-color: rgba(245, 184, 61, 0.55); border-style: solid; pointer-events: none;
+  }
+  .c-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+  .c-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+  .c-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+  .c-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+  .finder-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--amber);
+    padding: 0 4px;
+  }
+  .subject-input {
+    width: 100%; min-height: 46px; padding: 10px 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--ink); font-size: 15px; font-family: inherit; outline: none;
+  }
+  .subject-input:focus { border-color: var(--amber); }
+  .prompt-out {
+    background: var(--surface); border: 1px solid #232730; border-radius: 12px;
+    padding: 12px; font-size: 13px; line-height: 1.55; color: #e2e6ee;
+    white-space: pre-wrap; word-break: break-word;
+    max-height: 190px; overflow-y: auto;
+  }
+
+  /* Dial Option Rows */
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .opt-row { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .opt-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .opt-chips {
+    display: flex; flex-wrap: wrap; gap: 7px;
+  }
+  .chip {
+    min-height: 44px; padding: 8px 13px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    color: #d6dbe6; font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: transform .08s, background .12s, border-color .12s;
+  }
+  .chip:active { transform: scale(0.95); }
+  .chip.on {
+    background: var(--amber); border-color: var(--amber); color: #111; font-weight: 700;
+  }
+
+  /* Camera Shutter Bar */
+  .shutter-bar {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 10px 12px;
+  }
+  .side-btn {
+    min-height: 48px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
+    text-decoration: none;
+  }
+  .side-btn:active { transform: scale(0.96); }
+  .shutter {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 4px solid var(--ink); background: transparent;
+    padding: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform .08s;
+  }
+  .shutter:active { transform: scale(0.92); }
+  .shutter-core {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: var(--red); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: #fff;
+  }
+
+  /* Saved Presets */
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .preset-item {
+    display: flex; align-items: center; gap: 4px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 4px 4px 4px 10px;
+  }
+  .preset-load {
+    background: none; border: none; color: var(--ink); font-size: 13px;
+    min-height: 36px; cursor: pointer; padding: 0 4px;
+  }
+  .preset-del {
+    background: none; border: none; color: var(--muted); font-size: 15px;
+    min-width: 34px; min-height: 34px; cursor: pointer; border-radius: 8px;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #1f2937; color: #fff; border: 1px solid var(--amber);
+    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: all .2s; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Top HUD -->
+  <div class="hud">
+    <div class="hud-left">
+      <div class="tally"></div>
+      <div class="brand">ZIVQ · DECK</div>
+    </div>
+    <div class="chips-status">
+      <div class="stat">Gemini <b>0원</b></div>
+      <div class="stat">Flow <b>14©</b></div>
+      <div class="stat">Kling <b>35©</b></div>
+      <div class="stat">Tunee <b>~1/13</b></div>
+    </div>
+  </div>
+
+  <!-- Mode Dial -->
+  <div class="dial-wrap">
+    <div class="dial" id="modeDial"></div>
+  </div>
+
+  <!-- Viewfinder -->
+  <div class="finder">
+    <div class="finder-corner c-tl"></div>
+    <div class="finder-corner c-tr"></div>
+    <div class="finder-corner c-bl"></div>
+    <div class="finder-corner c-br"></div>
+    <div class="finder-head">
+      <span id="finderMode">SHORTS · 9:16</span>
+      <span id="finderCost">0원 · FLOW 0©</span>
+    </div>
+    <input id="subject" class="subject-input" placeholder="무엇을 만들까? (예: 런던 빅벤, Raise Your Fire 라이브)">
+    <textarea id="promptOut" class="prompt-out" readonly rows="6" style="width:100%;font-family:inherit;user-select:text;-webkit-user-select:text;"></textarea>
+  </div>
+
+  <!-- Option Dials -->
+  <div class="panel" id="optionPanel"></div>
+
+  <button id="installBtn" class="side-btn" style="display:none;background:#232018;border-color:#f5b83d;color:#f5b83d;width:100%;">📲 폰 홈 화면에 앱으로 설치하기</button>
+  <!-- Shutter Bar -->
+  <div class="shutter-bar">
+    <button class="side-btn" id="savePresetBtn">★ 프리셋 저장</button>
+    <button class="shutter" id="shutterBtn" aria-label="명령서 선택 및 복사">
+      <span class="shutter-core">선택</span>
+    </button>
+    <button class="side-btn" id="copyFullBtn">📋 복사</button>
+  </div>
+
+  <!-- Saved Presets -->
+  <div class="panel" id="presetPanel" style="display:none">
+    <div class="opt-label">저장한 내 프리셋 (누르면 바로 세팅!)</div>
+    <div class="presets" id="presetList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">복사됐어! 원하는 AI에 바로 붙여 넣어!</div>
+
+<script>
+const MODES = [
+  {
+    id: 'brick', label: '브릭 랜드마크', sub: 'BRICK 20s',
+    hud: 'BRICK DIORAMA',
+    placeholder: '건물 이름 (예: 메르데카 118, 자유의 여신상, 빅벤)',
+    defaultSubject: '런던 빅벤 (Elizabeth Tower)',
+    options: [
+      { key: 'ratio', label: '화면 비율', items: ['9:16 세로', '16:9 가로'] },
+      { key: 'tool', label: '제작 엔진', items: ['Gemini 0원 (10s×2)', 'Flow (1/8 리셋 후)', 'Kling 3.0'] },
+      { key: 'scene', label: '주변 경관', items: ['살아있는 디오라마 ON', '도시·노을+야경 점등', '심플 테이블'] },
+      { key: 'sub', label: '자막/도면', items: ['무자막 ASMR', '영문 MOC 도면+부품수 PDF'] },
+      { key: 'qc', label: '검수 방식', items: ['8프레임 QC + 드라이브', '3AI 교차 검수 포함'] }
+    ],
+    build(s, o) {
+      const lines = [
+        `[작업: Crafted Landmarks 브릭 타임랩스 — ${s}]`,
+        `• 규격: ${o.ratio} · 1080p 업스케일 · ${o.sub}`,
+        `• 엔진: ${o.tool} (추가 결제 0원 우선)`,
+        `• 연출: ${o.scene} / 실제 건축 비대칭 실루엣 고정 / Cut 1 완성 스포일러 금지`,
+        `• 금지: LEGO® 공식 상표·로고·미니피겨·흰 벽·스튜디오 조명 실루엣 제외`,
+        `• 마무리: ${o.qc}`
+      ];
+      return lines.join('\n');
+    }
+  },
+  {
+    id: 'shorts', label: '쇼츠·릴스', sub: 'HOOK 1.5s',
+    hud: 'SHORTS · REELS',
+    placeholder: '주제 (예: 노을 루프탑 라이브 EP.1, AI 툴 비교)',
+    defaultSubject: '노을 루프탑 어쿠스틱 라이브 5편',
+    options: [
+      { key: 'len', label: '길이', items: ['15초', '20초', '30초', '57초 다큐'] },
+      { key: 'tool', label: '엔진', items: ['Gemini 0원', 'Kling 1080p', 'Higgsfield 480p 초안'] },
+      { key: 'sub', label: '자막', items: ['무자막', '영/한 가사 번역', '영문 해부학 라벨'] },
+      { key: 'post', label: '업로드 규칙', items: ['검수 후 게시', 'YT·IG 동시 (AI 라벨 ON)', '댓글 유도 CTA 포함'] }
+    ],
+    build(s, o) {
+      return [
+        `[작업: 9:16 숏폼 제작 — ${s}]`,
+        `• 길이/엔진: ${o.len} · ${o.tool}`,
+        `• 첫 1.5초 훅: 인사·로고 없이 결과물/폭발 구간 선공개`,
+        `• 자막: ${o.sub}`,
+        `• 게시: ${o.post} + 첫 댓글 고정 + 드라이브 백업`
+      ].join('\n');
+    }
+  },
+  {
+    id: 'music', label: '음원·MV', sub: 'LYRIC LIVE',
+    hud: 'SUNO · LIVE MV',
+    placeholder: '곡/아티스트 (예: OHVENNA Raise Your Fire 어쿠스틱)',
+    defaultSubject: 'OHVENNA · Raise Your Fire (어쿠스틱 라이브)',
+    options: [
+      { key: 'mood', label: '무드', items: ['노을 루프탑 기타', '비 오는 창가 피아노', '웅장 시네마틱', '댄스+정밀 립싱크'] },
+      { key: 'sub', label: '가사', items: ['영/한 번역 자막', '영문 단독', '자막 없음'] },
+      { key: 'tool', label: '영상 전략', items: ['Gemini 0원 5컷', '하이라이트 1컷만 Kling', '기존 Suno 음원 재활용'] }
+    ],
+    build(s, o) {
+      return [
+        `[작업: 음원·라이브 MV — ${s}]`,
+        `• 무드: ${o.mood} (2002 Live급 감성·반복 재생 집중)`,
+        `• 가사: ${o.sub} / 립싱크 일치 검수 필수`,
+        `• 비용 전략: ${o.tool} (새로 뽑기 전 Suno 보관함 먼저 확인!)`
+      ].join('\n');
+    }
+  },
+  {
+    id: 'claude3d', label: '3D Builds', sub: 'STL/3MF',
+    hud: 'CLAUDE 3D BETA',
+    placeholder: '물건 (예: 접이식 항공샷 폰 거치대, 빅벤 실물 모형)',
+    defaultSubject: '접이식 항공샷 스마트폰 거치대',
+    options: [
+      { key: 'out', label: '내보내기', items: ['STL (3D프린터)', '3MF (컬러 출력)', 'STEP (CAD)', '종이 도면'] },
+      { key: 'test', label: '검증', items: ['전복/하중 테스트', '분해(Explode)+단면'] },
+      { key: 'size', label: '크기 기준', items: ['데스크톱 15cm', '포켓 10cm', '맞춤 치수 지정'] }
+    ],
+    build(s, o) {
+      return [
+        `Use 3D Builds to design: ${s}.`,
+        `• Size target: ${o.size}`,
+        `• Checks: ${o.test} (스스로 넘어짐·약한 부위 수정해 줘)`,
+        `• Export: ${o.out} + 구매 부품 목록(BOM) + 조립 순서 표(영/한)`
+      ].join('\n');
+    }
+  },
+  {
+    id: 'trio', label: '3AI 검수', sub: 'GPT·GEM·CLD',
+    hud: 'AI TRIO CHECK',
+    placeholder: '검수할 안건 (예: Raise Your Fire 2.9천뷰 이유 해부)',
+    defaultSubject: 'Raise Your Fire가 Suno 2.9천뷰 터진 핵심 이유',
+    options: [
+      { key: 'focus', label: '초점', items: ['만장일치·빈틈 찾기', '최소 비용 비교', '카더라/사실 팩트체크', 'UX/완성도 100점 채점'] },
+      { key: 'style', label: '응답 길이', items: ['핵심 3줄+표', '상세 근거 전문'] }
+    ],
+    build(s, o) {
+      return [
+        `[AI 트리오 독립 교차 검수 — ChatGPT · Gemini · Claude]`,
+        `• 안건: ${s}`,
+        `• 기준: ${o.focus}`,
+        `• 원칙: 3곳 의견을 섞지 말고 따로 받아 ① 공통 ② 갈림 ③ 정정/리스크만 압축`,
+        `• 출력: ${o.style} (미확인 추정치는 확실히 구분!)`
+      ].join('\n');
+    }
+  },
+  {
+    id: 'stock', label: '션리 차트', sub: 'v3.2 KR',
+    hud: 'SEAN CHART v3.2',
+    placeholder: '종목/질문 (예: 시장 폭·KOSPI MA20 기준 돌파 후보)',
+    defaultSubject: '오늘 시장 폭 + KOSPI 20일선 상태 확인',
+    options: [
+      { key: 'check', label: '점검 항목', items: ['시장 폭·20일선 게이트', '개별 종목 진입/손절 R', '신규 백테스트 검증'] },
+      { key: 'mode', label: '안전 규칙', items: ['v3.2 등급 그대로 적용', '과최적화/생존편향 경고 포함'] }
+    ],
+    build(s, o) {
+      return [
+        `[션리 차트 기법 v3.2 점검 — ${s}]`,
+        `• 항목: ${o.check}`,
+        `• 규칙: ${o.mode} (시장 폭은 후보 등급, KOSPI>MA20 표본 내 유의 · 미검증 수치는 확정 금지)`
+      ].join('\n');
+    }
+  },
+  {
+    id: 'english', label: '영어 90일', sub: '16m DAY',
+    hud: 'ENGLISH 90',
+    placeholder: '오늘 학습/상황 (예: AI 영상 견적 문의 답변)',
+    defaultSubject: '오늘 16분 루틴 + 입트영 1문장',
+    options: [
+      { key: 'corner', label: '코너', items: ['▶ 오늘 시작 16분', '💬 입이 트이는 영어', '🎧 귀뚫기 7단계', '🔤 파닉스·직진 읽기'] },
+      { key: 'ipa', label: '발음기호', items: ['IPA OFF (초보)', 'IPA ON'] }
+    ],
+    build(s, o) {
+      return [
+        `[기억력 Zero · 90일 통문장 영어]`,
+        `• 코너: ${o.corner} (${o.ipa})`,
+        `• 주제: ${s}`,
+        `• 규칙: 복습 최대 12장 · 바쁜 날 3분 출석 · 내가 먼저 말한 뒤에만 AI 대안 1개`
+      ].join('\n');
+    }
+  }
+];
+
+let currentModeId = sessionStorage.getItem('deck:mode') || 'brick';
+let stateOpts = {};
+MODES.forEach(m => {
+  stateOpts[m.id] = {};
+  m.options.forEach(op => stateOpts[m.id][op.key] = op.items[0]);
+});
+
+const modeDial = document.getElementById('modeDial');
+const optionPanel = document.getElementById('optionPanel');
+const subjectEl = document.getElementById('subject');
+const promptOut = document.getElementById('promptOut');
+const finderMode = document.getElementById('finderMode');
+const finderCost = document.getElementById('finderCost');
+const toast = document.getElementById('toast');
+const presetPanel = document.getElementById('presetPanel');
+const presetList = document.getElementById('presetList');
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+function getMode() { return MODES.find(m => m.id === currentModeId) || MODES[0]; }
+
+function renderDial() {
+  modeDial.innerHTML = '';
+  MODES.forEach(m => {
+    const b = document.createElement('button');
+    b.className = 'mode-btn' + (m.id === currentModeId ? ' active' : '');
+    b.innerHTML = `<span>${m.label}</span><span class="mode-sub">${m.sub}</span>`;
+    b.onclick = () => {
+      currentModeId = m.id;
+      sessionStorage.setItem('deck:mode', m.id);
+      subjectEl.value = '';
+      renderAll();
+    };
+    modeDial.appendChild(b);
+  });
+}
+
+function renderOptions() {
+  const m = getMode();
+  optionPanel.innerHTML = '';
+  m.options.forEach(op => {
+    const row = document.createElement('div');
+    row.className = 'opt-row';
+    row.innerHTML = `<div class="opt-label">${op.label}</div>`;
+    const chips = document.createElement('div');
+    chips.className = 'opt-chips';
+    op.items.forEach(val => {
+      const c = document.createElement('button');
+      c.className = 'chip' + (stateOpts[m.id][op.key] === val ? ' on' : '');
+      c.textContent = val;
+      c.onclick = () => {
+        stateOpts[m.id][op.key] = val;
+        renderOptions();
+        renderPrompt();
+      };
+      chips.appendChild(c);
+    });
+    row.appendChild(chips);
+    optionPanel.appendChild(row);
+  });
+}
+
+function renderPrompt() {
+  const m = getMode();
+  finderMode.textContent = m.hud;
+  const toolTxt = (stateOpts[m.id].tool || stateOpts[m.id].out || 'ZERO-COST');
+  finderCost.textContent = toolTxt.includes('0원') ? '0원 · FLOW 0©' : toolTxt.toUpperCase().slice(0, 18);
+  subjectEl.placeholder = m.placeholder;
+  const subj = subjectEl.value.trim() || m.defaultSubject;
+  promptOut.value = m.build(subj, stateOpts[m.id]);
+}
+
+function renderPresets() {
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('preset:')) keys.push(k);
+  }
+  keys.sort();
+  if (!keys.length) { presetPanel.style.display = 'none'; return; }
+  presetPanel.style.display = 'flex';
+  presetList.innerHTML = '';
+  keys.forEach(k => {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(k)); } catch { return; }
+    if (!data || !data.modeId) return;
+    const item = document.createElement('div');
+    item.className = 'preset-item';
+    const load = document.createElement('button');
+    load.className = 'preset-load';
+    load.textContent = data.name;
+    load.onclick = () => {
+      currentModeId = data.modeId;
+      stateOpts[data.modeId] = Object.assign({}, stateOpts[data.modeId], data.opts || {});
+      subjectEl.value = data.subject || '';
+      renderAll();
+      showToast('프리셋 불러왔어!');
+    };
+    const del = document.createElement('button');
+    del.className = 'preset-del';
+    del.textContent = '×';
+    del.onclick = () => {
+      localStorage.removeItem(k);
+      renderPresets();
+    };
+    item.appendChild(load);
+    item.appendChild(del);
+    presetList.appendChild(item);
+  });
+}
+
+function renderAll() {
+  renderDial();
+  renderOptions();
+  renderPrompt();
+  renderPresets();
+}
+
+subjectEl.addEventListener('input', renderPrompt);
+
+document.getElementById('shutterBtn').onclick = () => {
+  promptOut.focus();
+  promptOut.select();
+  promptOut.setSelectionRange(0, promptOut.value.length);
+  localStorage.setItem('last_command', promptOut.value);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  showToast(ok ? '📸 복사됐어! 붙여 넣기만 해!' : '길게 눌러 [복사]하거나 [아슈에게 ↗] 눌러!');
+};
+
+document.getElementById('savePresetBtn').onclick = () => {
+  const m = getMode();
+  const subj = (subjectEl.value.trim() || m.defaultSubject).slice(0, 14);
+  const id = 'preset:' + Date.now();
+  localStorage.setItem(id, JSON.stringify({
+    name: `${m.label} · ${subj}`,
+    modeId: m.id,
+    subject: subjectEl.value.trim(),
+    opts: stateOpts[m.id]
+  }));
+  renderPresets();
+  showToast('★ 내 프리셋에 저장했어!');
+};
+
+renderAll();
+
+document.getElementById('copyFullBtn').onclick = async () => {
+  const txt = promptOut.value;
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast('📋 복사 완료! AI에 바로 붙여 넣어!');
+  } catch {
+    promptOut.focus(); promptOut.select(); promptOut.setSelectionRange(0, txt.length);
+    try { document.execCommand('copy'); } catch {}
+    showToast('📋 복사 완료!');
+  }
+};
+
+document.getElementById('shutterBtn').onclick = async () => {
+  const txt = promptOut.value;
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast('📸 복사 완료! AI에 바로 붙여 넣어!');
+  } catch {
+    promptOut.focus(); promptOut.select(); promptOut.setSelectionRange(0, txt.length);
+    try { document.execCommand('copy'); } catch {}
+    showToast('📸 복사 완료!');
+  }
+};
+
+let deferredPrompt = null;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'flex';
+});
+installBtn.onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.style.display = 'none';
+};
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
