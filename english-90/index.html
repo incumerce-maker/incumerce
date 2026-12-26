@@ -1089,6 +1089,199 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 .modal-q { margin-top: 8px; }
 .modal-q-q { font-size: 13px; font-weight: 700; }
 .modal-q-a { margin-top: 4px; font-size: 14px; font-weight: 800; color: var(--green); }
+
+/* ================= v9: 🔐 레벨 테스트 · 단계 잠금 · DAY 게이트 · 5가지 단어법 · 오답 큐 · 맞춤 코스 ================= */
+.lv-card { background: var(--card); border-radius: 18px; padding: 13px 14px 12px; margin-bottom: 12px; }
+.lv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lv-now { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.lv-badge { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 800; color: #fff; background: #2563EB; white-space: nowrap; }
+.lv-badge.lv1 { background: #16A34A; }
+.lv-badge.lv2 { background: #2563EB; }
+.lv-badge.lv3 { background: #7C3AED; }
+.lv-badge.lv4 { background: #D97706; }
+.lv-now-txt { display: flex; flex-direction: column; min-width: 0; }
+.lv-now-txt b { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+.lv-now-txt small { font-size: 11.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-retest { flex-shrink: 0; min-height: 34px; padding: 0 10px; border-radius: 999px; background: var(--fill); font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.lv-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.lv-step { background: var(--fill); border-radius: 12px; padding: 7px 2px 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 58px; color: var(--quiet); }
+.lv-step i { font-style: normal; width: 22px; height: 22px; border-radius: 999px; background: var(--card); display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
+.lv-step b { font-size: 11px; font-weight: 800; letter-spacing: -.01em; }
+.lv-step span { font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.lv-step.done { color: var(--green); background: var(--green-soft); }
+.lv-step.done i { background: var(--card); color: var(--green); }
+.lv-step.cur { color: var(--on-key); background: var(--key); }
+.lv-step.cur i { background: var(--card); color: var(--text); }
+.lv-step.locked { color: var(--faint); }
+.lv-gate { margin-top: 10px; background: var(--amber-soft); border-radius: 12px; padding: 9px 11px 10px; }
+.lv-gate.passed { background: var(--green-soft); }
+.lv-gate-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: var(--amber); }
+.lv-gate.passed .lv-gate-row, .lv-gate-box .lv-gate-row { color: var(--amber); }
+.lv-gate.passed .lv-gate-row { color: var(--green); }
+.lv-gate-msg { font-size: 13px; font-weight: 800; color: var(--text); margin: 3px 0 6px; line-height: 1.35; }
+.lv-gate .tp-bar, .lv-gate-box .tp-bar, .wgate-box .tp-bar { background: var(--card); }
+.lv-gate.passed .tp-bar > i { background: var(--green); }
+.lv-wrong-row { margin-top: 8px; }
+.lv-wrong-none { display: block; font-size: 12.5px; font-weight: 800; color: var(--green); text-align: center; padding: 8px 0 2px; }
+.lv-wrong { width: 100%; min-height: 42px; margin-top: 8px; border-radius: 12px; background: var(--red-soft); color: var(--red); font-size: 13.5px; font-weight: 800; }
+.lv-lock-hero { background: var(--card); border-radius: 18px; padding: 20px 16px; text-align: center; margin-bottom: 12px; }
+.lv-lock-emoji { font-size: 40px; }
+.lv-lock-title { font-size: 19px; font-weight: 800; margin-top: 6px; }
+.lv-lock-sub { font-size: 13px; color: var(--quiet); line-height: 1.55; margin: 8px 0 14px; }
+.lv-lock-hero .btn-primary { margin-top: 2px; }
+.lv-lock-hero .btn-ghost { margin-top: 8px; }
+
+/* ---- full-screen overlay (level test / wrong run) ---- */
+.v9-overlay { position: fixed; inset: 0; z-index: 95; background: var(--ground); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.v9-overlay#wrongOverlay { z-index: 97; }
+.v9-panel { max-width: 560px; margin: 0 auto; padding: 18px 16px calc(28px + env(safe-area-inset-bottom)); }
+.lv-intro { padding-top: 10px; }
+.lv-kicker { display: inline-block; font-size: 12px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 5px 10px; }
+.lv-title { font-size: 27px; font-weight: 800; letter-spacing: -.03em; line-height: 1.22; margin: 12px 0 0; }
+.lv-sub { font-size: 14px; color: var(--quiet); line-height: 1.6; margin-top: 10px; }
+.lv-sub b { color: var(--text); }
+.lv-ladder-preview { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.lv-pre { font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--fill-strong); color: var(--text); }
+.lv-pre.lv1 { color: #16A34A; } .lv-pre.lv2 { color: #2563EB; } .lv-pre.lv3 { color: #7C3AED; } .lv-pre.lv4 { color: #D97706; }
+.lv-bands { margin-top: 14px; background: var(--card); border-radius: 16px; padding: 2px 14px; }
+.lv-bandrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--fill); font-size: 13px; color: var(--text); }
+.lv-bandrow:first-child { border-top: 0; }
+.lv-bandrow b { flex-shrink: 0; width: 38px; font-size: 12px; font-weight: 800; color: var(--blue); }
+.lv-start-btn { margin-top: 16px; }
+.lv-fine { font-size: 11.5px; color: var(--faint); line-height: 1.5; margin-top: 10px; text-align: center; }
+.lv-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.lv-prog-txt { font-size: 13px; font-weight: 800; }
+.lv-count { font-size: 12.5px; font-weight: 800; color: var(--quiet); }
+.lv-bar { margin-bottom: 14px; }
+.lv-band { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 4px 9px; }
+.lv-q { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.38; margin-top: 10px; white-space: pre-line; }
+.lv-say-row { display: flex; gap: 8px; margin-top: 12px; }
+.lv-say-row .btn-md { flex: 1; }
+.lv-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.lv-opt { width: 100%; min-height: 52px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--fill-strong); font-size: 15px; font-weight: 700; text-align: left; padding: 10px 14px; line-height: 1.35; }
+.lv-opt.right { background: var(--green-soft); box-shadow: inset 0 0 0 2px var(--green); color: var(--green); }
+.lv-opt.wrong { background: var(--red-soft); box-shadow: inset 0 0 0 2px var(--red); color: var(--red); }
+.lv-fb { margin-top: 12px; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+.lv-fb.ok { background: var(--green-soft); color: var(--green); }
+.lv-fb.bad { background: var(--red-soft); color: var(--red); }
+.lv-fb-note { font-size: 12px; font-weight: 600; color: var(--text); opacity: .82; margin-top: 4px; white-space: pre-line; }
+.lv-next-btn { margin-top: 12px; }
+.lv-exit { font-size: 13px; font-weight: 800; padding: 6px 8px; border-radius: 999px; background: var(--fill); }
+.lv-result { text-align: center; padding-top: 8px; }
+.lv-score { font-size: 40px; font-weight: 800; letter-spacing: -.03em; margin-top: 8px; }
+.lv-score small { font-size: 18px; font-weight: 600; color: var(--quiet); }
+.lv-result-badge { display: inline-block; margin-top: 6px; font-size: 22px; font-weight: 800; color: #fff; border-radius: 16px; padding: 10px 20px; }
+.lv-result-badge.lv1 { background: #16A34A; } .lv-result-badge.lv2 { background: #2563EB; } .lv-result-badge.lv3 { background: #7C3AED; } .lv-result-badge.lv4 { background: #D97706; }
+.lv-result-name { font-size: 21px; font-weight: 800; margin-top: 8px; letter-spacing: -.02em; }
+.lv-result-desc { font-size: 13.5px; color: var(--quiet); line-height: 1.55; margin-top: 6px; }
+.lv-result-desc b { color: var(--text); }
+.lv-result-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+.lv-chip { font-size: 11.5px; font-weight: 800; background: var(--fill); border-radius: 999px; padding: 5px 9px; color: var(--quiet); }
+.lv-ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; text-align: center; }
+.lv-ladder-item { background: var(--card); border-radius: 12px; padding: 8px 2px 7px; display: flex; flex-direction: column; align-items: center; gap: 1px; box-shadow: inset 0 0 0 1.5px var(--fill); }
+.lv-ladder-item i { font-style: normal; font-size: 16px; }
+.lv-ladder-item b { font-size: 11px; font-weight: 800; }
+.lv-ladder-item span { font-size: 10.5px; color: var(--quiet); }
+.lv-ladder-item em { font-style: normal; font-size: 9.5px; font-weight: 800; margin-top: 2px; }
+.lv-ladder-item.done { background: var(--green-soft); color: var(--green); box-shadow: none; }
+.lv-ladder-item.done span { color: var(--green); }
+.lv-ladder-item.cur { background: var(--key); color: var(--on-key); box-shadow: none; }
+.lv-ladder-item.cur span, .lv-ladder-item.cur em { color: var(--on-key); opacity: .85; }
+.lv-ladder-item.locked { color: var(--faint); }
+.lv-ladder-item.locked em { color: var(--red); }
+.lv-gate-box { margin-top: 12px; background: var(--amber-soft); border-radius: 14px; padding: 10px 12px 12px; text-align: left; }
+
+/* ---- DAY gate modal ---- */
+.dg-wrap { text-align: center; }
+.dg-emoji { font-size: 38px; line-height: 1.1; }
+.dg-title { font-size: 23px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; margin-top: 4px; }
+.dg-sub { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: var(--red); background: var(--red-soft); border-radius: 999px; padding: 5px 11px; }
+.dg-check { text-align: left; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.dg-item { display: flex; gap: 8px; align-items: flex-start; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+.dg-item i { font-style: normal; font-size: 15px; line-height: 1.4; }
+.dg-item b { display: block; font-size: 13.5px; font-weight: 800; }
+.dg-item small { display: block; font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
+.dg-item.ok { background: var(--green-soft); }
+.dg-btn { margin-top: 14px; }
+.dg-btn2 { margin-top: 8px; }
+
+/* ---- level gate modal ---- */
+.lvg-wrap { text-align: center; }
+.lvg-emoji { font-size: 34px; line-height: 1.1; }
+.lvg-title { font-size: 20px; font-weight: 800; margin-top: 4px; letter-spacing: -.02em; line-height: 1.3; }
+.lvg-sub { font-size: 13px; color: var(--quiet); margin-top: 6px; line-height: 1.5; }
+.lvg-req { text-align: left; background: var(--fill); border-radius: 14px; padding: 11px 12px; margin-top: 12px; font-size: 13px; line-height: 1.55; }
+.lvg-btn { margin-top: 10px; }
+
+/* ---- word learning methods ---- */
+.wmethod-card { background: var(--card); border-radius: 18px; padding: 13px 14px 12px; margin-bottom: 10px; }
+.wmethod-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.wmethod-head b { font-size: 15px; font-weight: 800; }
+.wmethod-head span { font-size: 11px; color: var(--quiet); font-weight: 600; }
+.wmethod-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.wmethod-chip { min-height: 42px; padding: 0 11px; border-radius: 999px; background: var(--fill); font-size: 12.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.wmethod-chip.active { background: var(--key); color: var(--on-key); }
+.wmethod-desc { font-size: 12px; color: var(--quiet); margin-top: 8px; line-height: 1.45; }
+.wmethod-desc b { color: var(--text); }
+.wgate-box { margin: 10px 0 2px; background: var(--amber-soft); border-radius: 12px; padding: 9px 11px 10px; }
+.mv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.mv-kicker { font-size: 13px; font-weight: 800; }
+.mv-count { font-size: 12.5px; font-weight: 800; color: var(--quiet); }
+.mv-card { padding: 16px; }
+.mv-prompt { font-size: 15px; font-weight: 800; line-height: 1.4; }
+.mv-prompt small { font-weight: 600; color: var(--quiet); font-size: 11.5px; }
+.mv-listen-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.mv-listen-row .btn-md { flex: 1; }
+.mv-big-say { width: 58px; height: 58px; border-radius: 999px; background: var(--key); color: var(--on-key); display: grid; place-items: center; flex-shrink: 0; }
+.mv-big-say .glyph { width: 26px; height: 26px; }
+.mv-opts { margin-top: 12px; }
+.mv-word-reveal { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.mv-word { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.mv-sound { font-size: 13px; color: var(--quiet); font-weight: 700; }
+.mv-ex { margin-top: 10px; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+.mv-ex-en { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.mv-ex-ko { font-size: 12.5px; color: var(--quiet); margin-top: 4px; }
+.mv-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.mv-actions .btn-md { flex: 1; }
+.mv-next { margin-top: 12px; }
+.mv-split { margin-top: 12px; gap: 8px; }
+.mv-root-full { font-size: 12.5px; color: var(--quiet); margin-top: 8px; }
+.mv-done { text-align: center; }
+.mv-done-emoji { font-size: 38px; }
+.mv-done-title { font-size: 19px; font-weight: 800; margin-top: 4px; }
+.mv-done-sub { font-size: 13px; color: var(--quiet); margin: 6px 0 12px; }
+
+/* ---- tailored course ---- */
+.tailor-card { background: var(--card); border-radius: 18px; padding: 14px; margin: 12px 0; text-align: left; box-shadow: inset 0 0 0 1.5px var(--fill-strong); }
+.tailor-kicker { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--violet); background: var(--violet-soft); border-radius: 999px; padding: 4px 9px; }
+.tailor-title { font-size: 15px; font-weight: 800; margin-top: 7px; }
+.tailor-exs { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.tailor-ex { background: var(--fill); border-radius: 12px; padding: 9px 10px; display: flex; align-items: center; gap: 8px; }
+.tailor-ex-main { flex: 1; min-width: 0; }
+.tailor-ex-tag { font-size: 10px; font-weight: 800; color: var(--blue); }
+.tailor-ex-en { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.tailor-ex-ko { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
+.tailor-hl { background: var(--amber-soft); color: var(--amber); border-radius: 4px; padding: 0 2px; }
+.tailor-next-title { font-size: 13px; font-weight: 800; margin-top: 12px; }
+.tailor-next { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.tailor-chapter { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-height: 56px; }
+.tailor-chapter.locked { opacity: .85; }
+.tc-icon { font-size: 20px; }
+.tc-body { flex: 1; min-width: 0; }
+.tc-body b { display: block; font-size: 14px; font-weight: 800; }
+.tc-body small { display: block; font-size: 11.5px; color: var(--quiet); margin-top: 1px; }
+.tc-go { font-size: 15px; font-weight: 800; color: var(--quiet); }
+
+/* ---- day nav lock / roadmap lock ---- */
+.day-lock-badge { position: absolute; top: 2px; right: 2px; font-size: 9px; line-height: 1; }
+#nextDayBtn { position: relative; }
+.cal-cell.locked { opacity: .5; }
+.cal-cell.locked small { font-size: 11px; }
+
+#wtSoon { white-space: normal; line-height: 1.35; }
+.ws-head { flex-wrap: wrap; gap: 6px; }
+.ws-head .tag { white-space: normal; }
+.lvg-req .tp-bar { background: var(--card); }
 </style>
 </head>
 <body>
@@ -1155,7 +1348,9 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   <!-- ========== TODAY VIEW (오늘) ========== -->
   <main id="view-today">
     <div id="onboardSlot"></div>
+    <div id="todayLockPanel" class="hidden"></div>
     <div id="todayHome">
+      <div id="lvTrackSlot"></div>
       <section class="hero">
         <div class="hero-top">
           <div>
@@ -1167,7 +1362,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
             <div class="day-nav" aria-label="학습 일차 이동">
               <button class="icon-btn" id="prevDayBtn" aria-label="이전 날"><svg class="glyph"><use href="#glyph-chevron-left"></use></svg></button>
               <button class="day-pill" id="dayJumpBtn">DAY 1</button>
-              <button class="icon-btn" id="nextDayBtn" aria-label="다음 날"><svg class="glyph"><use href="#glyph-chevron-right"></use></svg></button>
+              <button class="icon-btn" id="nextDayBtn" aria-label="다음 날"><svg class="glyph"><use href="#glyph-chevron-right"></use></svg><span class="day-lock-badge hidden" id="nextDayLock" aria-hidden="true">🔒</span></button>
             </div>
           </div>
         </div>
@@ -1356,6 +1551,36 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
 <div class="toast" id="toast" role="status"></div>
 <div class="audio-status" id="audioStatus" role="status" aria-live="polite"><span class="eq"><i></i><i></i><i></i></span><span id="audioStatusText">🔊 재생 중…</span></div>
+
+<!-- ========== v9: 레벨 테스트 오버레이 · 오답 재도전 오버레이 · 레벨/DAY 잠금 모달 · DAY 퀴즈 ========== -->
+<div class="v9-overlay hidden" id="lvOverlay" role="dialog" aria-modal="true" aria-label="레벨 테스트">
+  <div class="v9-panel" id="lvOverlayBody"></div>
+</div>
+<div class="v9-overlay hidden" id="wrongOverlay" role="dialog" aria-modal="true" aria-label="틀린 것만 다시">
+  <div class="v9-panel" id="wrongBody"></div>
+</div>
+<div class="modal-mask hidden" id="lvGateModal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="레벨 잠금 안내">
+    <div id="lvGateBody"></div>
+  </div>
+</div>
+<div class="modal-mask hidden" id="dayGateModal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="다음 장 잠금 안내">
+    <div id="dayGateBody"></div>
+  </div>
+</div>
+<div class="modal-mask hidden" id="dayQuizModal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="DAY 확인 퀴즈">
+    <div class="sheet-head"><div class="sheet-title" id="dayQuizTitle">📝 DAY 확인 퀴즈</div><button class="icon-btn sheet-x" data-close="dayQuizModal" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button></div>
+    <div id="dayQuizBody"></div>
+  </div>
+</div>
+<div class="modal-mask hidden" id="v9Sheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="알림">
+    <div class="sheet-head"><div class="sheet-title" id="v9SheetTitle">알림</div><button class="icon-btn sheet-x" data-close="v9Sheet" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button></div>
+    <div id="v9SheetBody"></div>
+  </div>
+</div>
 
 <!-- ========== AUTH MODAL ========== -->
 <div class="modal-mask hidden" id="authModal">
@@ -1963,6 +2188,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     else { ns = stage < 2 ? 2 : 3; due = today + (ns === 3 ? 21 : 7); }
     v6[word] = [ns, due];
     saveV6();
+    v9OnWordRated(word, rating);
     return { stage: ns, due };
   }
   function v6Status(word) {
@@ -2582,6 +2808,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     notesTab = 'chunk'; notePick = []; noteLongWarn = false; nsJustSaved = false; nsOpenId = null; nsDraft = '';
     Object.keys(easyReveal).forEach(k => delete easyReveal[k]);
     Object.keys(c6Picks).forEach(k => delete c6Picks[k]);
+    v9ResetState();
     renderStickyNote();
   }
 
@@ -3089,7 +3316,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
   function renderOnboarding() {
     const slot = document.getElementById('onboardSlot');
-    const show = !hasAnyProgress() && getStore('eng90_onboarded') !== '1';
+    const show = !hasAnyProgress() && getStore('eng90_onboarded') !== '1' && getStore('v6:level_test_done') !== '1' && !v9OverlayOpen();
     document.body.classList.toggle('onboarding', show);
     if (!show) { slot.innerHTML = ''; return; }
     slot.innerHTML =
@@ -3105,6 +3332,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   let todayFirstChunk = null;
   function renderToday() {
     renderOnboarding();
+    if (v9TodayGuard()) return;
     renderStickyNote();
     const dObj = DATA.days[currentDay - 1];
     const newChunks = (dObj.new_ids || []).map(id => chunkMap[id]).filter(Boolean);
@@ -3157,6 +3385,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
   function updateHeader() {
     updateWordTop();
+    v9RefreshDayNavLock();
   }
 
   // =====================================================================
@@ -3250,8 +3479,9 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     document.getElementById('calGrid').innerHTML = days.map(d => {
       const ids = d.new_ids || [];
       const doneCnt = ids.filter(id => readRate(id)).length;
+      const lkDay = d.day > v9DayUnlocked() && d.day !== currentDay;
       const cls = doneCnt === ids.length && ids.length > 0 ? 'done' : doneCnt > 0 ? 'partial' : '';
-      return '<button class="cal-cell ' + cls + ' ' + (d.day === currentDay ? 'current' : '') + '" data-go-day="' + d.day + '"><span>' + d.day + '</span><small>' + doneCnt + '/' + ids.length + '</small></button>';
+      return '<button class="cal-cell ' + cls + ' ' + (d.day === currentDay ? 'current' : '') + (lkDay ? ' locked' : '') + '" data-go-day="' + d.day + '"><span>' + d.day + '</span><small>' + (lkDay ? '🔒' : doneCnt + '/' + ids.length) + '</small></button>';
     }).join('');
 
     const rules = (DATA.no_rote_rules || []).slice(0, 5);
@@ -3312,7 +3542,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     if (p) p.textContent = pct + '%';
     if (b) b.style.width = pct + '%';
     if (due) due.textContent = s.dueCount;
-    if (soon) soon.textContent = 'NGSL 721 로드맵 🔒 120 → D31~ 300 → D91~ 500 → 721';
+    if (soon) soon.textContent = '🔑 최소 100단어 마스터 시 다음 단계 해금! (현재 ' + s.mastered + '/100)';
     if (rb) rb.classList.toggle('zero', s.dueCount === 0);
   }
 
@@ -3347,51 +3577,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   function renderWordHome() {
     const body = document.getElementById('wordBody');
     if (!body) return;
-    const s = wStats();
-    const pct = W_TOTAL ? Math.round((s.mastered / W_TOTAL) * 100) : 0;
-    let html = '';
-    html += '<section class="card">' +
-      '<div class="ws-head"><div><div class="ws-title">상황별 ' + W_TOTAL + '단어</div>' +
-      '<div class="ws-sub">하루 10개씩 · 1일 → 3일 → 7일 → 21일 장기기억 복습</div></div>' +
-      '<span class="tag amber">NGSL 721 로드맵 🔒 D31~ Top 300 → D91~ 500 → 721</span></div>' +
-      '<div class="ws-stats">' +
-        '<div class="ws-stat"><b>' + s.mastered + '</b><span>마스터</span></div>' +
-        '<div class="ws-stat"><b>' + s.learned + '</b><span>익힘 (7일+)</span></div>' +
-        '<div class="ws-stat"><b>' + s.dueCount + '</b><span>오늘 복습</span></div>' +
-      '</div>' +
-      '<div class="wp-prog-row" style="margin-top:10px"><b>마스터 단어 ' + s.mastered + ' / ' + W_TOTAL + '</b><span>' + pct + '%</span></div>' +
-      '<div class="tp-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<button class="ws-review' + (s.dueCount ? '' : ' zero') + '" data-wstart-review="all">' +
-        (s.dueCount ? '🔁 오늘 복습할 단어 ' + s.dueCount + '개 바로 시작 →' : '오늘 복습할 단어가 없어요 · 새 단어를 배워 보세요') +
-      '</button>' +
-      '</section>';
-    html += '<div class="word-seg">' +
-      '<button class="' + (wordSeg === 'packs' ? 'on' : '') + '" data-wseg="packs">📚 상황팩 12</button>' +
-      '<button class="' + (wordSeg === 'games' ? 'on' : '') + '" data-wseg="games">🎮 게임</button>' +
-      '</div>';
-    if (wordSeg === 'packs') {
-      html += '<div class="chips" id="wordFilterChips">' +
-        '<button class="chip' + (wordFilter === 'all' ? ' active' : '') + '" data-wfilter="all">📚 전체 12팩</button>' +
-        '<button class="chip' + (wordFilter === 'weak' ? ' active' : '') + '" data-wfilter="weak">🔥 약점 단어 (' + s.weak + ')</button>' +
-        '</div>';
-      html += '<div class="pack-grid" id="packGrid">' + W_PACKS.map(p => {
-        const list = W_BY_PACK[p.id] || [];
-        const learned = list.filter(w => v6Stage(w.word) >= 2).length;
-        const pctP = list.length ? Math.round(learned / list.length * 100) : 0;
-        return '<button class="pack-card" data-pack="' + p.id + '" aria-label="' + escapeHtml(p.name) + ' 상황팩">' +
-          '<span class="pack-emoji">' + p.emoji + '</span>' +
-          '<span class="pack-name">' + escapeHtml(p.name) + '</span>' +
-          '<span class="pack-meta"><span>익힘 ' + learned + ' / ' + list.length + '</span><span>' + pctP + '%</span></span>' +
-          '<span class="pack-bar"><i style="width:' + pctP + '%"></i></span>' +
-          '</button>';
-      }).join('') + '</div>';
-      html += '<div class="pack-more">지금 12팩 × 10 = ' + W_TOTAL + '단어 공개 · NGSL Spoken 721 로드맵 🔒 120 → (D31~) Top 300 → (D91~) 500 → 721 · <b>90일 안에 721개를 다 하지 않아요</b></div>';
-      html += '<div class="footer-note">몰랐음(내일) · 애매(3일) · 바로 말함(7→21일) 버튼으로 다음 복습 날짜가 정해져요.<br>‘익힘’은 바로 말함 이상, ‘마스터’는 21일 간격까지 통과한 단어예요.</div>';
-    } else {
-      html += renderGamePanel();
-    }
-    html += renderEasySay() + renderRootImg();
-    body.innerHTML = html;
+    body.innerHTML = v9WordHomeHtml();
   }
 
   // ---------- pack view: one word card at a time + 3 rating buttons ----------
@@ -3449,11 +3635,15 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     const mastered = allList.filter(x => v6Stage(x.word) >= 3).length;
     const total = allList.length;
     const pct = total ? Math.round(learned / total * 100) : 0;
-    const showExpl = !!wordExplain[w.word];
+    const showExpl = wordMethod === 'scene' ? (wordExplain[w.word] !== false) : !!wordExplain[w.word];
     let html = '<div class="wp-top"><button class="wp-back" data-wnav="packs">← 단어 홈</button><div class="wp-title">' + p.emoji + ' ' + escapeHtml(p.name) + '</div>' +
       (isWeak ? '' : '<button class="wp-back" data-wopen-review="' + wordPack + '">🔁 이 팩 복습</button>') + '</div>';
     html += '<div class="wp-prog"><div class="wp-prog-row"><b>익힘 ' + learned + ' / ' + total + ' · 마스터 ' + mastered + '</b><span>' + pct + '%</span></div>' +
       '<div class="tp-bar"><i style="width:' + pct + '%"></i></div></div>';
+    if (!isWeak && total > 0 && allList.every(x => v6Stage(x.word) >= 2)) {
+      const doneWords = allList.filter(x => v6Stage(x.word) >= 3).concat(allList.filter(x => v6Stage(x.word) === 2));
+      html += '<div class="mv-done-sub" style="margin:8px 0 0;text-align:center;font-weight:800;color:var(--green)" data-pack-complete="' + escapeHtml(p.id) + '">🎉 이 상황팩 ' + total + '단어를 다 외웠어요!</div>' + v9TailoredCourseHtml(doneWords, { title: p.name + ' 완성' });
+    }
     if (!isWeak) {
       html += '<div class="chips wp-filter-chips">' +
         '<button class="chip' + (wordFilter === 'all' ? ' active' : '') + '" data-wfilter="all">📖 이 팩 전체 ' + total + '</button>' +
@@ -3583,6 +3773,8 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
         '</div>' +
         '<button class="sp-big" data-wnav="home">📚 단어 홈으로</button>' +
         (a.again ? '<button class="btn-ghost" style="margin-top:8px" data-wstart-review="__weak__">🔥 약점 단어만 다시 풀기</button>' : '') +
+        v9WrongBtnHtml() +
+        v9TailoredCourseHtml((r.list || []).filter(w => v6Stage(w.word) >= 2), { title: '오늘 복습 완료' }) +
       '</article>';
   }
 
@@ -3746,7 +3938,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     const pool = scopeWords().slice();
     if (!pool.length) return;
     if (!(currentTab === 'library' && libSub === 'words')) switchTab('words');
-    speedRun = { scope: gameScope, pool, phase: 'run', score: 0, combo: 0, maxCombo: 0, correct: 0, wrong: 0, timeLeft: 30000, endAt: Date.now() + 30000, running: true, locked: false, q: null, recent: [] };
+    speedRun = { scope: gameScope, pool, phase: 'run', score: 0, combo: 0, maxCombo: 0, correct: 0, wrong: 0, correctWords: [], timeLeft: 30000, endAt: Date.now() + 30000, running: true, locked: false, q: null, recent: [] };
     wordView = 'speed';
     renderWords();
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3781,6 +3973,9 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       const pts = 10 * mult;
       r.score += pts;
       r.correct++;
+      if (!r.correctWords) r.correctWords = [];
+      if (r.correctWords.indexOf(q.word) < 0) r.correctWords.push(q.word);
+      v9RemoveWrong('w:' + q.word);
       if (fb) { fb.textContent = '정답! +' + pts + (mult >= 2 ? ' 🔥 x' + mult + ' 콤보!' : '') + (showIpa && ipaForText(q.word) ? '  ' + ipaForText(q.word) : ''); fb.className = 'sp-fb ok'; }
       const sc = document.getElementById('spScore'); if (sc) sc.innerHTML = r.score + '<small>점</small>';
       const cb = document.getElementById('spCombo'); if (cb) { cb.textContent = '🔥 x' + Math.max(r.combo, 1) + ' 콤보'; cb.classList.toggle('on', r.combo >= 2); }
@@ -3788,6 +3983,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     } else {
       r.combo = 0;
       r.wrong++;
+      v9AddWrongWord(q.word);
       if (fb) { fb.textContent = '아쉬워요! 정답: ' + q.answer + (showIpa && ipaForText(q.word) ? '  ' + ipaForText(q.word) : ''); fb.className = 'sp-fb bad'; }
       const cb = document.getElementById('spCombo'); if (cb) cb.classList.remove('on');
     }
@@ -3829,6 +4025,8 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
           '<div class="sp-stat"><b>x' + r.maxCombo + '</b><span>최대 콤보</span></div>' +
           '<div class="sp-stat"><b>' + acc + '%</b><span>정답률</span></div>' +
         '</div>' +
+        v9WrongBtnHtml() +
+        v9TailoredCourseHtml((r.correctWords || []).map(x => W_MAP[x]).filter(Boolean), { title: '30초 스피드' }) +
         '<button class="sp-big" data-sp-start="1">🔁 다시 도전</button>' +
         '<button class="btn-ghost" style="margin-top:8px" data-wnav="games">그만하기</button>' +
       '</article>';
@@ -4363,6 +4561,8 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     if (!routine) return;
     routine.doneAll = true;
     markAttend(kind);
+    v9MarkDayDone(currentDay);
+    v9RefreshDayUnlock();
     saveRoutineProgress();
     renderRoutine();
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -4514,10 +4714,12 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   function rtSoundHtml() {
     const phKnown = PH_CARDS.filter(c => readPh(c.id) === 'know').length;
     const srDone = SR_ALL.filter(s => srStage(s.id) >= 0).length;
-    const rec = phKnown < 20 ? 'phonics' : (srDone < SR_MAIN.length ? 'straight' : 'gw');
+    const lvLock = (k) => k !== 'phonics' && v9Unlocked() < 3;
+    let rec = phKnown < 20 ? 'phonics' : (srDone < SR_MAIN.length ? 'straight' : 'gw');
+    if (lvLock(rec)) rec = 'phonics';
     const opt = (key, icon, title, sub) =>
-      '<button class="rt-sound-opt' + (rec === key ? ' rec' : '') + '" data-rtact="sound:' + key + '">' +
-      '<span class="rt-sound-icon">' + icon + '</span><span><b>' + title + (rec === key ? ' <i>추천</i>' : '') + '</b><small>' + sub + '</small></span></button>';
+      '<button class="rt-sound-opt' + (rec === key ? ' rec' : '') + (lvLock(key) ? ' locked' : '') + '" data-rtact="sound:' + key + '">' +
+      '<span class="rt-sound-icon">' + icon + '</span><span><b>' + title + (rec === key ? ' <i>추천</i>' : '') + (lvLock(key) ? ' 🔒' : '') + '</b><small>' + sub + '</small></span></button>';
     return '<div class="rt-card card"><div class="rt-badge">③ 소리 · 4분</div>' +
       '<div class="rt-q">오늘의 소리 훈련 하나만 골라요</div>' +
       '<div class="rt-sub">파닉스 → 직진 읽기 → 귀뚫기 순서로 하면 귀가 가장 빨리 열려요.</div>' +
@@ -4528,6 +4730,14 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   }
 
   function rtSpeakHtml() {
+    if (v9Unlocked() < 4) {
+      return '<div class="rt-prog"><span>④ 내 말 · 4분 — 입이 트이는 영어</span><b>🔒 LV.4</b></div>' +
+        '<div class="rt-card card" data-rt-locked="1"><div class="rt-badge">🔒 LV.4 💬 입트영 실전</div>' +
+        '<div class="rt-q">내 말은 LV.4에서 열려요</div>' +
+        '<div class="rt-sub">입이 트이는 영어는 LV.4부터 열려요. 지금은 복습 · 오늘 문장 · 소리를 마쳤으니 오늘은 여기까지!<br>승급 테스트를 통과하면 내 말까지 이어서 해요.</div>' +
+        '<button class="btn-primary" style="margin-top:12px" data-lv-promo-open="1">📝 승급 테스트 도전 (4/5)</button>' +
+        '<button class="btn-ghost" style="margin-top:8px" data-rtact="finish-locked">✓ 오늘은 여기까지 — 출석 완료</button></div>';
+    }
     return '<div class="rt-prog"><span>④ 내 말 · 4분 — 입이 트이는 영어 1문장</span><b>1 / 1</b></div>' + renderIptalk(true);
   }
 
@@ -4884,13 +5094,16 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     const el = document.getElementById('libHome');
     if (!el) return;
     const s = wStats();
+    const un = v9Unlocked();
+    const lock = (need) => (un < need ? ' 🔒' : '');
     const card = (key, icon, title, sub, badge) =>
       '<button class="lib-card" data-lib-open="' + key + '"><span class="lib-icon">' + icon + '</span><span class="lib-body"><b>' + title + '</b><small>' + sub + '</small>' + (badge ? '<em class="lib-badge">' + badge + '</em>' : '') + '</span><span class="lib-go">→</span></button>';
-    let h = '<section class="lib-head"><div class="lib-head-t">🗂 보관함</div><div class="lib-head-s">단어 · 패턴 · 90일 지도 · 자료 · 전치사 카드</div></section>';
-    h += card('words', '📚', '단어 120', '상황별 12팩 × 10 · 마스터 ' + s.mastered + ' / ' + W_TOTAL + ' · 1→3→7→21일 복습', 'NGSL 721 로드맵 🔒 120 → D31~ Top 300 → D91~ 500 → 721');
-    h += card('games', '✨', '마법의 단어 (게임)', '웃긴 장면 24컷 · ⚡30초 스피드 · 🃏짝 맞히기 · 🌱 뿌리 조각', '');
-    h += card('patterns', '🧩', '패턴 · 조립', '만능 패턴 30 · 바로 대답 30 · ⭐베스트 20 · 🧱문장 조립기 · 🪄상태 10', '');
-    h += card('roadmap', '🗺', '90일 지도', '1~90일 체크 보드 · 기억에 남기는 규칙 · 기록 초기화', '');
+    let h = v9LevelTrackHtml('lib');
+    h += '<section class="lib-head"><div class="lib-head-t">🗂 보관함</div><div class="lib-head-s">단어 · 패턴 · 90일 지도 · 자료 · 전치사 카드</div></section>';
+    h += card('words', '📚', '단어 120' + lock(2), '🧠 5가지 학습법 · 상황별 12팩 × 10 · 마스터 ' + s.mastered + ' / ' + W_TOTAL, '🔑 최소 100단어 마스터 시 다음 단계 해금! (현재 ' + s.mastered + '/100)');
+    h += card('games', '✨', '마법의 단어 (게임)' + lock(2), '웃긴 장면 24컷 · ⚡30초 스피드 · 🃏짝 맞히기 · 🌱 뿌리 조각', '');
+    h += card('patterns', '🧩', '패턴 · 조립' + lock(2), '만능 패턴 30 · 바로 대답 30 · ⭐베스트 20 · 🧱문장 조립기 · 🪄상태 10', '');
+    h += card('roadmap', '🗺', '90일 지도', '1~90일 체크 보드 · 잠긴 DAY 🔒 · 기억에 남기는 규칙 · 기록 초기화', '');
     h += card('sources', '📖', '자료', '유튜브·인스타 무료 채널 5개 · 영어 채널 40곳 분석', '');
     h += '<section class="lib-note"><b>🕐 매일 같은 16분 · 일요일은 휴식</b><span>복습 4분 → 오늘 문장 4분 → 소리 4분 → 내 말 4분. 요일마다 바꾸지 않아요.</span></section>';
     h += renderOfOffCard();
@@ -5062,6 +5275,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       const act = btn.dataset.rtact;
       if (!routine) return;
       if (act === 'exit') { exitRoutine(); return; }
+      if (act === 'finish-locked') { routine.done[4] = true; finishRoutine('full'); return; }
       if (act === 'reveal') { routine.review.revealed = true; renderRoutine(); return; }
       if (act.indexOf('rate:') === 0) {
         const rating = act.split(':')[1];
@@ -5294,12 +5508,17 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       return;
     }
     if (btn.id === 'nextDayBtn') {
-      if (currentDay < 90) { currentDay++; setStore('current_day', currentDay); scheduleSync(); renderToday(); }
+      if (currentDay < 90) {
+        if (currentDay + 1 > v9DayUnlocked()) { v9OpenDayGate(currentDay + 1); return; }
+        currentDay++; setStore('current_day', currentDay); scheduleSync(); renderToday();
+      }
       return;
     }
     if (btn.id === 'dayJumpBtn') { switchTab('roadmap'); return; }
     if (btn.dataset.goDay) {
-      currentDay = parseInt(btn.dataset.goDay, 10);
+      const gd = parseInt(btn.dataset.goDay, 10);
+      if (gd > v9DayUnlocked() && gd !== currentDay) { v9OpenDayGate(gd); return; }
+      currentDay = gd;
       setStore('current_day', currentDay);
       scheduleSync();
       switchTab('today');
@@ -5307,7 +5526,9 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     }
     if (btn.id === 'jumpTodayBtn') {
       const first = DATA.days.find(d => (d.new_ids || []).some(id => !readRate(id)));
-      currentDay = first ? first.day : 1;
+      const jd = first ? first.day : 1;
+      if (jd > v9DayUnlocked()) { v9OpenDayGate(jd); return; }
+      currentDay = jd;
       setStore('current_day', currentDay);
       scheduleSync();
       switchTab('today');
@@ -5408,6 +5629,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       const cur = readShadow(id);
       saveShadow(id, cur === n ? n - 1 : n);
       scheduleSync();
+      v9RefreshDayUnlock();
       renderToday();
       if (n === 8 && cur !== 8) showToast('8번 따라 말하기 완료!');
       return;
@@ -5419,6 +5641,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       scheduleSync();
       renderToday();
       showToast(rating === 'again' ? '내일 다시 보여줄게요.' : rating === 'hard' ? '3일 뒤에 다시 보여줄게요.' : '바로 말함으로 저장!');
+      v9RefreshDayUnlock();
       return;
     }
 
@@ -5504,7 +5727,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     }
     if (btn.dataset.wpage !== undefined) { wordIdx += parseInt(btn.dataset.wpage, 10); renderPackView(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
     if (btn.dataset.wjump !== undefined) { wordIdx = parseInt(btn.dataset.wjump, 10); renderPackView(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
-    if (btn.dataset.weureka !== undefined) { const w = btn.dataset.weureka; wordExplain[w] = !wordExplain[w]; renderPackView(); return; }
+    if (btn.dataset.weureka !== undefined) { const w = btn.dataset.weureka; wordExplain[w] = !(wordMethod === 'scene' ? wordExplain[w] !== false : !!wordExplain[w]); renderPackView(); return; }
     if (btn.dataset.wrate) {
       const word = btn.dataset.wrate;
       const rating = btn.dataset.rating;
@@ -5605,6 +5828,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       scheduleSync();
       renderRoadmap();
       showToast('학습 기록을 초기화했어요.');
+      v9AfterReset();
       return;
     }
   });
@@ -5650,15 +5874,1261 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   });
 
   // =====================================================================
+  // 12. v9 — 🔐 1분 레벨 테스트 · LV.1~4 승급 관문(100단어 게이트) · DAY 잠금 게이트
+  //           · 5가지 단어 학습법 · ❌ 오답 큐(틀린 것만 다시) · 🎉 맞춤 코스
+  //   모든 저장 키는 v6: 접두사 → 기존 Supabase eng90_progress JSON 동기화에 그대로 포함된다.
+  // =====================================================================
+  const V9_LV_KEY = 'v6:level';
+  const V9_UNLOCK_KEY = 'v6:unlocked_level';
+  const V9_TEST_DONE = 'v6:level_test_done';
+  const V9_TEST_SCORE = 'v6:level_test_score';
+  const V9_DAY_UNLOCK = 'v6:day_unlocked';
+  const V9_DAY_QUIZ = 'v6:day_quiz';
+  const V9_DAY_DONE = 'v6:day_done';
+  const V9_PROMO_PASS = 'v6:promo_pass';
+  const V9_WMETHOD = 'v6:word_method';
+  const V9_WRONG = 'v6:wrong_queue';
+  const V9_GATE100_SEEN = 'v6:gate100_seen';
+  const V9_MASTER100 = 'v6:mastered100';
+  const V9_WORDS_GATE = 100;   // NGSL 721 로드맵 첫 관문: 최소 100단어 마스터
+  const V9_PROMO_PASS_SCORE = 4;  // 5문제 중 4문제 (80%)
+
+  const LV_DEFS = [
+    { lv: 1, emoji: '🌱', short: '파닉스', name: '파닉스 입문', desc: '알파벳 소리부터 차근차근', goLabel: '소리 > 파닉스', cta: '🔤 파닉스부터 시작하기 →' },
+    { lv: 2, emoji: '🧱', short: '기초 단어', name: '기초 단어·패턴', desc: '상황별 120단어 + 만능 패턴', goLabel: '오늘 > DAY 1', cta: '▶ 오늘 DAY 1 시작하기 →' },
+    { lv: 3, emoji: '➡️', short: '직진·귀뚫기', name: '직진 읽기·귀뚫기', desc: '앞에서부터 읽기 + 집중 듣기', goLabel: '소리 > 직진 읽기·귀뚫기', cta: '➡️ 직진 읽기·귀뚫기 시작하기 →' },
+    { lv: 4, emoji: '💬', short: '입트영', name: '입트영 실전', desc: '입이 트이는 영어 실전 말하기', goLabel: '말하기 > 입이 트이는 영어', cta: '💬 입이 트이는 영어 시작하기 →' }
+  ];
+
+  const V9_METHODS = [
+    { k: 'scene', icon: '🎬', label: '그림 연상', desc: '웃긴 장면 그림과 함께 — 뜻을 먼저 떠올려요' },
+    { k: 'listen', icon: '🎧', label: '소리 먼저', desc: '스펠링은 가리고 — 소리만 듣고 뜻을 골라요' },
+    { k: 'root', icon: '🧩', label: '뿌리 쪼개기', desc: 're- · un- · pre- · sub- · port · view · form · tele 어근으로 쪼개요' },
+    { k: 'speed', icon: '⚡', label: '스피드 게임', desc: '30초 스피드 콤보 · 짝 맞히기 — 바로 시작!' },
+    { k: 'cloze', icon: '💬', label: '예문 빈칸', desc: '예문 속 빈칸 [ ____ ]에 들어갈 단어를 맞혀요' }
+  ];
+
+  const V9_PACK_GROUP = { home: 'life', feel: 'life', cafe: 'life', shop: 'life', trip: 'life', move: 'life', talk: 'life', time: 'life', med: 'life', work: 'work', tech: 'work', core: 'basic' };
+
+  let wordMethod = 'scene';
+  let methodRun = null;
+  let v9LvTest = null;
+  let v9DayQuiz = null;
+  let v9WrongRun = null;
+  let v9DayGateTarget = 0;
+
+  function v9Int(k, def) { const n = parseInt(getStore(k, ''), 10); return Number.isFinite(n) ? n : def; }
+  function v9Lv() { return Math.max(1, Math.min(4, v9Int(V9_LV_KEY, 1))); }
+  function v9Unlocked() { return Math.max(v9Lv(), Math.min(4, v9Int(V9_UNLOCK_KEY, v9Lv()))); }
+  function v9LvDef(lv) { return LV_DEFS[Math.max(0, Math.min(3, lv - 1))]; }
+  function v9Mastered() { return wStats().mastered; }
+  function v9ReadJson(k, def) { try { const v = JSON.parse(getStore(k, '')); return (v && typeof v === 'object') ? v : def; } catch { return def; } }
+  function v9DayQuizMap() { return v9ReadJson(V9_DAY_QUIZ, {}); }
+  function v9DayDoneMap() { return v9ReadJson(V9_DAY_DONE, {}); }
+  function v9PromoPassMap() { return v9ReadJson(V9_PROMO_PASS, {}); }
+  function v9DayUnlocked() { return Math.max(1, Math.min(90, v9Int(V9_DAY_UNLOCK, 1))); }
+  function v9OverlayOpen() { const el = document.getElementById('lvOverlay'); return !!(el && !el.classList.contains('hidden')); }
+  function v9MethodDef(k) { return V9_METHODS.find(m => m.k === k) || V9_METHODS[0]; }
+  function v9Re(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  // ---------------------------------------------------------------- init / reset
+  function v9Init() {
+    const wm = getStore(V9_WMETHOD, 'scene');
+    wordMethod = V9_METHODS.some(m => m.k === wm) ? wm : 'scene';
+    v9InitDayUnlock();
+  }
+
+  function v9ResetState() {
+    v9LvTest = null; v9DayQuiz = null; v9WrongRun = null; methodRun = null; wordMethod = 'scene';
+    v9CloseAllOverlays();
+    ['lvGateModal', 'dayGateModal', 'dayQuizModal', 'v9Sheet'].forEach(id => { try { closeModal(id); } catch (e) {} });
+    setStore(V9_DAY_UNLOCK, '1');
+  }
+
+  function v9AfterReset() {
+    v9ResetState();
+    v9InitDayUnlock();
+    refreshAllUI();
+    v9MaybeShowPlacement();
+  }
+
+  // ---------------------------------------------------------------- DAY unlock state
+  function v9DayChunks(day) {
+    const d = DATA.days[day - 1] || {};
+    return (d.new_ids || []).map(id => chunkMap[id]).filter(Boolean);
+  }
+  function v9AttemptedCount(day) {
+    return v9DayChunks(day).filter(c => {
+      const r = readRate(c.id);
+      const rated = !!(r && (r.r === 'good' || r.r === 'hard'));
+      return rated || readShadow(c.id) >= 1;
+    }).length;
+  }
+  function v9QuizBest(day) { const q = v9DayQuizMap()[day]; return q ? (q.s || 0) : 0; }
+  function v9QuizPassed(day) { return v9QuizBest(day) >= 2; }
+  function v9RoutineDone(day) { return !!v9DayDoneMap()[day] || (day === currentDay && !!(routine && routine.open && routine.doneAll)); }
+  function v9DayComplete(day) { return v9AttemptedCount(day) >= 1 && (v9RoutineDone(day) || v9QuizPassed(day)); }
+
+  function v9InitDayUnlock() {
+    if (getStore(V9_DAY_UNLOCK, null) !== null) return;
+    let u = 1;
+    for (let d = 1; d < 90; d++) {
+      const chs = v9DayChunks(d);
+      const allRated = chs.length > 0 && chs.every(c => !!readRate(c.id));
+      if (v9DayComplete(d) || (v9AttemptedCount(d) >= 1 && allRated)) u = d + 1; else break;
+    }
+    setStore(V9_DAY_UNLOCK, String(u));
+  }
+  function v9MarkDayDone(day) { const m = v9DayDoneMap(); if (!m[day]) { m[day] = todayKey(); setStore(V9_DAY_DONE, JSON.stringify(m)); } }
+  function v9RefreshDayUnlock(announce) {
+    let u = v9DayUnlocked(); let changed = false;
+    while (u < 90 && v9DayComplete(u)) { u++; changed = true; }
+    if (currentDay < 90 && v9DayComplete(currentDay) && currentDay + 1 > u) { u = currentDay + 1; changed = true; }
+    if (changed) {
+      setStore(V9_DAY_UNLOCK, String(u)); scheduleSync();
+      if (announce !== false) showToast('🔓 DAY ' + u + ' 열림! 공부한 만큼 다음 장이 열려요.');
+    }
+    return u;
+  }
+  function v9RefreshDayNavLock() {
+    const nb = document.getElementById('nextDayLock');
+    if (nb) {
+      const locked = currentDay < 90 && currentDay + 1 > v9DayUnlocked();
+      nb.classList.toggle('hidden', !locked);
+    }
+  }
+
+  // ---------------------------------------------------------------- ❌ 오답 큐 (v6:wrong_queue)
+  function v9WrongRead() { const a = v9ReadJson(V9_WRONG, []); return Array.isArray(a) ? a : []; }
+  function v9WrongSave(list) { setStore(V9_WRONG, JSON.stringify(list.slice(0, 200))); scheduleSync(); }
+  function v9WrongCount() { return v9WrongRead().length; }
+  function v9AddWrongWord(word) {
+    if (!word || !W_MAP[word]) return;
+    const list = v9WrongRead(); const id = 'w:' + word;
+    const ex = list.find(x => x.id === id);
+    if (ex) ex.at = Date.now(); else list.unshift({ id: id, t: 'w', word: word, at: Date.now() });
+    v9WrongSave(list);
+  }
+  function v9AddWrongQ(q, src) {
+    if (!q) return;
+    const list = v9WrongRead(); const id = 'q:' + src + ':' + q.id;
+    if (!list.some(x => x.id === id)) {
+      list.unshift({ id: id, t: 'q', q: { id: q.id, band: q.band || '', q: q.q, say: q.say || '', opts: q.opts.slice(), ans: q.ans, note: q.note || '' }, at: Date.now() });
+      v9WrongSave(list);
+    }
+  }
+  function v9RemoveWrong(id) {
+    const list = v9WrongRead(); const n = list.filter(x => x.id !== id);
+    if (n.length !== list.length) { v9WrongSave(n); return true; }
+    return false;
+  }
+  function v9WrongBtnHtml() {
+    const n = v9WrongCount();
+    if (!n) return '<div class="lv-wrong-row"><span class="lv-wrong-none" data-wrong-none="1">✅ 틀린 문제 없음! 완벽!</span></div>';
+    return '<button class="lv-wrong" data-wrong-open="1">❌ 틀린 것만 다시 (' + n + '개)</button>';
+  }
+  function v9OnWordRated(word, rating) {
+    if (rating === 'again') v9AddWrongWord(word);
+    else if (rating === 'good') v9RemoveWrong('w:' + word);
+    if (rating !== 'again') v9CheckWordGate();
+  }
+
+  // ---------------------------------------------------------------- 레벨 트랙 (오늘 · 보관함 상단)
+  function v9LevelTrackHtml(where) {
+    const cur = v9Lv(), un = v9Unlocked(), m = v9Mastered();
+    const gatePct = Math.min(100, Math.round(m / V9_WORDS_GATE * 100));
+    const passedGate = un >= 3;
+    let steps = '';
+    LV_DEFS.forEach(d => {
+      const cls = d.lv < un ? 'done' : (d.lv === un ? 'cur' : 'locked');
+      const icon = cls === 'done' ? '✓' : (cls === 'locked' ? '🔒' : String(d.lv));
+      steps += '<button class="lv-step ' + cls + '" data-lv-card="' + d.lv + '" aria-label="LV.' + d.lv + ' ' + escapeHtml(d.name) + (cls === 'locked' ? ' 잠금' : '') + '"><i>' + icon + '</i><b>LV.' + d.lv + '</b><span>' + escapeHtml(d.short) + '</span></button>';
+    });
+    const d = v9LvDef(cur);
+    return '<section class="lv-card" data-lvtrack="' + escapeHtml(where || 'today') + '" aria-label="내 레벨 트랙">' +
+      '<div class="lv-top">' +
+        '<div class="lv-now"><span class="lv-badge lv' + cur + '">LV.' + cur + ' ' + d.emoji + '</span>' +
+          '<span class="lv-now-txt"><b>' + escapeHtml(d.name) + '</b><small>' + escapeHtml(d.desc) + '</small></span></div>' +
+        '<button class="lv-retest" data-lv-retest="1">🔄 다시 테스트</button>' +
+      '</div>' +
+      '<div class="lv-steps">' + steps + '</div>' +
+      '<div class="lv-gate' + (passedGate ? ' passed' : '') + '" data-wordgate="1">' +
+        '<div class="lv-gate-row"><b>🔑 NGSL 721 로드맵 첫 관문</b><span>' + (passedGate ? '✅ LV.3 해금됨' : 'LV.3 해금 조건') + '</span></div>' +
+        '<div class="lv-gate-msg">최소 100단어 마스터 시 다음 단계 해금! (현재 ' + m + '/' + V9_WORDS_GATE + ')</div>' +
+        '<div class="tp-bar"><i style="width:' + gatePct + '%"></i></div>' +
+      '</div>' +
+      v9WrongBtnHtml() +
+    '</section>';
+  }
+  function refreshLevelTrackSlots() {
+    const s = document.getElementById('lvTrackSlot');
+    if (s) s.innerHTML = v9LevelTrackHtml('today');
+    v9RefreshDayNavLock();
+  }
+
+  // ---------------------------------------------------------------- 오늘 탭 LV.1 잠금 패널
+  function v9RenderTodayLocked() {
+    const lp = document.getElementById('todayLockPanel'); const home = document.getElementById('todayHome');
+    if (!lp || !home) return;
+    home.classList.add('hidden');
+    lp.classList.remove('hidden');
+    lp.innerHTML = v9LevelTrackHtml('today') +
+      '<section class="lv-lock-hero" data-today-locked="1">' +
+        '<div class="lv-lock-emoji">🌱</div>' +
+        '<div class="lv-lock-title">지금은 LV.1 파닉스 입문</div>' +
+        '<div class="lv-lock-sub">알파벳 소리(파닉스)를 먼저 깨우면 단어가 저절로 읽혀요.<br>파닉스를 익히고 <b>승급 테스트(5문제 중 4개)</b>를 통과하면 <b>LV.2 오늘 학습(DAY 1)</b>이 열려요.</div>' +
+        '<button class="btn-primary" data-lv-cta="phonics">🔤 파닉스부터 시작하기 →</button>' +
+        '<button class="btn-ghost" data-lv-promo-open="1">🔓 LV.2 승급 테스트 도전 (4/5)</button>' +
+      '</section>';
+  }
+  function v9TodayGuard() {
+    refreshLevelTrackSlots();
+    if (v9Unlocked() < 2) { v9RenderTodayLocked(); updateHeader(); return true; }
+    const lp = document.getElementById('todayLockPanel');
+    if (lp) { lp.classList.add('hidden'); lp.innerHTML = ''; }
+    const home = document.getElementById('todayHome');
+    if (home && !(routine && routine.open)) home.classList.remove('hidden');
+    return false;
+  }
+
+  // ---------------------------------------------------------------- 레벨 잠금 안내 모달
+  function v9PromoReqHtml(target) {
+    const pm = v9PromoPassMap();
+    const passed = !!(pm[target] && (pm[target].s || 0) >= V9_PROMO_PASS_SCORE);
+    const m = v9Mastered();
+    if (target === 2) {
+      return '<div class="lvg-req"><b>🔓 LV.1 → LV.2 승급 조건</b><br>🔤 파닉스 승급 테스트 <b>5문제 중 4문제(80%)</b> 정답' + (passed ? '<br>✅ 이미 통과!' : '') + '</div>';
+    }
+    if (target === 3) {
+      return '<div class="lvg-req"><b>🔓 LV.2 → LV.3 승급 조건 — 이중 관문</b><br>① 🔑 NGSL 721 첫 관문 — <b>최소 100단어 마스터 시 다음 단계 해금! (현재 ' + m + '/' + V9_WORDS_GATE + ')</b>' +
+        '<div class="tp-bar" style="margin:6px 0 4px"><i style="width:' + Math.min(100, Math.round(m / V9_WORDS_GATE * 100)) + '%"></i></div>' +
+        '② 🧱 기초 단어·패턴 승급 테스트 <b>5문제 중 4문제(80%)</b> 정답' + (passed ? '<br>✅ 시험은 이미 통과 — 이제 100단어만 채우면 자동 해금!' : '') + '</div>';
+    }
+    return '<div class="lvg-req"><b>🔓 LV.3 → LV.4 승급 조건</b><br>➡️ 직진 읽기·듣기 승급 테스트 <b>5문제 중 4문제(80%)</b> 정답' + (passed ? '<br>✅ 이미 통과!' : '') + '</div>';
+  }
+  function v9OpenLevelGate(reqLv) {
+    const un = v9Unlocked();
+    if (un >= reqLv) return;
+    const body = document.getElementById('lvGateBody');
+    if (!body) return;
+    const d = v9LvDef(reqLv);
+    const next = Math.min(4, un + 1);
+    const cd = v9LvDef(un);
+    const beyond = reqLv > next;
+    let h = '<div class="lvg-wrap" data-lvgate="' + reqLv + '">' +
+      '<div class="lvg-emoji">🔒</div>' +
+      '<div class="lvg-title">LV.' + reqLv + ' ' + d.emoji + ' ' + escapeHtml(d.name) + ' 단계는<br>LV.' + reqLv + '부터 열려요</div>' +
+      '<div class="lvg-sub">지금 <b>LV.' + un + ' ' + cd.emoji + ' ' + escapeHtml(cd.name) + '</b> — 다음 관문은 <b>LV.' + next + ' 승급</b>이에요.' + (beyond ? '<br>LV.' + next + '부터 차례로 열려요!' : '') + '</div>' +
+      v9PromoReqHtml(next);
+    if (next === 3 && v9Mastered() < V9_WORDS_GATE) {
+      h += '<button class="btn-primary lvg-btn" data-lv-cta="words">🔑 단어 100개 외우러 가기 →</button>' +
+           '<button class="btn-ghost lvg-btn" data-lv-promo-open="1">📝 승급 테스트 도전 (미리 풀기 · 4/5)</button>';
+    } else {
+      h += '<button class="btn-primary lvg-btn" data-lv-promo-open="1">📝 LV.' + next + ' 승급 테스트 도전 (4/5)</button>';
+      if (next === 3) h += '<button class="btn-ghost lvg-btn" data-lv-cta="words">🔑 단어 100개 보러 가기</button>';
+    }
+    h += '<button class="btn-ghost lvg-btn" data-close="lvGateModal">닫기</button></div>';
+    body.innerHTML = h;
+    openModal('lvGateModal');
+  }
+
+  // ---------------------------------------------------------------- 레벨 이동 helpers
+  function v9CloseAllOverlays() {
+    ['lvOverlay', 'wrongOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    if (v9DayQuiz) v9DayQuiz.open = false;
+    if (v9WrongRun) v9WrongRun.open = false;
+    document.body.style.overflow = document.querySelector('.modal-mask:not(.hidden)') ? 'hidden' : '';
+  }
+  function v9CloseV9Modals() { ['lvGateModal', 'dayGateModal', 'dayQuizModal', 'v9Sheet'].forEach(id => { try { closeModal(id); } catch (e) {} }); }
+
+  function v9GotoLevelContent(n) {
+    if (n === 1) { soundSub = 'phonics'; switchTab('sound'); return; }
+    if (n === 2) { if (v9Unlocked() < 2) { v9OpenLevelGate(2); return; } switchTab('today'); return; }
+    if (n === 3) {
+      if (v9Unlocked() < 3) { v9OpenLevelGate(3); return; }
+      soundSub = 'straight'; straightOpen = false; straightDoneAll = false; straightStep = 0;
+      switchTab('sound'); renderSound(); return;
+    }
+    if (v9Unlocked() < 4) { v9OpenLevelGate(4); return; }
+    speakSub = 'talk'; switchTab('speak');
+  }
+
+  function v9OpenGw(idx) {
+    if (v9Unlocked() < 3) { v9OpenLevelGate(3); return; }
+    v9CloseAllOverlays(); v9CloseV9Modals();
+    gwStopTimer();
+    soundSub = 'gw';
+    gwState.epIdx = idx; gwState.marks = {}; gwState.last = ''; gwState.timerDone = false; gwState.timerLeft = 20; gwState.timerOn = false;
+    const ep = GW_EPS[idx]; const p = ep ? (gwProg[ep.id] || {}) : {};
+    gwState.done = Object.assign({}, p.done || {});
+    gwState.step = (p.done && !p.done[7] && p.step) ? Math.max(1, Math.min(7, p.step)) : 1;
+    switchTab('sound');
+    renderSound();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function v9ShowSheet(html, title) {
+    const t = document.getElementById('v9SheetTitle'), b = document.getElementById('v9SheetBody');
+    if (t) t.textContent = title || '알림';
+    if (b) b.innerHTML = html;
+    openModal('v9Sheet');
+  }
+
+  // ---------------------------------------------------------------- 🎉 방금 외운 단어 맞춤 코스
+  function v9Highlight(en, word) {
+    const e = escapeHtml(en);
+    try { return e.replace(new RegExp('\\b(' + v9Re(word) + ')\\b', 'ig'), '<mark class="tailor-hl">$1</mark>'); } catch (err) { return e; }
+  }
+  function v9TailoredCourseHtml(words, opts) {
+    opts = opts || {};
+    let list = (words || []).filter(Boolean);
+    const seen = {};
+    list = list.filter(w => { if (!w || !w.word || seen[w.word]) return false; seen[w.word] = 1; return true; });
+    if (!list.length) list = W_WORDS.filter(w => v6Stage(w.word) >= 3).slice(0, 4);
+    if (!list.length) list = W_WORDS.filter(w => v6Stage(w.word) >= 2).slice(0, 4);
+    if (!list.length) return '';
+    const exs = [];
+    list.slice(0, 3).forEach(w => { if (exs.length < 3) exs.push({ en: w.ex_en, ko: w.ex_ko, word: w.word, tag: '단어 예문' }); });
+    for (let i = 0; i < DATA.chunks.length && exs.length < 4; i++) {
+      const c = DATA.chunks[i];
+      for (let j = 0; j < list.length; j++) {
+        const w = list[j];
+        if (new RegExp('\\b' + v9Re(w.word) + '\\b', 'i').test(c.en)) {
+          if (!exs.some(e => e.en === c.en)) exs.push({ en: c.en, ko: c.ko, word: w.word, tag: '오늘의 문장 · D' + c.day });
+          break;
+        }
+      }
+    }
+    const packs = {}; list.forEach(w => { if (w.pack) packs[w.pack] = (packs[w.pack] || 0) + 1; });
+    const grp = { life: 0, work: 0, basic: 0 };
+    Object.keys(packs).forEach(p => { const g = V9_PACK_GROUP[p] || 'basic'; grp[g] += packs[p]; });
+    const chapters = [];
+    if (grp.life) {
+      chapters.push({ icon: '🎧', title: '귀뚫기 EP.1', sub: '카페에서 다음 주 약속 잡기 (일상)', attr: 'data-tailor-gw="0"', needLv: 3 });
+      chapters.push({ icon: '💬', title: '입이 트이는 영어', sub: '일상 상황 말하기', attr: 'data-tailor-speak="1"', needLv: 4 });
+    }
+    if (grp.work) {
+      chapters.push({ icon: '🎧', title: '귀뚫기 EP.2', sub: 'AI 영상 제작 문의에 답하기 (업무)', attr: 'data-tailor-gw="1"', needLv: 3 });
+      chapters.push({ icon: '💬', title: '입이 트이는 영어', sub: '업무 상황 말하기', attr: 'data-tailor-speak="1"', needLv: 4 });
+    }
+    if (grp.basic || !chapters.length) {
+      chapters.push({ icon: '➡️', title: '직진 읽기', sub: '앞에서부터 읽는 감각 · 8문장', attr: 'data-tailor-straight="1"', needLv: 3 });
+      chapters.push({ icon: '🧩', title: '패턴 · 조립', sub: '만능 패턴 30 · 문장 조립기', attr: 'data-tailor-patterns="1"', needLv: 2 });
+    }
+    const pickCh = chapters.slice(0, 2);
+    const exHtml = exs.map(e =>
+      '<div class="tailor-ex" data-tailor-ex="1"><div class="tailor-ex-main"><div class="tailor-ex-tag">' + escapeHtml(e.tag) + '</div>' +
+      '<div class="tailor-ex-en">' + v9Highlight(e.en, e.word) + '</div><div class="tailor-ex-ko">' + escapeHtml(e.ko) + '</div></div>' +
+      '<button class="mini-act" style="padding:0 10px;min-height:36px;border-radius:999px;background:var(--card)" data-say="' + escapeHtml(e.en) + '" data-rate="0.9" aria-label="예문 듣기"><svg class="glyph" style="width:15px;height:15px"><use href="#glyph-play"></use></svg></button></div>'
+    ).join('');
+    const chHtml = pickCh.map(c => {
+      const lock = v9Unlocked() < c.needLv;
+      return '<button class="tailor-chapter' + (lock ? ' locked' : '') + '" ' + c.attr + '><span class="tc-icon">' + c.icon + '</span><span class="tc-body"><b>' + escapeHtml(c.title) + (lock ? ' 🔒' : '') + '</b><small>' + escapeHtml(c.sub) + '</small></span><span class="tc-go">→</span></button>';
+    }).join('');
+    const wordsLine = list.slice(0, 4).map(w => '<mark class="tailor-hl">' + escapeHtml(w.word) + '</mark>').join(' · ');
+    return '<section class="tailor-card" data-tailor-course="1">' +
+      '<div class="tailor-kicker">🎉 방금 외운 단어 맞춤 코스</div>' +
+      '<div class="tailor-title">' + (opts.title ? escapeHtml(opts.title) + ' — ' : '') + '외운 단어가 실제 문장에서 이렇게 쓰여요</div>' +
+      '<div class="tailor-exs">' + exHtml + '</div>' +
+      '<div class="tailor-next-title">다음에 딱 맞는 학습 챕터</div>' +
+      '<div class="tailor-next">' + chHtml + '</div>' +
+      '<div class="lv-fine" style="text-align:left;margin-top:8px">외운 단어: ' + wordsLine + '</div>' +
+    '</section>';
+  }
+
+  // ---------------------------------------------------------------- 레벨 테스트 문제 은행
+  function v9OptsWith(correct, pool) {
+    const o = [correct];
+    shuffle(pool).forEach(v => { if (o.length < 4 && v && v !== correct && o.indexOf(v) < 0) o.push(v); });
+    return shuffle(o);
+  }
+  function v9BuildPlacement() {
+    const qs = [];
+    qs.push({ id: 'pl1', band: 'Q1 · 파닉스 소리 구별 (F vs P)', q: '🔊 소리를 듣고 맞는 단어를 고르세요', say: 'fan', opts: shuffle(['fan', 'pan', 'van', 'ban']), ans: 'fan', note: 'F는 윗니·아랫입술 사이로 바람(fan), P는 입술을 터뜨려요(pan).' });
+    qs.push({ id: 'pl2', band: 'Q2 · 파닉스 · 마법의 e', q: '🔊 소리를 듣고 맞는 단어를 고르세요', say: 'kite', opts: shuffle(['kit', 'kite', 'cat', 'cut']), ans: 'kite', note: '끝에 e가 붙으면 앞 모음이 길게 — kit[킷] → kite[카이트].' });
+    const imgWords = W_WORDS.filter(w => w.img);
+    const picks = shuffle(imgWords.length >= 4 ? imgWords : W_WORDS).slice(0, 2);
+    picks.forEach((w, i) => {
+      const others = W_WORDS.filter(x => x.word !== w.word).map(x => x.meaning);
+      qs.push({ id: 'pl' + (3 + i), band: 'Q' + (3 + i) + ' · 기초 단어 뜻', q: "'" + w.word + "'의 뜻은?", say: w.word, opts: v9OptsWith(w.meaning, others), ans: w.meaning, note: w.ko_sound + ' · ' + w.ex_en });
+    });
+    const sr = SR_MAIN[0];
+    qs.push({ id: 'pl5', band: 'Q5 · 짧은 문장 · 직진 읽기', q: '🇬🇧 "' + sr.en + '"\n뜻은?', say: sr.en, opts: v9OptsWith(sr.straight_ko, SR_MAIN.map(s => s.straight_ko)), ans: sr.straight_ko, note: 'who = "근데 걔가" — 앞에서부터 순서대로 붙여 읽어요.' });
+    const c1 = chunkMap['C001'];
+    qs.push({ id: 'pl6', band: 'Q6 · 빈칸에 알맞은 표현', q: '빈칸에 들어갈 말은?\n' + c1.cloze_p, say: c1.en, opts: shuffle([c1.cloze_a, 'updated', 'understood', 'uploaded']), ans: c1.cloze_a, note: c1.en + ' — ' + c1.ko });
+    qs.push({ id: 'pl7', band: 'Q7 · 실생활 패턴', q: '🇰🇷 "~ 주실 수 있어요?"\n가장 자연스러운 공손한 표현은?', opts: shuffle(['Can I get ~?', 'I get ~?', 'Do you get ~?', 'Am I get ~?']), ans: 'Can I get ~?', note: '카페·식당에서 가장 많이 쓰는 공손한 요청 패턴이에요.' });
+    qs.push({ id: 'pl8', band: 'Q8 · 실생활 상황 대답 (입트영)', q: '🇰🇷 "요즘 커피에 꽂혔어"\n영어로 가장 자연스러운 말은?', opts: shuffle(["I'm so into coffee these days.", "I'm so coffee these days.", "I fall in coffee these days.", "I'm coffee these days."]), ans: "I'm so into coffee these days.", note: '"꽂혔다" = be into + 좋아하는 것.' });
+    return qs;
+  }
+
+  function v9PromoBank(target) {
+    if (target === 2) {
+      return [
+        { id: 'p2-1', band: 'LV.1 → LV.2 · 파닉스', q: "'B b'의 소리는?", opts: shuffle(['브', '프', '크', '드']), ans: '브', note: 'B는 입술을 붙였다 터뜨리며 울려요 — 브.' },
+        { id: 'p2-2', band: 'LV.1 → LV.2 · 파닉스', q: "'sh'의 소리는?", opts: shuffle(['쉬', '취', '스', '츄']), ans: '쉬', note: 'sh는 입술을 앞으로 내밀고 쉬—. ch는 취.' },
+        { id: 'p2-3', band: 'LV.1 → LV.2 · 파닉스', q: '혀끝을 윗니 사이에 살짝 물고 바람만 내는 소리(th)가 나는 단어는?', opts: shuffle(['three', 'this', 'tree', 'free']), ans: 'three', note: 'three는 혀를 살짝 물고 바람만(쓰—), this는 목을 울려요(드—).' },
+        { id: 'p2-4', band: 'LV.1 → LV.2 · 파닉스', q: "끝에 e가 붙으면 'cap'은 어떻게 읽어요?", opts: shuffle(['케이프', '캡', '컵', '킵']), ans: '케이프', note: '마법의 e — cap[캡] → cape[케이프].' },
+        { id: 'p2-5', band: 'LV.1 → LV.2 · 파닉스', q: "'kite'에서 i는 무슨 소리?", opts: shuffle(['아이', '이', '에', '어']), ans: '아이', note: '끝 e 때문에 i가 [이] → [아이]로 길어져요.' },
+        { id: 'p2-6', band: 'LV.1 → LV.2 · 파닉스', q: "'knife'에서 k는 어떻게 읽어요?", opts: shuffle(['안 읽어요', '크', '카', '크스']), ans: '안 읽어요', note: 'k는 묵음 — knife[나이프].' },
+        { id: 'p2-7', band: 'LV.1 → LV.2 · 파닉스', q: '윗니를 아랫입술에 붙이고 바람을 내는 F 소리가 나는 단어는?', opts: shuffle(['fan', 'pan', 'van', 'ban']), ans: 'fan', note: 'fan은 F(바람), pan은 P(터뜨림).' },
+        { id: 'p2-8', band: 'LV.1 → LV.2 · 파닉스', q: "'oo'가 길게 '우—'로 나는 단어는?", opts: shuffle(['moon', 'book', 'dog', 'cup']), ans: 'moon', note: 'moon[무운]은 길게, book[북]은 짧게.' }
+      ];
+    }
+    if (target === 3) {
+      return [
+        { id: 'p3-1', band: 'LV.2 → LV.3 · 기초 단어', q: "'comfortable'의 뜻은?", say: 'comfortable', opts: v9OptsWith('편안한', ['복잡한', '조용한', '화려한']), ans: '편안한', note: 'This chair is very comfortable.' },
+        { id: 'p3-2', band: 'LV.2 → LV.3 · 기초 단어', q: "'refund'의 뜻은?", say: 'refund', opts: v9OptsWith('환불', ['영수증', '할인', '예약']), ans: '환불', note: 're + fund — 다시 돌려받는 돈, 환불.' },
+        { id: 'p3-3', band: 'LV.2 → LV.3 · 기초 단어', q: "'luggage'의 뜻은?", say: 'luggage', opts: v9OptsWith('짐, 수하물', ['여권', '승차권', '호텔']), ans: '짐, 수하물', note: '공항에서 자주 보는 단어 — luggage.' },
+        { id: 'p3-4', band: 'LV.2 → LV.3 · 기초 단어', q: "'hesitate'의 뜻은?", say: 'hesitate', opts: v9OptsWith('망설이다', ['서두르다', '확인하다', '제출하다']), ans: '망설이다', note: "Don't hesitate to ask." },
+        { id: 'p3-5', band: 'LV.2 → LV.3 · 기초 단어', q: "'urgent'의 뜻은?", say: 'urgent', opts: v9OptsWith('급한', ['느긋한', '정확한', '친절한']), ans: '급한', note: '업무 메일 제목에 자주 보는 단어예요.' },
+        { id: 'p3-6', band: 'LV.2 → LV.3 · 패턴', q: "🇰🇷 '~ 찾고 있어요' — 가장 자연스러운 패턴은?", opts: shuffle(["I'm looking for ~", "I'm looking at ~", "I look ~", "I'm finding to ~"]), ans: "I'm looking for ~", note: "I'm looking for the exit. — 출구를 찾고 있어요." },
+        { id: 'p3-7', band: 'LV.2 → LV.3 · 패턴', q: "🇰🇷 '~하고 싶어요 (공손한 요청)' — 가장 자연스러운 말은?", opts: shuffle(["I'd like to ~", "I like ~", "I want you ~", "I'd like ~ to"]), ans: "I'd like to ~", note: "I'd like to reserve a table. — 예약하고 싶어요." },
+        { id: 'p3-8', band: 'LV.2 → LV.3 · 패턴', q: "🇰🇷 '~ 있으세요?' — 가게에서 가장 자연스러운 질문은?", opts: shuffle(["Do you have ~?", "Are you have ~?", "Do you has ~?", "Have you ~ are?"]), ans: "Do you have ~?", note: 'Do you have a charger? — 충전기 있으세요?' }
+      ];
+    }
+    // target === 4 : 직진 읽기 · 듣기
+    const srPool = SR_MAIN.map(s => s.straight_ko);
+    const ep1 = GW_EPS[0], ep2 = GW_EPS[1];
+    const gwPick = (ep, idx) => ({ say: ep.lines[idx].en, ko: ep.lines[idx].ko });
+    const g1 = gwPick(ep1, 1), g2 = gwPick(ep2, 2);
+    const gwKoPool = [].concat(ep1.lines, ep2.lines).map(l => l.ko);
+    return [
+      { id: 'p4-1', band: 'LV.3 → LV.4 · 직진 읽기', q: '🇬🇧 "' + SR_MAIN[0].en + '"\n뜻은?', say: SR_MAIN[0].en, opts: v9OptsWith(SR_MAIN[0].straight_ko, srPool), ans: SR_MAIN[0].straight_ko, note: 'who = "근데 걔가" — 나 친구 한 명 있어, 근데 걔가 부산에 살아.' },
+      { id: 'p4-2', band: 'LV.3 → LV.4 · 직진 읽기', q: '🇬🇧 "' + SR_MAIN[5].en + '"\n뜻은?', say: SR_MAIN[5].en, opts: v9OptsWith(SR_MAIN[5].straight_ko, srPool), ans: SR_MAIN[5].straight_ko, note: 'where = "근데 거기서" — 여기가 그 카페야, 근데 거기서 내가 일해.' },
+      { id: 'p4-3', band: 'LV.3 → LV.4 · 직진 읽기', q: "'This is a video that helps beginners.'\nthat(근데 그게)이 가리키는 것은?", opts: shuffle(['a video', 'beginners', 'this', 'a teacher']), ans: 'a video', note: 'that = 근데 그게 → 앞의 video를 받아요.' },
+      { id: 'p4-4', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: g1.say, opts: v9OptsWith(g1.ko, gwKoPool), ans: g1.ko, note: g1.say },
+      { id: 'p4-5', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: g2.say, opts: v9OptsWith(g2.ko, gwKoPool), ans: g2.ko, note: g2.say },
+      { id: 'p4-6', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: "🔊 'I'm thinking about Tuesday afternoon.' — 무슨 뜻?", say: "I'm thinking about Tuesday afternoon.", opts: v9OptsWith('화요일 오후를 생각 중이야', ['화요일 오전에 만나자', '목요일 오후는 어때?', '금요일에 출발해']), ans: '화요일 오후를 생각 중이야', note: 'thinking about = ~을 생각 중.' },
+      { id: 'p4-7', band: 'LV.3 → LV.4 · 직진 읽기', q: "'I made a video which shows my dog.'\nwhich(근데 그게)가 가리키는 것은?", opts: shuffle(['a video', 'my dog', 'I', 'a photo']), ans: 'a video', note: 'which = 앞의 a video를 받아요.' },
+      { id: 'p4-8', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: ep2.lines[0].en, opts: v9OptsWith(ep2.lines[0].ko, gwKoPool), ans: ep2.lines[0].ko, note: ep2.lines[0].en }
+    ];
+  }
+
+  // ---------------------------------------------------------------- 테스트 오버레이 렌더
+  function v9QuizCardHtml(q, ctx) {
+    let opts = '';
+    q.opts.forEach((opt, i) => {
+      let cls = 'lv-opt';
+      if (ctx.picked !== null) {
+        if (opt === q.ans) cls += ' right';
+        else if (opt === ctx.picked) cls += ' wrong';
+      }
+      opts += '<button class="' + cls + '" data-qopt="' + i + '"' + (ctx.picked !== null ? ' aria-disabled="true"' : '') + '>' + escapeHtml(opt) + '</button>';
+    });
+    let h = '<div class="lv-topbar"><span class="lv-prog-txt">' + escapeHtml(ctx.kicker) + '</span><span class="lv-count">' + escapeHtml(ctx.countTxt) + '</span></div>' +
+      '<div class="tp-bar lv-bar"><i style="width:' + ctx.pct + '%"></i></div>' +
+      (q.band ? '<span class="lv-band">' + escapeHtml(q.band) + '</span>' : '') +
+      '<div class="lv-q">' + escapeHtml(q.q) + '</div>';
+    if (q.say) {
+      h += '<div class="lv-say-row"><button class="btn-md primary" data-say="' + escapeHtml(q.say) + '" data-rate="0.82">▶ 소리 듣기</button>' +
+        '<button class="btn-md" data-say="' + escapeHtml(q.say) + '" data-rate="0.6">🐢 느리게</button></div>';
+    }
+    h += '<div class="lv-opts" data-qopts="1">' + opts + '</div>';
+    if (ctx.picked !== null) {
+      const ok = ctx.picked === q.ans;
+      h += '<div class="lv-fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✅ 정답!' : '❌ 아쉬워요 — 정답은 <b>' + escapeHtml(q.ans) + '</b>') +
+        (q.note ? '<div class="lv-fb-note">' + escapeHtml(q.note) + '</div>' : '') + '</div>' +
+        '<button class="btn-primary lv-next-btn" data-qnext="1">' + escapeHtml(ctx.nextLabel) + '</button>';
+    }
+    return h;
+  }
+
+  function v9PlacementIntroHtml() {
+    return '<div class="lv-intro" data-lv-intro="1">' +
+      '<div class="lv-kicker">⏱ 1분 레벨 테스트</div>' +
+      '<h1 class="lv-title">내 영어 출발지는<br>어디일까요?</h1>' +
+      '<p class="lv-sub">객관식 8문제 · 약 1분이면 끝나요.<br>점수에 딱 맞는 <b>레벨</b>과 <b>학습 방법</b>을 바로 정해 드려요.<br>모르면 편하게 찍어도 돼요 — 그게 더 정확해요!</p>' +
+      '<div class="lv-ladder-preview">' + LV_DEFS.map(d => '<span class="lv-pre lv' + d.lv + '">LV.' + d.lv + ' ' + d.emoji + ' ' + escapeHtml(d.short) + '</span>').join('') + '</div>' +
+      '<div class="lv-bands">' +
+        '<div class="lv-bandrow"><b>1–2</b><span>파닉스 소리 구별 (듣고 고르기)</span></div>' +
+        '<div class="lv-bandrow"><b>3–4</b><span>기초 단어 뜻</span></div>' +
+        '<div class="lv-bandrow"><b>5–6</b><span>짧은 문장 · 직진 읽기</span></div>' +
+        '<div class="lv-bandrow"><b>7–8</b><span>실생활 상황 대답 (입트영·패턴)</span></div>' +
+      '</div>' +
+      '<button class="btn-primary lv-start-btn" data-lv-start="1">1분 레벨 테스트 시작 →</button>' +
+      '<p class="lv-fine">기존 학습 기록은 하나도 지우지 않아요. 언제든 <b>다시 테스트</b>로 다시 잴 수 있어요.</p>' +
+    '</div>';
+  }
+
+  const V9_DIAG = ['',
+    '알파벳 소리부터 차근차근! 🌱 파닉스로 소리의 감각을 먼저 열면 단어가 저절로 읽혀요.',
+    '기본 단어와 패턴을 붙이는 힘이 있어요! 🧱 상황별 120단어로 기초를 단단히 다져요.',
+    '소리와 짧은 문장은 읽을 줄 아네요! ➡️ 이제 앞에서부터 읽고 귀를 뚫을 차례예요.',
+    '실생활 표현이 이미 귀에 붙어 있어요! 💬 바로 입이 트이는 영어 실전으로 가요.'
+  ];
+  function v9PlacementResultHtml(t) {
+    const lv = t.resultLv; const d = v9LvDef(lv);
+    const skipped = lv > 1 ? 'LV.1 ~ LV.' + (lv - 1) + ' 완료 처리' : 'LV.2 ~ LV.4 🔒 잠금';
+    const ladder = LV_DEFS.map(x => {
+      const st = x.lv < lv ? 'done' : (x.lv === lv ? 'cur' : 'locked');
+      return '<div class="lv-ladder-item ' + st + '"><i>' + (st === 'done' ? '✓' : st === 'locked' ? '🔒' : x.emoji) + '</i><b>LV.' + x.lv + '</b><span>' + escapeHtml(x.short) + '</span><em>' + (st === 'done' ? '완료' : st === 'locked' ? '잠금' : '지금') + '</em></div>';
+    }).join('');
+    const m = v9Mastered(); const pct = Math.min(100, Math.round(m / V9_WORDS_GATE * 100));
+    return '<div class="lv-result" data-lv-result="' + lv + '">' +
+      '<div class="lv-kicker">🎯 레벨 테스트 결과</div>' +
+      '<div class="lv-score">' + t.score + '<small> / ' + t.items.length + '</small></div>' +
+      '<div class="lv-result-badge lv' + lv + '">LV.' + lv + ' ' + d.emoji + '</div>' +
+      '<div class="lv-result-name">' + escapeHtml(d.name) + '</div>' +
+      '<div class="lv-result-desc">' + escapeHtml(V9_DIAG[lv]) + '</div>' +
+      '<div class="lv-result-chips"><span class="lv-chip">' + escapeHtml(skipped) + '</span><span class="lv-chip">출발지: ' + escapeHtml(d.goLabel) + '</span></div>' +
+      '<div class="lv-ladder">' + ladder + '</div>' +
+      '<div class="lv-gate-box" data-wordgate="1"><div class="lv-gate-row"><b>🔑 NGSL 721 로드맵 첫 관문</b><span>' + (v9Unlocked() >= 3 ? '✅ LV.3 해금됨' : 'LV.3 해금 조건') + '</span></div>' +
+        '<div class="lv-gate-msg">최소 100단어 마스터 시 다음 단계 해금! (현재 ' + m + '/' + V9_WORDS_GATE + ')</div><div class="tp-bar"><i style="width:' + pct + '%"></i></div></div>' +
+      v9WrongBtnHtml() +
+      '<button class="btn-primary lv-start-btn" data-lv-result-go="1">' + escapeHtml(d.cta) + '</button>' +
+      '<button class="btn-ghost" data-lv-result-close="1" style="margin-top:8px">둘러보기</button>' +
+    '</div>';
+  }
+  function v9RetestResultHtml(t) {
+    const lv = t.resultLv, cur = v9Lv();
+    const d = v9LvDef(lv), cd = v9LvDef(cur);
+    const up = lv > cur;
+    const next = Math.min(4, cur + 1);
+    let h = '<div class="lv-result" data-retest-result="1">' +
+      '<div class="lv-kicker">🔄 다시 테스트 결과</div>' +
+      '<div class="lv-score">' + t.score + '<small> / ' + t.items.length + '</small></div>' +
+      '<div class="lv-result-name">' + (up ? '점수는 LV.' + lv + ' ' + d.emoji + ' 수준이에요!' : '지금 레벨 LV.' + cur + ' ' + cd.emoji + ' 유지 — 충분히 잘하고 있어요!') + '</div>';
+    if (up) {
+      h += '<div class="lv-result-desc">하지만 <b>다시 테스트로는 레벨을 건너뛰지 않아요.</b><br>승급은 승급 테스트' + (cur === 2 ? '와 <b>최소 100단어 마스터</b>' : '') + '로만 열려요 — 지금은 <b>LV.' + cur + ' ' + cd.emoji + ' ' + escapeHtml(cd.name) + '</b>이에요.</div>' +
+        (cur < 4 ? v9PromoReqHtml(next) : '');
+    } else {
+      h += '<div class="lv-result-desc">' + escapeHtml(cd.name) + ' 단계를 이어서 가요!</div>';
+    }
+    h += v9WrongBtnHtml();
+    if (up && cur < 4) {
+      h += '<button class="btn-primary lv-start-btn" data-lv-promo-open="1">📝 LV.' + next + ' 승급 테스트 도전 (4/5)</button>' +
+        (cur === 2 && v9Mastered() < V9_WORDS_GATE ? '<button class="btn-ghost" data-lv-cta="words" style="margin-top:8px">🔑 단어 100개 외우러 가기</button>' : '') +
+        '<button class="btn-ghost" data-lv-result-go="1" style="margin-top:8px">이어서 학습하기</button>';
+    } else {
+      h += '<button class="btn-primary lv-start-btn" data-lv-result-go="1">' + escapeHtml(cd.cta) + '</button>';
+    }
+    h += '<button class="btn-ghost" data-lv-result-close="1" style="margin-top:8px">닫기</button></div>';
+    return h;
+  }
+  function v9PromoPassHtml(t) {
+    const target = t.target || 3;
+    const d = v9LvDef(target);
+    const unlocked = v9Unlocked() >= target;
+    const m = v9Mastered(); const pct = Math.min(100, Math.round(m / V9_WORDS_GATE * 100));
+    let h = '<div class="lv-result" data-promo-pass="' + target + '">' +
+      '<div class="lv-kicker">🎉 승급 테스트 통과!</div>' +
+      '<div class="lv-result-badge lv' + target + '">LV.' + target + ' ' + d.emoji + '</div>' +
+      '<div class="lv-result-name">' + (unlocked ? '🎉 LV.' + target + ' 해금!' : '시험 통과 — 100단어 관문만 남았어요!') + '</div>';
+    if (unlocked) {
+      h += '<div class="lv-result-desc">' + escapeHtml(d.name) + ' 단계가 열렸어요 — 지금 바로 <b>' + escapeHtml(d.goLabel) + '</b>로 시작해요!</div>' +
+        '<div class="lv-gate-box" data-wordgate="1"><div class="lv-gate-row"><b>🔑 NGSL 721 로드맵 첫 관문</b><span>' + (v9Unlocked() >= 3 ? '✅ LV.3 해금됨' : 'LV.3 해금 조건') + '</span></div>' +
+        '<div class="lv-gate-msg">최소 100단어 마스터 시 다음 단계 해금! (현재 ' + m + '/' + V9_WORDS_GATE + ')</div><div class="tp-bar"><i style="width:' + pct + '%"></i></div></div>' +
+        '<button class="btn-primary lv-start-btn" data-lv-result-go="1">' + escapeHtml(d.cta) + '</button>' +
+        '<button class="btn-ghost" data-lv-result-close="1" style="margin-top:8px">닫기</button>';
+    } else {
+      h += '<div class="lv-result-desc">✅ 승급 시험 ' + (t.score || V9_PROMO_PASS_SCORE) + '/5 통과!<br>그런데 <b>LV.2 → LV.3은 이중 관문</b> — <b>마스터 단어 100개</b>를 채우면 LV.3이 자동으로 열려요.</div>' +
+        '<div class="lv-gate-box" data-wordgate="1"><div class="lv-gate-row"><b>🔑 NGSL 721 로드맵 첫 관문</b><span>LV.3 해금 조건</span></div>' +
+        '<div class="lv-gate-msg">최소 100단어 마스터 시 다음 단계 해금! (현재 ' + m + '/' + V9_WORDS_GATE + ')</div><div class="tp-bar"><i style="width:' + pct + '%"></i></div></div>' +
+        '<button class="btn-primary lv-start-btn" data-lv-cta="words">🔑 단어 100개 외우러 가기 →</button>' +
+        '<button class="btn-ghost" data-lv-result-close="1" style="margin-top:8px">닫기</button>';
+    }
+    return h + '</div>';
+  }
+  function v9PromoFailHtml(t) {
+    const target = t.target; const d = v9LvDef(target);
+    const wrongN = (t.answers || []).filter(a => !a.ok).length;
+    return '<div class="lv-result" data-promo-fail="' + target + '">' +
+      '<div class="lv-kicker">📝 LV.' + (target - 1) + ' → LV.' + target + ' 승급 테스트</div>' +
+      '<div class="lv-score">' + t.score + '<small> / ' + t.items.length + '</small></div>' +
+      '<div class="lv-result-name">아쉬워요! 한 문제만 더 맞히면 돼요</div>' +
+      '<div class="lv-result-desc">' + d.emoji + ' LV.' + target + ' ' + escapeHtml(d.name) + ' 승급은 <b>5문제 중 4문제(80%)</b> 이상이에요.<br>틀린 ' + wrongN + '문제는 <b>오답 노트</b>에 담아 뒀어요.</div>' +
+      v9WrongBtnHtml() +
+      '<button class="btn-primary lv-start-btn" data-lv-promo-open="1">📝 다시 도전</button>' +
+      '<button class="btn-ghost" data-lv-exit="1" style="margin-top:8px">닫기</button></div>';
+  }
+
+  function v9RenderLvOverlay() {
+    const ov = document.getElementById('lvOverlay'), body = document.getElementById('lvOverlayBody');
+    if (!ov || !body) return;
+    const t = v9LvTest;
+    if (!t) { ov.classList.add('hidden'); return; }
+    ov.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    let h = '';
+    if (t.phase === 'intro') {
+      h = v9PlacementIntroHtml();
+    } else if (t.phase === 'q') {
+      const q = t.items[t.idx];
+      const kicker = t.mode === 'placement' ? '⏱ 1분 레벨 테스트' : t.mode === 'retest' ? '🔄 다시 테스트' : '📝 LV.' + (t.target - 1) + ' → LV.' + t.target + ' 승급 테스트';
+      h = (t.mode !== 'placement' ? '<button class="wp-back lv-exit" data-lv-exit="1" style="margin-bottom:8px">← 나가기</button>' : '') +
+        v9QuizCardHtml(q, { kicker: kicker, countTxt: (t.idx + 1) + ' / ' + t.items.length, pct: Math.round(t.idx / t.items.length * 100), picked: t.picked, nextLabel: t.idx === t.items.length - 1 ? '결과 보기 →' : '다음 문제 →' });
+    } else if (t.phase === 'result') {
+      h = t.mode === 'retest' ? v9RetestResultHtml(t) : v9PlacementResultHtml(t);
+    } else if (t.phase === 'promo-pass') {
+      h = v9PromoPassHtml(t);
+    } else if (t.phase === 'promo-fail') {
+      h = v9PromoFailHtml(t);
+    }
+    body.innerHTML = h;
+    ov.scrollTop = 0;
+  }
+
+  function v9MaybeShowPlacement() {
+    if (getStore(V9_TEST_DONE, '') === '1') return;
+    if (v9LvTest) return;
+    v9LvTest = { mode: 'placement', phase: 'intro', items: [], idx: 0, picked: null, answers: [], score: 0 };
+    v9RenderLvOverlay();
+  }
+  function v9StartPlacement() {
+    v9LvTest = { mode: 'placement', phase: 'q', items: v9BuildPlacement(), idx: 0, picked: null, answers: [], score: 0 };
+    v9RenderLvOverlay();
+  }
+  function v9StartRetest() {
+    v9LvTest = { mode: 'retest', phase: 'q', items: v9BuildPlacement(), idx: 0, picked: null, answers: [], score: 0 };
+    if (v9WrongRun) { v9WrongRun.open = false; const wo = document.getElementById('wrongOverlay'); if (wo) wo.classList.add('hidden'); }
+    v9RenderLvOverlay();
+  }
+  function v9OpenPromoTest() {
+    const un = v9Unlocked();
+    if (un >= 4) { showToast('이미 LV.4예요. 모든 단계가 열려 있어요!'); return; }
+    const target = un + 1;
+    const items = shuffle(v9PromoBank(target)).slice(0, 5);
+    v9LvTest = { mode: 'promote', target: target, phase: 'q', items: items, idx: 0, picked: null, answers: [], score: 0 };
+    v9CloseV9Modals();
+    v9RenderLvOverlay();
+  }
+  function v9LvPick(i) {
+    const t = v9LvTest; if (!t || t.phase !== 'q' || t.picked !== null) return;
+    const q = t.items[t.idx];
+    const picked = q.opts[i]; if (picked === undefined) return;
+    t.picked = picked;
+    const ok = picked === q.ans;
+    t.answers.push({ id: q.id, ok: ok });
+    if (ok) t.score++;
+    else v9AddWrongQ(q, t.mode === 'placement' ? 'lv-place' : t.mode === 'retest' ? 'lv-retest' : 'lv-promo' + t.target);
+    v9RenderLvOverlay();
+  }
+  function v9LvNext() {
+    const t = v9LvTest; if (!t || t.phase !== 'q' || t.picked === null) return;
+    if (t.idx < t.items.length - 1) { t.idx++; t.picked = null; v9RenderLvOverlay(); return; }
+    const score = t.score;
+    if (t.mode === 'placement' || t.mode === 'retest') {
+      const lv = score <= 2 ? 1 : score <= 4 ? 2 : score <= 6 ? 3 : 4;
+      t.resultLv = lv; t.phase = 'result';
+      setStore(V9_TEST_SCORE, String(score));
+      if (t.mode === 'placement') {
+        setStore(V9_TEST_DONE, '1');
+        setStore(V9_LV_KEY, String(lv)); setStore(V9_UNLOCK_KEY, String(lv));
+        currentDay = 1; setStore('current_day', '1');
+        v9RefreshDayUnlock(false);
+        scheduleSync();
+      }
+      refreshAllUI();
+      v9RenderLvOverlay();
+      return;
+    }
+    // promote
+    const pass = score >= V9_PROMO_PASS_SCORE;
+    t.phase = pass ? 'promo-pass' : 'promo-fail';
+    if (pass) {
+      const pm = v9PromoPassMap(); pm[t.target] = { s: score, at: todayKey() };
+      setStore(V9_PROMO_PASS, JSON.stringify(pm));
+      v9TryApplyPromotion(t.target);
+      scheduleSync();
+      refreshAllUI();
+      if (v9Unlocked() >= t.target) {
+        const d = v9LvDef(t.target);
+        showToast('🎉 LV.' + t.target + ' ' + d.emoji + ' ' + d.name + ' 해금!');
+      }
+    } else {
+      scheduleSync();
+    }
+    v9RenderLvOverlay();
+  }
+
+  // ---------------------------------------------------------------- 승급 적용 · 100단어 관문
+  function v9TryApplyPromotion(target) {
+    const un = v9Unlocked();
+    if (target <= un) return true;
+    if (target !== un + 1) return false;
+    const pm = v9PromoPassMap();
+    const passed = !!(pm[target] && (pm[target].s || 0) >= V9_PROMO_PASS_SCORE);
+    if (!passed) return false;
+    if (target === 3 && v9Mastered() < V9_WORDS_GATE) return false;
+    setStore(V9_LV_KEY, String(target)); setStore(V9_UNLOCK_KEY, String(target));
+    scheduleSync();
+    return true;
+  }
+
+  function v9Achv100Html() {
+    const m = v9Mastered();
+    const masteredWords = W_WORDS.filter(w => v6Stage(w.word) >= 3).slice(0, 4);
+    const pm = v9PromoPassMap();
+    const passed = !!(pm[3] && (pm[3].s || 0) >= V9_PROMO_PASS_SCORE);
+    return '<div class="lv-result" data-achv100="1">' +
+      '<div class="lv-kicker">🔑 100 / 100</div>' +
+      '<div class="lv-result-badge lv3">🎉 100단어 달성</div>' +
+      '<div class="lv-result-name">마스터 단어 ' + m + '개 달성!</div>' +
+      '<div class="lv-result-desc">NGSL 721 로드맵 첫 관문 — <b>최소 100단어 마스터 시 다음 단계 해금!</b> (현재 ' + m + '/' + V9_WORDS_GATE + ')<br>' +
+        (passed ? '✅ 승급 시험도 이미 통과 — <b>LV.3이 바로 열려요!</b>' : '이제 <b>승급 테스트(5문제 중 4개)</b>만 통과하면 <b>LV.3 직진 읽기·귀뚫기</b>가 열려요!') + '</div>' +
+      (passed ? '' : '<button class="btn-primary lv-start-btn" data-lv-promo-open="1">📝 LV.3 승급 테스트 도전 (4/5)</button>') +
+      v9TailoredCourseHtml(masteredWords, { title: '마스터 100단어' }) +
+      '<button class="btn-ghost" data-v9-close="v9Sheet">닫기</button>' +
+    '</div>';
+  }
+
+  function v9CheckWordGate() {
+    if (v9Unlocked() !== 2) return;
+    const m = v9Mastered();
+    if (m < V9_WORDS_GATE) return;
+    if (getStore(V9_MASTER100, '') !== '1') { setStore(V9_MASTER100, '1'); scheduleSync(); }
+    const unlockedNow = v9TryApplyPromotion(3);
+    if (unlockedNow) {
+      v9ShowSheet(v9PromoPassHtml({ target: 3, score: (v9PromoPassMap()[3] || {}).s || V9_PROMO_PASS_SCORE }), '🎉 LV.3 해금!');
+      refreshAllUI();
+      showToast('🎉 100단어 마스터 + 승급 시험 통과 — LV.3 해금!');
+    } else if (getStore(V9_GATE100_SEEN, '') !== '1') {
+      setStore(V9_GATE100_SEEN, '1'); scheduleSync();
+      v9ShowSheet(v9Achv100Html(), '🔑 100단어 달성!');
+    }
+  }
+
+  // ---------------------------------------------------------------- DAY 잠금 모달 & 확인 퀴즈
+  function v9OpenDayGate(targetDay) {
+    v9DayGateTarget = targetDay || Math.min(90, currentDay + 1);
+    const day = currentDay;
+    const att = v9AttemptedCount(day);
+    const qs = v9QuizBest(day);
+    const routineDone = v9RoutineDone(day);
+    const ok1 = att >= 1, ok2 = routineDone || qs >= 2;
+    const body = document.getElementById('dayGateBody');
+    if (!body) return;
+    body.innerHTML = '<div class="dg-wrap" data-daygate="1">' +
+      '<div class="dg-emoji">🔒</div>' +
+      '<div class="dg-title">공부하지 않는 자,<br>다음 장을 보지 말라!</div>' +
+      '<div class="dg-sub">DAY ' + day + ' → <b>DAY ' + v9DayGateTarget + '</b> 잠김</div>' +
+      '<div class="dg-check">' +
+        '<div class="dg-item ' + (ok1 ? 'ok' : '') + '"><i>' + (ok1 ? '✅' : '⬜') + '</i><span><b>① DAY ' + day + ' 문장 1개 이상 말하기</b><small>바로 말함 · 애매 · 따라 말함 — 현재 ' + att + '개</small></span></div>' +
+        '<div class="dg-item ' + (ok2 ? 'ok' : '') + '"><i>' + (ok2 ? '✅' : '⬜') + '</i><span><b>② 확인 퀴즈 3문제 중 2개(67%) 통과</b><small>또는 오늘 시작 16분 완료 — ' + (routineDone ? '16분 완료' : qs >= 2 ? '퀴즈 ' + qs + '/3 통과' : '아직') + '</small></span></div>' +
+      '</div>' +
+      '<button class="btn-primary dg-btn" data-dayquiz-start="1">📝 현재 DAY 확인 퀴즈 도전 (3문제)</button>' +
+      (ok1 ? '' : '<button class="btn-ghost dg-btn2" data-daygate-gotoday="1">① 오늘 문장부터 말하러 가기</button>') +
+      '<button class="btn-ghost dg-btn2" data-close="dayGateModal">닫기</button>' +
+    '</div>';
+    openModal('dayGateModal');
+  }
+
+  function v9BuildDayQuiz(day) {
+    const chs = v9DayChunks(day);
+    if (!chs.length) return [];
+    const other = DATA.chunks.filter(c => c.day !== day);
+    const c0 = chs[0], c1 = chs[1] || chs[0], c2 = chs[2] || chs[1] || chs[0];
+    const qs = [];
+    qs.push({ id: 'd' + day + '-0', band: 'DAY ' + day + ' 확인 퀴즈 ① 뜻 → 영어', q: '🇰🇷 "' + c0.ko + '"\n영어로 가장 알맞은 문장은?', opts: v9OptsWith(c0.en, other.map(c => c.en)), ans: c0.en, note: c0.en, say: c0.en });
+    qs.push({ id: 'd' + day + '-1', band: 'DAY ' + day + ' 확인 퀴즈 ② 영어 → 뜻', q: '🇬🇧 "' + c1.en + '"\n뜻은?', opts: v9OptsWith(c1.ko, other.map(c => c.ko)), ans: c1.ko, note: c1.ko });
+    qs.push({ id: 'd' + day + '-2', band: 'DAY ' + day + ' 확인 퀴즈 ③ 빈칸', q: '빈칸에 들어갈 말은?\n' + c2.cloze_p, opts: v9OptsWith(c2.cloze_a, other.map(c => c.cloze_a).filter(Boolean)), ans: c2.cloze_a, note: c2.en, say: c2.en });
+    return qs;
+  }
+
+  function v9OpenDayQuiz() {
+    const day = currentDay;
+    const qs = v9BuildDayQuiz(day);
+    if (!qs.length) { showToast('이 DAY에는 확인할 문장이 없어요.'); return; }
+    v9DayQuiz = { open: true, day: day, items: qs, idx: 0, picked: null, answers: [], score: 0, phase: 'q' };
+    closeModal('dayGateModal');
+    const ttl = document.getElementById('dayQuizTitle');
+    if (ttl) ttl.textContent = '📝 DAY ' + day + ' 확인 퀴즈';
+    openModal('dayQuizModal');
+    v9RenderDayQuiz();
+  }
+  function v9RenderDayQuiz() {
+    const dq = v9DayQuiz, body = document.getElementById('dayQuizBody');
+    if (!dq || !body) return;
+    if (dq.phase === 'done') { body.innerHTML = v9DayQuizDoneHtml(dq); return; }
+    const q = dq.items[dq.idx];
+    body.innerHTML = v9QuizCardHtml(q, { kicker: '📝 DAY ' + dq.day + ' 확인 퀴즈', countTxt: (dq.idx + 1) + ' / ' + dq.items.length, pct: Math.round(dq.idx / dq.items.length * 100), picked: dq.picked, nextLabel: dq.idx === dq.items.length - 1 ? '결과 보기 →' : '다음 문제 →' });
+  }
+  function v9DayQuizPick(i) {
+    const dq = v9DayQuiz; if (!dq || dq.phase !== 'q' || dq.picked !== null) return;
+    const q = dq.items[dq.idx];
+    const picked = q.opts[i]; if (picked === undefined) return;
+    dq.picked = picked;
+    const ok = picked === q.ans;
+    dq.answers.push({ id: q.id, ok: ok });
+    if (ok) dq.score++;
+    else v9AddWrongQ(q, 'day' + dq.day);
+    v9RenderDayQuiz();
+  }
+  function v9DayQuizNext() {
+    const dq = v9DayQuiz; if (!dq || dq.phase !== 'q' || dq.picked === null) return;
+    if (dq.idx < dq.items.length - 1) { dq.idx++; dq.picked = null; v9RenderDayQuiz(); return; }
+    const score = dq.score;
+    const map = v9DayQuizMap();
+    if (!map[dq.day] || (map[dq.day].s || 0) < score) { map[dq.day] = { s: score, t: dq.items.length, at: todayKey() }; setStore(V9_DAY_QUIZ, JSON.stringify(map)); }
+    const before = v9DayUnlocked();
+    const after = v9RefreshDayUnlock(false);
+    dq.pass = score >= 2; dq.unlocked = after > before ? after : 0; dq.attempts = v9AttemptedCount(dq.day);
+    dq.phase = 'done';
+    scheduleSync();
+    v9RenderDayQuiz();
+    refreshAllUI();
+    if (dq.pass && dq.unlocked) showToast('🔓 DAY ' + dq.unlocked + ' 열림!');
+  }
+  function v9DayQuizDoneHtml(dq) {
+    const wrongN = dq.answers.filter(a => !a.ok).length;
+    const day = dq.day;
+    const nextDay = Math.min(90, day + 1);
+    let msg = '', cta = '';
+    if (dq.pass) {
+      if (dq.unlocked) { msg = '🔓 DAY ' + dq.unlocked + ' 열림! 다음 장으로 넘어가요.'; cta = '<button class="btn-primary lv-start-btn" data-q-goday="' + nextDay + '">▶ DAY ' + nextDay + ' 시작하기 →</button>'; }
+      else if (dq.attempts < 1) { msg = '이제 <b>DAY ' + day + ' 문장 1개</b>만 말하면(바로 말함·애매·따라 말함) <b>DAY ' + nextDay + '이 열려요!</b>'; cta = '<button class="btn-primary lv-start-btn" data-q-gotoday="1">① 오늘 문장 말하러 가기 →</button>'; }
+      else { msg = 'DAY ' + nextDay + '은 이미 열려 있어요!'; cta = '<button class="btn-primary lv-start-btn" data-q-goday="' + nextDay + '">▶ DAY ' + nextDay + ' 시작하기 →</button>'; }
+    } else {
+      msg = '2개 이상 맞혀야 통과예요. 틀린 문제는 오답 노트에 담아 뒀어요.';
+      cta = '<button class="btn-primary lv-start-btn" data-dayquiz-start="1">📝 다시 도전 (3문제)</button>';
+    }
+    return '<div class="lv-result" data-dayquiz-done="' + (dq.pass ? 'pass' : 'fail') + '">' +
+      '<div class="lv-kicker">📝 DAY ' + day + ' 확인 퀴즈 결과</div>' +
+      '<div class="lv-score">' + dq.score + '<small> / ' + dq.items.length + '</small></div>' +
+      '<div class="lv-result-name">' + (dq.pass ? '✅ ' + dq.score + ' / 3 통과!' : '아쉬워요 — ' + dq.score + ' / 3') + '</div>' +
+      '<div class="lv-result-desc">' + msg + '</div>' +
+      (wrongN ? '<button class="lv-wrong" data-wrong-open="1">❌ 틀린 것만 다시 (' + v9WrongCount() + '개)</button>' : '') +
+      cta +
+      '<button class="btn-ghost" data-close="dayQuizModal" style="margin-top:8px">닫기</button></div>';
+  }
+
+  // ---------------------------------------------------------------- ❌ 틀린 것만 다시 (오답 큐 재도전)
+  function v9WrongQuestion(it) {
+    if (it.t === 'q' && it.q) return { band: it.q.band || '다시 보기', q: it.q.q, say: it.q.say || '', opts: it.q.opts.slice(), ans: it.q.ans, note: it.q.note || '' };
+    const w = W_MAP[it.word];
+    if (!w) return null;
+    const opts = [w.word];
+    shuffle(W_WORDS).forEach(x => { if (opts.length < 4 && x.word !== w.word && opts.indexOf(x.word) < 0) opts.push(x.word); });
+    return { band: '❌ 오답 단어 · ' + ((W_PACK_MAP[w.pack] || {}).name || ''), q: '🇰🇷 "' + w.meaning + '"\n영어 단어는?', say: w.word, opts: shuffle(opts), ans: w.word, note: w.ko_sound + ' · ' + w.ex_en };
+  }
+  function v9OpenWrongRun() {
+    const list = v9WrongRead();
+    if (!list.length) { showToast('✅ 틀린 문제 없음! 완벽!'); return; }
+    const items = [];
+    list.forEach(it => { const q = v9WrongQuestion(it); if (q) items.push({ id: it.id, t: it.t, word: it.word || '', q: q }); });
+    if (!items.length) { showToast('✅ 틀린 문제 없음! 완벽!'); return; }
+    if (v9DayQuiz && v9DayQuiz.open) { v9DayQuiz = null; closeModal('dayQuizModal'); }
+    v9WrongRun = { open: true, items: items, idx: 0, picked: null, okCount: 0, graduated: [], phase: 'q' };
+    v9RenderWrongRun();
+  }
+  function v9RenderWrongRun() {
+    const r = v9WrongRun, body = document.getElementById('wrongBody'), ov = document.getElementById('wrongOverlay');
+    if (!ov || !body) return;
+    if (!r || !r.open) { ov.classList.add('hidden'); return; }
+    ov.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (r.phase === 'done') {
+      const remaining = v9WrongCount();
+      const gradWords = (r.graduated || []).filter(x => x.t === 'w').map(x => W_MAP[x.word]).filter(Boolean);
+      body.innerHTML = '<div class="lv-result" data-wrong-done="' + (remaining ? 'remain' : 'empty') + '">' +
+        '<div class="lv-kicker">❌ 틀린 것만 다시</div>' +
+        '<div class="mv-done-emoji">' + (remaining ? '💪' : '🎉') + '</div>' +
+        '<div class="mv-done-title">' + (remaining ? '아직 ' + remaining + '개 남았어요!' : '틀린 문제 없음! 완벽!') + '</div>' +
+        '<div class="mv-done-sub">이번에 맞힌 ' + (r.okCount || 0) + '개는 큐에서 졸업 🎓</div>' +
+        (remaining ? '<button class="btn-primary" data-wrong-open="1">❌ 틀린 것만 다시 (' + remaining + '개)</button>' : '') +
+        v9TailoredCourseHtml(gradWords) +
+        '<button class="btn-ghost" data-v9-close="wrongOverlay" style="margin-top:8px">닫기</button>' +
+      '</div>';
+      ov.scrollTop = 0;
+      return;
+    }
+    const it = r.items[r.idx];
+    const q = it.q;
+    body.innerHTML = '<div class="lv-topbar"><span class="lv-prog-txt">❌ 틀린 것만 다시</span><span class="lv-count">' + (r.idx + 1) + ' / ' + r.items.length + '</span></div>' +
+      '<div class="tp-bar lv-bar"><i style="width:' + Math.round(r.idx / r.items.length * 100) + '%"></i></div>' +
+      v9QuizCardHtml(q, { kicker: '❌ 틀린 것만 다시', countTxt: (r.idx + 1) + ' / ' + r.items.length, pct: Math.round(r.idx / r.items.length * 100), picked: r.picked, nextLabel: r.idx === r.items.length - 1 ? '결과 보기 →' : '다음 문제 →' });
+    ov.scrollTop = 0;
+  }
+  function v9WrongPick(i) {
+    const r = v9WrongRun; if (!r || r.open !== true || r.picked !== null) return;
+    const it = r.items[r.idx]; if (!it) return;
+    const q = it.q; const picked = q.opts[i]; if (picked === undefined) return;
+    r.picked = picked;
+    if (picked === q.ans) {
+      if (!r.graduated) r.graduated = [];
+      v9RemoveWrong(it.id);
+      r.okCount++; r.graduated.push(it);
+    }
+    v9RenderWrongRun();
+  }
+  function v9WrongNext() {
+    const r = v9WrongRun; if (!r || r.picked === null) return;
+    if (r.idx < r.items.length - 1) { r.idx++; r.picked = null; v9RenderWrongRun(); return; }
+    r.phase = 'done'; r.picked = null;
+    v9RenderWrongRun();
+    refreshAllUI();
+  }
+
+  function v9PickOption(i) {
+    if (v9WrongRun && v9WrongRun.open && v9WrongRun.phase === 'q') return v9WrongPick(i);
+    if (v9DayQuiz && v9DayQuiz.open && v9DayQuiz.phase === 'q') return v9DayQuizPick(i);
+    if (v9LvTest && v9LvTest.phase === 'q') return v9LvPick(i);
+  }
+  function v9NextQuestion() {
+    if (v9WrongRun && v9WrongRun.open && v9WrongRun.phase === 'q') return v9WrongNext();
+    if (v9DayQuiz && v9DayQuiz.open && v9DayQuiz.phase === 'q') return v9DayQuizNext();
+    if (v9LvTest && v9LvTest.phase === 'q') return v9LvNext();
+  }
+
+  // ---------------------------------------------------------------- 5가지 단어 학습법 (v6:word_method)
+  function v9MethodChipsHtml() {
+    const cur = v9MethodDef(wordMethod);
+    return '<section class="wmethod-card" id="wmethodCard" aria-label="단어 외우는 5가지 방법">' +
+      '<div class="wmethod-head"><b>🧠 단어 외우는 5가지 방법</b><span>나한테 맞는 걸 골라요 · 언제든 바꿔요</span></div>' +
+      '<div class="wmethod-chips">' + V9_METHODS.map(m => '<button class="wmethod-chip' + (m.k === wordMethod ? ' active' : '') + '" data-wmethod="' + m.k + '" aria-pressed="' + (m.k === wordMethod ? 'true' : 'false') + '"><b>' + m.icon + ' ' + m.label + '</b></button>').join('') + '</div>' +
+      '<div class="wmethod-desc">' + cur.icon + ' <b>' + cur.label + '</b> — ' + escapeHtml(cur.desc) + '</div>' +
+    '</section>';
+  }
+  function v9MethodRunEnsure() {
+    if (methodRun && methodRun.method === wordMethod) return methodRun;
+    let words;
+    if (wordMethod === 'root') words = W_WORDS.filter(w => rootParts(w.root));
+    else words = W_WORDS.slice().sort((a, b) => (v6Stage(a.word) >= 2 ? 1 : 0) - (v6Stage(b.word) >= 2 ? 1 : 0));
+    methodRun = { method: wordMethod, words: words, idx: 0, picked: null, revealed: false, opts: null, ok: 0, bad: 0, learned: [] };
+    return methodRun;
+  }
+  function v9MethodMeaningOpts(w) {
+    const opts = [w.meaning];
+    const same = (W_BY_PACK[w.pack] || []).filter(x => x.word !== w.word);
+    shuffle(same).concat(shuffle(W_WORDS)).forEach(x => { if (opts.length < 4 && x.word !== w.word && opts.indexOf(x.meaning) < 0) opts.push(x.meaning); });
+    return shuffle(opts);
+  }
+  function v9MethodWordOpts(w) {
+    const opts = [w.word];
+    const same = (W_BY_PACK[w.pack] || []).filter(x => x.word !== w.word);
+    shuffle(same).concat(shuffle(W_WORDS)).forEach(x => { if (opts.length < 4 && x.word !== w.word && opts.indexOf(x.word) < 0) opts.push(x.word); });
+    return shuffle(opts);
+  }
+  function v9ClozeSentence(w) {
+    const ex = String(w.ex_en || '');
+    try { return ex.replace(new RegExp('\\b' + v9Re(w.word) + '\\b', 'i'), '[ ____ ]'); } catch (e) { return '[ ____ ] ' + ex; }
+  }
+  function v9MethodAdvance() {
+    const run = methodRun; if (!run) return;
+    run.idx++; run.picked = null; run.revealed = false; run.opts = null;
+    renderWords();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function v9MethodPick(i) {
+    const run = methodRun; if (!run || run.picked !== null) return;
+    const w = run.words[run.idx]; if (!w) return;
+    const opts = run.opts || [];
+    const picked = opts[i]; if (picked === undefined) return;
+    const answer = run.method === 'listen' ? w.meaning : w.word;
+    run.picked = picked;
+    const ok = picked === answer;
+    if (ok) { run.ok++; if (!run.learned) run.learned = []; run.learned.push(w.word); v6Rate(w.word, 'good'); }
+    else { run.bad++; v6Rate(w.word, 'again'); }
+    scheduleSync();
+    renderWords();
+  }
+  function v9MethodRate(rating) {
+    const run = methodRun; if (!run) return;
+    const w = run.words[run.idx]; if (!w) return;
+    if (rating === 'good') { run.ok++; if (!run.learned) run.learned = []; run.learned.push(w.word); v6Rate(w.word, 'good'); }
+    else { run.bad++; v6Rate(w.word, 'again'); }
+    scheduleSync();
+    v9MethodAdvance();
+  }
+
+  function v9RenderMethodBody() {
+    const run = v9MethodRunEnsure();
+    const total = run.words.length;
+    if (!total) return '<div class="card empty-state">단어가 없어요.</div>';
+    const mdef = v9MethodDef(run.method);
+    if (run.idx >= total) {
+      const learnedWords = (run.learned || []).map(x => W_MAP[x]).filter(Boolean);
+      return '<section class="mv-card card mv-done" data-method-done="' + run.method + '">' +
+        '<div class="mv-done-emoji">🎉</div>' +
+        '<div class="mv-done-title">' + mdef.icon + ' ' + escapeHtml(mdef.label) + ' 한 바퀴 완료!</div>' +
+        '<div class="mv-done-sub">맞힘 ' + run.ok + ' · 틀림 ' + run.bad + ' — ' + W_TOTAL + '단어를 다 돌았어요.</div>' +
+        '<button class="btn-primary" data-mrestart="1">🔁 다시 한 바퀴</button>' +
+        v9WrongBtnHtml() +
+        v9TailoredCourseHtml(learnedWords, { title: mdef.label + ' 완료' }) +
+      '</section>';
+    }
+    const w = run.words[run.idx];
+    const pct = Math.round(run.idx / total * 100);
+    const head = '<div class="mv-top"><span class="mv-kicker">' + mdef.icon + ' ' + escapeHtml(mdef.label) + '</span><span class="mv-count">' + (run.idx + 1) + ' / ' + total + '</span></div>' +
+      '<div class="tp-bar" style="margin-bottom:12px"><i style="width:' + pct + '%"></i></div>';
+    if (run.method === 'listen') {
+      if (!run.opts) run.opts = v9MethodMeaningOpts(w);
+      const picked = run.picked;
+      const optsHtml = run.opts.map((o, i) => {
+        let cls = 'lv-opt';
+        if (picked !== null) { if (o === w.meaning) cls += ' right'; else if (o === picked) cls += ' wrong'; }
+        return '<button class="' + cls + '" data-mopt="' + i + '">' + escapeHtml(o) + '</button>';
+      }).join('');
+      let h = head + '<article class="mv-card card" data-mv="listen" data-mv-word="' + escapeHtml(w.word) + '">' +
+        '<div class="mv-prompt">🔊 소리만 듣고 — 뜻을 골라요 <small>(스펠링은 비밀!)</small></div>' +
+        '<div class="mv-listen-row">' +
+          '<button class="mv-big-say" data-say="' + escapeHtml(w.word) + '" data-rate="0.82" aria-label="단어 소리 듣기"><svg class="glyph"><use href="#glyph-volume"></use></svg></button>' +
+          '<button class="btn-md primary" data-say="' + escapeHtml(w.word) + '" data-rate="0.82">▶ 다시 듣기</button>' +
+          '<button class="btn-md" data-say="' + escapeHtml(w.word) + '" data-rate="0.6">🐢 느리게</button>' +
+        '</div>' +
+        '<div class="lv-opts mv-opts">' + optsHtml + '</div>';
+      if (picked !== null) {
+        const ok = picked === w.meaning;
+        h += '<div class="lv-fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✅ 정답! 이제 소리와 스펠링을 확인해요.' : '❌ 아쉬워요 — 정답: <b>' + escapeHtml(w.meaning) + '</b> · 오답 노트에 담았어요.') + '</div>' +
+          '<div class="mv-word-reveal"><div class="mv-word">' + escapeHtml(w.word) + '</div><div class="mv-sound">' + escapeHtml(w.ko_sound) + '</div>' + ipaHtml(w.word, 'ipa-word') + '</div>' +
+          '<div class="mv-ex"><div class="mv-ex-en">' + escapeHtml(w.ex_en) + '</div>' + ipaHtml(w.ex_en, 'ipa-block') + '<div class="mv-ex-ko">' + escapeHtml(w.ex_ko) + '</div></div>' +
+          '<div class="mv-actions"><button class="btn-md primary" data-say="' + escapeHtml(w.ex_en) + '" data-rate="0.9">▶ 예문 듣기</button>' +
+          '<button class="btn-md" data-say="' + escapeHtml(w.word) + '" data-rate="0.82">🔁 단어 다시 듣기</button></div>' +
+          '<button class="btn-primary mv-next" data-mnext="1">' + (run.idx === total - 1 ? '결과 보기 →' : '다음 단어 →') + '</button>';
+      }
+      return h + '</article>';
+    }
+    if (run.method === 'cloze') {
+      if (!run.opts) run.opts = v9MethodWordOpts(w);
+      const picked = run.picked;
+      const optsHtml = run.opts.map((o, i) => {
+        let cls = 'lv-opt';
+        if (picked !== null) { if (o === w.word) cls += ' right'; else if (o === picked) cls += ' wrong'; }
+        return '<button class="' + cls + '" data-mopt="' + i + '">' + escapeHtml(o) + '</button>';
+      }).join('');
+      let h = head + '<article class="mv-card card" data-mv="cloze" data-mv-word="' + escapeHtml(w.word) + '">' +
+        '<div class="mv-prompt">💬 예문 빈칸 — [ ____ ]에 들어갈 단어는? <small>🇰🇷 ' + escapeHtml(w.meaning) + '</small></div>' +
+        '<div class="mv-ex"><div class="mv-ex-en">' + escapeHtml(v9ClozeSentence(w)) + '</div></div>' +
+        '<div class="lv-opts mv-opts">' + optsHtml + '</div>';
+      if (picked !== null) {
+        const ok = picked === w.word;
+        h += '<div class="lv-fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✅ 정답! 소리 내어 한 번 읽어 보세요.' : '❌ 아쉬워요 — 정답은 <b>' + escapeHtml(w.word) + '</b> · 오답 노트에 담았어요.') + '</div>' +
+          '<div class="mv-ex"><div class="mv-ex-en">' + v9Highlight(w.ex_en, w.word) + '</div>' + ipaHtml(w.ex_en, 'ipa-block') + '<div class="mv-ex-ko">' + escapeHtml(w.ex_ko) + ' · ' + escapeHtml(w.meaning) + '</div></div>' +
+          '<div class="mv-actions"><button class="btn-md primary" data-say="' + escapeHtml(w.ex_en) + '" data-rate="0.9">▶ 예문 듣기</button>' +
+          '<button class="btn-md" data-say="' + escapeHtml(w.word) + '" data-rate="0.82">🔁 단어 듣기</button></div>' +
+          '<button class="btn-primary mv-next" data-mnext="1">' + (run.idx === total - 1 ? '결과 보기 →' : '다음 단어 →') + '</button>';
+      }
+      return h + '</article>';
+    }
+    // root — 뿌리 쪼개기
+    const parts = rootParts(w.root) || [w.root];
+    let h = head + '<article class="mv-card card" data-mv="root" data-mv-word="' + escapeHtml(w.word) + '">' +
+      '<div class="mv-prompt">🧩 뿌리 조각을 합치면 어떤 단어? <small>뜻: ' + escapeHtml(w.meaning) + '</small></div>' +
+      '<div class="mw-split mv-split"><span class="mw-blk a">' + escapeHtml(parts[0]) + '</span>' +
+        (parts[1] ? '<span class="mw-op">+</span><span class="mw-blk b">' + escapeHtml(parts[1]) + '</span>' : '') +
+        '<span class="mw-op">=</span><span class="mw-blk b" style="background:var(--blue-soft);color:var(--blue);box-shadow:none">' + (run.revealed ? escapeHtml(w.word) : '?') + '</span></div>' +
+      '<div class="mv-root-full">🌱 ' + escapeHtml(w.root) + '</div>';
+    if (!run.revealed) {
+      h += '<button class="rt-reveal" data-mreveal="1">👀 정답 보기</button>';
+    } else {
+      h += '<div class="mv-ex"><div class="mv-ex-en">' + v9Highlight(w.ex_en, w.word) + '</div>' + ipaHtml(w.ex_en, 'ipa-block') + '<div class="mv-ex-ko">' + escapeHtml(w.ex_ko) + '</div></div>' +
+        '<div class="mv-actions"><button class="btn-md primary" data-say="' + escapeHtml(w.ex_en) + '" data-rate="0.9">▶ 예문 듣기</button>' +
+        '<button class="btn-md" data-say="' + escapeHtml(w.word) + '" data-rate="0.82">▶ 단어 듣기</button></div>' +
+        '<div class="rt-rate-row"><button class="rate-btn again" data-mrate="again">몰랐음<small>오답 노트로</small></button>' +
+        '<button class="rate-btn good" data-mrate="good">바로 말함<small>외웠어요!</small></button></div>';
+    }
+    return h + '</article>';
+  }
+
+  // ---------------------------------------------------------------- 단어 홈 (v9) — 5가지 방법 칩 + 100단어 관문 + 오답 버튼
+  function v9WordHomeHtml() {
+    const s = wStats();
+    const pct = W_TOTAL ? Math.round((s.mastered / W_TOTAL) * 100) : 0;
+    const gpct = Math.min(100, Math.round(s.mastered / V9_WORDS_GATE * 100));
+    let html = v9MethodChipsHtml();
+    html += '<section class="card" data-wordhome="1">' +
+      '<div class="ws-head"><div><div class="ws-title">상황별 ' + W_TOTAL + '단어</div>' +
+      '<div class="ws-sub">하루 10개씩 · 1일 → 3일 → 7일 → 21일 장기기억 복습</div></div>' +
+      '<span class="tag amber">NGSL 721 로드맵 🔒 120 → D31~ Top 300 → D91~ 500 → 721</span></div>' +
+      '<div class="wgate-box" data-wordgate="1">' +
+        '<div class="lv-gate-row"><b>🔑 NGSL 721 로드맵 첫 관문</b><span>' + (v9Unlocked() >= 3 ? '✅ LV.3 해금됨' : 'LV.3 해금 조건') + '</span></div>' +
+        '<div class="lv-gate-msg">최소 100단어 마스터 시 다음 단계 해금! (현재 ' + s.mastered + '/' + V9_WORDS_GATE + ')</div>' +
+        '<div class="tp-bar"><i style="width:' + gpct + '%"></i></div>' +
+      '</div>' +
+      '<div class="ws-stats">' +
+        '<div class="ws-stat"><b>' + s.mastered + '</b><span>마스터</span></div>' +
+        '<div class="ws-stat"><b>' + s.learned + '</b><span>익힘 (7일+)</span></div>' +
+        '<div class="ws-stat"><b>' + s.dueCount + '</b><span>오늘 복습</span></div>' +
+      '</div>' +
+      '<div class="wp-prog-row" style="margin-top:10px"><b>마스터 단어 ' + s.mastered + ' / ' + W_TOTAL + '</b><span>' + pct + '%</span></div>' +
+      '<div class="tp-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<button class="ws-review' + (s.dueCount ? '' : ' zero') + '" data-wstart-review="all">' +
+        (s.dueCount ? '🔁 오늘 복습할 단어 ' + s.dueCount + '개 바로 시작 →' : '오늘 복습할 단어가 없어요 · 새 단어를 배워 보세요') +
+      '</button>' +
+      v9WrongBtnHtml() +
+      '</section>';
+    if (wordMethod === 'speed') {
+      html += renderGamePanel();
+    } else if (wordMethod === 'listen' || wordMethod === 'root' || wordMethod === 'cloze') {
+      html += v9RenderMethodBody();
+      if (wordMethod === 'root') html += renderRootImg();
+    } else {
+      html += '<div class="word-seg">' +
+        '<button class="' + (wordSeg === 'packs' ? 'on' : '') + '" data-wseg="packs">📚 상황팩 12</button>' +
+        '<button class="' + (wordSeg === 'games' ? 'on' : '') + '" data-wseg="games">🎮 게임</button>' +
+        '</div>';
+      if (wordSeg === 'packs') {
+        html += '<div class="chips" id="wordFilterChips">' +
+          '<button class="chip' + (wordFilter === 'all' ? ' active' : '') + '" data-wfilter="all">📚 전체 12팩</button>' +
+          '<button class="chip' + (wordFilter === 'weak' ? ' active' : '') + '" data-wfilter="weak">🔥 약점 단어 (' + s.weak + ')</button>' +
+          '</div>';
+        html += '<div class="pack-grid" id="packGrid">' + W_PACKS.map(p => {
+          const list = W_BY_PACK[p.id] || [];
+          const learned = list.filter(w => v6Stage(w.word) >= 2).length;
+          const pctP = list.length ? Math.round(learned / list.length * 100) : 0;
+          const done = list.length > 0 && learned === list.length;
+          return '<button class="pack-card" data-pack="' + p.id + '" aria-label="' + escapeHtml(p.name) + ' 상황팩">' +
+            '<span class="pack-emoji">' + p.emoji + '</span>' +
+            '<span class="pack-name">' + escapeHtml(p.name) + (done ? ' 🎉' : '') + '</span>' +
+            '<span class="pack-meta"><span>익힘 ' + learned + ' / ' + list.length + '</span><span>' + pctP + '%</span></span>' +
+            '<span class="pack-bar"><i style="width:' + pctP + '%"></i></span>' +
+            '</button>';
+        }).join('') + '</div>';
+        html += '<div class="pack-more">지금 12팩 × 10 = ' + W_TOTAL + '단어 공개 · NGSL Spoken 721 로드맵 🔒 120 → (D31~) Top 300 → (D91~) 500 → 721 · <b>90일 안에 721개를 다 하지 않아요</b></div>';
+        html += '<div class="footer-note">몰랐음(내일) · 애매(3일) · 바로 말함(7→21일) 버튼으로 다음 복습 날짜가 정해져요.<br>‘익힘’은 바로 말함 이상, ‘마스터’는 21일 간격까지 통과한 단어예요.</div>';
+      } else {
+        html += renderGamePanel();
+      }
+      html += renderEasySay() + renderRootImg();
+    }
+    return html;
+  }
+
+  function renderWordHomeV9() {
+    const body = document.getElementById('wordBody');
+    if (!body) return;
+    body.innerHTML = v9WordHomeHtml();
+  }
+
+  // ---------------------------------------------------------------- v9 이벤트 (capture — 기존 v8 클릭 핸들러보다 먼저)
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const btn = t && t.closest ? t.closest('button, a') : null;
+    if (!btn) return;
+    const d = btn.dataset;
+    const stop = () => { e.stopPropagation(); e.preventDefault(); };
+
+    // ---- v9 자체 컨트롤 ----
+    if (d.qopt !== undefined) { stop(); v9PickOption(parseInt(d.qopt, 10)); return; }
+    if (d.qnext !== undefined) { stop(); v9NextQuestion(); return; }
+    if (d.lvStart !== undefined) { stop(); v9StartPlacement(); return; }
+    if (d.lvRetest !== undefined) { stop(); v9StartRetest(); return; }
+    if (d.lvPromoOpen !== undefined) { stop(); v9OpenPromoTest(); return; }
+    if (d.lvExit !== undefined) {
+      stop();
+      if (v9LvTest && v9LvTest.mode !== 'placement') { v9LvTest = null; v9RenderLvOverlay(); refreshAllUI(); }
+      return;
+    }
+    if (d.lvResultGo !== undefined) {
+      stop();
+      const tt = v9LvTest;
+      const goLv = tt ? (tt.mode === 'placement' ? tt.resultLv : tt.mode === 'promote' ? tt.target : v9Lv()) : v9Lv();
+      v9LvTest = null; v9RenderLvOverlay();
+      v9CloseV9Modals();
+      v9GotoLevelContent(goLv);
+      return;
+    }
+    if (d.lvResultClose !== undefined) { stop(); v9LvTest = null; v9RenderLvOverlay(); v9CloseV9Modals(); refreshAllUI(); return; }
+    if (d.lvCard !== undefined) {
+      stop();
+      const n = parseInt(d.lvCard, 10);
+      if (n > v9Unlocked()) { v9OpenLevelGate(n); return; }
+      v9GotoLevelContent(n);
+      return;
+    }
+    if (d.lvCta !== undefined) {
+      stop();
+      const k = d.lvCta;
+      v9CloseAllOverlays(); v9CloseV9Modals();
+      if (k === 'phonics') { soundSub = 'phonics'; switchTab('sound'); }
+      else if (k === 'words') { libSub = 'words'; wordView = 'home'; wordSeg = 'packs'; switchTab('words'); }
+      else { switchTab('today'); }
+      return;
+    }
+    if (d.v9Close !== undefined) {
+      stop();
+      if (d.v9Close === 'wrongOverlay') { if (v9WrongRun) v9WrongRun.open = false; v9RenderWrongRun(); refreshAllUI(); }
+      else { closeModal(d.v9Close); }
+      return;
+    }
+    if (d.dayquizStart !== undefined) { stop(); v9OpenDayQuiz(); return; }
+    if (d.daygateGotoday !== undefined) { stop(); closeModal('dayGateModal'); v9GotoLevelContent(2); const c = document.querySelector('#newChunksList .chunk-card'); if (c) setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); return; }
+    if (d.qGoday !== undefined) { stop(); closeModal('dayQuizModal'); const nd = parseInt(d.qGoday, 10); if (nd <= v9DayUnlocked()) { currentDay = nd; setStore('current_day', nd); scheduleSync(); } switchTab('today'); return; }
+    if (d.qGotoday !== undefined) { stop(); closeModal('dayQuizModal'); switchTab('today'); return; }
+    if (d.wrongOpen !== undefined) { stop(); v9OpenWrongRun(); return; }
+
+    // ---- 맞춤 코스 챕터 바로가기 ----
+    if (d.tailorGw !== undefined) { stop(); v9OpenGw(parseInt(d.tailorGw, 10) || 0); return; }
+    if (d.tailorSpeak !== undefined) { stop(); v9CloseAllOverlays(); v9CloseV9Modals(); if (v9Unlocked() < 4) { v9OpenLevelGate(4); return; } speakSub = 'talk'; switchTab('speak'); if (v9LvTest) { v9LvTest = null; v9RenderLvOverlay(); } return; }
+    if (d.tailorStraight !== undefined) { stop(); if (v9Unlocked() < 3) { v9OpenLevelGate(3); return; } v9CloseAllOverlays(); v9CloseV9Modals(); soundSub = 'straight'; straightOpen = false; straightDoneAll = false; straightStep = 0; switchTab('sound'); renderSound(); return; }
+    if (d.tailorPatterns !== undefined) { stop(); if (v9Unlocked() < 2) { v9OpenLevelGate(2); return; } v9CloseAllOverlays(); v9CloseV9Modals(); pMode = 'patterns'; switchTab('patterns'); return; }
+
+    // ---- 5가지 단어 학습법 ----
+    if (d.wmethod !== undefined) {
+      stop();
+      const k = d.wmethod;
+      if (!V9_METHODS.some(m => m.k === k)) return;
+      wordMethod = k; setStore(V9_WMETHOD, k);
+      methodRun = null; wordView = 'home'; wordIdx = 0;
+      wordSeg = (k === 'speed') ? 'games' : 'packs';
+      renderWords(); window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    if (d.mopt !== undefined) { stop(); v9MethodPick(parseInt(d.mopt, 10)); return; }
+    if (d.mreveal !== undefined) { stop(); if (methodRun) { methodRun.revealed = true; renderWords(); } return; }
+    if (d.mrate !== undefined) { stop(); v9MethodRate(d.mrate === 'good' ? 'good' : 'again'); return; }
+    if (d.mnext !== undefined) { stop(); v9MethodAdvance(); return; }
+    if (d.mrestart !== undefined) { stop(); methodRun = null; renderWords(); return; }
+
+    // ---- v8 컨트롤 잠금 게이트 ----
+    if (d.tab) {
+      const need = d.tab === 'today' ? 2 : d.tab === 'speak' ? 4 : 0;
+      if (need && v9Unlocked() < need) { stop(); v9OpenLevelGate(need); return; }
+    }
+    if (d.soundsub) {
+      if (d.soundsub !== 'phonics' && v9Unlocked() < 3) { stop(); v9OpenLevelGate(3); return; }
+    }
+    if (d.libOpen) {
+      const k = d.libOpen;
+      if ((k === 'words' || k === 'games' || k === 'patterns') && v9Unlocked() < 2) { stop(); v9OpenLevelGate(2); return; }
+    }
+    if (d.rtact && d.rtact.indexOf('sound:') === 0) {
+      const key = d.rtact.split(':')[1];
+      if (key !== 'phonics' && v9Unlocked() < 3) { stop(); v9OpenLevelGate(3); return; }
+    }
+    if (btn.id === 'nextDayBtn') {
+      if (currentDay < 90 && currentDay + 1 > v9DayUnlocked()) { stop(); v9OpenDayGate(currentDay + 1); return; }
+    }
+    if (d.goDay !== undefined) {
+      const dd = parseInt(d.goDay, 10);
+      if (dd > v9DayUnlocked() && dd !== currentDay) { stop(); v9OpenDayGate(dd); return; }
+    }
+    if (btn.id === 'jumpTodayBtn') {
+      const first = DATA.days.find(x => (x.new_ids || []).some(id => !readRate(id)));
+      const fd = first ? first.day : 1;
+      if (fd > v9DayUnlocked()) { stop(); v9OpenDayGate(fd); return; }
+    }
+  }, true);
+
+  // QA/디버그용 공개 핸들 (읽기 전용 조회 + 테스트 헬퍼)
+  window.ENG90_LV9 = {
+    lv: () => v9Lv(), unlocked: () => v9Unlocked(), dayUnlocked: () => v9DayUnlocked(),
+    mastered: () => v9Mastered(), gate: V9_WORDS_GATE, wrongCount: () => v9WrongCount(),
+    promoPass: () => v9PromoPassMap(), dayQuiz: () => v9DayQuizMap(), dayDone: () => v9DayDoneMap(),
+    method: () => wordMethod, testState: () => v9LvTest ? { mode: v9LvTest.mode, phase: v9LvTest.phase, idx: v9LvTest.idx, score: v9LvTest.score } : null,
+    placement: () => v9BuildPlacement().map(q => ({ id: q.id, ans: q.ans })),
+    promoBank: (t) => v9PromoBank(t).map(q => ({ id: q.id, ans: q.ans })),
+    dayQuizItems: (day) => v9BuildDayQuiz(day).map(q => ({ id: q.id, ans: q.ans })),
+    wrongItems: () => v9WrongRead().map(x => ({ id: x.id, t: x.t })),
+    wrongCur: () => (v9WrongRun && v9WrongRun.open && v9WrongRun.phase === 'q' && v9WrongRun.items[v9WrongRun.idx]) ? { id: v9WrongRun.items[v9WrongRun.idx].id, ans: v9WrongRun.items[v9WrongRun.idx].q.ans } : null,
+    dayQuizCur: () => (v9DayQuiz && v9DayQuiz.open && v9DayQuiz.phase === 'q') ? { ans: v9DayQuiz.items[v9DayQuiz.idx].ans } : null,
+    lvCur: () => (v9LvTest && v9LvTest.phase === 'q') ? { ans: v9LvTest.items[v9LvTest.idx].ans } : null,
+    wrongAnswers: () => v9WrongRead().map(x => ({ id: x.id, t: x.t, ans: x.t === 'q' ? x.q.ans : (W_MAP[x.word] || {}).word }))
+  };
+
+  // =====================================================================
   // 11. Boot
   // =====================================================================
   initV7State();
+  v9Init();
   updateIpaToggleUI();
   updateTimerUI();
   updateHeader();
   updateAuthUI();
   document.body.classList.add('tab-today');
   renderToday();
+  v9MaybeShowPlacement();
+  setTimeout(() => { if (getStore(V9_TEST_DONE, '') === '1' && v9Unlocked() === 2 && v9Mastered() >= V9_WORDS_GATE) v9CheckWordGate(); }, 400);
   initAuth();
   if ('speechSynthesis' in window) {
     refreshVoices();
