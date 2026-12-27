@@ -1282,6 +1282,211 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 .ws-head { flex-wrap: wrap; gap: 6px; }
 .ws-head .tag { white-space: normal; }
 .lvg-req .tp-bar { background: var(--card); }
+
+/* ================= v10: 🎮 단어 게임 5가지 (⚡스피드 · ✨깜빡이 · 🎨그림 · 🧱테트리스 · ♾️무한 반복) ================= */
+/* ---- 허브 (보관함 > 단어 홈) ---- */
+.g10-hub { background: var(--card); border-radius: var(--radius-card); padding: 12px 12px 10px; margin-bottom: 12px; }
+.g10-hub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin: 2px 2px 8px; }
+.g10-hub-head b { font-size: 15px; font-weight: 800; }
+.g10-hub-head span { font-size: 11px; color: var(--quiet); }
+.g10-hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.g10-card { position: relative; display: flex; align-items: center; gap: 7px; min-height: 72px; border-radius: 16px; padding: 9px 8px; text-align: left; background: var(--fill); }
+.g10-card:active { transform: scale(.98); }
+.g10-card-ic { flex-shrink: 0; width: 32px; text-align: center; font-size: 25px; line-height: 1; }
+.g10-card-tx { display: flex; flex-direction: column; min-width: 0; padding-right: 4px; }
+.g10-card-tx b { font-size: 12.5px; font-weight: 800; line-height: 1.22; letter-spacing: -.01em; }
+.g10-card-tx small { font-size: 10px; color: var(--quiet); line-height: 1.3; margin-top: 2px; }
+.g10-card-go { position: absolute; right: 7px; bottom: 5px; font-size: 10.5px; font-weight: 800; color: var(--blue); }
+.g10-card-best { position: absolute; right: 6px; bottom: 5px; font-size: 10px; font-weight: 800; color: var(--amber); }
+.g10-loop { width: 100%; margin-top: 8px; background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(124,58,237,.14)); }
+.g10-loop .g10-card-tx b { font-size: 13.5px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.g10-loop .g10-card-go { font-size: 17px; bottom: 7px; }
+.g10-loop-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--red-soft); color: var(--red); }
+.g10-loop-badge.zero { background: var(--green-soft); color: var(--green); }
+.g10-hub-note { font-size: 10.5px; color: var(--quiet); line-height: 1.45; margin: 8px 2px 0; }
+.g10-hub-note b { color: var(--text); }
+
+/* ---- 공통 오버레이 ---- */
+#g10Overlay { z-index: 96; }
+.g10-panel { min-height: 100%; display: flex; flex-direction: column; }
+.g10-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+.g10-back { flex-shrink: 0; font-size: 13px; font-weight: 800; padding: 7px 10px; border-radius: 999px; background: var(--fill); color: var(--text); }
+.g10-title { font-size: 14px; font-weight: 800; text-align: center; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g10-topright { flex-shrink: 0; font-size: 14px; font-weight: 800; color: var(--blue); min-width: 44px; text-align: right; }
+.g10-intro { text-align: center; padding-top: 6px; }
+.g10-intro-emoji { font-size: 62px; line-height: 1.1; }
+.g10-intro-title { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-top: 6px; }
+.g10-intro-sub { font-size: 14px; color: var(--quiet); line-height: 1.6; margin-top: 8px; }
+.g10-rules { text-align: left; background: var(--card); border-radius: 16px; padding: 4px 14px; margin-top: 14px; }
+.g10-rule { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--fill); font-size: 13px; line-height: 1.45; }
+.g10-rule:first-child { border-top: 0; }
+.g10-rule i { font-style: normal; font-size: 16px; }
+.g10-start-btn { margin-top: 16px; }
+.g10-intro-extra { margin-top: 10px; }
+.g10-blink-speeds { display: flex; justify-content: center; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.g10-chip { font-size: 12px; font-weight: 800; padding: 7px 10px; border-radius: 999px; background: var(--fill); color: var(--quiet); }
+.g10-chip.on { background: var(--key); color: var(--on-key); }
+
+/* ---- 결과 화면 ---- */
+.g10-result { text-align: center; padding-top: 4px; }
+.g10-result-score { font-size: 44px; font-weight: 800; letter-spacing: -.03em; margin-top: 6px; }
+.g10-result-score small { font-size: 16px; font-weight: 800; color: var(--quiet); margin-left: 2px; }
+.g10-result-name { font-size: 17px; font-weight: 800; margin-top: 4px; }
+.g10-result-desc { font-size: 13px; color: var(--quiet); line-height: 1.5; margin-top: 6px; }
+.g10-res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.g10-res-grid > div { background: var(--card); border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column; gap: 2px; }
+.g10-res-grid b { font-size: 18px; font-weight: 800; }
+.g10-res-grid span { font-size: 11px; color: var(--quiet); font-weight: 700; }
+.g10-wchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.g10-wchip { font-size: 12.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px; background: var(--red-soft); color: var(--red); }
+.g10-wchip small { font-weight: 700; opacity: .85; margin-left: 3px; }
+.g10-wchip.grad { background: var(--green-soft); color: var(--green); }
+.g10-res-btns { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---- ⚡ 스피드 ---- */
+.g10-speed-card { background: var(--card); border-radius: 20px; padding: 14px 14px 16px; }
+.g10-timebar { height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.g10-timebar > i { display: block; height: 100%; background: var(--blue); border-radius: 999px; transition: width .1s linear; }
+.g10-timebar.low > i { background: var(--red); }
+.g10-time-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--quiet); margin: 6px 2px 6px; }
+.g10-combo.on { color: var(--amber); }
+.g10-word { font-size: 40px; font-weight: 800; letter-spacing: -.02em; text-align: center; margin-top: 8px; word-break: break-word; line-height: 1.1; }
+.g10-word.ko { font-size: 30px; }
+.g10-sound { text-align: center; font-size: 13px; color: var(--quiet); margin-top: 4px; }
+.g10-sayrow { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.g10-saybtn { font-size: 12.5px; font-weight: 800; padding: 7px 12px; border-radius: 999px; background: var(--fill); color: var(--text); }
+.g10-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.g10-opts.one { grid-template-columns: 1fr; }
+.g10-opt { min-height: 58px; padding: 6px 8px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--fill-strong); font-size: 15px; font-weight: 700; line-height: 1.25; word-break: break-word; }
+.g10-opt.right { background: var(--green-soft); box-shadow: inset 0 0 0 2px var(--green); color: var(--green); }
+.g10-opt.wrong { background: var(--red-soft); box-shadow: inset 0 0 0 2px var(--red); color: var(--red); }
+.g10-fb { margin-top: 10px; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 800; text-align: center; line-height: 1.4; min-height: 18px; }
+.g10-fb.ok { background: var(--green-soft); color: var(--green); }
+.g10-fb.bad { background: var(--red-soft); color: var(--red); }
+.g10-fb.empty { background: transparent; }
+
+/* ---- ✨ 깜빡이 ---- */
+.g10-blink-card { border-radius: 22px; min-height: 300px; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(160deg, #1e293b, #0f172a); color: #fff; }
+.g10-blink-card.mean { background: linear-gradient(160deg, #312e81, #1e1b4b); }
+.g10-flip-word { font-size: 46px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; word-break: break-word; }
+.g10-flip-mean { font-size: 32px; font-weight: 800; margin-top: 10px; color: #fde68a; line-height: 1.2; }
+.g10-flip-sound { font-size: 16px; margin-top: 10px; opacity: .85; }
+.g10-flip-hint { font-size: 12px; opacity: .6; margin-top: 14px; }
+.g10-blink-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.g10-know, .g10-dont { min-height: 64px; border-radius: 16px; font-size: 17px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.g10-know small, .g10-dont small { font-size: 11px; font-weight: 700; opacity: .8; }
+.g10-know { background: var(--green-soft); color: var(--green); }
+.g10-dont { background: var(--red-soft); color: var(--red); }
+.g10-blink-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--quiet); margin: 4px 2px 8px; }
+
+/* ---- 🎨 그림 학습 ---- */
+.g10-pic-card { background: var(--card); border-radius: 20px; overflow: hidden; }
+.g10-pic-img { width: 100%; height: 250px; background: var(--fill); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.g10-pic-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.g10-pic-emoji { width: 100%; height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.g10-pic-emoji > span { font-size: 112px; line-height: 1; filter: drop-shadow(0 8px 14px rgba(0,0,0,.16)); }
+.g10-pic-emoji small { font-size: 12px; font-weight: 800; opacity: .85; }
+.g10-pic-emoji[data-h="0"] { background: linear-gradient(140deg, #fde68a, #fdba74); }
+.g10-pic-emoji[data-h="1"] { background: linear-gradient(140deg, #bfdbfe, #a5b4fc); }
+.g10-pic-emoji[data-h="2"] { background: linear-gradient(140deg, #bbf7d0, #6ee7b7); }
+.g10-pic-emoji[data-h="3"] { background: linear-gradient(140deg, #fecdd3, #fda4af); }
+.g10-pic-emoji[data-h="4"] { background: linear-gradient(140deg, #e9d5ff, #c4b5fd); }
+.g10-pic-reveal { padding: 10px 12px 4px; text-align: center; }
+.g10-pic-reveal .g10-word { font-size: 30px; margin-top: 0; }
+.g10-pic-ex { font-size: 13px; color: var(--text); line-height: 1.45; margin-top: 6px; }
+.g10-pic-ex small { display: block; color: var(--quiet); font-size: 12px; margin-top: 2px; }
+.g10-pic-tag { font-size: 12px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 4px 9px; display: inline-block; margin: 8px 0 0 2px; }
+.g10-nextbtn { margin-top: 10px; }
+
+/* ---- 🧱 테트리스 ---- */
+.g10-tet-hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+.g10-tet-hud > div { background: var(--card); border-radius: 12px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.g10-tet-hud b { font-size: 16px; font-weight: 800; line-height: 1.15; }
+.g10-tet-hud span { font-size: 10px; color: var(--quiet); font-weight: 700; }
+.g10-tet-field { position: relative; width: 100%; background: #0f172a; border-radius: 16px; overflow: hidden; }
+.g10-tet-line { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.07); }
+.g10-tet-rowline { position: absolute; left: 0; right: 0; height: 1px; background: rgba(255,255,255,.05); }
+.g10-tet-block { position: absolute; height: 60px; width: 25%; padding: 3px; }
+.g10-tet-block > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 10px; background: rgba(100,116,139,.55); color: #fff; font-size: 11.5px; font-weight: 800; text-align: center; padding: 2px; word-break: break-word; line-height: 1.1; }
+.g10-tet-fall { position: absolute; height: 60px; width: 25%; padding: 3px; will-change: top; }
+.g10-tet-fall > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 10px; background: linear-gradient(140deg, #3b82f6, #7c3aed); color: #fff; font-size: 12px; font-weight: 800; text-align: center; padding: 2px; word-break: break-word; line-height: 1.1; box-shadow: 0 0 0 2px rgba(255,255,255,.35) inset, 0 6px 14px rgba(37,99,235,.35); }
+.g10-tet-fall.boom > span { animation: g10boom .28s ease forwards; }
+.g10-tet-fall.bad > span { background: linear-gradient(140deg, #ef4444, #b91c1c); }
+@keyframes g10boom { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.g10-tet-q { font-size: 12.5px; font-weight: 800; color: var(--quiet); margin: 10px 2px 0; }
+.g10-tet-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.g10-tet-opts .g10-opt { min-height: 52px; font-size: 14px; }
+
+/* ---- ♾️ 무한 반복 ---- */
+.g10-loop-hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 9px 12px; margin-bottom: 10px; }
+.g10-loop-hud b { font-size: 14px; font-weight: 800; }
+.g10-loop-hud span { font-size: 12px; font-weight: 800; color: var(--quiet); }
+.g10-loop-card { background: var(--card); border-radius: 20px; padding: 16px 14px 14px; }
+.g10-loop-kind { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 4px 9px; background: var(--violet-soft); color: var(--violet); }
+.g10-loop-empty { text-align: center; padding: 24px 8px; }
+.g10-loop-empty .e { font-size: 54px; }
+.g10-clear { text-align: center; padding: 14px 8px; }
+.g10-clear .e { font-size: 62px; }
+.g10-clear h3 { font-size: 24px; font-weight: 800; margin: 6px 0 0; letter-spacing: -.02em; }
+.g10-clear p { font-size: 13.5px; color: var(--quiet); line-height: 1.55; margin-top: 8px; }
+
+/* ================= v10.1 (2026-12-27 3AI 만장일치 반영) ================= */
+/* 오늘의 라운드 */
+.g10-today { width: 100%; display: flex; align-items: center; gap: 9px; border-radius: 16px; padding: 11px 12px; margin-bottom: 8px; text-align: left; background: linear-gradient(135deg, rgba(37,99,235,.16), rgba(124,58,237,.16)); }
+.g10-today:active { transform: scale(.99); }
+.g10-today-ic { font-size: 26px; line-height: 1; }
+.g10-today-tx { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.g10-today-tx b { font-size: 14.5px; font-weight: 800; }
+.g10-today-tx small { font-size: 11px; color: var(--quiet); margin-top: 1px; }
+.g10-today-go { font-size: 14px; font-weight: 800; color: var(--blue); }
+.g10-loop.hot { box-shadow: inset 0 0 0 2px var(--blue); }
+/* 라운드 선택 */
+.g10-rounds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+.g10-round { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; border-radius: 12px; background: var(--fill); color: var(--quiet); }
+.g10-round b { font-size: 13px; font-weight: 800; }
+.g10-round span { font-size: 9px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.g10-round.on { background: var(--key); color: var(--on-key); }
+.g10-round.done { color: var(--green); }
+.g10-round.done.on { color: var(--on-key); }
+.g10-rounds-bar { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
+.g10-rpill { width: 22px; height: 22px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+.g10-rpill.done { background: var(--green-soft); color: var(--green); }
+/* 스피드 라운드 헤더 · 피버 */
+.g10-round-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--quiet); margin-bottom: 6px; }
+.g10-round-tag { color: var(--blue); }
+.g10-speed-card.fever { box-shadow: inset 0 0 0 2.5px #F59E0B; animation: g10fever 1s ease-in-out infinite alternate; }
+@keyframes g10fever { from { box-shadow: inset 0 0 0 2.5px #F59E0B, 0 0 0 rgba(245,158,11,0); } to { box-shadow: inset 0 0 0 2.5px #EF4444, 0 0 16px rgba(245,158,11,.45); } }
+/* 음소거 버튼 */
+.g10-mute { margin-left: 4px; font-size: 14px; padding: 2px 4px; border-radius: 8px; background: var(--fill); vertical-align: middle; }
+.g10-mute.off { opacity: .55; }
+/* 피드백 팝 · 셰이크 */
+.g10-fb.pop { animation: g10pop .18s ease; }
+.g10-fb.shake { animation: g10shake .22s ease; }
+.g10-blink-card.flip { animation: g10flipin .16s ease; }
+@keyframes g10pop { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes g10shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+@keyframes g10flipin { from { transform: scale(.98); opacity: .7; } to { transform: scale(1); opacity: 1; } }
+/* 자동 재생 1탭 폴백 안내 */
+.g10-audio-hint { display: none; font-size: 11px; color: var(--quiet); text-align: center; margin-top: 8px; }
+body.g10-audio-blocked .g10-audio-hint { display: block; }
+body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--blue); }
+/* 모션 최소화 */
+@media (prefers-reduced-motion: reduce) {
+  .g10-fb.pop, .g10-fb.shake, .g10-blink-card.flip, .g10-speed-card.fever, .g10-tet-fall.boom > span { animation: none !important; }
+  .g10-card:active, .g10-today:active { transform: none; }
+}
+/* 테트리스 질문줄 두 줄 */
+.g10-tet-q { display: flex; flex-direction: column; gap: 2px; }
+.g10-tet-q #g10TetTime { color: var(--blue); }
+.g10-hub-grid .g10-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.lv-badge.lv5 { background: #DB2777; }
+.lv-pre.lv5 { color: #DB2777; }
+.lv-result-badge.lv5 { background: #DB2777; }
+.lv-steps { grid-template-columns: repeat(5, 1fr) !important; }
+.lv-step span { font-size: 9.5px; }
+.lv-ladder { grid-template-columns: repeat(5, 1fr) !important; }
+.lv-ladder-item span { font-size: 9px; white-space: nowrap; }
+.lv-ladder-item em { font-size: 9px; }
 </style>
 </head>
 <body>
@@ -1558,6 +1763,9 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 </div>
 <div class="v9-overlay hidden" id="wrongOverlay" role="dialog" aria-modal="true" aria-label="틀린 것만 다시">
   <div class="v9-panel" id="wrongBody"></div>
+</div>
+<div class="v9-overlay hidden" id="g10Overlay" role="dialog" aria-modal="true" aria-label="단어 게임 5가지">
+  <div class="v9-panel g10-panel" id="g10Body"></div>
 </div>
 <div class="modal-mask hidden" id="lvGateModal">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="레벨 잠금 안내">
@@ -4714,7 +4922,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   function rtSoundHtml() {
     const phKnown = PH_CARDS.filter(c => readPh(c.id) === 'know').length;
     const srDone = SR_ALL.filter(s => srStage(s.id) >= 0).length;
-    const lvLock = (k) => k !== 'phonics' && v9Unlocked() < 3;
+    const lvLock = (k) => k === 'phonics' ? false : (k === 'gw' ? v9Unlocked() < 4 : v9Unlocked() < 3);
     let rec = phKnown < 20 ? 'phonics' : (srDone < SR_MAIN.length ? 'straight' : 'gw');
     if (lvLock(rec)) rec = 'phonics';
     const opt = (key, icon, title, sub) =>
@@ -4730,11 +4938,11 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   }
 
   function rtSpeakHtml() {
-    if (v9Unlocked() < 4) {
-      return '<div class="rt-prog"><span>④ 내 말 · 4분 — 입이 트이는 영어</span><b>🔒 LV.4</b></div>' +
-        '<div class="rt-card card" data-rt-locked="1"><div class="rt-badge">🔒 LV.4 💬 입트영 실전</div>' +
-        '<div class="rt-q">내 말은 LV.4에서 열려요</div>' +
-        '<div class="rt-sub">입이 트이는 영어는 LV.4부터 열려요. 지금은 복습 · 오늘 문장 · 소리를 마쳤으니 오늘은 여기까지!<br>승급 테스트를 통과하면 내 말까지 이어서 해요.</div>' +
+    if (v9Unlocked() < 5) {
+      return '<div class="rt-prog"><span>④ 내 말 · 4분 — 입이 트이는 영어</span><b>🔒 LV.5</b></div>' +
+        '<div class="rt-card card" data-rt-locked="1"><div class="rt-badge">🔒 LV.5 💬 입트영 실전</div>' +
+        '<div class="rt-q">내 말은 LV.5에서 열려요</div>' +
+        '<div class="rt-sub">입이 트이는 영어는 LV.5부터 열려요. 지금은 복습 · 오늘 문장 · 소리를 마쳤으니 오늘은 여기까지!<br>승급 테스트를 통과하면 내 말까지 이어서 해요.</div>' +
         '<button class="btn-primary" style="margin-top:12px" data-lv-promo-open="1">📝 승급 테스트 도전 (4/5)</button>' +
         '<button class="btn-ghost" style="margin-top:8px" data-rtact="finish-locked">✓ 오늘은 여기까지 — 출석 완료</button></div>';
     }
@@ -5100,9 +5308,9 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       '<button class="lib-card" data-lib-open="' + key + '"><span class="lib-icon">' + icon + '</span><span class="lib-body"><b>' + title + '</b><small>' + sub + '</small>' + (badge ? '<em class="lib-badge">' + badge + '</em>' : '') + '</span><span class="lib-go">→</span></button>';
     let h = v9LevelTrackHtml('lib');
     h += '<section class="lib-head"><div class="lib-head-t">🗂 보관함</div><div class="lib-head-s">단어 · 패턴 · 90일 지도 · 자료 · 전치사 카드</div></section>';
-    h += card('words', '📚', '단어 120' + lock(2), '🧠 5가지 학습법 · 상황별 12팩 × 10 · 마스터 ' + s.mastered + ' / ' + W_TOTAL, '🔑 최소 100단어 마스터 시 다음 단계 해금! (현재 ' + s.mastered + '/100)');
+    h += card('words', '📚', '단어 120' + lock(2), '🎮 5가지 단어 게임 · 상황별 12팩 × 10 · 마스터 ' + s.mastered + ' / ' + W_TOTAL, '🔑 최소 100단어 마스터 시 다음 단계 해금! (현재 ' + s.mastered + '/100)');
     h += card('games', '✨', '마법의 단어 (게임)' + lock(2), '웃긴 장면 24컷 · ⚡30초 스피드 · 🃏짝 맞히기 · 🌱 뿌리 조각', '');
-    h += card('patterns', '🧩', '패턴 · 조립' + lock(2), '만능 패턴 30 · 바로 대답 30 · ⭐베스트 20 · 🧱문장 조립기 · 🪄상태 10', '');
+    h += card('patterns', '🧩', '패턴 · 조립' + lock(3), '만능 패턴 30 · 바로 대답 30 · ⭐베스트 20 · 🧱문장 조립기 · 🪄상태 10', '');
     h += card('roadmap', '🗺', '90일 지도', '1~90일 체크 보드 · 잠긴 DAY 🔒 · 기억에 남기는 규칙 · 기록 초기화', '');
     h += card('sources', '📖', '자료', '유튜브·인스타 무료 채널 5개 · 영어 채널 40곳 분석', '');
     h += '<section class="lib-note"><b>🕐 매일 같은 16분 · 일요일은 휴식</b><span>복습 4분 → 오늘 문장 4분 → 소리 4분 → 내 말 4분. 요일마다 바꾸지 않아요.</span></section>';
@@ -5322,7 +5530,10 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     }
 
     // ---------- v8: 💬 입이 트이는 영어 ----------
-    if (btn.dataset.speaksub) { speakSub = btn.dataset.speaksub === 'notes' ? 'notes' : 'talk'; rerenderSpeakUI(); return; }
+    if (btn.dataset.speaksub) {
+      if (btn.dataset.speaksub === 'talk' && v9Unlocked() < 5) { v9OpenLevelGate(5); return; }
+      speakSub = btn.dataset.speaksub === 'notes' ? 'notes' : 'talk'; rerenderSpeakUI(); return;
+    }
     if (btn.dataset.soundsub) { soundSub = ['phonics','straight','gw'].includes(btn.dataset.soundsub) ? btn.dataset.soundsub : 'phonics'; renderSound(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
     if (btn.dataset.itPick) {
       const ex = SPEAK_EXAMPLES.find(x => x.id === btn.dataset.itPick);
@@ -5894,10 +6105,11 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   const V9_PROMO_PASS_SCORE = 4;  // 5문제 중 4문제 (80%)
 
   const LV_DEFS = [
-    { lv: 1, emoji: '🌱', short: '파닉스', name: '파닉스 입문', desc: '알파벳 소리부터 차근차근', goLabel: '소리 > 파닉스', cta: '🔤 파닉스부터 시작하기 →' },
-    { lv: 2, emoji: '🧱', short: '기초 단어', name: '기초 단어·패턴', desc: '상황별 120단어 + 만능 패턴', goLabel: '오늘 > DAY 1', cta: '▶ 오늘 DAY 1 시작하기 →' },
-    { lv: 3, emoji: '➡️', short: '직진·귀뚫기', name: '직진 읽기·귀뚫기', desc: '앞에서부터 읽기 + 집중 듣기', goLabel: '소리 > 직진 읽기·귀뚫기', cta: '➡️ 직진 읽기·귀뚫기 시작하기 →' },
-    { lv: 4, emoji: '💬', short: '입트영', name: '입트영 실전', desc: '입이 트이는 영어 실전 말하기', goLabel: '말하기 > 입이 트이는 영어', cta: '💬 입이 트이는 영어 시작하기 →' }
+    { lv: 1, emoji: '🌱', short: '소리·파닉스', name: '소리·파닉스 입문', desc: '알파벳 소리부터 차근차근', goLabel: '소리 > 파닉스', cta: '🔤 파닉스부터 시작하기 →' },
+    { lv: 2, emoji: '🧱', short: '단어 100', name: '기초 단어 100개 관문 + 5가지 게임', desc: '상황별 120단어 · 단어 게임 5가지', goLabel: '보관함 > 단어', cta: '▶ 오늘 DAY 1 시작하기 →' },
+    { lv: 3, emoji: '🧩', short: '문장 틀·직진', name: '만능 문장 틀 & 직진 읽기', desc: 'I want to · Can I · I have · go · of/off · would/should/could + 직진 읽기', goLabel: '보관함 > 패턴 · 소리 > 직진 읽기', cta: '🧩 만능 문장 틀 시작하기 →' },
+    { lv: 4, emoji: '🎧', short: '귀뚫기 7단계', name: '귀뚫기 7단계 집중 듣기', desc: '덮고 듣기 → 직독직해 → 20초 챌린지', goLabel: '소리 > 귀뚫기', cta: '🎧 귀뚫기 EP.1 시작하기 →' },
+    { lv: 5, emoji: '💬', short: '입트영 실전', name: '입이 트이는 영어 실전', desc: '실전 말하기 · 돌려 말하기', goLabel: '말하기 > 입이 트이는 영어', cta: '💬 입이 트이는 영어 시작하기 →' }
   ];
 
   const V9_METHODS = [
@@ -5918,9 +6130,23 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   let v9DayGateTarget = 0;
 
   function v9Int(k, def) { const n = parseInt(getStore(k, ''), 10); return Number.isFinite(n) ? n : def; }
-  function v9Lv() { return Math.max(1, Math.min(4, v9Int(V9_LV_KEY, 1))); }
-  function v9Unlocked() { return Math.max(v9Lv(), Math.min(4, v9Int(V9_UNLOCK_KEY, v9Lv()))); }
-  function v9LvDef(lv) { return LV_DEFS[Math.max(0, Math.min(3, lv - 1))]; }
+  // v10.1 — 5단계 사다리: 옛 기록(v6:level·v6:unlocked_level)은 백업만 하고 새 키로 옮긴다 (해금 하향 금지)
+  function v9LadderMigrate() {
+    if (getStore('v6:ladder_ver', '') === '5') return;
+    const oldLv = v9Int(V9_LV_KEY, 0), oldUn = v9Int(V9_UNLOCK_KEY, 0);
+    const MAP = { 1: 1, 2: 2, 3: 4, 4: 5 };
+    if (oldLv > 0 || oldUn > 0) {
+      setStore('v6:level_v9_backup', getStore(V9_LV_KEY, '')); setStore('v6:unlocked_v9_backup', getStore(V9_UNLOCK_KEY, ''));
+      const nl = Math.min(5, Math.max(1, MAP[oldLv] || oldLv || 1));
+      const nu = Math.min(5, Math.max(nl, MAP[oldUn] || oldUn || nl));
+      setStore('v6:level5', String(nl)); setStore('v6:unlocked_level5', String(nu));
+    }
+    setStore('v6:ladder_ver', '5');
+    try { scheduleSync(); } catch (e) {}
+  }
+  function v9Lv() { return Math.max(1, Math.min(5, v9Int('v6:level5', 1))); }
+  function v9Unlocked() { return Math.max(v9Lv(), Math.min(5, v9Int('v6:unlocked_level5', v9Lv()))); }
+  function v9LvDef(lv) { return LV_DEFS[Math.max(0, Math.min(4, lv - 1))]; }
   function v9Mastered() { return wStats().mastered; }
   function v9ReadJson(k, def) { try { const v = JSON.parse(getStore(k, '')); return (v && typeof v === 'object') ? v : def; } catch { return def; } }
   function v9DayQuizMap() { return v9ReadJson(V9_DAY_QUIZ, {}); }
@@ -5933,6 +6159,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
   // ---------------------------------------------------------------- init / reset
   function v9Init() {
+    v9LadderMigrate();
     const wm = getStore(V9_WMETHOD, 'scene');
     wordMethod = V9_METHODS.some(m => m.k === wm) ? wm : 'scene';
     v9InitDayUnlock();
@@ -5940,6 +6167,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
   function v9ResetState() {
     v9LvTest = null; v9DayQuiz = null; v9WrongRun = null; methodRun = null; wordMethod = 'scene';
+    try { g10ResetState(); } catch (e) {}
     v9CloseAllOverlays();
     ['lvGateModal', 'dayGateModal', 'dayQuizModal', 'v9Sheet'].forEach(id => { try { closeModal(id); } catch (e) {} });
     setStore(V9_DAY_UNLOCK, '1');
@@ -6004,6 +6232,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   function v9WrongCount() { return v9WrongRead().length; }
   function v9AddWrongWord(word) {
     if (!word || !W_MAP[word]) return;
+    try { if (typeof g10QSeed === 'function') g10QSeed(word); } catch (e) {}
     const list = v9WrongRead(); const id = 'w:' + word;
     const ex = list.find(x => x.id === id);
     if (ex) ex.at = Date.now(); else list.unshift({ id: id, t: 'w', word: word, at: Date.now() });
@@ -6104,7 +6333,10 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
         '<div class="tp-bar" style="margin:6px 0 4px"><i style="width:' + Math.min(100, Math.round(m / V9_WORDS_GATE * 100)) + '%"></i></div>' +
         '② 🧱 기초 단어·패턴 승급 테스트 <b>5문제 중 4문제(80%)</b> 정답' + (passed ? '<br>✅ 시험은 이미 통과 — 이제 100단어만 채우면 자동 해금!' : '') + '</div>';
     }
-    return '<div class="lvg-req"><b>🔓 LV.3 → LV.4 승급 조건</b><br>➡️ 직진 읽기·듣기 승급 테스트 <b>5문제 중 4문제(80%)</b> 정답' + (passed ? '<br>✅ 이미 통과!' : '') + '</div>';
+    if (target === 4) {
+      return '<div class="lvg-req"><b>🔓 LV.3 → LV.4 승급 조건</b><br>🧩 만능 문장 틀 &amp; ➡️ 직진 읽기 승급 테스트 <b>5문제 중 4문제(80%)</b> 정답' + (passed ? '<br>✅ 이미 통과!' : '') + '</div>';
+    }
+    return '<div class="lvg-req"><b>🔓 LV.4 → LV.5 승급 조건</b><br>🎧 귀뚫기 7단계 집중 듣기 승급 테스트 <b>5문제 중 4문제(80%)</b> 정답' + (passed ? '<br>✅ 이미 통과!' : '') + '</div>';
   }
   function v9OpenLevelGate(reqLv) {
     const un = v9Unlocked();
@@ -6112,7 +6344,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     const body = document.getElementById('lvGateBody');
     if (!body) return;
     const d = v9LvDef(reqLv);
-    const next = Math.min(4, un + 1);
+    const next = Math.min(5, un + 1);
     const cd = v9LvDef(un);
     const beyond = reqLv > next;
     let h = '<div class="lvg-wrap" data-lvgate="' + reqLv + '">' +
@@ -6134,7 +6366,8 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
   // ---------------------------------------------------------------- 레벨 이동 helpers
   function v9CloseAllOverlays() {
-    ['lvOverlay', 'wrongOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['lvOverlay', 'wrongOverlay', 'g10Overlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    try { g10ResetState(); } catch (e) {}
     if (v9DayQuiz) v9DayQuiz.open = false;
     if (v9WrongRun) v9WrongRun.open = false;
     document.body.style.overflow = document.querySelector('.modal-mask:not(.hidden)') ? 'hidden' : '';
@@ -6149,12 +6382,16 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       soundSub = 'straight'; straightOpen = false; straightDoneAll = false; straightStep = 0;
       switchTab('sound'); renderSound(); return;
     }
-    if (v9Unlocked() < 4) { v9OpenLevelGate(4); return; }
+    if (n === 4) {
+      if (v9Unlocked() < 4) { v9OpenLevelGate(4); return; }
+      v9OpenGw(0); return;
+    }
+    if (v9Unlocked() < 5) { v9OpenLevelGate(5); return; }
     speakSub = 'talk'; switchTab('speak');
   }
 
   function v9OpenGw(idx) {
-    if (v9Unlocked() < 3) { v9OpenLevelGate(3); return; }
+    if (v9Unlocked() < 4) { v9OpenLevelGate(4); return; }
     v9CloseAllOverlays(); v9CloseV9Modals();
     gwStopTimer();
     soundSub = 'gw';
@@ -6204,16 +6441,16 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     Object.keys(packs).forEach(p => { const g = V9_PACK_GROUP[p] || 'basic'; grp[g] += packs[p]; });
     const chapters = [];
     if (grp.life) {
-      chapters.push({ icon: '🎧', title: '귀뚫기 EP.1', sub: '카페에서 다음 주 약속 잡기 (일상)', attr: 'data-tailor-gw="0"', needLv: 3 });
-      chapters.push({ icon: '💬', title: '입이 트이는 영어', sub: '일상 상황 말하기', attr: 'data-tailor-speak="1"', needLv: 4 });
+      chapters.push({ icon: '🎧', title: '귀뚫기 EP.1', sub: '카페에서 다음 주 약속 잡기 (일상)', attr: 'data-tailor-gw="0"', needLv: 4 });
+      chapters.push({ icon: '💬', title: '입이 트이는 영어', sub: '일상 상황 말하기', attr: 'data-tailor-speak="1"', needLv: 5 });
     }
     if (grp.work) {
-      chapters.push({ icon: '🎧', title: '귀뚫기 EP.2', sub: 'AI 영상 제작 문의에 답하기 (업무)', attr: 'data-tailor-gw="1"', needLv: 3 });
-      chapters.push({ icon: '💬', title: '입이 트이는 영어', sub: '업무 상황 말하기', attr: 'data-tailor-speak="1"', needLv: 4 });
+      chapters.push({ icon: '🎧', title: '귀뚫기 EP.2', sub: 'AI 영상 제작 문의에 답하기 (업무)', attr: 'data-tailor-gw="1"', needLv: 4 });
+      chapters.push({ icon: '💬', title: '입이 트이는 영어', sub: '업무 상황 말하기', attr: 'data-tailor-speak="1"', needLv: 5 });
     }
     if (grp.basic || !chapters.length) {
       chapters.push({ icon: '➡️', title: '직진 읽기', sub: '앞에서부터 읽는 감각 · 8문장', attr: 'data-tailor-straight="1"', needLv: 3 });
-      chapters.push({ icon: '🧩', title: '패턴 · 조립', sub: '만능 패턴 30 · 문장 조립기', attr: 'data-tailor-patterns="1"', needLv: 2 });
+      chapters.push({ icon: '🧩', title: '패턴 · 조립', sub: '만능 패턴 30 · 문장 조립기', attr: 'data-tailor-patterns="1"', needLv: 3 });
     }
     const pickCh = chapters.slice(0, 2);
     const exHtml = exs.map(e =>
@@ -6262,6 +6499,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   }
 
   function v9PromoBank(target) {
+
     if (target === 2) {
       return [
         { id: 'p2-1', band: 'LV.1 → LV.2 · 파닉스', q: "'B b'의 소리는?", opts: shuffle(['브', '프', '크', '드']), ans: '브', note: 'B는 입술을 붙였다 터뜨리며 울려요 — 브.' },
@@ -6281,26 +6519,39 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
         { id: 'p3-3', band: 'LV.2 → LV.3 · 기초 단어', q: "'luggage'의 뜻은?", say: 'luggage', opts: v9OptsWith('짐, 수하물', ['여권', '승차권', '호텔']), ans: '짐, 수하물', note: '공항에서 자주 보는 단어 — luggage.' },
         { id: 'p3-4', band: 'LV.2 → LV.3 · 기초 단어', q: "'hesitate'의 뜻은?", say: 'hesitate', opts: v9OptsWith('망설이다', ['서두르다', '확인하다', '제출하다']), ans: '망설이다', note: "Don't hesitate to ask." },
         { id: 'p3-5', band: 'LV.2 → LV.3 · 기초 단어', q: "'urgent'의 뜻은?", say: 'urgent', opts: v9OptsWith('급한', ['느긋한', '정확한', '친절한']), ans: '급한', note: '업무 메일 제목에 자주 보는 단어예요.' },
-        { id: 'p3-6', band: 'LV.2 → LV.3 · 패턴', q: "🇰🇷 '~ 찾고 있어요' — 가장 자연스러운 패턴은?", opts: shuffle(["I'm looking for ~", "I'm looking at ~", "I look ~", "I'm finding to ~"]), ans: "I'm looking for ~", note: "I'm looking for the exit. — 출구를 찾고 있어요." },
-        { id: 'p3-7', band: 'LV.2 → LV.3 · 패턴', q: "🇰🇷 '~하고 싶어요 (공손한 요청)' — 가장 자연스러운 말은?", opts: shuffle(["I'd like to ~", "I like ~", "I want you ~", "I'd like ~ to"]), ans: "I'd like to ~", note: "I'd like to reserve a table. — 예약하고 싶어요." },
-        { id: 'p3-8', band: 'LV.2 → LV.3 · 패턴', q: "🇰🇷 '~ 있으세요?' — 가게에서 가장 자연스러운 질문은?", opts: shuffle(["Do you have ~?", "Are you have ~?", "Do you has ~?", "Have you ~ are?"]), ans: "Do you have ~?", note: 'Do you have a charger? — 충전기 있으세요?' }
+        { id: 'p3-6', band: 'LV.2 → LV.3 · 기초 단어', q: "'receipt'의 뜻은?", say: 'receipt', opts: v9OptsWith('영수증', ['예약', '할인', '거스름돈']), ans: '영수증', note: 'p는 묵음 — receipt[리시트].' },
+        { id: 'p3-7', band: 'LV.2 → LV.3 · 기초 단어', q: "'available'의 뜻은?", say: 'available', opts: v9OptsWith('이용 가능한', ['피곤한', '어려운', '조용한']), ans: '이용 가능한', note: 'Is it available? — 이용할 수 있나요?' },
+        { id: 'p3-8', band: 'LV.2 → LV.3 · 기초 단어', q: "'appointment'의 뜻은?", say: 'appointment', opts: v9OptsWith('약속, 예약', ['선물', '계산서', '이름표']), ans: '약속, 예약', note: 'I have an appointment at three.' }
       ];
     }
-    // target === 4 : 직진 읽기 · 듣기
     const srPool = SR_MAIN.map(s => s.straight_ko);
+    if (target === 4) {
+      // LV.3 → LV.4 : 만능 문장 틀(I want to · Can I · I have · go · of/off · would/should/could) & 쉬운 직진 읽기
+      return [
+        { id: 'p4-1', band: 'LV.3 → LV.4 · 만능 문장 틀', q: "🇰🇷 '~하고 싶어요' — 가장 자연스러운 틀은?", opts: shuffle(['I want to ~', 'I want ~ to', 'I to want ~', 'Want I to ~']), ans: 'I want to ~', note: 'I want to go home. — 집에 가고 싶어요.' },
+        { id: 'p4-2', band: 'LV.3 → LV.4 · 만능 문장 틀', q: "🇰🇷 '~해도 될까요?' — 공손한 허락을 구하는 틀은?", opts: shuffle(['Can I ~?', 'I can ~?', 'Can I to ~?', 'Do I can ~?']), ans: 'Can I ~?', note: 'Can I get a receipt? — 영수증 받을 수 있을까요?' },
+        { id: 'p4-3', band: 'LV.3 → LV.4 · 만능 문장 틀', q: "🇰🇷 '~을 가지고 있어요' — 가장 자연스러운 틀은?", opts: shuffle(['I have ~', 'I have to ~', 'Have I ~', 'I am have ~']), ans: 'I have ~', note: 'I have a question. — 질문이 있어요.' },
+        { id: 'p4-4', band: 'LV.3 → LV.4 · 만능 문장 틀', q: "🇬🇧 'go home' vs 'go to home' — 맞는 것은?", opts: shuffle(['go home', 'go to home', 'go home to', 'go the home']), ans: 'go home', note: 'home은 부사 — go home. 장소엔 go to school.' },
+        { id: 'p4-5', band: 'LV.3 → LV.4 · 만능 문장 틀', q: "🇰🇷 '불을 꺼 주세요' — 'off'가 들어간 표현은?", opts: shuffle(['turn off the light', 'turn of the light', 'turn on the light', 'turn off light of']), ans: 'turn off the light', note: 'off = 떨어져 나가다 → 끄다. of = ~의.' },
+        { id: 'p4-6', band: 'LV.3 → LV.4 · 만능 문장 틀', q: "🇰🇷 '~해 주실 수 있을까요?' — 가장 공손한 조동사는?", opts: shuffle(['Could you ~?', 'Could you to ~?', 'You could ~?', 'Could do you ~?']), ans: 'Could you ~?', note: 'Could you send it again? — 다시 보내 주실 수 있나요?' },
+        { id: 'p4-7', band: 'LV.3 → LV.4 · 직진 읽기', q: '🇬🇧 "' + SR_MAIN[0].en + '"\n뜻은?', say: SR_MAIN[0].en, opts: v9OptsWith(SR_MAIN[0].straight_ko, srPool), ans: SR_MAIN[0].straight_ko, note: 'who = "근데 걔가" — 앞에서부터 그대로!' },
+        { id: 'p4-8', band: 'LV.3 → LV.4 · 직진 읽기', q: "'This is a video that helps beginners.'\nthat(근데 그게)이 가리키는 것은?", opts: shuffle(['a video', 'beginners', 'this', 'a teacher']), ans: 'a video', note: 'that = 근데 그게 → 앞의 video를 받아요.' }
+      ];
+    }
+    // target === 5 : LV.4 → LV.5 — 귀뚫기 7단계 집중 듣기
     const ep1 = GW_EPS[0], ep2 = GW_EPS[1];
-    const gwPick = (ep, idx) => ({ say: ep.lines[idx].en, ko: ep.lines[idx].ko });
-    const g1 = gwPick(ep1, 1), g2 = gwPick(ep2, 2);
     const gwKoPool = [].concat(ep1.lines, ep2.lines).map(l => l.ko);
+    const L = (ep, idx) => ({ say: ep.lines[idx].en, ko: ep.lines[idx].ko });
+    const a1 = L(ep1, 1), a2 = L(ep1, 5), a3 = L(ep1, 6), b1 = L(ep2, 0), b2 = L(ep2, 2), b3 = L(ep2, 3);
     return [
-      { id: 'p4-1', band: 'LV.3 → LV.4 · 직진 읽기', q: '🇬🇧 "' + SR_MAIN[0].en + '"\n뜻은?', say: SR_MAIN[0].en, opts: v9OptsWith(SR_MAIN[0].straight_ko, srPool), ans: SR_MAIN[0].straight_ko, note: 'who = "근데 걔가" — 나 친구 한 명 있어, 근데 걔가 부산에 살아.' },
-      { id: 'p4-2', band: 'LV.3 → LV.4 · 직진 읽기', q: '🇬🇧 "' + SR_MAIN[5].en + '"\n뜻은?', say: SR_MAIN[5].en, opts: v9OptsWith(SR_MAIN[5].straight_ko, srPool), ans: SR_MAIN[5].straight_ko, note: 'where = "근데 거기서" — 여기가 그 카페야, 근데 거기서 내가 일해.' },
-      { id: 'p4-3', band: 'LV.3 → LV.4 · 직진 읽기', q: "'This is a video that helps beginners.'\nthat(근데 그게)이 가리키는 것은?", opts: shuffle(['a video', 'beginners', 'this', 'a teacher']), ans: 'a video', note: 'that = 근데 그게 → 앞의 video를 받아요.' },
-      { id: 'p4-4', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: g1.say, opts: v9OptsWith(g1.ko, gwKoPool), ans: g1.ko, note: g1.say },
-      { id: 'p4-5', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: g2.say, opts: v9OptsWith(g2.ko, gwKoPool), ans: g2.ko, note: g2.say },
-      { id: 'p4-6', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: "🔊 'I'm thinking about Tuesday afternoon.' — 무슨 뜻?", say: "I'm thinking about Tuesday afternoon.", opts: v9OptsWith('화요일 오후를 생각 중이야', ['화요일 오전에 만나자', '목요일 오후는 어때?', '금요일에 출발해']), ans: '화요일 오후를 생각 중이야', note: 'thinking about = ~을 생각 중.' },
-      { id: 'p4-7', band: 'LV.3 → LV.4 · 직진 읽기', q: "'I made a video which shows my dog.'\nwhich(근데 그게)가 가리키는 것은?", opts: shuffle(['a video', 'my dog', 'I', 'a photo']), ans: 'a video', note: 'which = 앞의 a video를 받아요.' },
-      { id: 'p4-8', band: 'LV.3 → LV.4 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: ep2.lines[0].en, opts: v9OptsWith(ep2.lines[0].ko, gwKoPool), ans: ep2.lines[0].ko, note: ep2.lines[0].en }
+      { id: 'p5-1', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: a1.say, opts: v9OptsWith(a1.ko, gwKoPool), ans: a1.ko, note: a1.say },
+      { id: 'p5-2', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: "🔊 'I\'m thinking about Tuesday afternoon.' — 무슨 뜻?", say: "I'm thinking about Tuesday afternoon.", opts: v9OptsWith('화요일 오후를 생각 중이야', ['화요일 오전에 만나자', '목요일 오후는 어때?', '금요일에 출발해']), ans: '화요일 오후를 생각 중이야', note: 'thinking about = ~을 생각 중' },
+      { id: 'p5-3', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: a3.say, opts: v9OptsWith(a3.ko, gwKoPool), ans: a3.ko, note: a3.say },
+      { id: 'p5-4', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: b1.say, opts: v9OptsWith(b1.ko, gwKoPool), ans: b1.ko, note: b1.say },
+      { id: 'p5-5', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: b2.say, opts: v9OptsWith(b2.ko, gwKoPool), ans: b2.ko, note: b2.say },
+      { id: 'p5-6', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: '🔊 소리를 듣고 뜻을 고르세요', say: b3.say, opts: v9OptsWith(b3.ko, gwKoPool), ans: b3.ko, note: b3.say },
+      { id: 'p5-7', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: "🔊 'Text me when you know.' — 무슨 뜻?", say: 'Text me when you know.', opts: v9OptsWith('알게 되면 문자해', ['모르면 문자하지 마', '언제 알려줄래?', '지금 바로 전화해']), ans: '알게 되면 문자해', note: 'when you know = 알게 되면' },
+      { id: 'p5-8', band: 'LV.4 → LV.5 · 듣기(귀뚫기)', q: "🔊 'We\'ll send you a sample clip by Monday.' — 무슨 뜻?", say: "We'll send you a sample clip by Monday.", opts: v9OptsWith('월요일까지 샘플 영상 보내드리겠습니다', ['월요일에 샘플을 요청하세요', '금요일에 통화하겠습니다', '다음 달에 다시 연락드려요']), ans: '월요일까지 샘플 영상 보내드리겠습니다', note: 'by Monday = 월요일까지' }
     ];
   }
 
@@ -6352,30 +6603,33 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
   const V9_DIAG = ['',
     '알파벳 소리부터 차근차근! 🌱 파닉스로 소리의 감각을 먼저 열면 단어가 저절로 읽혀요.',
-    '기본 단어와 패턴을 붙이는 힘이 있어요! 🧱 상황별 120단어로 기초를 단단히 다져요.',
-    '소리와 짧은 문장은 읽을 줄 아네요! ➡️ 이제 앞에서부터 읽고 귀를 뚫을 차례예요.',
-    '실생활 표현이 이미 귀에 붙어 있어요! 💬 바로 입이 트이는 영어 실전으로 가요.'
+    '기본 단어의 힘이 있어요! 🧱 상황별 120단어 · 5가지 단어 게임으로 100단어 관문을 채워요.',
+    '문장 틀을 붙이는 힘이 있어요! 🧩 I want to · Can I · I have · go · of/off · would/should/could + 직진 읽기로 가요.',
+    '소리를 덩어리로 듣는 힘이 있어요! 🎧 귀뚫기 7단계로 귀를 뚫어요.',
+    '실생활 표현이 이미 귀에 붙어 있어요! 💬 이제 입이 트이는 영어 실전 말하기 · 돌려 말하기로 가요.'
   ];
   function v9PlacementResultHtml(t) {
-    const lv = t.resultLv; const d = v9LvDef(lv);
-    const skipped = lv > 1 ? 'LV.1 ~ LV.' + (lv - 1) + ' 완료 처리' : 'LV.2 ~ LV.4 🔒 잠금';
-    const ladder = LV_DEFS.map(x => {
-      const st = x.lv < lv ? 'done' : (x.lv === lv ? 'cur' : 'locked');
-      return '<div class="lv-ladder-item ' + st + '"><i>' + (st === 'done' ? '✓' : st === 'locked' ? '🔒' : x.emoji) + '</i><b>LV.' + x.lv + '</b><span>' + escapeHtml(x.short) + '</span><em>' + (st === 'done' ? '완료' : st === 'locked' ? '잠금' : '지금') + '</em></div>';
-    }).join('');
+    const lv = t.resultLv || 1; const d = v9LvDef(lv);
+    const cur = v9Lv();
     const m = v9Mastered(); const pct = Math.min(100, Math.round(m / V9_WORDS_GATE * 100));
-    return '<div class="lv-result" data-lv-result="' + lv + '">' +
+    const ladder = LV_DEFS.map(x => {
+      const st = x.lv < cur ? 'done' : (x.lv === cur ? 'cur' : 'locked');
+      return '<div class="lv-ladder-item ' + st + '"><i>' + (st === 'done' ? '✓' : st === 'locked' ? '🔒' : x.emoji) + '</i><b>LV.' + x.lv + '</b><span>' + escapeHtml(x.short) + '</span><em>' + (st === 'done' ? '완료' : st === 'locked' ? '잠금' : '시작') + '</em></div>';
+    }).join('');
+    return '<div class="lv-result" data-lv-result="' + lv + '" data-start-lv="' + cur + '">' +
       '<div class="lv-kicker">🎯 레벨 테스트 결과</div>' +
       '<div class="lv-score">' + t.score + '<small> / ' + t.items.length + '</small></div>' +
-      '<div class="lv-result-badge lv' + lv + '">LV.' + lv + ' ' + d.emoji + '</div>' +
-      '<div class="lv-result-name">' + escapeHtml(d.name) + '</div>' +
+      '<div class="lv-result-badge lv' + lv + '">추천 LV.' + lv + ' ' + d.emoji + '</div>' +
+      '<div class="lv-result-name">추천 난이도: ' + escapeHtml(d.name) + '</div>' +
       '<div class="lv-result-desc">' + escapeHtml(V9_DIAG[lv]) + '</div>' +
-      '<div class="lv-result-chips"><span class="lv-chip">' + escapeHtml(skipped) + '</span><span class="lv-chip">출발지: ' + escapeHtml(d.goLabel) + '</span></div>' +
+      '<div class="lv-result-chips"><span class="lv-chip">시작: LV.1 소리·파닉스</span><span class="lv-chip">한 단계씩 밟기 · 승급 시험 4/5</span></div>' +
+      '<div class="lv-result-desc">건너뛰기 없이 <b>LV.1부터</b> 시작해요. 기초가 탄탄하면 <b>워밍업 건너뛰기</b>로 승급 시험(4/5)을 통과하며 한 계단씩만 올라가요.</div>' +
       '<div class="lv-ladder">' + ladder + '</div>' +
       '<div class="lv-gate-box" data-wordgate="1"><div class="lv-gate-row"><b>🔑 NGSL 721 로드맵 첫 관문</b><span>' + (v9Unlocked() >= 3 ? '✅ LV.3 해금됨' : 'LV.3 해금 조건') + '</span></div>' +
-        '<div class="lv-gate-msg">최소 100단어 마스터 시 다음 단계 해금! (현재 ' + m + '/' + V9_WORDS_GATE + ')</div><div class="tp-bar"><i style="width:' + pct + '%"></i></div></div>' +
+        '<div class="lv-gate-msg">최소 100단어 마스터 + 승급 시험 4/5 → LV.3 해금 (현재 ' + m + '/' + V9_WORDS_GATE + ')</div><div class="tp-bar"><i style="width:' + pct + '%"></i></div></div>' +
       v9WrongBtnHtml() +
-      '<button class="btn-primary lv-start-btn" data-lv-result-go="1">' + escapeHtml(d.cta) + '</button>' +
+      '<button class="btn-primary lv-start-btn" data-lv-result-go="1">🌱 LV.1 소리·파닉스부터 시작하기 →</button>' +
+      (lv >= 2 ? '<button class="btn-ghost lv-start-btn" data-lv-promo-open="1" style="margin-top:8px">⏩ 워밍업 건너뛰기 — LV.' + (cur + 1) + ' 승급 테스트 (4/5)</button>' : '') +
       '<button class="btn-ghost" data-lv-result-close="1" style="margin-top:8px">둘러보기</button>' +
     '</div>';
   }
@@ -6383,19 +6637,19 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     const lv = t.resultLv, cur = v9Lv();
     const d = v9LvDef(lv), cd = v9LvDef(cur);
     const up = lv > cur;
-    const next = Math.min(4, cur + 1);
+    const next = Math.min(5, cur + 1);
     let h = '<div class="lv-result" data-retest-result="1">' +
       '<div class="lv-kicker">🔄 다시 테스트 결과</div>' +
       '<div class="lv-score">' + t.score + '<small> / ' + t.items.length + '</small></div>' +
       '<div class="lv-result-name">' + (up ? '점수는 LV.' + lv + ' ' + d.emoji + ' 수준이에요!' : '지금 레벨 LV.' + cur + ' ' + cd.emoji + ' 유지 — 충분히 잘하고 있어요!') + '</div>';
     if (up) {
       h += '<div class="lv-result-desc">하지만 <b>다시 테스트로는 레벨을 건너뛰지 않아요.</b><br>승급은 승급 테스트' + (cur === 2 ? '와 <b>최소 100단어 마스터</b>' : '') + '로만 열려요 — 지금은 <b>LV.' + cur + ' ' + cd.emoji + ' ' + escapeHtml(cd.name) + '</b>이에요.</div>' +
-        (cur < 4 ? v9PromoReqHtml(next) : '');
+        (cur < 5 ? v9PromoReqHtml(next) : '');
     } else {
       h += '<div class="lv-result-desc">' + escapeHtml(cd.name) + ' 단계를 이어서 가요!</div>';
     }
     h += v9WrongBtnHtml();
-    if (up && cur < 4) {
+    if (up && cur < 5) {
       h += '<button class="btn-primary lv-start-btn" data-lv-promo-open="1">📝 LV.' + next + ' 승급 테스트 도전 (4/5)</button>' +
         (cur === 2 && v9Mastered() < V9_WORDS_GATE ? '<button class="btn-ghost" data-lv-cta="words" style="margin-top:8px">🔑 단어 100개 외우러 가기</button>' : '') +
         '<button class="btn-ghost" data-lv-result-go="1" style="margin-top:8px">이어서 학습하기</button>';
@@ -6466,6 +6720,13 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     }
     body.innerHTML = h;
     ov.scrollTop = 0;
+    if (t.phase === 'q') {
+      const q0 = t.items[t.idx];
+      if (q0 && q0.say && t.picked === null && t._autoIdx !== t.idx) {
+        t._autoIdx = t.idx;
+        try { if (typeof g10AudioUnlock === 'function') g10AudioUnlock(); if (typeof g10AutoSpeak === 'function') g10AutoSpeak(q0.say, 0.86); } catch (e) {}
+      }
+    } else { t._autoIdx = -1; }
   }
 
   function v9MaybeShowPlacement() {
@@ -6485,7 +6746,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
   }
   function v9OpenPromoTest() {
     const un = v9Unlocked();
-    if (un >= 4) { showToast('이미 LV.4예요. 모든 단계가 열려 있어요!'); return; }
+    if (un >= 5) { showToast('이미 LV.5예요. 모든 단계가 열려 있어요!'); return; }
     const target = un + 1;
     const items = shuffle(v9PromoBank(target)).slice(0, 5);
     v9LvTest = { mode: 'promote', target: target, phase: 'q', items: items, idx: 0, picked: null, answers: [], score: 0 };
@@ -6508,12 +6769,14 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     if (t.idx < t.items.length - 1) { t.idx++; t.picked = null; v9RenderLvOverlay(); return; }
     const score = t.score;
     if (t.mode === 'placement' || t.mode === 'retest') {
-      const lv = score <= 2 ? 1 : score <= 4 ? 2 : score <= 6 ? 3 : 4;
+      const lv = score <= 2 ? 1 : score <= 4 ? 2 : score <= 6 ? 3 : 4;   // 추천 난이도 (배치 점프에는 쓰지 않는다)
       t.resultLv = lv; t.phase = 'result';
       setStore(V9_TEST_SCORE, String(score));
       if (t.mode === 'placement') {
         setStore(V9_TEST_DONE, '1');
-        setStore(V9_LV_KEY, String(lv)); setStore(V9_UNLOCK_KEY, String(lv));
+        // 3AI 합의: 레벨 테스트 점수로 건너뛰지 않는다 — 항상 LV.1에서 시작, 고득점은 '워밍업 건너뛰기' 승급 시험으로만
+        v9LadderMigrate();
+        setStore('v6:level5', '1'); setStore('v6:unlocked_level5', '1'); setStore('v6:ladder_ver', '5');
         currentDay = 1; setStore('current_day', '1');
         v9RefreshDayUnlock(false);
         scheduleSync();
@@ -6550,7 +6813,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     const passed = !!(pm[target] && (pm[target].s || 0) >= V9_PROMO_PASS_SCORE);
     if (!passed) return false;
     if (target === 3 && v9Mastered() < V9_WORDS_GATE) return false;
-    setStore(V9_LV_KEY, String(target)); setStore(V9_UNLOCK_KEY, String(target));
+    setStore('v6:level5', String(target)); setStore('v6:unlocked_level5', String(target)); setStore(V9_LV_KEY, String(target)); setStore(V9_UNLOCK_KEY, String(target));
     scheduleSync();
     return true;
   }
@@ -6565,7 +6828,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       '<div class="lv-result-badge lv3">🎉 100단어 달성</div>' +
       '<div class="lv-result-name">마스터 단어 ' + m + '개 달성!</div>' +
       '<div class="lv-result-desc">NGSL 721 로드맵 첫 관문 — <b>최소 100단어 마스터 시 다음 단계 해금!</b> (현재 ' + m + '/' + V9_WORDS_GATE + ')<br>' +
-        (passed ? '✅ 승급 시험도 이미 통과 — <b>LV.3이 바로 열려요!</b>' : '이제 <b>승급 테스트(5문제 중 4개)</b>만 통과하면 <b>LV.3 직진 읽기·귀뚫기</b>가 열려요!') + '</div>' +
+        (passed ? '✅ 승급 시험도 이미 통과 — <b>LV.3이 바로 열려요!</b>' : '이제 <b>승급 테스트(5문제 중 4개)</b>만 통과하면 <b>LV.3 만능 문장 틀·직진 읽기</b>가 열려요!') + '</div>' +
       (passed ? '' : '<button class="btn-primary lv-start-btn" data-lv-promo-open="1">📝 LV.3 승급 테스트 도전 (4/5)</button>') +
       v9TailoredCourseHtml(masteredWords, { title: '마스터 100단어' }) +
       '<button class="btn-ghost" data-v9-close="v9Sheet">닫기</button>' +
@@ -6925,7 +7188,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     const s = wStats();
     const pct = W_TOTAL ? Math.round((s.mastered / W_TOTAL) * 100) : 0;
     const gpct = Math.min(100, Math.round(s.mastered / V9_WORDS_GATE * 100));
-    let html = v9MethodChipsHtml();
+    let html = g10HubHtml();
     html += '<section class="card" data-wordhome="1">' +
       '<div class="ws-head"><div><div class="ws-title">상황별 ' + W_TOTAL + '단어</div>' +
       '<div class="ws-sub">하루 10개씩 · 1일 → 3일 → 7일 → 21일 장기기억 복습</div></div>' +
@@ -6947,12 +7210,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       '</button>' +
       v9WrongBtnHtml() +
       '</section>';
-    if (wordMethod === 'speed') {
-      html += renderGamePanel();
-    } else if (wordMethod === 'listen' || wordMethod === 'root' || wordMethod === 'cloze') {
-      html += v9RenderMethodBody();
-      if (wordMethod === 'root') html += renderRootImg();
-    } else {
+    {
       html += '<div class="word-seg">' +
         '<button class="' + (wordSeg === 'packs' ? 'on' : '') + '" data-wseg="packs">📚 상황팩 12</button>' +
         '<button class="' + (wordSeg === 'games' ? 'on' : '') + '" data-wseg="games">🎮 게임</button>' +
@@ -7012,7 +7270,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
     if (d.lvResultGo !== undefined) {
       stop();
       const tt = v9LvTest;
-      const goLv = tt ? (tt.mode === 'placement' ? tt.resultLv : tt.mode === 'promote' ? tt.target : v9Lv()) : v9Lv();
+      const goLv = tt ? (tt.mode === 'promote' ? tt.target : v9Lv()) : v9Lv();
       v9LvTest = null; v9RenderLvOverlay();
       v9CloseV9Modals();
       v9GotoLevelContent(goLv);
@@ -7049,9 +7307,9 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
     // ---- 맞춤 코스 챕터 바로가기 ----
     if (d.tailorGw !== undefined) { stop(); v9OpenGw(parseInt(d.tailorGw, 10) || 0); return; }
-    if (d.tailorSpeak !== undefined) { stop(); v9CloseAllOverlays(); v9CloseV9Modals(); if (v9Unlocked() < 4) { v9OpenLevelGate(4); return; } speakSub = 'talk'; switchTab('speak'); if (v9LvTest) { v9LvTest = null; v9RenderLvOverlay(); } return; }
+    if (d.tailorSpeak !== undefined) { stop(); v9CloseAllOverlays(); v9CloseV9Modals(); if (v9Unlocked() < 5) { v9OpenLevelGate(5); return; } speakSub = 'talk'; switchTab('speak'); if (v9LvTest) { v9LvTest = null; v9RenderLvOverlay(); } return; }
     if (d.tailorStraight !== undefined) { stop(); if (v9Unlocked() < 3) { v9OpenLevelGate(3); return; } v9CloseAllOverlays(); v9CloseV9Modals(); soundSub = 'straight'; straightOpen = false; straightDoneAll = false; straightStep = 0; switchTab('sound'); renderSound(); return; }
-    if (d.tailorPatterns !== undefined) { stop(); if (v9Unlocked() < 2) { v9OpenLevelGate(2); return; } v9CloseAllOverlays(); v9CloseV9Modals(); pMode = 'patterns'; switchTab('patterns'); return; }
+    if (d.tailorPatterns !== undefined) { stop(); if (v9Unlocked() < 3) { v9OpenLevelGate(3); return; } v9CloseAllOverlays(); v9CloseV9Modals(); pMode = 'patterns'; switchTab('patterns'); return; }
 
     // ---- 5가지 단어 학습법 ----
     if (d.wmethod !== undefined) {
@@ -7072,19 +7330,22 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 
     // ---- v8 컨트롤 잠금 게이트 ----
     if (d.tab) {
-      const need = d.tab === 'today' ? 2 : d.tab === 'speak' ? 4 : 0;
+      const need = d.tab === 'today' ? 2 : d.tab === 'speak' ? 5 : 0;
       if (need && v9Unlocked() < need) { stop(); v9OpenLevelGate(need); return; }
     }
     if (d.soundsub) {
-      if (d.soundsub !== 'phonics' && v9Unlocked() < 3) { stop(); v9OpenLevelGate(3); return; }
+      const needS = d.soundsub === 'gw' ? 4 : (d.soundsub === 'straight' ? 3 : 0);
+      if (needS && v9Unlocked() < needS) { stop(); v9OpenLevelGate(needS); return; }
     }
     if (d.libOpen) {
       const k = d.libOpen;
-      if ((k === 'words' || k === 'games' || k === 'patterns') && v9Unlocked() < 2) { stop(); v9OpenLevelGate(2); return; }
+      const needL = k === 'patterns' ? 3 : ((k === 'words' || k === 'games') ? 2 : 0);
+      if (needL && v9Unlocked() < needL) { stop(); v9OpenLevelGate(needL); return; }
     }
     if (d.rtact && d.rtact.indexOf('sound:') === 0) {
       const key = d.rtact.split(':')[1];
-      if (key !== 'phonics' && v9Unlocked() < 3) { stop(); v9OpenLevelGate(3); return; }
+      const needR = key === 'phonics' ? 0 : (key === 'gw' ? 4 : 3);
+      if (needR && v9Unlocked() < needR) { stop(); v9OpenLevelGate(needR); return; }
     }
     if (btn.id === 'nextDayBtn') {
       if (currentDay < 90 && currentDay + 1 > v9DayUnlocked()) { stop(); v9OpenDayGate(currentDay + 1); return; }
@@ -7099,6 +7360,1140 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
       if (fd > v9DayUnlocked()) { stop(); v9OpenDayGate(fd); return; }
     }
   }, true);
+
+  // =====================================================================
+  // 13. v10 — 🎮 단어 게임 5가지 (⚡스피드 · ✨깜빡이 · 🎨그림 · 🧱테트리스 · ♾️틀린 것 무한 반복)
+  //     2026-12-27 3AI(ChatGPT·Gemini·Claude) 만장일치 항목 반영본 (v10.1)
+  //     · 10×10 라운드(10단어×60초) · 자동 재생(단일 Audio + 실패 시 1탭 폴백)
+  //     · 콤보 불꽃/피버(3연속, 10초 ×2) · Web Audio 효과음/음소거 · 팝/셰이크/진동/모션 최소화
+  //     · 무한 반복: 2연속 정답 졸업(문형 교대) · 3문제 뒤 재출제 · 30문제/3분 상한 · 4회 실패 이월
+  //     · 테트리스: 낙하 시간 고정 6.0s→3.6s · 오답 줄은 점수 없음 · 5연속 정답 보너스
+  // =====================================================================
+  const G10_KEY = 'v6:g10_wrong';     // { word: { s: 연속정답수, n: 틀린횟수, at: ts } } — ∞ 무한 반복 오답 큐
+  const G10_STAT = 'v6:g10_stats';    // { best: {speed, tetris}, loopCleared, plays }
+  const G10_R10 = 'v6:g10_r10';       // { cur: 1..10, cleared: [1..], best: {r1: 점수}, master: 0|1 }
+  const G10_MUTE_KEY = 'v6:g10_mute';
+  const G10_GRAD = 2;                 // ∞: 서로 다른 문형으로 연속 정답 2회 → 졸업
+  const G10_SPEED_MS = 60000;         // ⚡ 라운드당 60초 타임어택
+  const G10_ROUND_WORDS = 10;         // 라운드당 10단어
+  const G10_ROUNDS = 10;              // 10라운드 = 100단어 (팩 11~12는 보너스)
+  const G10_SPEED_BASE = 10;
+  const G10_SPEED_COMBO = 2;          // 콤보 1칸당 +2
+  const G10_SPEED_COMBO_CAP = 5;      // 최대 +10
+  const G10_FEVER_AT = 3;             // 3연속 정답 → 피버타임
+  const G10_FEVER_MS = 10000;         // 피버 10초간 점수 ×2
+  const G10_NEXT_OK_MS = 600;         // 정답 후 자동 전환 0.6초
+  const G10_NEXT_BAD_MS = 1400;       // 오답 후 1.4초 (그동안 시계 정지)
+  const G10_GAP = 3;                  // 틀린 단어는 3문제 뒤(인덱스 2) 재출제
+  const G10_BLINK_BATCH = 20;         // ✨ 한 판 20단어
+  const G10_BLINK_SPEEDS = [
+    { k: 'slow', icon: '🐢', label: '천천히', wordMs: 2000, meanMs: 1500 },
+    { k: 'normal', icon: '🚶', label: '보통', wordMs: 1500, meanMs: 1100 },
+    { k: 'fast', icon: '🐇', label: '빠르게', wordMs: 1000, meanMs: 800 }
+  ];
+  const G10_BLINK_LOCK_MS = 300;      // 카드 전환 직후 0.3초 입력 잠금
+  const G10_BLINK_RECALL_N = 5;       // 깜빡이 끝나고 회상 문제 최대 5개
+  const G10_PIC_BATCH = 10;           // 🎨 한 판 10단어
+  const G10_TET_COLS = 4;
+  const G10_TET_ROWS = 5;
+  const G10_TET_CELL = 60;            // px (한 칸 높이)
+  const G10_TET_FALL_MS = 6000;       // 낙하 시간(속도 대신 시간 고정) 6.0초
+  const G10_TET_FALL_STEP = 400;      // 격파 5개마다 0.4초 단축
+  const G10_TET_FALL_MIN = 3600;      // 하한 3.6초
+  const G10_TET_LVUP = 5;             // 격파 5개마다 레벨 +1
+  const G10_LOOP_CAP_Q = 30;          // ♾️ 한 세션 최대 30문제
+  const G10_LOOP_CAP_MS = 180000;     // 또는 3분
+  const G10_LOOP_DEFER = 4;           // 한 단어 4번 틀리면 오늘은 이월
+
+  const G10_MODES = [
+    { k: 'speed', icon: '⚡', name: '스피드 단어 외우기', title: '⚡ 스피드 단어 외우기', sub: '10단어 × 10라운드 · 60초 타임어택 · 자동 재생',
+      intro: '10단어씩 10라운드! 한 판 60초 안에 몇 단어나 맞히나요? 소리가 저절로 나오고, 3연속 맞히면 피버타임 ×2!',
+      rules: ['🏁 10단어 × 10라운드 — 한 판 60초 타임어택', '🔥 3연속 정답 → 10초간 피버타임 ×2 점수', '🔊 문제가 바뀔 때마다 단어 소리가 자동 재생', '❌ 틀린 단어는 3문제 뒤 다시 · 오답 큐에도 쌓여요'] },
+    { k: 'picture', icon: '🎨', name: '그림 학습', title: '🎨 그림 학습', sub: '픽사풍 웃긴 장면 + 이모지 장면 카드',
+      intro: '웃긴 장면 그림(없는 단어는 이모지 장면 카드)을 크게 보고 뜻을 골라요. 스펠링은 답할 때까지 비밀이에요!',
+      rules: ['🖼 그림이 있는 단어를 먼저 보여 줘요 (24컷)', '😃 나머지 단어는 핵심 이모지 + 컬러 장면 카드', '🤫 스펠링은 가려 두고 소리·그림으로 뜻을 먼저 맞혀요', '✅ 맞히면 0.8초 뒤 자동으로 다음 그림 · ❌ 틀린 단어는 오답 큐로'] },
+    { k: 'blink', icon: '✨', name: '깜빡이', title: '✨ 깜빡이', sub: '단어→뜻 자동 깜빡 · 탭 분류 · 회상 5문제',
+      intro: '단어와 뜻이 정해진 박자로 번갈아 깜빡여요. 아는 단어는 알아요, 모르는 단어는 몰라요 — 그리고 끝나고 회상 5문제!',
+      rules: ['⏱ 천천히 2.0/1.5초 · 보통 1.5/1.1초 · 빠르게 1.0/0.8초 (단어/뜻)', '🙋 알아요 / 🤷 몰라요 를 누르면 바로 다음 단어', '🎯 20단어가 끝나면 5문제 회상 퀴즈로 진짜 기억을 확인', '🤷 몰라요 한 단어는 오답 큐에 자동으로 쌓여요'] },
+    { k: 'tetris', icon: '🧱', name: '테트리스 단어 외우기', title: '🧱 테트리스 단어 외우기', sub: '떨어지는 단어 블록을 뜻 버튼으로 격파',
+      intro: '위에서 떨어지는 영어 단어 블록을 바닥에 닿기 전에 아래 뜻 버튼으로 격파하세요! 낙하는 6.0초, 격파할수록 빨라져요.',
+      rules: ['🧱 단어 블록 낙하 6.0초 → 격파 5개마다 0.4초 빨라짐 (하한 3.6초)', '💥 바닥에 닿기 전에 정답 뜻을 누르면 블록 격파!', '❌ 오답·바닥 충돌 → 블록이 쌓이고 오답 큐로 (오답으로 채운 줄은 점수 없음)', '🔥 5연속 정답 → 맨 아래 줄 제거 +50점', '☠️ 한 칸에 블록 5개가 쌓이면 게임 오버'] },
+    { k: 'loop', icon: '♾️', name: '틀린 것 무한 반복', title: '♾️ 틀린 것 무한 반복', sub: '틀린 단어 0개가 될 때까지 무한 재출제',
+      intro: '틀린 단어가 0개가 될 때까지 계속 다시 물어봐요. 2번 연속 맞히면 그제야 졸업!',
+      rules: ['🔁 게임 4개에서 틀린 단어가 자동으로 여기 쌓여요', '🎯 다른 문형으로 2번 연속 맞히면 졸업 🎓', '❌ 틀리면 3문제 뒤 다시 · 연속 정답 기록은 0으로', '⏰ 한 세션 30문제 또는 3분 — 남은 단어는 내일 이어하기'] }
+  ];
+
+  let g10 = null;      // 현재 진행 중인 게임 상태
+  let g10Timer = null; // 카운트다운 / 깜빡이 / 테트리스 낙하 타이머
+
+  // ---------------------------------------------------------------- 🔊 자동 재생 (단일 Audio + Web Audio 언락)
+  let g10AudioEl = null;
+  let g10AudioCtx = null;
+  let g10AudioUnlocked = false;
+  let g10AudioBlocked = false;
+  let g10AudioPlays = 0;
+  let g10AudioLast = '';
+
+  function g10IsMuted() { return getStore(G10_MUTE_KEY, '') === '1'; }
+  function g10SetMuted(v) { setStore(G10_MUTE_KEY, v ? '1' : '0'); try { scheduleSync(); } catch (e) {} }
+  function g10ReduceMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+  function g10AudioUnlock() {
+    g10AudioUnlocked = true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { if (!g10AudioCtx) g10AudioCtx = new AC(); if (g10AudioCtx.state === 'suspended' && g10AudioCtx.resume) g10AudioCtx.resume().catch(() => {}); }
+    } catch (e) {}
+  }
+  function g10AudioMarkBlocked() {
+    const was = g10AudioBlocked;
+    g10AudioBlocked = true;
+    try { document.body.classList.add('g10-audio-blocked'); } catch (e) {}
+    if (!was) { try { if (typeof showToast === 'function') showToast('🔊 소리가 안 나오면 ▶ 버튼을 한 번 눌러 주세요'); } catch (e) {} }
+  }
+  // 앱 공용 audioPlayer 를 멈추고, v10 전용 단일 Audio 로 번들 MP3 해시를 바로 재생한다.
+  function g10AutoSpeak(text, rate) {
+    text = String(text == null ? '' : text).trim();
+    if (!text) return;
+    try { if (typeof stopCurrentAudio === 'function') stopCurrentAudio(); } catch (e) {}
+    try {
+      if (!g10AudioEl) { g10AudioEl = new Audio(); g10AudioEl.preload = 'auto'; }
+      const el = g10AudioEl;
+      el.onended = null; el.onerror = () => { g10AudioMarkBlocked(); };
+      el.src = AUDIO_BASE + audioHash(text) + '.mp3';
+      const r = (typeof rate === 'number' && rate > 0) ? rate : 0.92;
+      el.defaultPlaybackRate = r; el.playbackRate = r;
+      g10AudioPlays++; g10AudioLast = text;
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { g10AudioBlocked = false; try { document.body.classList.remove('g10-audio-blocked'); } catch (e) {} })
+          .catch((err) => { if (err && err.name === 'AbortError') return; g10AudioMarkBlocked(); });
+      }
+    } catch (e) { g10AudioMarkBlocked(); }
+  }
+  function g10AudioStop() { try { if (g10AudioEl) { g10AudioEl.onended = null; g10AudioEl.onerror = null; g10AudioEl.pause(); } } catch (e) {} }
+
+  // ---------------------------------------------------------------- 🔊 효과음(Web Audio) · 진동
+  function g10Sfx(kind) {
+    if (g10IsMuted()) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!g10AudioCtx) g10AudioCtx = new AC();
+      const ctx = g10AudioCtx; if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(() => {});
+      const now = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      if (kind === 'ok') { o.type = 'triangle'; o.frequency.setValueAtTime(660, now); o.frequency.exponentialRampToValueAtTime(880, now + 0.12); g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.08, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.13); o.start(now); o.stop(now + 0.14); }
+      else if (kind === 'bad') { o.type = 'sawtooth'; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(165, now + 0.15); g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.07, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16); o.start(now); o.stop(now + 0.17); }
+      else if (kind === 'fever') { o.type = 'square'; o.frequency.setValueAtTime(880, now); o.frequency.exponentialRampToValueAtTime(1320, now + 0.1); g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.06, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12); o.start(now); o.stop(now + 0.13); }
+      else { o.type = 'sine'; o.frequency.setValueAtTime(520, now); g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.06, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.2); o.start(now); o.stop(now + 0.21); }
+    } catch (e) {}
+  }
+  function g10Vibe(pattern) {
+    if (g10ReduceMotion()) return;
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+  function g10Fx(ok, fever) {
+    if (ok && fever) g10Sfx('fever'); else g10Sfx(ok ? 'ok' : 'bad');
+    g10Vibe(ok ? 25 : [30, 40, 30]);
+  }
+  function g10FxCls(ok) { return g10ReduceMotion() ? '' : (ok ? ' pop' : ' shake'); }
+
+  // ---------------------------------------------------------------- ⚙️ 오답 큐 (∞ 무한 반복)
+  function g10QMap() { const o = v9ReadJson(G10_KEY, {}); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
+  function g10QSave(m) { setStore(G10_KEY, JSON.stringify(m)); scheduleSync(); }
+  function g10QCount() { const m = g10QMap(); let n = 0; Object.keys(m).forEach(w => { if (W_MAP[w]) n++; }); return n; }
+  function g10QWords() { return Object.keys(g10QMap()).filter(w => W_MAP[w]); }
+  // v9 오답 큐에 단어가 들어올 때도 ∞ 큐로 (재귀 방지: 이미 있으면 아무것도 안 함)
+  function g10QSeed(word) {
+    if (!word || !W_MAP[word]) return;
+    const m = g10QMap();
+    if (m[word]) return;
+    m[word] = { s: 0, n: 1, at: Date.now() };
+    g10QSave(m);
+  }
+  function g10QAdd(word) {
+    if (!word || !W_MAP[word]) return;
+    const m = g10QMap();
+    const cur = m[word] || { s: 0, n: 0, at: 0 };
+    cur.s = 0; cur.n = (cur.n || 0) + 1; cur.at = Date.now();
+    m[word] = cur; g10QSave(m);
+    try { v9AddWrongWord(word); } catch (e) {}
+  }
+  function g10QMiss(word) {
+    const m = g10QMap();
+    if (!m[word]) return;
+    m[word].s = 0; m[word].n = (m[word].n || 0) + 1; m[word].at = Date.now();
+    g10QSave(m);
+  }
+  // 연속 정답 누적 → G10_GRAD 회에 도달하면 큐에서 제거(졸업)
+  function g10QHit(word) {
+    const m = g10QMap();
+    if (!m[word]) return false;
+    m[word].s = (m[word].s || 0) + 1; m[word].at = Date.now();
+    let grad = false;
+    if (m[word].s >= G10_GRAD) { delete m[word]; grad = true; try { v9RemoveWrong('w:' + word); } catch (e) {} }
+    g10QSave(m);
+    return grad;
+  }
+  function g10QStreak(word) { const m = g10QMap(); return m[word] ? (m[word].s || 0) : 0; }
+
+  // ---------------------------------------------------------------- ⚙️ 통계 · 10×10 라운드 진행
+  function g10Stats() {
+    const o = v9ReadJson(G10_STAT, {});
+    const s = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    if (!s.best || typeof s.best !== 'object') s.best = {};
+    return s;
+  }
+  function g10StatSave(s) { setStore(G10_STAT, JSON.stringify(s)); scheduleSync(); }
+  function g10BestSave(mode, val) {
+    const s = g10Stats();
+    if (val > (s.best[mode] || 0)) { s.best[mode] = val; g10StatSave(s); return true; }
+    return false;
+  }
+  function g10StatCount(key) { const s = g10Stats(); s[key] = (s[key] || 0) + 1; g10StatSave(s); }
+  function g10R10() {
+    const o = v9ReadJson(G10_R10, {});
+    const r = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    if (!Array.isArray(r.cleared)) r.cleared = [];
+    r.cleared = r.cleared.map(x => parseInt(x, 10)).filter(x => x >= 1 && x <= G10_ROUNDS);
+    if (!r.best || typeof r.best !== 'object') r.best = {};
+    r.cur = Math.max(1, Math.min(G10_ROUNDS, parseInt(r.cur, 10) || 1));
+    return r;
+  }
+  function g10R10Save(r) { setStore(G10_R10, JSON.stringify(r)); scheduleSync(); }
+  function g10CurRound(r10) { for (let k = 1; k <= G10_ROUNDS; k++) if (r10.cleared.indexOf(k) < 0) return k; return r10.cur || G10_ROUNDS; }
+  function g10RoundWords(r) {
+    const p = W_PACKS[r - 1]; if (!p) return [];
+    return W_WORDS.filter(w => w.pack === p.id).slice(0, G10_ROUND_WORDS);
+  }
+  function g10RoundsBarHtml(r10) {
+    let h = '<div class="g10-rounds-bar" data-g10roundsbar="1">';
+    for (let k = 1; k <= G10_ROUNDS; k++) {
+      const cl = r10.cleared.indexOf(k) >= 0;
+      h += '<span class="g10-rpill' + (cl ? ' done' : '') + '">' + (cl ? '✓' : k) + '</span>';
+    }
+    return h + '</div>';
+  }
+
+  // ---------------------------------------------------------------- ⚙️ 단어 진도 반영 (3AI 합의)
+  // 게임 정답은 '바로 말함(2)'까지만 — 마스터(3)는 복습일이 도래한 단어의 무힌트 복습/확인에서만 오른다.
+  // 게임 오답은 단계를 1 내림(최저 0) · 마스터(3)는 게임으로 내리지 않고 오답 큐 재확인만 예약.
+  function g10Credit(word, ok) {
+    if (!W_MAP[word]) return;
+    if (ok) {
+      const st = v6Stage(word);
+      if (st < 2) v6Rate(word, 'good');
+    } else {
+      const st = v6Stage(word);
+      if (st >= 0 && st < 3) v6Rate(word, 'again');
+    }
+  }
+  // 깜빡이 '알아요'는 자기 신고 — 최대 '애매(1)'까지만 (3AI 합의)
+  function g10CreditBlink(word, known) {
+    if (!W_MAP[word]) return;
+    if (known) { const st = v6Stage(word); if (st < 1) v6Rate(word, 'hard'); }
+    else g10Credit(word, false);
+  }
+
+  // ---------------------------------------------------------------- ⚙️ 문제 만들기 helpers
+  function g10ModeDef(k) { return G10_MODES.find(m => m.k === k) || G10_MODES[0]; }
+  function g10SmartList(n) {
+    const today = TODAY(); const q = g10QMap();
+    const ranked = W_WORDS.map(w => {
+      const st = v6Stage(w.word);
+      let pr = 3;
+      if (q[w.word]) pr = 0;
+      else if (st >= 0 && v6Due(w.word) <= today) pr = 1;
+      else if (st < 0) pr = 2;
+      return { w: w, pr: pr, r: Math.random() };
+    }).sort((a, b) => a.pr - b.pr || a.r - b.r);
+    return shuffle(ranked.slice(0, Math.min(n, ranked.length)).map(x => x.w));
+  }
+  function g10PickWord(exclude) {
+    const q = g10QWords();
+    let pool = W_WORDS;
+    if (q.length && Math.random() < 0.4) pool = q.map(w => W_MAP[w]).filter(Boolean);
+    if (!pool.length) pool = W_WORDS;
+    let w = pool[Math.floor(Math.random() * pool.length)];
+    let tries = 0;
+    while (exclude && w && w.word === exclude && pool.length > 1 && tries < 12) { w = pool[Math.floor(Math.random() * pool.length)]; tries++; }
+    return w || W_WORDS[0];
+  }
+  function g10MeaningOpts(w) { return v9MethodMeaningOpts(w); }
+  function g10WordOpts(w) { return v9MethodWordOpts(w); }
+  function g10WrongChipsHtml(words, cls) {
+    const uniq = Array.from(new Set(words || [])).filter(w => W_MAP[w]);
+    if (!uniq.length) return '';
+    return '<div class="g10-wchips">' + uniq.map(w => '<span class="g10-wchip' + (cls ? ' ' + cls : '') + '">' + escapeHtml(w) + '<small>' + escapeHtml(W_MAP[w].meaning) + '</small></span>').join('') + '</div>';
+  }
+  function g10TopHtml(st, rightTxt) {
+    const def = g10ModeDef(st.mode);
+    const mute = g10IsMuted();
+    const running = st.phase === 'run' || st.phase === 'recall';
+    return '<div class="g10-top"><button class="g10-back" data-g10close="1">← ' + (running ? '그만하기' : '닫기') + '</button>' +
+      '<div class="g10-title">' + def.icon + ' ' + escapeHtml(def.name) + '</div>' +
+      '<div class="g10-topright">' + (rightTxt || '') + '<button class="g10-mute' + (mute ? ' off' : '') + '" data-g10mute="1" aria-label="' + (mute ? '효과음 켜기' : '효과음 끄기') + '" aria-pressed="' + (mute ? 'true' : 'false') + '">' + (mute ? '🔇' : '🔊') + '</button></div></div>';
+  }
+  function g10AudioHintHtml() {
+    return '<div class="g10-audio-hint" data-g10audiohint="1">🔊 소리가 안 나오면 <b>▶ 다시 듣기</b> 버튼을 한 번 눌러 주세요.</div>';
+  }
+
+  // ---------------------------------------------------------------- ⚙️ 허브 (보관함 > 단어 홈)
+  function g10HubHtml() {
+    const qn = g10QCount();
+    const stt = g10Stats();
+    const r10 = g10R10();
+    const curR = g10CurRound(r10);
+    const cards = G10_MODES.filter(m => m.k !== 'loop' && m.k !== 'speed').map(m => {
+      let best = stt.best[m.k] || 0;
+      let sub = m.sub;
+      return '<button class="g10-card g10-c-' + m.k + '" data-g10open="' + m.k + '" aria-label="' + escapeHtml(m.name) + ' 시작">' +
+        '<span class="g10-card-ic" aria-hidden="true">' + m.icon + '</span>' +
+        '<span class="g10-card-tx"><b>' + escapeHtml(m.name) + '</b><small>' + escapeHtml(sub) + '</small></span>' +
+        (best ? '<span class="g10-card-best">최고 ' + best + '</span>' : '<span class="g10-card-go">▶</span>') +
+      '</button>';
+    }).join('');
+    const loop = g10ModeDef('loop');
+    return '<section class="g10-hub" id="g10Hub" aria-label="단어 게임 5가지">' +
+      '<div class="g10-hub-head"><b>🎮 단어 게임 5가지</b><span>하루 10분 · 직접 골라서 놀며 외워요</span></div>' +
+      '<button class="g10-today" data-g10open="speed" aria-label="오늘의 라운드 시작">' +
+        '<span class="g10-today-ic">⚡</span><span class="g10-today-tx"><b>오늘의 라운드 ' + curR + ' / 10</b><small>' + escapeHtml(String((W_PACKS[curR - 1] || {}).name || '10단어').split('·')[0]) + ' 10단어 · 60초 타임어택</small></span><span class="g10-today-go">▶</span>' +
+      '</button>' +
+      '<div class="g10-hub-grid">' + cards + '</div>' +
+      '<button class="g10-card g10-loop' + (qn ? ' hot' : '') + '" data-g10open="loop" aria-label="틀린 것 무한 반복 시작">' +
+        '<span class="g10-card-ic" aria-hidden="true">' + loop.icon + '</span>' +
+        '<span class="g10-card-tx"><b>' + escapeHtml(loop.name) + '<span class="g10-loop-badge' + (qn ? '' : ' zero') + '" data-g10qcount="' + qn + '">' + (qn ? '틀린 단어 ' + qn + '개' : '틀린 단어 0개 · 완벽!') + '</span></b><small>' + escapeHtml(loop.sub) + '</small></span>' +
+        '<span class="g10-card-go">▶</span>' +
+      '</button>' +
+      '<div class="g10-hub-note">틀린 단어는 <b>자동으로 오답 큐</b>에 쌓여 <b>‘틀린 단어 0개’</b>가 될 때까지 계속 다시 물어봐요. 다른 문형으로 2번 연속 맞히면 졸업 🎓</div>' +
+    '</section>';
+  }
+
+  // ---------------------------------------------------------------- ⚙️ 오버레이 열기/닫기/그리기
+  function g10Show() { const ov = document.getElementById('g10Overlay'); if (ov) { ov.classList.remove('hidden'); ov.scrollTop = 0; } document.body.style.overflow = 'hidden'; }
+  function g10Hide() { const ov = document.getElementById('g10Overlay'); if (ov) ov.classList.add('hidden'); document.body.style.overflow = document.querySelector('.modal-mask:not(.hidden)') ? 'hidden' : ''; }
+  function g10StopTimer() { if (g10Timer) { clearInterval(g10Timer); g10Timer = null; } }
+  function g10Render() {
+    const body = document.getElementById('g10Body');
+    if (body) body.innerHTML = g10BodyHtml();
+    const ov = document.getElementById('g10Overlay');
+    if (ov) ov.scrollTop = 0;
+  }
+  function g10BodyHtml() {
+    const st = g10; if (!st) return '';
+    if (st.phase === 'intro') return g10IntroHtml(st);
+    if (st.mode === 'speed') return st.phase === 'done' ? g10SpeedDoneHtml(st) : g10SpeedHtml(st);
+    if (st.mode === 'blink') { if (st.phase === 'done') return g10BlinkDoneHtml(st); if (st.phase === 'recall') return g10BlinkRecallHtml(st); return g10BlinkHtml(st); }
+    if (st.mode === 'picture') return st.phase === 'done' ? g10PictureDoneHtml(st) : g10PictureHtml(st);
+    if (st.mode === 'tetris') return st.phase === 'done' ? g10TetrisDoneHtml(st) : g10TetrisHtml(st);
+    if (st.mode === 'loop') return st.phase === 'done' ? g10LoopDoneHtml(st) : g10LoopHtml(st);
+    return '';
+  }
+  function g10Open(mode) {
+    if (!G10_MODES.some(m => m.k === mode)) return;
+    g10AudioStop();
+    g10StopTimer();
+    g10 = { mode: mode, phase: 'intro', tok: 0, speed: 'slow', round: mode === 'speed' ? g10CurRound(g10R10()) : 0, muted: g10IsMuted(), audioBlocked: g10AudioBlocked };
+    g10Show();
+    g10Render();
+  }
+  function g10StartMode(mode) {
+    g10AudioUnlock();
+    if (mode === 'speed') g10StartSpeed();
+    else if (mode === 'blink') g10StartBlink((g10 && g10.speed) || 'slow');
+    else if (mode === 'picture') g10StartPicture();
+    else if (mode === 'tetris') g10StartTetris();
+    else if (mode === 'loop') g10StartLoop();
+  }
+  function g10StartFromIntro() { const st = g10; if (!st || st.phase !== 'intro') return; g10StartMode(st.mode); }
+  function g10Restart() { const st = g10; if (!st) return; g10StartMode(st.mode); }
+  function g10Close() {
+    g10StopTimer();
+    g10AudioStop();
+    if (g10) g10.tok = (g10.tok || 0) + 1;
+    g10 = null;
+    g10Hide();
+    try { if (typeof renderWords === 'function') renderWords(); } catch (e) {}
+  }
+  function g10ResetState() { g10StopTimer(); g10AudioStop(); if (g10) g10.tok = (g10.tok || 0) + 1; g10 = null; const ov = document.getElementById('g10Overlay'); if (ov) ov.classList.add('hidden'); }
+
+  // ---------------------------------------------------------------- ⚙️ 안내(intro) · 결과 공통
+  function g10RoundChipsHtml(st) {
+    const r10 = g10R10();
+    const sel = st.round || g10CurRound(r10);
+    let h = '<div class="g10-rounds" data-g10rounds="1">';
+    for (let k = 1; k <= G10_ROUNDS; k++) {
+      const p = W_PACKS[k - 1] || { emoji: '📦', name: '라운드' };
+      const cl = r10.cleared.indexOf(k) >= 0;
+      h += '<button class="g10-round' + (k === sel ? ' on' : '') + (cl ? ' done' : '') + '" data-g10round="' + k + '" aria-pressed="' + (k === sel ? 'true' : 'false') + '">' +
+        '<b>' + (cl ? '✓' : k) + '</b><span>' + (p.emoji || '📦') + ' ' + escapeHtml(String(p.name).split('·')[0]) + '</span></button>';
+    }
+    h += '</div><div class="g10-hub-note" style="text-align:center">라운드 1~10 = 100단어 · 팩 11~12(시간·핵심 동사)는 보너스로 자유 놀이</div>';
+    return h;
+  }
+  function g10IntroHtml(st) {
+    const def = g10ModeDef(st.mode);
+    if (st.mode === 'loop' && !g10QCount()) {
+      return g10TopHtml(st, '') + '<div class="g10-loop-empty" data-g10empty="1">' +
+        '<div class="e">🎉</div><h3>틀린 단어 0개!</h3>' +
+        '<p>지금은 무한 반복할 단어가 없어요.<br>게임에서 틀린 단어가 생기면 여기에 자동으로 쌓여요.</p>' +
+        '<button class="btn-primary g10-start-btn" data-g10close="1">닫기</button></div>';
+    }
+    let extra = '';
+    if (st.mode === 'blink') {
+      extra = '<div class="g10-blink-speeds" data-g10bspeeds="1">' + G10_BLINK_SPEEDS.map(s => '<button class="g10-chip' + (s.k === (st.speed || 'slow') ? ' on' : '') + '" data-g10bspeed="' + s.k + '" aria-pressed="' + (s.k === (st.speed || 'slow') ? 'true' : 'false') + '">' + s.icon + ' ' + s.label + ' ' + (s.wordMs / 1000).toFixed(1) + '/' + (s.meanMs / 1000).toFixed(1) + '초</button>').join('') + '</div>';
+    }
+    if (st.mode === 'speed') extra = g10RoundChipsHtml(st);
+    if (st.mode === 'loop') {
+      const qn = g10QCount();
+      extra = '<div class="g10-intro-extra"><span class="g10-loop-badge" data-g10qcount="' + qn + '">틀린 단어 ' + qn + '개</span></div>';
+    }
+    const rules = def.rules.map(r => { const m = r.match(/^(\S+)\s(.*)$/); return '<div class="g10-rule"><i>' + (m ? escapeHtml(m[1]) : '•') + '</i><span>' + escapeHtml(m ? m[2] : r) + '</span></div>'; }).join('');
+    return g10TopHtml(st, '') +
+      '<div class="g10-intro" data-g10intro="' + st.mode + '">' +
+        '<div class="g10-intro-emoji">' + def.icon + '</div>' +
+        '<div class="g10-intro-title">' + escapeHtml(def.name) + '</div>' +
+        '<div class="g10-intro-sub">' + escapeHtml(def.intro) + '</div>' +
+        '<div class="g10-rules">' + rules + '</div>' + extra +
+        '<button class="btn-primary g10-start-btn" data-g10start="1">▶ 시작하기</button>' +
+        '<button class="btn-ghost g10-start-btn" data-g10close="1" style="margin-top:8px">닫기</button>' +
+      '</div>';
+  }
+  function g10ResultBtnsHtml(extraBtns) {
+    const qn = g10QCount();
+    return '<div class="g10-res-btns">' + (extraBtns || '') +
+      '<button class="btn-primary" data-g10restart="1">🔁 한 판 더</button>' +
+      (qn ? '<button class="btn-ghost" data-g10open="loop">♾️ 틀린 단어 무한 반복 (' + qn + '개)</button>' : '<button class="btn-ghost" data-g10open="loop">♾️ 틀린 단어 무한 반복</button>') +
+      '<button class="btn-ghost" data-g10close="1">닫기</button>' +
+    '</div>';
+  }
+
+  // =====================================================================
+  // ⚡ 1) 스피드 단어 외우기 — 10단어 × 10라운드 · 라운드당 60초 · 피버타임
+  // =====================================================================
+  function g10StartSpeed() {
+    g10StopTimer();
+    g10AudioUnlock();
+    const r = Math.max(1, Math.min(G10_ROUNDS, (g10 && g10.round) || g10CurRound(g10R10())));
+    const list = g10RoundWords(r);
+    if (!list.length) { g10 = { mode: 'speed', phase: 'intro', tok: 0, speed: 'slow', round: r }; g10Render(); return; }
+    const st = { mode: 'speed', phase: 'run', tok: 0, round: r, list: list,
+      queue: shuffle(list.map(w => w.word)), solved: [], wrongWords: [],
+      score: 0, combo: 0, maxCombo: 0, correct: 0, wrong: 0, feverUntil: 0, feverAnnounced: 0,
+      timeLeft: G10_SPEED_MS, endAt: Date.now() + G10_SPEED_MS, q: null, picked: null, locked: false, fb: null,
+      gain: 0, lastWord: '', cleared: false };
+    g10 = st;
+    g10Show();
+    g10NextSpeedQ();
+    g10Timer = setInterval(g10SpeedTick, 100);
+  }
+  function g10NextSpeedQ() {
+    const st = g10; if (!st || st.mode !== 'speed' || st.phase !== 'run') return;
+    if (!st.queue.length) { g10FinishSpeed(true); return; }
+    const word = st.queue[0];
+    const w = W_MAP[word]; if (!w) { st.queue.shift(); return g10NextSpeedQ(); }
+    st.lastWord = w.word;
+    st.q = { w: w, opts: g10MeaningOpts(w), ans: w.meaning };
+    st.picked = null; st.locked = false; st.fb = null; st.gain = 0;
+    g10Render();
+    g10AutoSpeak(w.word, 0.92);
+  }
+  function g10SpeedTick() {
+    const st = g10; if (!st || st.mode !== 'speed' || st.phase !== 'run') return;
+    st.timeLeft = Math.max(0, st.endAt - Date.now());
+    const fill = document.getElementById('g10TimeFill');
+    if (fill) { fill.style.width = (st.timeLeft / G10_SPEED_MS * 100) + '%'; if (fill.parentElement) fill.parentElement.classList.toggle('low', st.timeLeft <= 10000); }
+    const txt = document.getElementById('g10TimeTxt'); if (txt) txt.textContent = (st.timeLeft / 1000).toFixed(1) + '초';
+    if (st.timeLeft <= 0) g10FinishSpeed(false);
+  }
+  function g10SpeedPick(i) {
+    const st = g10; if (!st || st.mode !== 'speed' || st.phase !== 'run' || st.locked) return;
+    const picked = st.q.opts[i]; if (picked === undefined) return;
+    const w = st.q.w; const ok = picked === st.q.ans;
+    st.picked = picked; st.locked = true;
+    if (ok) {
+      st.combo++; st.maxCombo = Math.max(st.maxCombo, st.combo); st.correct++;
+      const now = Date.now();
+      const wasFever = now < st.feverUntil;
+      if (st.combo >= G10_FEVER_AT && !wasFever) { st.feverUntil = now + G10_FEVER_MS; st.feverAnnounced++; }
+      const fever = now < st.feverUntil;
+      st.gain = (G10_SPEED_BASE + Math.min(st.combo - 1, G10_SPEED_COMBO_CAP) * G10_SPEED_COMBO) * (fever ? 2 : 1);
+      st.score += st.gain;
+      st.wrongWords = st.wrongWords.filter(x => x !== w.word);
+      if (st.solved.indexOf(w.word) < 0) st.solved.push(w.word);
+      st.queue.shift();
+      g10Credit(w.word, true);
+      if (g10QMap()[w.word]) g10QHit(w.word);
+      g10BestSave('speed', st.score);
+      g10Fx(true, fever);
+    } else {
+      st.combo = 0; st.wrong++; st.gain = 0;
+      if (st.wrongWords.indexOf(w.word) < 0) st.wrongWords.push(w.word);
+      g10QAdd(w.word); g10Credit(w.word, false);
+      st.queue.shift();
+      const pos = Math.min(st.queue.length, Math.max(0, G10_GAP - 1));
+      st.queue.splice(pos, 0, w.word);
+      st.endAt += G10_NEXT_BAD_MS; // 오답 피드백 동안 시계 정지
+      g10Fx(false);
+    }
+    g10Render();
+    const tok = ++st.tok;
+    setTimeout(() => { if (g10 !== st || st.tok !== tok) return; if (st.phase !== 'run') return; if (!st.queue.length) g10FinishSpeed(true); else g10NextSpeedQ(); }, ok ? G10_NEXT_OK_MS : G10_NEXT_BAD_MS);
+  }
+  function g10FinishSpeed(clearedAll) {
+    const st = g10; if (!st || st.mode !== 'speed' || st.phase !== 'run') return;
+    st.cleared = !!clearedAll || !st.queue.length;
+    st.phase = 'done'; g10StopTimer();
+    st.newBest = g10BestSave('speed', st.score);
+    if (st.cleared) {
+      const r10 = g10R10();
+      if (r10.cleared.indexOf(st.round) < 0) r10.cleared.push(st.round);
+      r10.cleared.sort((a, b) => a - b);
+      r10.best['r' + st.round] = Math.max(r10.best['r' + st.round] || 0, st.score);
+      if (st.round === r10.cur && st.round < G10_ROUNDS) r10.cur = st.round + 1;
+      if (r10.cleared.length >= G10_ROUNDS) r10.master = 1;
+      g10R10Save(r10);
+    }
+    g10StatCount('plays');
+    g10Render();
+  }
+  function g10SpeedHtml(st) {
+    const q = st.q; const picked = st.picked;
+    const fever = Date.now() < st.feverUntil;
+    const opts = q ? q.opts.map((o, i) => {
+      let cls = 'g10-opt';
+      if (picked !== null) { if (o === q.ans) cls += ' right'; else if (o === picked) cls += ' wrong'; }
+      return '<button class="' + cls + '" data-g10pick="' + i + '">' + escapeHtml(o) + '</button>';
+    }).join('') : '';
+    let fb = '<div class="g10-fb empty" id="g10Fb"></div>';
+    if (st.locked) {
+      const ok = picked === q.ans;
+      fb = '<div class="g10-fb ' + (ok ? 'ok' : 'bad') + g10FxCls(ok) + '" id="g10Fb">' + (ok
+        ? '⭕ +' + st.gain + '점' + (fever ? ' · 🔥 피버 ×2!' : '') + (st.combo >= 2 ? ' · ' + st.combo + '콤보' : '')
+        : '❌ 정답: ' + escapeHtml(q.ans) + ' — 3문제 뒤 다시, 오답 큐에도 담았어요') + '</div>';
+    }
+    const pct = Math.round(st.timeLeft / G10_SPEED_MS * 100);
+    const pack = W_PACKS[st.round - 1] || { emoji: '📦', name: '라운드' };
+    const solvedN = st.solved.length;
+    return g10TopHtml(st, st.score + '점') +
+      '<div class="g10-speed-card' + (fever ? ' fever' : '') + '" data-g10screen="speed" data-g10roundnow="' + st.round + '">' +
+        '<div class="g10-round-row"><span class="g10-round-tag">라운드 ' + st.round + '/10 · ' + (pack.emoji || '📦') + ' ' + escapeHtml(String(pack.name).split('·')[0]) + '</span><span class="g10-round-cnt">' + solvedN + '/' + st.list.length + ' 단어</span></div>' +
+        '<div class="g10-timebar' + (st.timeLeft <= 10000 ? ' low' : '') + '" id="g10TimeBar"><i id="g10TimeFill" style="width:' + pct + '%"></i></div>' +
+        '<div class="g10-time-row"><span id="g10TimeTxt">' + (st.timeLeft / 1000).toFixed(1) + '초</span>' +
+          '<span class="g10-combo' + (st.combo >= 2 ? ' on' : '') + '" id="g10Combo">' + (fever ? '🔥 피버타임 ×2' : '🔥 ' + Math.max(st.combo, 1) + '콤보') + ' · 최고 x' + Math.max(st.maxCombo, 1) + '</span></div>' +
+        (q ? '<div class="g10-word" data-g10word="' + escapeHtml(q.w.word) + '">' + escapeHtml(q.w.word) + '</div>' +
+          '<div class="g10-sayrow"><button class="g10-saybtn" data-g10say="cur">🔊 다시 듣기</button></div>' +
+          '<div class="g10-opts">' + opts + '</div>' : '') +
+        fb + g10AudioHintHtml() +
+      '</div>';
+  }
+  function g10SpeedDoneHtml(st) {
+    const r10 = g10R10();
+    const pack = W_PACKS[st.round - 1] || { emoji: '📦', name: '라운드' };
+    const allClear = r10.cleared.length >= G10_ROUNDS;
+    const nextR = st.round < G10_ROUNDS ? st.round + 1 : 0;
+    const nextCleared = nextR && r10.cleared.indexOf(nextR) >= 0;
+    return g10TopHtml(st, '') +
+      '<div class="g10-result" data-g10done="speed" data-g10cleared="' + (st.cleared ? '1' : '0') + '" data-g10round="' + st.round + '">' +
+        '<span class="lv-kicker">' + (st.cleared ? '🏁 라운드 ' + st.round + ' 클리어!' : '⏱ 60초 종료 — 라운드 ' + st.round) + '</span>' +
+        '<div class="g10-result-score">' + st.score + '<small>점</small></div>' +
+        '<div class="g10-result-name">' + (allClear ? '🏆 100단어 스피드 마스터!' : (st.cleared ? (st.newBest ? '🏆 최고 점수 갱신!' : '🎉 ' + (pack.emoji || '') + ' ' + escapeHtml(String(pack.name).split('·')[0]) + ' 10단어 통과!') : '아깝다! 틀린 ' + st.wrongWords.length + '개만 다시 잡자')) + '</div>' +
+        '<div class="g10-result-desc">라운드 ' + st.round + ' / 10 · 60초 타임어택 · ' + (st.cleared ? '10단어 모두 맞힘' : (st.solved.length + '/10 단어 맞힘')) + '</div>' +
+        '<div class="g10-res-grid"><div><b>' + st.correct + '</b><span>맞힘</span></div><div><b>' + st.wrong + '</b><span>틀림</span></div><div><b>x' + st.maxCombo + '</b><span>최대 콤보</span></div></div>' +
+        g10RoundsBarHtml(r10) +
+        g10WrongChipsHtml(st.wrongWords) +
+        '<div class="g10-res-btns">' +
+          (st.cleared && nextR ? '<button class="btn-primary" data-g10roundstart="' + nextR + '">' + (nextCleared ? '↻ 라운드 ' + nextR + ' 다시 하기 →' : '▶ 다음 라운드 ' + nextR + ' 시작 →') + '</button>' : '') +
+          (st.cleared ? '' : '<button class="btn-primary" data-g10restart="1">🔁 이 라운드 다시 (틀린 ' + st.wrongWords.length + '개 리벤지)</button>') +
+          (g10QCount() ? '<button class="btn-ghost" data-g10open="loop">♾️ 틀린 단어 무한 반복 (' + g10QCount() + '개)</button>' : '') +
+          '<button class="btn-ghost" data-g10close="1">닫기</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // =====================================================================
+  // ✨ 2) 깜빡이 — 정해진 박자 단어↔뜻 · 탭 분류 · 끝나고 회상 5문제
+  // =====================================================================
+  function g10BlinkSp() { const st = g10; return G10_BLINK_SPEEDS.find(x => x.k === (st && st.speed)) || G10_BLINK_SPEEDS[0]; }
+  function g10StartBlink(speedK) {
+    g10StopTimer();
+    g10AudioUnlock();
+    const sp = G10_BLINK_SPEEDS.find(x => x.k === speedK) || G10_BLINK_SPEEDS[0];
+    const list = g10SmartList(G10_BLINK_BATCH);
+    const st = { mode: 'blink', phase: 'run', tok: 0, speed: sp.k, list: list, idx: 0, face: 'word',
+      faceSince: Date.now(), lockUntil: Date.now() + G10_BLINK_LOCK_MS, knownWords: [], wrongWords: [], unknown: 0, known: 0, recall: null };
+    g10 = st;
+    g10Show();
+    g10Render();
+    g10BlinkTimer();
+    g10AutoSpeak(st.list[0].word, 0.9);
+  }
+  function g10BlinkTimer() {
+    g10StopTimer();
+    const st = g10; if (!st || st.mode !== 'blink' || st.phase !== 'run') return;
+    st.faceSince = Date.now();
+    g10Timer = setInterval(g10BlinkTick, 80);
+  }
+  function g10BlinkTick() {
+    const st = g10; if (!st || st.mode !== 'blink' || st.phase !== 'run') return;
+    const sp = g10BlinkSp();
+    const dur = st.face === 'word' ? sp.wordMs : sp.meanMs;
+    if (Date.now() - st.faceSince < dur) return;
+    st.face = st.face === 'word' ? 'mean' : 'word';
+    st.faceSince = Date.now();
+    const card = document.getElementById('g10BlinkCard');
+    if (card) { card.innerHTML = g10BlinkCardHtml(st); card.classList.toggle('mean', st.face === 'mean'); card.classList.remove('pop'); if (!g10ReduceMotion()) { void card.offsetWidth; card.classList.add('flip'); } }
+  }
+  function g10BlinkCardHtml(st) {
+    const w = st.list[st.idx]; if (!w) return '';
+    if (st.face === 'word') return '<div class="g10-flip-word">' + escapeHtml(w.word) + '</div><div class="g10-flip-hint">이 단어의 뜻은? 🤔</div>';
+    return '<div class="g10-flip-word" style="font-size:22px;opacity:.85">' + escapeHtml(w.word) + '</div>' +
+      '<div class="g10-flip-mean">' + escapeHtml(w.meaning) + '</div>' +
+      '<div class="g10-flip-sound">소리 · ' + escapeHtml(w.ko_sound) + '</div>';
+  }
+  function g10BlinkHtml(st) {
+    const w = st.list[st.idx];
+    const pct = Math.round(st.idx / st.list.length * 100);
+    const sp = g10BlinkSp();
+    return g10TopHtml(st, (st.idx + 1) + '/' + st.list.length) +
+      '<div class="g10-blink-meta"><span>🙋 알아요 ' + st.known + '</span><span>🤷 몰라요 ' + st.unknown + '</span></div>' +
+      '<div class="tp-bar" style="margin-bottom:10px"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="g10-blink-card' + (st.face === 'mean' ? ' mean' : '') + '" id="g10BlinkCard" data-g10blinkface="' + st.face + '" data-g10word="' + escapeHtml(w ? w.word : '') + '">' + g10BlinkCardHtml(st) + '</div>' +
+      '<div class="g10-blink-btns">' +
+        '<button class="g10-dont" data-g10know="0">🤷 몰라요<small>오답 큐로</small></button>' +
+        '<button class="g10-know" data-g10know="1">🙋 알아요<small>애매(1)까지</small></button>' +
+      '</div>' +
+      '<div class="g10-blink-speeds">' + G10_BLINK_SPEEDS.map(s => '<button class="g10-chip' + (s.k === st.speed ? ' on' : '') + '" data-g10bspeed="' + s.k + '" aria-pressed="' + (s.k === st.speed ? 'true' : 'false') + '">' + s.icon + ' ' + s.label + ' ' + (s.wordMs / 1000).toFixed(1) + '/' + (s.meanMs / 1000).toFixed(1) + '초</button>').join('') + '</div>' +
+      '<div class="g10-hub-note" style="text-align:center">단어 ' + (sp.wordMs / 1000).toFixed(1) + '초 → 뜻 ' + (sp.meanMs / 1000).toFixed(1) + '초 박자로 깜빡여요 · 탭하면 바로 다음 단어!</div>';
+  }
+  function g10BlinkSpeedSet(k) {
+    const st = g10; if (!st || st.mode !== 'blink') return;
+    const sp = G10_BLINK_SPEEDS.find(x => x.k === k); if (!sp) return;
+    st.speed = sp.k; st.faceSince = Date.now();
+    if (st.phase === 'run') { g10BlinkTimer(); g10Render(); } else { g10Render(); }
+  }
+  function g10BlinkAnswer(know) {
+    const st = g10; if (!st || st.mode !== 'blink' || st.phase !== 'run') return;
+    if (Date.now() < (st.lockUntil || 0)) return;
+    const w = st.list[st.idx]; if (!w) return;
+    if (know) {
+      st.known++; st.knownWords.push(w.word); g10CreditBlink(w.word, true);
+      if (g10QMap()[w.word]) g10QHit(w.word);
+      g10Fx(true);
+    } else {
+      st.unknown++; st.wrongWords.push(w.word);
+      g10QAdd(w.word); g10CreditBlink(w.word, false);
+      g10Fx(false);
+    }
+    st.idx++; st.face = 'word'; st.faceSince = Date.now(); st.lockUntil = Date.now() + G10_BLINK_LOCK_MS;
+    if (st.idx >= st.list.length) { g10StartBlinkRecall(); return; }
+    g10Render();
+    g10AutoSpeak(st.list[st.idx].word, 0.9);
+  }
+  function g10StartBlinkRecall() {
+    const st = g10; if (!st || st.mode !== 'blink') return;
+    const pool = st.list.filter(w => st.knownWords.indexOf(w.word) >= 0);
+    if (!pool.length) { g10FinishBlink(); return; }
+    const list = shuffle(pool).slice(0, Math.min(G10_BLINK_RECALL_N, pool.length));
+    st.phase = 'recall';
+    st.recall = { list: list, idx: 0, ok: 0, bad: 0, wrongWords: [] };
+    st.q = { w: list[0], opts: g10MeaningOpts(list[0]), ans: list[0].meaning };
+    st.picked = null; st.locked = false;
+    g10StopTimer();
+    g10Render();
+    g10AutoSpeak(list[0].word, 0.9);
+  }
+  function g10BlinkRecallHtml(st) {
+    const r = st.recall; const w = r.list[r.idx]; const picked = st.picked;
+    const opts = st.q.opts.map((o, i) => {
+      let cls = 'g10-opt';
+      if (picked !== null) { if (o === st.q.ans) cls += ' right'; else if (o === picked) cls += ' wrong'; }
+      return '<button class="' + cls + '" data-g10pick="' + i + '">' + escapeHtml(o) + '</button>';
+    }).join('');
+    let fb = '<div class="g10-fb empty" id="g10Fb"></div>';
+    if (picked !== null) {
+      const ok = picked === st.q.ans;
+      fb = '<div class="g10-fb ' + (ok ? 'ok' : 'bad') + g10FxCls(ok) + '" id="g10Fb">' + (ok ? '⭕ 정답! 진짜 기억에 남았어요' : '❌ 정답: ' + escapeHtml(st.q.ans) + ' — 오답 큐에 담았어요') + '</div>';
+    }
+    return g10TopHtml(st, '회상 ' + (r.idx + 1) + '/' + r.list.length) +
+      '<div class="g10-loop-hud" data-g10recall="1"><b>🎯 깜빡이 회상 퀴즈</b><span>맞힘 ' + r.ok + ' · 틀림 ' + r.bad + '</span></div>' +
+      '<div class="g10-loop-card" data-g10screen="recall">' +
+        '<div class="g10-loop-kind">🇰🇷 이 단어의 뜻은?</div>' +
+        '<div class="g10-word" data-g10word="' + escapeHtml(w.word) + '">' + escapeHtml(w.word) + '</div>' +
+        '<div class="g10-sayrow"><button class="g10-saybtn" data-g10say="cur">🔊 다시 듣기</button></div>' +
+        '<div class="g10-opts">' + opts + '</div>' + fb + g10AudioHintHtml() +
+      '</div>';
+  }
+  function g10BlinkRecallPick(i) {
+    const st = g10; if (!st || st.mode !== 'blink' || st.phase !== 'recall' || st.locked) return;
+    const r = st.recall; const w = r.list[r.idx];
+    const picked = st.q.opts[i]; if (picked === undefined) return;
+    const ok = picked === st.q.ans;
+    st.picked = picked; st.locked = true;
+    if (ok) r.ok++; else { r.bad++; r.wrongWords.push(w.word); g10QAdd(w.word); g10Credit(w.word, false); }
+    g10Fx(ok);
+    g10Render();
+    const tok = ++st.tok;
+    setTimeout(() => {
+      if (g10 !== st || st.tok !== tok || st.phase !== 'recall') return;
+      r.idx++;
+      if (r.idx >= r.list.length) { g10FinishBlink(); return; }
+      st.q = { w: r.list[r.idx], opts: g10MeaningOpts(r.list[r.idx]), ans: r.list[r.idx].meaning };
+      st.picked = null; st.locked = false;
+      g10Render();
+      g10AutoSpeak(r.list[r.idx].word, 0.9);
+    }, ok ? G10_NEXT_OK_MS : G10_NEXT_BAD_MS);
+  }
+  function g10FinishBlink() {
+    const st = g10; if (!st || st.mode !== 'blink' || st.phase === 'done') return;
+    st.phase = 'done'; g10StopTimer();
+    g10StatCount('plays');
+    g10Render();
+  }
+  function g10BlinkDoneHtml(st) {
+    const r = st.recall;
+    return g10TopHtml(st, '') +
+      '<div class="g10-result" data-g10done="blink">' +
+        '<span class="lv-kicker">✨ 깜빡이 한 판 완료</span>' +
+        '<div class="g10-result-score">' + st.known + '<small>/ ' + st.list.length + ' 알아요</small></div>' +
+        '<div class="g10-result-name">' + (st.unknown === 0 ? '🎉 다 안다고 했어요 — 완벽!' : (st.known >= st.list.length * 0.7 ? '👍 좋아요! 모르는 ' + st.unknown + '개는 오답 큐로' : '💪 모르는 단어는 무한 반복으로!')) + '</div>' +
+        '<div class="g10-result-desc">' + (r ? '🎯 회상 ' + r.list.length + '문제 중 ' + r.ok + '개 정답 — 알아요만으로는 단계 1(애매)까지만 올라가요.' : '🤷 몰라요로 고른 단어는 오답 큐에 담겼어요.') + '</div>' +
+        '<div class="g10-res-grid"><div><b>' + st.known + '</b><span>🙋 알아요</span></div><div><b>' + st.unknown + '</b><span>🤷 몰라요</span></div><div><b>' + (r ? r.ok + '/' + r.list.length : '0') + '</b><span>🎯 회상</span></div></div>' +
+        g10WrongChipsHtml(st.wrongWords.concat(r ? r.wrongWords : [])) +
+        g10ResultBtnsHtml() +
+      '</div>';
+  }
+
+  // =====================================================================
+  // 🎨 3) 그림 학습 — 픽사풍 웃긴 장면 24컷 + 이모지 컬러 장면 카드 · 스펠링 가림 · 뜻 매칭
+  // =====================================================================
+  function g10PictureList(n) {
+    const base = g10SmartList(40);
+    const imgs = base.filter(w => w.img), rest = base.filter(w => !w.img);
+    const pickImgs = imgs.slice(0, Math.min(5, imgs.length));
+    const pickRest = rest.slice(0, Math.max(0, n - pickImgs.length));
+    return shuffle(pickImgs.concat(pickRest));
+  }
+  function g10StartPicture() {
+    g10StopTimer();
+    g10AudioUnlock();
+    const st = { mode: 'picture', phase: 'run', tok: 0, list: g10PictureList(G10_PIC_BATCH), idx: 0, q: null,
+      picked: null, locked: false, ok: 0, bad: 0, wrongWords: [] };
+    g10 = st;
+    g10Show();
+    g10NextPictureQ();
+  }
+  function g10NextPictureQ() {
+    const st = g10; if (!st || st.mode !== 'picture' || st.phase !== 'run') return;
+    if (st.idx >= st.list.length) { st.phase = 'done'; g10StatCount('plays'); g10Render(); return; }
+    const w = st.list[st.idx];
+    st.q = { w: w, opts: g10MeaningOpts(w), ans: w.meaning };
+    st.picked = null; st.locked = false;
+    g10Render();
+    g10AutoSpeak(w.word, 0.88);
+  }
+  function g10PicturePick(i) {
+    const st = g10; if (!st || st.mode !== 'picture' || st.phase !== 'run' || st.locked) return;
+    const picked = st.q.opts[i]; if (picked === undefined) return;
+    const w = st.q.w; const ok = picked === st.q.ans;
+    st.picked = picked; st.locked = true;
+    if (ok) { st.ok++; g10Credit(w.word, true); if (g10QMap()[w.word]) g10QHit(w.word); }
+    else { st.bad++; st.wrongWords.push(w.word); g10QAdd(w.word); g10Credit(w.word, false); }
+    g10Fx(ok);
+    g10Render();
+    if (ok) {
+      const tok = ++st.tok;
+      setTimeout(() => { if (g10 !== st || st.tok !== tok) return; if (st.phase === 'run' && st.locked) g10PictureNext(); }, 800);
+    }
+  }
+  function g10PictureNext() {
+    const st = g10; if (!st || st.mode !== 'picture' || st.phase !== 'run' || !st.locked) return;
+    st.idx++; st.locked = false; st.picked = null;
+    g10NextPictureQ();
+  }
+  function g10PictureHtml(st) {
+    const q = st.q; const w = q.w; const picked = st.picked; const done = picked !== null;
+    const art = w.img
+      ? '<div class="g10-pic-img"><img src="' + escapeHtml(w.img) + '" alt="단어 그림" width="512" height="512" loading="eager" decoding="async"></div>'
+      : '<div class="g10-pic-emoji" data-h="' + (w.word.length % 5) + '"><span>' + escapeHtml(w.emoji || '📘') + '</span>' + (done ? '<small>' + escapeHtml(w.scene || '') + '</small>' : '') + '</div>';
+    const opts = q.opts.map((o, i) => {
+      let cls = 'g10-opt';
+      if (done) { if (o === q.ans) cls += ' right'; else if (o === picked) cls += ' wrong'; }
+      return '<button class="' + cls + '" data-g10pick="' + i + '">' + escapeHtml(o) + '</button>';
+    }).join('');
+    let body = '<div class="g10-pic-card" data-g10screen="picture">' + art;
+    if (done) {
+      body += '<div class="g10-pic-reveal"><div class="g10-word">' + escapeHtml(w.word) + '</div>' +
+        '<div class="g10-sound">소리 · ' + escapeHtml(w.ko_sound) + '</div>' +
+        '<div class="g10-pic-ex">' + escapeHtml(w.ex_en) + '<small>' + escapeHtml(w.ex_ko) + '</small></div></div>';
+    } else {
+      body += '<div class="g10-pic-reveal"><span class="g10-pic-tag">🤫 스펠링은 비밀 — 그림을 보고 뜻을 골라요</span></div>';
+    }
+    body += '<div style="padding:0 12px 12px">' +
+      '<div class="g10-sayrow"><button class="g10-saybtn" data-g10say="cur">🔊 단어 소리 다시 듣기</button></div>' +
+      '<div class="g10-opts">' + opts + '</div>' +
+      (done ? '<div class="g10-fb ' + (picked === q.ans ? 'ok' : 'bad') + g10FxCls(picked === q.ans) + '">' + (picked === q.ans ? '✅ 정답! 소리 내어 한 번 읽어 보세요.' : '❌ 아쉬워요 — 정답은 "' + escapeHtml(q.ans) + '" · 오답 큐에 담았어요') + '</div>' +
+        '<button class="btn-primary g10-nextbtn" data-g10next="1" style="width:100%">' + (st.idx === st.list.length - 1 ? '결과 보기 →' : '다음 그림 →') + '</button>' : '') +
+      g10AudioHintHtml() + '</div></div>';
+    return g10TopHtml(st, (st.idx + 1) + '/' + st.list.length) +
+      '<div class="tp-bar" style="margin-bottom:8px"><i style="width:' + Math.round(st.idx / st.list.length * 100) + '%"></i></div>' + body;
+  }
+  function g10PictureDoneHtml(st) {
+    return g10TopHtml(st, '') +
+      '<div class="g10-result" data-g10done="picture">' +
+        '<span class="lv-kicker">🎨 그림 학습 완료</span>' +
+        '<div class="g10-result-score">' + st.ok + '<small>/ ' + st.list.length + ' 정답</small></div>' +
+        '<div class="g10-result-name">' + (st.bad === 0 ? '🎉 그림으로 다 맞혔어요!' : '👍 ' + st.ok + '개 맞힘 — 틀린 ' + st.bad + '개는 오답 큐로') + '</div>' +
+        '<div class="g10-result-desc">틀린 단어는 무한 반복에서 다른 문형으로 2번 연속 맞히면 졸업이에요.</div>' +
+        '<div class="g10-res-grid"><div><b>' + st.ok + '</b><span>맞힘</span></div><div><b>' + st.bad + '</b><span>틀림</span></div><div><b>' + st.list.length + '</b><span>본 단어</span></div></div>' +
+        g10WrongChipsHtml(st.wrongWords) +
+        g10ResultBtnsHtml() +
+      '</div>';
+  }
+
+  // =====================================================================
+  // 🧱 4) 테트리스 단어 외우기 — 낙하 시간 고정 6.0→3.6초 · 오답 줄은 점수 없음 · 5연속 보너스
+  // =====================================================================
+  function g10TetFallMs(st) { return Math.max(G10_TET_FALL_MIN, G10_TET_FALL_MS - (st.level - 1) * G10_TET_FALL_STEP); }
+  function g10StartTetris() {
+    g10StopTimer();
+    g10AudioUnlock();
+    const st = { mode: 'tetris', phase: 'run', tok: 0, cols: G10_TET_COLS, rows: G10_TET_ROWS, cell: G10_TET_CELL,
+      stack: [], score: 0, combo: 0, maxCombo: 0, lines: 0, destroyed: 0, level: 1,
+      q: null, picked: null, locked: false, fb: null, wrongWords: [], lastWord: '', gain: 0, lineBonus: 0, comboBonus: 0 };
+    for (let c = 0; c < st.cols; c++) st.stack.push([]);
+    g10 = st;
+    g10Show();
+    g10NextTetQ();
+    g10Timer = setInterval(g10TetTick, 50);
+  }
+  function g10TetColsAvail(st) { const a = []; for (let c = 0; c < st.cols; c++) if (st.stack[c].length < st.rows) a.push(c); return a; }
+  function g10NextTetQ() {
+    const st = g10; if (!st || st.mode !== 'tetris' || st.phase !== 'run') return;
+    const avail = g10TetColsAvail(st);
+    if (!avail.length) { g10FinishTetris(); return; }
+    avail.sort((a, b) => st.stack[a].length - st.stack[b].length);
+    const pool = avail.slice(0, Math.min(2, avail.length));
+    const col = pool[Math.floor(Math.random() * pool.length)];
+    const w = g10PickWord(st.lastWord);
+    st.lastWord = w.word;
+    const limit = (st.rows - (st.stack[col].length + 1)) * st.cell;
+    st.q = { w: w, opts: g10MeaningOpts(w), ans: w.meaning, col: col, y: 0, limit: limit, total: g10TetFallMs(st), startedAt: Date.now() };
+    st.picked = null; st.locked = false; st.fb = null; st.lineBonus = 0; st.comboBonus = 0;
+    g10Render();
+    g10AutoSpeak(w.word, 0.92);
+  }
+  function g10TetTick() {
+    const st = g10; if (!st || st.mode !== 'tetris' || st.phase !== 'run' || st.locked || !st.q) return;
+    const elapsed = Date.now() - st.q.startedAt;
+    const ratio = Math.min(1, elapsed / st.q.total);
+    st.q.y = st.q.limit * ratio;
+    if (ratio >= 1) { g10TetFail(null, 'bottom'); return; }
+    const el = document.getElementById('g10TetFall');
+    if (el) el.style.top = st.q.y + 'px';
+    const tl = document.getElementById('g10TetTime');
+    if (tl) tl.textContent = '바닥까지 ' + Math.max(0, (st.q.total - elapsed) / 1000).toFixed(1) + '초';
+  }
+  function g10TetPick(i) {
+    const st = g10; if (!st || st.mode !== 'tetris' || st.phase !== 'run' || st.locked) return;
+    const picked = st.q.opts[i]; if (picked === undefined) return;
+    const w = st.q.w; const ok = picked === st.q.ans;
+    st.picked = picked;
+    if (ok) {
+      const tok = ++st.tok;
+      st.locked = true;
+      st.combo++; st.maxCombo = Math.max(st.maxCombo, st.combo); st.destroyed++;
+      st.gain = 10 + Math.min(st.combo - 1, 5) * 2 + st.level * 2;
+      st.score += st.gain;
+      st.level = 1 + Math.floor(st.destroyed / G10_TET_LVUP);
+      // 5연속 정답 → 맨 아래 줄 제거 +50 (3AI: 오답 블록 정리와 분리된 정답 보상)
+      if (st.combo % 5 === 0 && st.stack.some(c => c.length)) {
+        st.stack.forEach(c => { if (c.length) c.shift(); });
+        st.lineBonus = 50; st.comboBonus = 50; st.score += 50; st.lines++;
+      }
+      st.fb = 'ok';
+      g10Credit(w.word, true);
+      if (g10QMap()[w.word]) g10QHit(w.word);
+      g10BestSave('tetris', st.score);
+      g10Fx(true);
+      g10Render();
+      setTimeout(() => { if (g10 !== st || st.tok !== tok) return; if (st.phase === 'run') g10NextTetQ(); }, 320);
+    } else {
+      g10QAdd(w.word); g10Credit(w.word, false);
+      g10Fx(false);
+      g10TetFail(picked, 'bad');
+    }
+  }
+  function g10TetFail(picked, reason) {
+    const st = g10; if (!st || st.mode !== 'tetris' || st.phase !== 'run' || st.locked) return;
+    const tok = ++st.tok;
+    st.locked = true;
+    const w = st.q.w;
+    if (reason === 'bottom') { st.picked = null; g10QAdd(w.word); g10Credit(w.word, false); }
+    else st.picked = picked;
+    st.stack[st.q.col].push(w.word);
+    st.combo = 0; st.wrongWords.push(w.word);
+    st.fb = reason;
+    // 오답·바닥 블록으로 4칸이 다 찬 줄은 정리만 하고 점수는 없다 (오답 보상 금지)
+    const row = st.stack[st.q.col].length - 1;
+    if (row < st.rows && st.stack.every(c => c.length > row)) {
+      st.stack.forEach(c => c.splice(row, 1));
+      st.lines++; st.lineBonus = 0; st.badLine = true;
+    }
+    if (st.stack.some(c => c.length >= st.rows)) st.fb = 'over';
+    g10Render();
+    setTimeout(() => {
+      if (g10 !== st || st.tok !== tok) return;
+      if (st.phase !== 'run') return;
+      if (st.stack.some(c => c.length >= st.rows)) { g10FinishTetris(); return; }
+      g10NextTetQ();
+    }, reason === 'bottom' ? 1200 : 1000);
+  }
+  function g10FinishTetris() {
+    const st = g10; if (!st || st.mode !== 'tetris' || st.phase !== 'run') return;
+    st.phase = 'done'; g10StopTimer();
+    st.newBest = g10BestSave('tetris', st.score);
+    g10StatCount('plays');
+    g10Render();
+  }
+  function g10TetFieldHtml(st) {
+    const W = st.cols, cell = st.cell;
+    let h = '<div class="g10-tet-field" id="g10TetField" data-g10tet="1" data-g10stack="' + st.stack.map(c => c.length).join(',') + '" style="height:' + (st.rows * cell) + 'px">';
+    for (let c = 1; c < W; c++) h += '<div class="g10-tet-line" style="left:' + (c * 100 / W) + '%"></div>';
+    for (let r = 1; r < st.rows; r++) h += '<div class="g10-tet-rowline" style="top:' + (r * cell) + 'px"></div>';
+    for (let c = 0; c < W; c++) {
+      const col = st.stack[c] || [];
+      for (let i = 0; i < col.length; i++) h += '<div class="g10-tet-block" style="left:' + (c * 100 / W) + '%;bottom:' + (i * cell) + 'px"><span>' + escapeHtml(col[i]) + '</span></div>';
+    }
+    if (st.q && !st.locked) h += '<div class="g10-tet-fall" id="g10TetFall" style="left:' + (st.q.col * 100 / W) + '%;top:' + st.q.y + 'px"><span>' + escapeHtml(st.q.w.word) + '</span></div>';
+    if (st.q && st.locked && st.fb === 'ok') h += '<div class="g10-tet-fall boom" id="g10TetFall" style="left:' + (st.q.col * 100 / W) + '%;top:' + st.q.y + 'px"><span>💥</span></div>';
+    h += '</div>';
+    return h;
+  }
+  function g10TetrisHtml(st) {
+    const q = st.q; const picked = st.picked; const locked = st.locked;
+    let opts = '';
+    if (q) opts = q.opts.map((o, i) => {
+      let cls = 'g10-opt';
+      if (locked) { if (o === q.ans) cls += ' right'; else if (o === picked) cls += ' wrong'; }
+      return '<button class="' + cls + '" data-g10pick="' + i + '">' + escapeHtml(o) + '</button>';
+    }).join('');
+    let fb = '<div class="g10-fb empty" id="g10Fb"></div>';
+    if (locked && q) {
+      if (st.fb === 'ok') fb = '<div class="g10-fb ok' + g10FxCls(true) + '" id="g10Fb">💥 격파! +' + st.gain + '점' + (st.combo >= 2 ? ' · 🔥 ' + st.combo + '콤보' : '') + (st.comboBonus ? ' · 5연속 보너스! 맨 아래 줄 제거 +' + st.comboBonus : (st.lineBonus ? ' · 🎉 라인 클리어 +' + st.lineBonus : '')) + '</div>';
+      else if (st.fb === 'over') fb = '<div class="g10-fb bad' + g10FxCls(false) + '" id="g10Fb">☠️ 블록이 5개까지 쌓였어요! 정답: ' + escapeHtml(q.ans) + '</div>';
+      else if (st.fb === 'bottom') fb = '<div class="g10-fb bad' + g10FxCls(false) + '" id="g10Fb">⏱ 바닥! 정답: ' + escapeHtml(q.ans) + ' — 블록이 쌓였어요' + (st.badLine ? ' · 오답 줄 정리(점수 없음)' : '') + '</div>';
+      else fb = '<div class="g10-fb bad' + g10FxCls(false) + '" id="g10Fb">❌ 정답: ' + escapeHtml(q.ans) + ' — 블록이 쌓이고 오답 큐에 담겼어요' + (st.badLine ? ' · 오답 줄 정리(점수 없음)' : '') + '</div>';
+    }
+    const elapsed = q && !locked ? (Date.now() - q.startedAt) : 0;
+    return g10TopHtml(st, st.score + '점') +
+      '<div data-g10screen="tetris">' +
+        '<div class="g10-tet-hud"><div><b>' + st.score + '</b><span>점수</span></div><div><b>🔥' + Math.max(st.combo, 1) + '</b><span>콤보</span></div><div><b>' + st.lines + '</b><span>라인</span></div><div><b>Lv.' + st.level + '</b><span>낙하 ' + (g10TetFallMs(st) / 1000).toFixed(1) + '초</span></div></div>' +
+        g10TetFieldHtml(st) +
+        (q ? '<div class="g10-tet-q"><span>🇰🇷 이 단어의 뜻을 눌러 블록을 격파하세요!</span> <span id="g10TetTime">바닥까지 ' + Math.max(0, ((q.total || 1) - elapsed) / 1000).toFixed(1) + '초</span>' +
+          '<div class="g10-sayrow"><button class="g10-saybtn" data-g10say="cur">🔊 다시 듣기</button></div></div>' +
+          '<div class="g10-tet-opts">' + opts + '</div>' : '') +
+        fb + g10AudioHintHtml() +
+      '</div>';
+  }
+  function g10TetrisDoneHtml(st) {
+    return g10TopHtml(st, '') +
+      '<div class="g10-result" data-g10done="tetris">' +
+        '<span class="lv-kicker">🧱 테트리스 단어 외우기 종료</span>' +
+        '<div class="g10-result-score">' + st.score + '<small>점</small></div>' +
+        '<div class="g10-result-name">' + (st.newBest ? '🏆 최고 점수 갱신!' : (st.destroyed >= 10 ? '🔥 블록을 잘 격파했어요!' : '한 판 더 해 볼까?')) + '</div>' +
+        '<div class="g10-result-desc">블록 격파 ' + st.destroyed + '개 · 라인 정리 ' + st.lines + '줄 · Lv.' + st.level + ' 도달</div>' +
+        '<div class="g10-res-grid"><div><b>' + st.destroyed + '</b><span>격파</span></div><div><b>' + st.lines + '</b><span>라인</span></div><div><b>x' + st.maxCombo + '</b><span>최대 콤보</span></div></div>' +
+        g10WrongChipsHtml(st.wrongWords) +
+        g10ResultBtnsHtml() +
+      '</div>';
+  }
+
+  // =====================================================================
+  // ♾️ 5) 틀린 것 무한 반복 — 0개까지 재출제 · 문형 교대 2연속 정답 졸업 · 30문제/3분 상한
+  // =====================================================================
+  function g10StartLoop() {
+    g10StopTimer();
+    g10AudioUnlock();
+    const words = shuffle(g10QWords());
+    if (!words.length) { g10 = { mode: 'loop', phase: 'intro', tok: 0 }; g10Show(); g10Render(); return; }
+    const st = { mode: 'loop', phase: 'run', tok: 0, queue: words, total: words.length, q: null, picked: null, locked: false,
+      fb: null, graduated: [], answered: 0, correct: 0, wrong: 0, misses: 0, deferred: [], missMap: {}, startedAt: Date.now(), capped: false };
+    g10 = st;
+    g10Show();
+    g10NextLoopQ();
+  }
+  function g10NextLoopQ() {
+    const st = g10; if (!st || st.mode !== 'loop' || st.phase !== 'run') return;
+    if (!st.queue.length) { g10FinishLoop(false); return; }
+    if (st.answered >= G10_LOOP_CAP_Q || Date.now() - st.startedAt >= G10_LOOP_CAP_MS) { st.capped = true; g10FinishLoop(true); return; }
+    const word = st.queue[0]; const w = W_MAP[word];
+    if (!w) { st.queue.shift(); return g10NextLoopQ(); }
+    const type = st.answered % 2 === 0 ? 'm' : 'w';
+    if (type === 'm') st.q = { type: 'm', w: w, opts: g10MeaningOpts(w), ans: w.meaning };
+    else st.q = { type: 'w', w: w, opts: g10WordOpts(w), ans: w.word };
+    st.picked = null; st.locked = false; st.fb = null;
+    g10Render();
+    // 뜻→영어(정답이 영어 단어인 문제)에서는 정답 음성을 미리 재생하지 않는다 (3AI 합의)
+    if (type === 'm') g10AutoSpeak(w.word, 0.9);
+  }
+  function g10LoopPick(i) {
+    const st = g10; if (!st || st.mode !== 'loop' || st.phase !== 'run' || st.locked) return;
+    const picked = st.q.opts[i]; if (picked === undefined) return;
+    st.locked = true; st.picked = picked;
+    const ok = picked === st.q.ans; const word = st.q.w.word;
+    st.answered++;
+    if (ok) {
+      st.correct++; g10Credit(word, true);
+      const grad = g10QHit(word);
+      st.queue.shift();
+      if (grad) { st.graduated.push(word); st.fb = 'grad'; }
+      else {
+        const pos = Math.min(st.queue.length, Math.max(0, G10_GAP - 1));
+        st.queue.splice(pos, 0, word);
+        st.fb = 'ok';
+      }
+      g10Fx(true);
+    } else {
+      st.wrong++; st.misses++; g10QMiss(word); g10Credit(word, false);
+      st.queue.shift();
+      st.missMap[word] = (st.missMap[word] || 0) + 1;
+      if (st.missMap[word] >= G10_LOOP_DEFER) { st.deferred.push(word); st.fb = 'defer'; }
+      else {
+        const pos = Math.min(st.queue.length, Math.max(0, G10_GAP - 1));
+        st.queue.splice(pos, 0, word);
+        st.fb = 'bad';
+      }
+      g10Fx(false);
+    }
+    g10Render();
+    const tok = ++st.tok;
+    setTimeout(() => { if (g10 !== st || st.tok !== tok) return; if (st.phase === 'run') g10NextLoopQ(); }, ok ? G10_NEXT_OK_MS : G10_NEXT_BAD_MS);
+  }
+  function g10FinishLoop(capped) {
+    const st = g10; if (!st || st.mode !== 'loop' || st.phase !== 'run') return;
+    st.capped = !!capped;
+    st.phase = 'done'; g10StopTimer();
+    if (st.capped) g10StatCount('plays'); else g10StatCount('loopCleared');
+    g10Render();
+  }
+  function g10LoopHtml(st) {
+    const q = st.q; const picked = st.picked; const locked = st.locked;
+    if (!q) return '';
+    const left = new Set(st.queue).size;
+    const opts = q.opts.map((o, i) => {
+      let cls = 'g10-opt';
+      if (locked) { if (o === q.ans) cls += ' right'; else if (o === picked) cls += ' wrong'; }
+      return '<button class="' + cls + '" data-g10pick="' + i + '">' + escapeHtml(o) + '</button>';
+    }).join('');
+    let fb = '<div class="g10-fb empty" id="g10Fb"></div>';
+    if (locked) {
+      if (st.fb === 'grad') fb = '<div class="g10-fb ok' + g10FxCls(true) + '" id="g10Fb">🎓 ' + escapeHtml(q.w.word) + ' — 2번 연속 정답! 졸업!</div>';
+      else if (st.fb === 'ok') fb = '<div class="g10-fb ok' + g10FxCls(true) + '" id="g10Fb">⭕ 맞았어요! 한 번 더 맞히면 졸업 (' + g10QStreak(q.w.word) + '/' + G10_GRAD + ')</div>';
+      else if (st.fb === 'defer') fb = '<div class="g10-fb bad' + g10FxCls(false) + '" id="g10Fb">❌ 정답: ' + escapeHtml(q.ans) + ' — 4번 틀려서 내일 다시 볼게요 · 힌트: ' + escapeHtml(q.w.ko_sound) + '</div>';
+      else fb = '<div class="g10-fb bad' + g10FxCls(false) + '" id="g10Fb">❌ 정답: ' + escapeHtml(q.ans) + ' — 연속 정답 0으로, 3문제 뒤 다시 물어봐요</div>';
+    }
+    const prompt = q.type === 'm'
+      ? '<div class="g10-loop-kind">🇰🇷 이 단어의 뜻은?</div><div class="g10-word" data-g10word="' + escapeHtml(q.w.word) + '">' + escapeHtml(q.w.word) + '</div><div class="g10-sayrow"><button class="g10-saybtn" data-g10say="cur">🔊 다시 듣기</button></div>'
+      : '<div class="g10-loop-kind">🔤 뜻에 맞는 영어 단어는?</div><div class="g10-word ko" data-g10word="' + escapeHtml(q.w.word) + '">' + escapeHtml(q.w.meaning) + '</div><div class="g10-sound">🇰🇷 ' + escapeHtml(q.w.meaning) + '</div>';
+    return g10TopHtml(st, '남은 ' + left + '개') +
+      '<div class="g10-loop-hud" data-g10left="' + left + '"><b>♾️ 남은 틀린 단어 ' + left + '개</b><span>🎓 졸업 ' + st.graduated.length + ' · 맞힘 ' + st.correct + ' · 틀림 ' + st.wrong + ' · ' + st.answered + '/' + G10_LOOP_CAP_Q + '</span></div>' +
+      '<div class="g10-loop-card" data-g10screen="loop">' + prompt +
+        '<div class="g10-opts' + (q.type === 'w' ? ' one' : '') + '">' + opts + '</div>' + fb + g10AudioHintHtml() +
+      '</div>' +
+      '<div class="g10-hub-note" style="text-align:center">틀리면 연속 정답이 0으로 돌아가요 · 다른 문형으로 2번 연속 맞히면 졸업 🎓</div>';
+  }
+  function g10LoopDoneHtml(st) {
+    const rest = g10QCount();
+    const deferred = st.deferred || [];
+    const perfect = rest === 0;
+    return g10TopHtml(st, '') +
+      '<div class="g10-result" data-g10done="loop" data-g10left="' + rest + '" data-g10capped="' + (st.capped ? '1' : '0') + '">' +
+        '<div class="g10-clear"><div class="e">' + (perfect ? '🎉' : '⏰') + '</div><h3>' + (perfect ? '틀린 단어 0개! 완벽!' : (st.capped ? '오늘의 집중 교정 완료!' : '오늘 몫 완료!')) + '</h3>' +
+        '<p>' + (perfect ? '이번 판에서 <b>' + st.graduated.length + '개</b> 단어를 졸업했어요.<br>맞힘 ' + st.correct + ' · 틀림 ' + st.wrong + ' — 계속 맞히면 진짜 내 단어가 돼요.' : '남은 <b>' + rest + '개</b>는 내일 이어서 해요.<br>맞힘 ' + st.correct + ' · 틀림 ' + st.wrong + (deferred.length ? ' · 오늘 4번 틀려 이월한 단어 ' + deferred.length + '개' : '')) + '</p></div>' +
+        g10WrongChipsHtml(st.graduated, 'grad') +
+        (deferred.length ? g10WrongChipsHtml(deferred) : '') +
+        '<div class="g10-res-btns">' +
+          (rest ? '<button class="btn-primary" data-g10restart="1">♾️ 남은 틀린 단어 계속 (' + rest + '개)</button>' : '') +
+          '<button class="btn-primary" data-g10close="1">닫기</button>' +
+          '<button class="btn-ghost" data-g10open="speed">⚡ 스피드 한 판 더 놀기</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // ---------------------------------------------------------------- ⚙️ 공통 pick/next dispatcher
+  function g10Pick(i) {
+    const st = g10; if (!st) return;
+    if (st.mode === 'speed') return g10SpeedPick(i);
+    if (st.mode === 'blink') return g10BlinkRecallPick(i);
+    if (st.mode === 'picture') return g10PicturePick(i);
+    if (st.mode === 'tetris') return g10TetPick(i);
+    if (st.mode === 'loop') return g10LoopPick(i);
+  }
+  function g10SayCur() {
+    const st = g10; if (!st) return;
+    let w = null;
+    if (st.mode === 'blink') { if (st.phase === 'recall' && st.recall) w = st.recall.list[st.recall.idx]; else w = st.list && st.list[st.idx]; }
+    else if (st.q && st.q.w) w = st.q.w;
+    if (w) { g10AudioUnlock(); g10AutoSpeak(w.word, 0.88); }
+  }
+
+  // ---------------------------------------------------------------- ⚙️ v10 이벤트 (capture)
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const btn = t && t.closest ? t.closest('button') : null;
+    if (!btn || !btn.dataset) return;
+    const d = btn.dataset;
+    const stop = () => { e.stopPropagation(); e.preventDefault(); };
+    if (d.g10open !== undefined) { stop(); g10Open(d.g10open); return; }
+    if (d.g10close !== undefined) { stop(); g10Close(); return; }
+    if (d.g10start !== undefined) { stop(); g10StartFromIntro(); return; }
+    if (d.g10restart !== undefined) { stop(); g10Restart(); return; }
+    if (d.g10pick !== undefined) { stop(); g10Pick(parseInt(d.g10pick, 10)); return; }
+    if (d.g10next !== undefined) { stop(); if (g10 && g10.mode === 'picture') g10PictureNext(); return; }
+    if (d.g10say !== undefined) { stop(); g10SayCur(); return; }
+    if (d.g10know !== undefined) { stop(); g10BlinkAnswer(d.g10know === '1'); return; }
+    if (d.g10bspeed !== undefined) { stop(); g10BlinkSpeedSet(d.g10bspeed); return; }
+    if (d.g10round !== undefined) { stop(); if (g10 && g10.mode === 'speed' && g10.phase === 'intro') { g10.round = parseInt(d.g10round, 10) || 1; g10Render(); } return; }
+    if (d.g10roundstart !== undefined) { stop(); const rr = parseInt(d.g10roundstart, 10) || 1; g10 = { mode: 'speed', phase: 'intro', tok: 0, speed: 'slow', round: rr }; g10AudioUnlock(); g10StartSpeed(); return; }
+    if (d.g10mute !== undefined) { stop(); g10SetMuted(!g10IsMuted()); if (g10) g10Render(); return; }
+  }, true);
+
+  // QA/디버그용 공개 핸들
+  window.ENG90_V10 = {
+    modes: G10_MODES.map(m => m.k),
+    cfg: () => ({ GRAD: G10_GRAD, SPEED_MS: G10_SPEED_MS, ROUND_WORDS: G10_ROUND_WORDS, ROUNDS: G10_ROUNDS, COMBO_CAP: G10_SPEED_COMBO_CAP,
+      FEVER_AT: G10_FEVER_AT, FEVER_MS: G10_FEVER_MS, NEXT_OK: G10_NEXT_OK_MS, NEXT_BAD: G10_NEXT_BAD_MS, GAP: G10_GAP,
+      BLINK: G10_BLINK_SPEEDS, BLINK_BATCH: G10_BLINK_BATCH, BLINK_RECALL_N: G10_BLINK_RECALL_N, PIC_BATCH: G10_PIC_BATCH,
+      TET_COLS: G10_TET_COLS, TET_ROWS: G10_TET_ROWS, TET_CELL: G10_TET_CELL, TET_FALL_MS: G10_TET_FALL_MS, TET_FALL_STEP: G10_TET_FALL_STEP, TET_FALL_MIN: G10_TET_FALL_MIN,
+      LOOP_CAP_Q: G10_LOOP_CAP_Q, LOOP_CAP_MS: G10_LOOP_CAP_MS, LOOP_DEFER: G10_LOOP_DEFER }),
+    open: (m) => g10Open(m), close: () => g10Close(), start: () => g10StartFromIntro(), restart: () => g10Restart(),
+    state: () => g10 ? { mode: g10.mode, phase: g10.phase, score: g10.score || 0, idx: g10.idx || 0, len: g10.list ? g10.list.length : 0,
+      timeLeft: g10.timeLeft || 0, combo: g10.combo || 0, destroyed: g10.destroyed || 0, lines: g10.lines || 0, level: g10.level || 0,
+      known: g10.known || 0, unknown: g10.unknown || 0, graduated: g10.graduated ? g10.graduated.slice() : [], face: g10.face || '',
+      round: g10.round || 0, solved: g10.solved ? g10.solved.length : 0, cleared: !!g10.cleared, capped: !!g10.capped, deferred: g10.deferred ? g10.deferred.slice() : [],
+      fever: Date.now() < (g10.feverUntil || 0), recall: g10.recall ? { idx: g10.recall.idx, len: g10.recall.list.length, ok: g10.recall.ok, bad: g10.recall.bad } : null,
+      answered: g10.answered || 0, qlen: g10.queue ? g10.queue.length : 0 } : null,
+    cur: () => {
+      const st = g10; if (!st) return null;
+      if (st.mode === 'blink' && st.phase === 'recall' && st.q) return { mode: 'blink', phase: 'recall', word: st.q.w.word, ans: st.q.ans, opts: st.q.opts.slice(), locked: !!st.locked };
+      if (st.mode === 'blink') { const w = st.list && st.list[st.idx]; return w ? { mode: 'blink', word: w.word, face: st.face, idx: st.idx, len: st.list.length } : null; }
+      if (st.q) return { mode: st.mode, word: st.q.w.word, ans: st.q.ans, opts: st.q.opts.slice(), locked: !!st.locked, type: st.q.type || '', left: st.queue ? new Set(st.queue).size : 0, streak: g10QStreak(st.q.w.word), col: st.q.col, y: st.q.y, limit: st.q.limit, total: st.q.total || 0 };
+      return null;
+    },
+    queue: () => g10QMap(), queueCount: () => g10QCount(), queueWords: () => g10QWords(),
+    r10: () => g10R10(), roundWords: (r) => g10RoundWords(r).map(w => w.word),
+    audio: () => ({ unlocked: g10AudioUnlocked, blocked: g10AudioBlocked, plays: g10AudioPlays, last: g10AudioLast, muted: g10IsMuted() }),
+    setMute: (v) => g10SetMuted(!!v), reducedMotion: () => g10ReduceMotion(),
+    pick: (i) => g10Pick(i), know: (v) => g10BlinkAnswer(!!v), say: () => g10SayCur(),
+    hubCards: () => Array.from(document.querySelectorAll('[data-g10open]')).map(b => b.dataset.g10open),
+    tet: () => (g10 && g10.mode === 'tetris') ? { stack: g10.stack.map(c => c.slice()), fallMs: g10TetFallMs(g10), locked: g10.locked, fb: g10.fb } : null,
+    endNow: () => { const st = g10; if (!st) return; if (st.mode === 'speed') { st.endAt = 0; }
+      else if (st.mode === 'tetris') g10FinishTetris();
+      else if (st.mode === 'loop') g10FinishLoop(true);
+      else if (st.mode === 'blink') { if (st.phase === 'recall') g10FinishBlink(); else g10StartBlinkRecall(); }
+      else if (st.mode === 'picture') { st.phase = 'done'; g10Render(); } }
+  };
 
   // QA/디버그용 공개 핸들 (읽기 전용 조회 + 테스트 헬퍼)
   window.ENG90_LV9 = {
