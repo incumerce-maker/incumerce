@@ -6410,7 +6410,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
   function v9Lv() { if (typeof isWord100Unlocked === 'function' && isWord100Unlocked()) return 5; return Math.max(1, Math.min(5, v9Int('v6:level5', 1))); }
   function v9Unlocked() { if (typeof isWord100Unlocked === 'function' && isWord100Unlocked()) return 5; return Math.max(v9Lv(), Math.min(5, v9Int('v6:unlocked_level5', v9Lv()))); }
   function v9LvDef(lv) { return LV_DEFS[Math.max(0, Math.min(4, lv - 1))]; }
-  function v9Mastered() { return wStats().mastered; }
+  function v9Mastered() { return Math.max(wStats().mastered, (typeof w100MasteredCount === 'function' ? w100MasteredCount() : 0)); }
   function v9ReadJson(k, def) { try { const v = JSON.parse(getStore(k, '')); return (v && typeof v === 'object') ? v : def; } catch { return def; } }
   function v9DayQuizMap() { return v9ReadJson(V9_DAY_QUIZ, {}); }
   function v9DayDoneMap() { return v9ReadJson(V9_DAY_DONE, {}); }
