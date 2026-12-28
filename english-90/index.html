@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 통문장 영어</title>
+<meta name="app-version" content="v11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c6 6 9 12 9 18s-3 12-9 18c-6-6-9-12-9-18s3-12 9-18z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1457,7 +1458,8 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 .g10-speed-card.fever { box-shadow: inset 0 0 0 2.5px #F59E0B; animation: g10fever 1s ease-in-out infinite alternate; }
 @keyframes g10fever { from { box-shadow: inset 0 0 0 2.5px #F59E0B, 0 0 0 rgba(245,158,11,0); } to { box-shadow: inset 0 0 0 2.5px #EF4444, 0 0 16px rgba(245,158,11,.45); } }
 /* 음소거 버튼 */
-.g10-mute { margin-left: 4px; font-size: 14px; padding: 2px 4px; border-radius: 8px; background: var(--fill); vertical-align: middle; }
+.g10-mute { margin-left: 4px; font-size: 14px; min-width: 40px; min-height: 40px; padding: 0 6px; border-radius: 10px; background: var(--fill); vertical-align: middle; display: inline-flex; align-items: center; justify-content: center; }
+.g10-back { min-height: 40px; }
 .g10-mute.off { opacity: .55; }
 /* 피드백 팝 · 셰이크 */
 .g10-fb.pop { animation: g10pop .18s ease; }
@@ -1469,6 +1471,7 @@ body.routine-open .top-progress, body.routine-open .login-note { display: none !
 /* 자동 재생 1탭 폴백 안내 */
 .g10-audio-hint { display: none; font-size: 11px; color: var(--quiet); text-align: center; margin-top: 8px; }
 body.g10-audio-blocked .g10-audio-hint { display: block; }
+body.g10-audio-blocked .w100-learn-card .g10-audio-hint { background: var(--amber-soft); color: var(--amber); border-radius: 10px; padding: 8px 10px; font-weight: 800; }
 body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--blue); }
 /* 모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
@@ -1487,9 +1490,210 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
 .lv-ladder { grid-template-columns: repeat(5, 1fr) !important; }
 .lv-ladder-item span { font-size: 9px; white-space: nowrap; }
 .lv-ladder-item em { font-size: 9px; }
+
+/* ================= v11: 🔥 100단어 먼저 외우기 (기억의 궁전) · 3일 스프린트 · SRS 1·3·7·14·30·60 ================= */
+body.onboarding #quickWord100Slot { display: none !important; }
+#quickWord100Slot { margin-bottom: 10px; }
+.w100-entry { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 78px; padding: 12px 12px; border-radius: 18px; text-align: left; background: var(--card); box-shadow: inset 0 0 0 2px var(--amber); color: var(--text); }
+.w100-entry:active { transform: scale(.99); }
+.w100-entry-ic { flex-shrink: 0; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--amber-soft); font-size: 25px; line-height: 1; }
+.w100-entry-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.w100-entry-kicker { display: block; font-size: 10.5px; font-weight: 800; color: var(--amber); line-height: 1.25; white-space: normal; }
+.w100-entry-tx b { display: block; font-size: 14px; font-weight: 800; line-height: 1.32; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
+.w100-entry-tx small { display: block; font-size: 10.5px; color: var(--quiet); font-weight: 600; line-height: 1.35; }
+.w100-entry-side { flex-shrink: 0; width: 40px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.w100-entry-side b { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.1; white-space: nowrap; }
+.w100-entry-side b small { font-size: 9px; color: var(--quiet); font-weight: 700; margin-left: 1px; }
+.w100-entry-side i { font-style: normal; font-size: 12px; color: var(--amber); font-weight: 800; }
+.w100-first-actions { margin: 10px 0 2px; }
+.w100-level-dash { width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border-radius: 14px; border: 1.5px dashed var(--fill-strong); background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; font-size: 12.5px; font-weight: 800; }
+.w100-level-dash small { font-size: 10.5px; color: var(--quiet); font-weight: 600; }
+.w100-level-dash:active { transform: scale(.99); }
+.w11-metric { background: var(--card); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; }
+.w11-metric-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; line-height: 1.3; }
+.w11-metric-line > span { color: var(--quiet); }
+.w11-metric-line b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--text); white-space: nowrap; }
+.w11-metric-sub { font-size: 10.5px; color: var(--quiet); line-height: 1.4; margin-top: 3px; }
+.w11-metric-sub b { color: var(--text); font-weight: 800; }
+.w11-quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.w11-quick-btn { min-height: 38px; padding: 6px 8px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--fill-strong); font-size: 11.5px; font-weight: 800; line-height: 1.25; }
+.w11-phase-line { font-size: 10.5px; font-weight: 700; color: var(--quiet); text-align: center; margin-top: 6px; line-height: 1.4; }
+.onboard .w11-metric { background: rgba(255,255,255,.12); color: #fff; }
+.onboard .w11-metric-line > span, .onboard .w11-metric-sub { color: rgba(255,255,255,.78); }
+.onboard .w11-metric-line b, .onboard .w11-metric-sub b { color: #fff; }
+.onboard .w100-entry { background: #fff; color: #111214; box-shadow: none; }
+.onboard .w100-entry-tx b, .onboard .w100-entry-side b { color: #111214; }
+.onboard .w100-entry-tx small, .onboard .w100-entry-side b small { color: #636973; }
+.onboard .w100-level-dash { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.35); }
+.onboard .w100-level-dash small { color: rgba(255,255,255,.65); }
+.onboard-or { text-align: center; font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,.55); margin: 14px 0 2px; }
+.w100-in-hub { margin-bottom: 10px; }
+
+/* 100단어 층/라운드 지도 */
+.w100-prog { background: var(--card); border-radius: 18px; padding: 10px 10px 9px; margin-bottom: 8px; }
+.w100-prog-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.w100-prog-top > div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.w100-prog-top b { font-size: 13.5px; font-weight: 800; }
+.w100-prog-top span { font-size: 10.5px; color: var(--quiet); }
+.w100-prog-top strong { flex-shrink: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.w100-prog-top strong small { font-size: 10px; color: var(--quiet); font-weight: 800; margin-left: 1px; }
+.w100-prog-bar { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; margin-top: 7px; }
+.w100-prog-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--amber); transition: width .25s ease; }
+.w100-goal { font-size: 10.5px; color: var(--quiet); font-weight: 700; margin-top: 4px; text-align: right; }
+.w100-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 7px; }
+.w100-zone { position: relative; min-width: 0; min-height: 44px; padding: 4px 1px 3px; border-radius: 10px; background: var(--fill); color: var(--quiet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1.1; text-align: center; }
+.w100-zone b { font-size: 9px; font-weight: 800; color: var(--faint); }
+.w100-zone span { font-size: 10px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.w100-zone i { position: absolute; top: 2px; right: 3px; font-style: normal; font-size: 8px; font-weight: 800; opacity: .55; }
+.w100-zone.done { background: var(--green-soft); color: var(--green); }
+.w100-zone.done b { color: var(--green); }
+.w100-zone.studied { box-shadow: inset 0 0 0 1px var(--blue); }
+.w100-zone.cur { background: var(--key); color: var(--on-key); box-shadow: none; }
+.w100-zone.cur b, .w100-zone.cur i { color: var(--on-key); opacity: .7; }
+.w100-phasechip { display: inline-block; font-size: 10.5px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 4px 9px; margin: 6px 2px 0; }
+.w100-stagebar { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 6px 0; font-size: 11px; font-weight: 800; color: var(--quiet); }
+.w100-stagebar span.on { color: var(--amber); }
+.w100-learn-card { background: var(--card); border-radius: 20px; padding: 12px; margin-top: 4px; text-align: center; }
+.w100-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left; }
+.w100-seat { font-size: 10.5px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 4px 8px; line-height: 1.25; min-width: 0; }
+.w100-count { font-size: 11px; font-weight: 800; color: var(--quiet); flex-shrink: 0; }
+.w100-scene-emoji { font-size: 58px; line-height: 1.1; margin: 10px 0 2px; }
+.w100-word { display: block; width: 100%; padding: 0 2px; font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-align: center; word-break: break-word; overflow-wrap: anywhere; }
+.w100-word.small { font-size: 34px; }
+.w100-sound { font-size: 12.5px; color: var(--quiet); font-weight: 700; margin-top: 5px; }
+.w100-auto { display: inline-block; margin-left: 4px; font-size: 10px; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 2px 6px; }
+.w100-scene-tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 5px 10px; margin-top: 13px; }
+.w100-scene-box { background: var(--fill); border-radius: 14px; padding: 12px 12px; margin-top: 8px; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--text); text-align: left; }
+.w100-reveal-btn { width: 100%; margin-top: 12px; min-height: 50px; }
+.w100-meaning { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin-top: 6px; line-height: 1.25; color: var(--amber); }
+.w100-ex { background: var(--fill); border-radius: 14px; padding: 10px 12px; margin-top: 14px; text-align: left; }
+.w100-ex-en { display: block; width: 100%; text-align: left; font-size: 15px; font-weight: 800; line-height: 1.45; }
+.w100-ex small { display: block; font-size: 12.5px; color: var(--quiet); line-height: 1.45; margin-top: 4px; }
+.w100-scene-recap { font-size: 11.5px; color: var(--quiet); line-height: 1.45; margin-top: 10px; text-align: left; background: var(--fill); border-radius: 10px; padding: 8px 10px; }
+.w100-dots { display: flex; justify-content: center; gap: 4px; margin: 8px 0 2px; }
+.w100-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--fill-strong); }
+.w100-dot.done { background: var(--green); }
+.w100-dot.on { width: 16px; background: var(--amber); }
+.w100-nav { display: flex; gap: 8px; margin-top: 7px; }
+.w100-nav > button { flex: 1; min-width: 0; min-height: 50px; }
+.w100-nav > .btn-ghost { flex: 0 0 auto; padding: 0 14px; }
+.w100-primary { font-size: 14px; }
+.w100-skip { display: block; width: 100%; min-height: 44px; margin-top: 6px; font-size: 11.5px; font-weight: 800; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
+.w100-phase-btn { width: 100%; margin-top: 6px; min-height: 44px; font-size: 12.5px; }
+.w100-games { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--fill); text-align: center; }
+.w100-games > span { display: block; font-size: 10.5px; font-weight: 800; color: var(--quiet); margin-bottom: 6px; }
+.w100-games > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.w100-game-chip { min-height: 40px; padding: 5px 9px; border-radius: 999px; background: var(--fill); font-size: 11px; font-weight: 800; }
+.w100-complete { font-size: 12.5px; font-weight: 800; color: var(--green); background: var(--green-soft); border-radius: 12px; padding: 9px 10px; line-height: 1.45; }
+
+/* 복습 덱 4종 */
+.w11-quick-btn, .w11-deck, .w11-dlg-reveal, .w11-recall-check { touch-action: manipulation; }
+.w11-decks-lead { font-size: 12px; color: var(--quiet); line-height: 1.45; margin-bottom: 10px; }
+.w11-decks-lead b { color: var(--text); }
+.w11-decks { display: flex; flex-direction: column; gap: 8px; }
+.w11-deck { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 66px; padding: 10px 11px; border-radius: 16px; background: var(--fill); text-align: left; }
+.w11-deck-ic { flex-shrink: 0; width: 36px; font-size: 25px; text-align: center; }
+.w11-deck > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.w11-deck b { font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+.w11-deck small { font-size: 10.5px; color: var(--quiet); line-height: 1.35; }
+.w11-deck > i { font-style: normal; font-size: 12px; font-weight: 800; color: var(--blue); flex-shrink: 0; }
+
+/* 90일 지도 */
+.w11-plan-lead { margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+.w11-plan-lead b { font-size: 15px; font-weight: 800; line-height: 1.35; }
+.w11-plan-lead span { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+.w11-plan-data { background: var(--amber-soft); border-radius: 12px; padding: 9px 10px; font-size: 11.5px; color: var(--text); line-height: 1.5; margin-bottom: 10px; }
+.w11-plan .w11-metric { background: var(--fill); padding: 9px 10px; margin-bottom: 10px; }
+.w11-plan-sec { font-size: 12px; font-weight: 800; margin: 12px 0 6px; }
+.w11-plan-sec small { font-size: 10px; color: var(--quiet); font-weight: 700; margin-left: 4px; }
+.w11-block { display: flex; align-items: center; gap: 8px; padding: 8px 9px; margin-top: 5px; border-radius: 12px; background: var(--fill); }
+.w11-block.ready { background: var(--green-soft); }
+.w11-block-no { flex-shrink: 0; width: 32px; font-size: 11px; font-weight: 800; color: var(--quiet); }
+.w11-block.ready .w11-block-no { color: var(--green); }
+.w11-block-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.w11-block-tx b { font-size: 11.5px; font-weight: 800; line-height: 1.3; }
+.w11-block-tx small { font-size: 10px; color: var(--quiet); line-height: 1.3; }
+.w11-block-tag { flex-shrink: 0; font-size: 9.5px; font-weight: 800; border-radius: 999px; padding: 3px 6px; white-space: nowrap; }
+.w11-block-tag.ok { background: var(--green); color: #fff; }
+.w11-block-tag.wait { background: var(--fill-strong); color: var(--quiet); }
+.w11-cal { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.w11-cal-cell { aspect-ratio: 1; border-radius: 6px; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: #fff; background: #64748B; }
+.w11-cal-cell.enc { background: #2563EB; }
+.w11-cal-cell.ret { background: #7C3AED; }
+.w11-cal-cell.set { background: #D97706; }
+.w11-cal-cell.srs { background: #16A34A; }
+.w11-cal-cell.now { box-shadow: 0 0 0 2.5px #111214; transform: scale(1.06); }
+.w11-cal-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 10px; font-weight: 700; color: var(--quiet); }
+.w11-cal-legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; background: #64748B; }
+.w11-cal-legend .enc::before { background: #2563EB; } .w11-cal-legend .ret::before { background: #7C3AED; } .w11-cal-legend .set::before { background: #D97706; } .w11-cal-legend .srs::before { background: #16A34A; }
+.w11-backup-row { display: flex; gap: 7px; margin-top: 14px; }
+.w11-backup-row .btn-ghost { flex: 1; min-height: 44px; font-size: 12px; }
+.w11-backup-note { font-size: 10.5px; color: var(--quiet); line-height: 1.45; text-align: center; margin-top: 6px; }
+
+/* 양방향 인출 테스트 · 라디오 */
+.w11-recall-hud { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--quiet); margin: 2px 2px 5px; }
+.w11-recall-hud b { color: var(--blue); }
+.w11-timebar { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; margin-bottom: 10px; }
+.w11-timebar > i { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .1s linear; }
+.w11-timebar.low > i { background: var(--red); }
+.w11-recall-card { background: var(--card); border-radius: 20px; padding: 14px 13px 15px; text-align: center; }
+.w11-recall-kind { display: inline-block; font-size: 10.5px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 4px 9px; }
+.w11-recall-sub { font-size: 12.5px; color: var(--quiet); font-weight: 700; margin-top: 8px; }
+.w11-recall-prompt { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.18; margin-top: 10px; overflow-wrap: anywhere; }
+.w11-recall-prompt.cloze { font-size: 21px; line-height: 1.45; text-align: left; letter-spacing: -.01em; }
+.w11-recall-audio { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 34px; }
+.w11-saybig { min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--fill); font-size: 12.5px; font-weight: 800; }
+.w11-recall-hint { font-size: 12px; color: var(--quiet); margin-top: 8px; line-height: 1.45; }
+.w11-recall-hint b { color: var(--text); letter-spacing: .06em; }
+.w11-recall-inputrow { display: flex; gap: 6px; margin-top: 12px; }
+.w11-recall-input { flex: 1; min-width: 0; height: 48px; border-radius: 13px; padding: 0 12px; background: var(--fill); font-size: 17px; font-weight: 800; text-align: center; }
+.w11-recall-check { flex-shrink: 0; min-height: 48px; padding: 0 14px; }
+.w11-recall-opts { margin-top: 14px; }
+.w11-recall-ex { font-size: 11.5px; font-weight: 600; margin-top: 6px; line-height: 1.45; }
+.w11-recall-ex small { display: block; color: var(--quiet); margin-top: 2px; }
+.w11-recall-next { width: 100%; margin-top: 8px; min-height: 44px; }
+.w11-recall-note { font-size: 10.5px; color: var(--quiet); text-align: center; margin-top: 8px; line-height: 1.4; }
+.w11-recall-done { text-align: center; padding-top: 4px; }
+.w11-recall-emoji { font-size: 52px; line-height: 1.1; }
+.w11-radio-card { background: var(--card); border-radius: 20px; padding: 16px 14px; text-align: center; }
+.w11-radio-badge { display: inline-block; font-size: 10.5px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 4px 9px; }
+.w11-radio-emoji { font-size: 58px; line-height: 1.1; margin-top: 12px; }
+.w11-radio-word { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-top: 4px; overflow-wrap: anywhere; }
+.w11-radio-sound { font-size: 13px; color: var(--quiet); font-weight: 700; margin-top: 4px; }
+.w11-radio-ex { background: var(--fill); border-radius: 14px; padding: 10px; margin-top: 12px; }
+.w11-radio-ex b { display: block; font-size: 14px; line-height: 1.4; }
+.w11-radio-ex small { display: block; font-size: 11.5px; color: var(--quiet); margin-top: 3px; }
+.w11-radio-bar { height: 6px; border-radius: 999px; background: var(--fill); overflow: hidden; margin-top: 12px; }
+.w11-radio-bar > i { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+.w11-radio-note { font-size: 10.5px; color: var(--quiet); margin-top: 6px; line-height: 1.4; }
+.w11-radio-btns { display: flex; gap: 8px; margin-top: 12px; }
+.w11-radio-btns > button { flex: 1; min-height: 46px; }
+
+/* 미니 예문·대화 카드 */
+.w11-dlg-head { font-size: 12px; color: var(--quiet); line-height: 1.5; margin-bottom: 10px; }
+.w11-dlg-head b { color: var(--text); }
+.w11-dlg-card { background: var(--fill); border-radius: 14px; padding: 10px 11px; margin-top: 7px; }
+.w11-dlg-who { display: inline-block; font-size: 10px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 2px 7px; margin-bottom: 4px; }
+.w11-dlg-tx { display: flex; align-items: flex-start; gap: 6px; }
+.w11-dlg-tx b { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.45; }
+.w11-dlg-say { flex-shrink: 0; min-width: 34px; min-height: 34px; border-radius: 999px; background: var(--card); font-size: 13px; }
+.w11-dlg-reveal { display: inline-block; min-height: 32px; margin-top: 5px; padding: 4px 9px; border-radius: 999px; background: var(--card); font-size: 10.5px; font-weight: 800; color: var(--quiet); }
+.w11-dlg-ko { font-size: 12px; color: var(--text); margin-top: 5px; line-height: 1.45; }
+.w11-dlg-ko small { color: var(--quiet); font-size: 10.5px; }
+@media (max-width: 360px) {
+  .w100-entry { gap: 7px; padding: 10px 9px; }
+  .w100-entry-ic { width: 36px; height: 36px; font-size: 22px; }
+  .w100-entry-tx b { font-size: 12.5px; }
+  .w100-word { font-size: 34px; }
+  .w100-map { gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w100-prog-bar > i, .w11-cal-cell.now { transition: none !important; transform: none; }
+}
+
 </style>
 </head>
-<body>
+<body data-app-version="v11">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
@@ -1552,6 +1756,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
 
   <!-- ========== TODAY VIEW (오늘) ========== -->
   <main id="view-today">
+    <div id="quickWord100Slot"></div>
     <div id="onboardSlot"></div>
     <div id="todayLockPanel" class="hidden"></div>
     <div id="todayHome">
@@ -1606,7 +1811,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
       </div>
 
       <div class="footer-note">
-        무료 공개 학습용 버전 · 학습 기록은 이 기기에 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
+        무료 공개 학습용 버전 <b>v11</b> · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
         3개월 목표는 시험 점수가 아니라 '내 상황에서 안 막히고 말하고 듣기'입니다.
       </div>
     </div>
@@ -1904,7 +2109,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
 <script src="practice_extras.js"></script>
 <script src="ipa_map.js"></script>
 <script src="gwiddulgi.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.min.js"></script>
 <script>
 (() => {
   'use strict';
@@ -3530,8 +3735,11 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     slot.innerHTML =
       '<section class="onboard" id="onboardCard">' +
         '<div class="onboard-kicker">처음 오셨나요?</div>' +
-        '<div class="onboard-title">어디서부터 시작할까요?</div>' +
-        '<div class="onboard-sub">하나만 눌러 주세요. 언제든 바꿀 수 있어요.</div>' +
+        '<div class="onboard-title">단어 100개를<br>먼저 외워 볼까요?</div>' +
+        '<div class="onboard-sub">레벨 잠금 없이 바로 시작해요. 3일 스프린트로 100단어를 외우고, 90일 동안 장기기억에 넣어요.</div>' +
+        w11MetricHtml() +
+        w100FirstActionsHtml() +
+        '<div class="onboard-or">또는 처음부터 차근차근</div>' +
         '<button class="onboard-big primary" data-onboard="phonics"><span class="ob-emoji">🌱</span><span><b>완전 처음이에요</b><small>파닉스(알파벳 소리)부터 차근차근</small></span></button>' +
         '<button class="onboard-big" data-onboard="today"><span class="ob-emoji">💬</span><span><b>조금 알아요</b><small>DAY 1 문장부터 바로 시작</small></span></button>' +
       '</section>';
@@ -3539,6 +3747,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
 
   let todayFirstChunk = null;
   function renderToday() {
+    renderQuickWord100();
     renderOnboarding();
     if (v9TodayGuard()) return;
     renderStickyNote();
@@ -6587,8 +6796,10 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
   function v9PlacementIntroHtml() {
     return '<div class="lv-intro" data-lv-intro="1">' +
       '<div class="lv-kicker">⏱ 1분 레벨 테스트</div>' +
-      '<h1 class="lv-title">내 영어 출발지는<br>어디일까요?</h1>' +
-      '<p class="lv-sub">객관식 8문제 · 약 1분이면 끝나요.<br>점수에 딱 맞는 <b>레벨</b>과 <b>학습 방법</b>을 바로 정해 드려요.<br>모르면 편하게 찍어도 돼요 — 그게 더 정확해요!</p>' +
+      '<h1 class="lv-title">단어 100개를<br>먼저 외울까요?</h1>' +
+      '<p class="lv-sub">레벨 잠금 없이 <b>단어 100개</b>부터 바로 시작해도 돼요.<br>원할 때 <b>1분 레벨테스트</b>로 내 출발지를 재도 돼요.</p>' +
+      w11MetricHtml() +
+      w100FirstActionsHtml('lv') +
       '<div class="lv-ladder-preview">' + LV_DEFS.map(d => '<span class="lv-pre lv' + d.lv + '">LV.' + d.lv + ' ' + d.emoji + ' ' + escapeHtml(d.short) + '</span>').join('') + '</div>' +
       '<div class="lv-bands">' +
         '<div class="lv-bandrow"><b>1–2</b><span>파닉스 소리 구별 (듣고 고르기)</span></div>' +
@@ -6596,8 +6807,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
         '<div class="lv-bandrow"><b>5–6</b><span>짧은 문장 · 직진 읽기</span></div>' +
         '<div class="lv-bandrow"><b>7–8</b><span>실생활 상황 대답 (입트영·패턴)</span></div>' +
       '</div>' +
-      '<button class="btn-primary lv-start-btn" data-lv-start="1">1분 레벨 테스트 시작 →</button>' +
-      '<p class="lv-fine">기존 학습 기록은 하나도 지우지 않아요. 언제든 <b>다시 테스트</b>로 다시 잴 수 있어요.</p>' +
+      '<p class="lv-fine">기존 학습 기록은 하나도 지우지 않아요. 레벨 테스트는 언제든 <b>다시</b> 볼 수 있어요.</p>' +
     '</div>';
   }
 
@@ -7191,8 +7401,8 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     let html = g10HubHtml();
     html += '<section class="card" data-wordhome="1">' +
       '<div class="ws-head"><div><div class="ws-title">상황별 ' + W_TOTAL + '단어</div>' +
-      '<div class="ws-sub">하루 10개씩 · 1일 → 3일 → 7일 → 21일 장기기억 복습</div></div>' +
-      '<span class="tag amber">NGSL 721 로드맵 🔒 120 → D31~ Top 300 → D91~ 500 → 721</span></div>' +
+      '<div class="ws-sub">하루 10개씩 · 100단어 3일 스프린트 → 1·3·7·14·30·60일 SRS</div></div>' +
+      '<span class="tag amber">NGSL 721 목표 · 현재 ' + W_TOTAL + '단어 내장 · ' + (721 - W_TOTAL) + ' 확장 슬롯</span></div>' +
       '<div class="wgate-box" data-wordgate="1">' +
         '<div class="lv-gate-row"><b>🔑 NGSL 721 로드맵 첫 관문</b><span>' + (v9Unlocked() >= 3 ? '✅ LV.3 해금됨' : 'LV.3 해금 조건') + '</span></div>' +
         '<div class="lv-gate-msg">최소 100단어 마스터 시 다음 단계 해금! (현재 ' + s.mastered + '/' + V9_WORDS_GATE + ')</div>' +
@@ -7232,7 +7442,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
             '<span class="pack-bar"><i style="width:' + pctP + '%"></i></span>' +
             '</button>';
         }).join('') + '</div>';
-        html += '<div class="pack-more">지금 12팩 × 10 = ' + W_TOTAL + '단어 공개 · NGSL Spoken 721 로드맵 🔒 120 → (D31~) Top 300 → (D91~) 500 → 721 · <b>90일 안에 721개를 다 하지 않아요</b></div>';
+        html += '<div class="pack-more">지금 12팩 × 10 = ' + W_TOTAL + '단어 공개 · NGSL Spoken 721 목표 · <b>' + (721 - W_TOTAL) + '단어는 확장 슬롯(단어·MP3 추가 필요)</b></div>';
         html += '<div class="footer-note">몰랐음(내일) · 애매(3일) · 바로 말함(7→21일) 버튼으로 다음 복습 날짜가 정해져요.<br>‘익힘’은 바로 말함 이상, ‘마스터’는 21일 간격까지 통과한 단어예요.</div>';
       } else {
         html += renderGamePanel();
@@ -7560,7 +7770,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     r.cur = Math.max(1, Math.min(G10_ROUNDS, parseInt(r.cur, 10) || 1));
     return r;
   }
-  function g10R10Save(r) { setStore(G10_R10, JSON.stringify(r)); scheduleSync(); }
+  function g10R10Save(r) { setStore(G10_R10, JSON.stringify(r)); scheduleSync(); try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {} }
   function g10CurRound(r10) { for (let k = 1; k <= G10_ROUNDS; k++) if (r10.cleared.indexOf(k) < 0) return k; return r10.cur || G10_ROUNDS; }
   function g10RoundWords(r) {
     const p = W_PACKS[r - 1]; if (!p) return [];
@@ -7629,9 +7839,10 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
   function g10TopHtml(st, rightTxt) {
     const def = g10ModeDef(st.mode);
     const mute = g10IsMuted();
-    const running = st.phase === 'run' || st.phase === 'recall';
+    const running = st.phase === 'run' || st.phase === 'recall' || st.phase === 'learn';
+    const title = st.w100 ? ('🔥 100단어 관문 · ' + (st.round || 1) + '/10') : (def.icon + ' ' + escapeHtml(def.name));
     return '<div class="g10-top"><button class="g10-back" data-g10close="1">← ' + (running ? '그만하기' : '닫기') + '</button>' +
-      '<div class="g10-title">' + def.icon + ' ' + escapeHtml(def.name) + '</div>' +
+      '<div class="g10-title">' + title + '</div>' +
       '<div class="g10-topright">' + (rightTxt || '') + '<button class="g10-mute' + (mute ? ' off' : '') + '" data-g10mute="1" aria-label="' + (mute ? '효과음 켜기' : '효과음 끄기') + '" aria-pressed="' + (mute ? 'true' : 'false') + '">' + (mute ? '🔇' : '🔊') + '</button></div></div>';
   }
   function g10AudioHintHtml() {
@@ -7655,6 +7866,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     }).join('');
     const loop = g10ModeDef('loop');
     return '<section class="g10-hub" id="g10Hub" aria-label="단어 게임 5가지">' +
+      w100PrimaryBtnHtml('w100-in-hub') +
       '<div class="g10-hub-head"><b>🎮 단어 게임 5가지</b><span>하루 10분 · 직접 골라서 놀며 외워요</span></div>' +
       '<button class="g10-today" data-g10open="speed" aria-label="오늘의 라운드 시작">' +
         '<span class="g10-today-ic">⚡</span><span class="g10-today-tx"><b>오늘의 라운드 ' + curR + ' / 10</b><small>' + escapeHtml(String((W_PACKS[curR - 1] || {}).name || '10단어').split('·')[0]) + ' 10단어 · 60초 타임어택</small></span><span class="g10-today-go">▶</span>' +
@@ -7681,7 +7893,10 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
   }
   function g10BodyHtml() {
     const st = g10; if (!st) return '';
+    if (st.mode === 'w11recall') return w11RecallBodyHtml(st);
+    if (st.mode === 'w11radio') return w11RadioBodyHtml(st);
     if (st.phase === 'intro') return g10IntroHtml(st);
+    if (st.mode === 'speed' && st.w100 && st.phase === 'learn') return w100LearnHtml(st);
     if (st.mode === 'speed') return st.phase === 'done' ? g10SpeedDoneHtml(st) : g10SpeedHtml(st);
     if (st.mode === 'blink') { if (st.phase === 'done') return g10BlinkDoneHtml(st); if (st.phase === 'recall') return g10BlinkRecallHtml(st); return g10BlinkHtml(st); }
     if (st.mode === 'picture') return st.phase === 'done' ? g10PictureDoneHtml(st) : g10PictureHtml(st);
@@ -7714,6 +7929,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     g10 = null;
     g10Hide();
     try { if (typeof renderWords === 'function') renderWords(); } catch (e) {}
+    try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {}
   }
   function g10ResetState() { g10StopTimer(); g10AudioStop(); if (g10) g10.tok = (g10.tok || 0) + 1; g10 = null; const ov = document.getElementById('g10Overlay'); if (ov) ov.classList.add('hidden'); }
 
@@ -7777,7 +7993,8 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     const r = Math.max(1, Math.min(G10_ROUNDS, (g10 && g10.round) || g10CurRound(g10R10())));
     const list = g10RoundWords(r);
     if (!list.length) { g10 = { mode: 'speed', phase: 'intro', tok: 0, speed: 'slow', round: r }; g10Render(); return; }
-    const st = { mode: 'speed', phase: 'run', tok: 0, round: r, list: list,
+    const keepW100 = !!(g10 && g10.w100);
+    const st = { mode: 'speed', phase: 'run', w100: keepW100, tok: 0, round: r, list: list,
       queue: shuffle(list.map(w => w.word)), solved: [], wrongWords: [],
       score: 0, combo: 0, maxCombo: 0, correct: 0, wrong: 0, feverUntil: 0, feverAnnounced: 0,
       timeLeft: G10_SPEED_MS, endAt: Date.now() + G10_SPEED_MS, q: null, picked: null, locked: false, fb: null,
@@ -7823,6 +8040,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
       if (st.solved.indexOf(w.word) < 0) st.solved.push(w.word);
       st.queue.shift();
       g10Credit(w.word, true);
+      if (st.w100) w11SrsRecord(w.word, true);
       if (g10QMap()[w.word]) g10QHit(w.word);
       g10BestSave('speed', st.score);
       g10Fx(true, fever);
@@ -7830,6 +8048,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
       st.combo = 0; st.wrong++; st.gain = 0;
       if (st.wrongWords.indexOf(w.word) < 0) st.wrongWords.push(w.word);
       g10QAdd(w.word); g10Credit(w.word, false);
+      if (st.w100) w11SrsRecord(w.word, false);
       st.queue.shift();
       const pos = Math.min(st.queue.length, Math.max(0, G10_GAP - 1));
       st.queue.splice(pos, 0, w.word);
@@ -7854,7 +8073,9 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
       if (r10.cleared.length >= G10_ROUNDS) r10.master = 1;
       g10R10Save(r10);
     }
+    if (st.w100 && st.cleared && st.list) st.list.forEach(w => w11SrsEncode(w.word));
     g10StatCount('plays');
+    try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {}
     g10Render();
   }
   function g10SpeedHtml(st) {
@@ -7876,6 +8097,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     const pack = W_PACKS[st.round - 1] || { emoji: '📦', name: '라운드' };
     const solvedN = st.solved.length;
     return g10TopHtml(st, st.score + '점') +
+      (st.w100 ? w100ProgressHtml(st.round, { clickable: false }) : '') +
       '<div class="g10-speed-card' + (fever ? ' fever' : '') + '" data-g10screen="speed" data-g10roundnow="' + st.round + '">' +
         '<div class="g10-round-row"><span class="g10-round-tag">라운드 ' + st.round + '/10 · ' + (pack.emoji || '📦') + ' ' + escapeHtml(String(pack.name).split('·')[0]) + '</span><span class="g10-round-cnt">' + solvedN + '/' + st.list.length + ' 단어</span></div>' +
         '<div class="g10-timebar' + (st.timeLeft <= 10000 ? ' low' : '') + '" id="g10TimeBar"><i id="g10TimeFill" style="width:' + pct + '%"></i></div>' +
@@ -7893,21 +8115,30 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
     const allClear = r10.cleared.length >= G10_ROUNDS;
     const nextR = st.round < G10_ROUNDS ? st.round + 1 : 0;
     const nextCleared = nextR && r10.cleared.indexOf(nextR) >= 0;
+    const masterTxt = st.w100 ? '🏆 100/100 마스터!' : '🏆 100단어 스피드 마스터!';
     return g10TopHtml(st, '') +
+      (st.w100 ? w100ProgressHtml(st.round, { clickable: true }) : '') +
       '<div class="g10-result" data-g10done="speed" data-g10cleared="' + (st.cleared ? '1' : '0') + '" data-g10round="' + st.round + '">' +
         '<span class="lv-kicker">' + (st.cleared ? '🏁 라운드 ' + st.round + ' 클리어!' : '⏱ 60초 종료 — 라운드 ' + st.round) + '</span>' +
         '<div class="g10-result-score">' + st.score + '<small>점</small></div>' +
-        '<div class="g10-result-name">' + (allClear ? '🏆 100단어 스피드 마스터!' : (st.cleared ? (st.newBest ? '🏆 최고 점수 갱신!' : '🎉 ' + (pack.emoji || '') + ' ' + escapeHtml(String(pack.name).split('·')[0]) + ' 10단어 통과!') : '아깝다! 틀린 ' + st.wrongWords.length + '개만 다시 잡자')) + '</div>' +
+        '<div class="g10-result-name">' + (allClear ? masterTxt : (st.cleared ? (st.newBest ? '🏆 최고 점수 갱신!' : '🎉 ' + (pack.emoji || '') + ' ' + escapeHtml(String(pack.name).split('·')[0]) + ' 10단어 통과!') : '아깝다! 틀린 ' + st.wrongWords.length + '개만 다시 잡자')) + '</div>' +
         '<div class="g10-result-desc">라운드 ' + st.round + ' / 10 · 60초 타임어택 · ' + (st.cleared ? '10단어 모두 맞힘' : (st.solved.length + '/10 단어 맞힘')) + '</div>' +
         '<div class="g10-res-grid"><div><b>' + st.correct + '</b><span>맞힘</span></div><div><b>' + st.wrong + '</b><span>틀림</span></div><div><b>x' + st.maxCombo + '</b><span>최대 콤보</span></div></div>' +
         g10RoundsBarHtml(r10) +
         g10WrongChipsHtml(st.wrongWords) +
         '<div class="g10-res-btns">' +
-          (st.cleared && nextR ? '<button class="btn-primary" data-g10roundstart="' + nextR + '">' + (nextCleared ? '↻ 라운드 ' + nextR + ' 다시 하기 →' : '▶ 다음 라운드 ' + nextR + ' 시작 →') + '</button>' : '') +
-          (st.cleared ? '' : '<button class="btn-primary" data-g10restart="1">🔁 이 라운드 다시 (틀린 ' + st.wrongWords.length + '개 리벤지)</button>') +
+          (st.w100
+            ? ((st.cleared && nextR)
+                ? '<button class="btn-primary" data-w100-next="' + nextR + '">🔥 다음 10개 바로 외우기 →</button>'
+                : (st.cleared && !nextR
+                    ? '<div class="w100-complete" data-w100complete="1">🏆 100/100 마스터! 100단어 완료 — 이제 SRS 1·3·7·14·30·60일 복습으로 장기기억에 넣어요.</div><button class="btn-primary" data-w100-open="1">🔁 1층 현관부터 다시 외우기</button>'
+                    : '<button class="btn-primary" data-g10restart="1">🔁 이 라운드 다시 (틀린 ' + st.wrongWords.length + '개 리벤지)</button>'))
+            : (st.cleared && nextR ? '<button class="btn-primary" data-g10roundstart="' + nextR + '">' + (nextCleared ? '↻ 라운드 ' + nextR + ' 다시 하기 →' : '▶ 다음 라운드 ' + nextR + ' 시작 →') + '</button>' : '') +
+              (st.cleared ? '' : '<button class="btn-primary" data-g10restart="1">🔁 이 라운드 다시 (틀린 ' + st.wrongWords.length + '개 리벤지)</button>')) +
           (g10QCount() ? '<button class="btn-ghost" data-g10open="loop">♾️ 틀린 단어 무한 반복 (' + g10QCount() + '개)</button>' : '') +
           '<button class="btn-ghost" data-g10close="1">닫기</button>' +
         '</div>' +
+        (st.w100 ? w100OtherGamesHtml() : '') +
       '</div>';
   }
 
@@ -8421,6 +8652,689 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
       '</div>';
   }
 
+
+  // =====================================================================
+  // 14. v11 — 🔥 단어 100개 먼저 외우기 (기억의 궁전) · 3일 스프린트
+  //     · SRS 1·3·7·14·30·60일 (30·60일 통과만 진짜 장기기억)
+  //     · 양방향 인출 3초 · 인터리빙 · 흘려듣기 라디오 · 미니 예문 카드
+  //   데이터 정직성: 현재 내장 120단어(첫 100단어 = 10구역) · 721까지 601단어는 확장 슬롯.
+  // =====================================================================
+  const W11_SRS_KEY = 'v6:w11_srs';
+  const W11_RECALL_STAT = 'v6:w11_recall_stats';
+  const W11_TARGET = 721;
+  const W11_STEPS = [1, 3, 7, 14, 30, 60];
+  const W100_STUDIED_KEY = 'v6:w100_studied';
+  const W100_RESUME_KEY = 'v6:w100_resume';
+  const W100_SPRINT_COUNTS = [100, 100, 100, 100, 100, 100, 100, 21];
+  const W100_ZONES = [
+    { floor: 1, room: '현관', label: '1층 현관' },
+    { floor: 1, room: '거실', label: '1층 거실' },
+    { floor: 1, room: '부엌', label: '1층 부엌' },
+    { floor: 2, room: '팬트리', label: '2층 팬트리' },
+    { floor: 3, room: '침실', label: '3층 침실' },
+    { floor: 4, room: '계단', label: '4층 계단' },
+    { floor: 5, room: '서재', label: '5층 서재' },
+    { floor: 6, room: '작업실', label: '6층 작업실' },
+    { floor: 7, room: '욕실', label: '7층 욕실' },
+    { floor: 8, room: '옥상', label: '8층 옥상' }
+  ];
+  function w100Zone(r) { const i = Math.max(0, Math.min(W100_ZONES.length - 1, (parseInt(r, 10) || 1) - 1)); return W100_ZONES[i]; }
+  function w100Seat(r, idx) { return (Math.max(1, parseInt(r, 10) || 1) - 1) * 10 + (parseInt(idx, 10) || 0) + 1; }
+  function w100Studied() { const a = v9ReadJson(W100_STUDIED_KEY, []); return Array.isArray(a) ? a.map(x => parseInt(x, 10)).filter(x => x >= 1 && x <= G10_ROUNDS) : []; }
+  function w100MarkStudied(r) { const a = w100Studied(); if (a.indexOf(r) < 0) { a.push(r); a.sort((x, y) => x - y); setStore(W100_STUDIED_KEY, JSON.stringify(a)); try { scheduleSync(); } catch (e) {} } }
+  function w100Resume() {
+    const o = v9ReadJson(W100_RESUME_KEY, null);
+    if (!o || typeof o !== 'object') return null;
+    const round = parseInt(o.round, 10), idx = parseInt(o.idx, 10);
+    if (!(round >= 1 && round <= G10_ROUNDS) || !(idx >= 0 && idx < G10_ROUND_WORDS)) return null;
+    return { round: round, idx: idx, revealed: !!o.revealed, at: o.at || 0 };
+  }
+  function w100SaveResume(st) {
+    if (!st || !st.w100 || st.phase !== 'learn') return;
+    setStore(W100_RESUME_KEY, JSON.stringify({ round: st.round, idx: st.idx || 0, revealed: !!st.revealed, at: Date.now() }));
+    try { scheduleSync(); } catch (e) {}
+  }
+  function w100ClearResume() { removeStore(W100_RESUME_KEY); try { scheduleSync(); } catch (e) {} }
+  function w11SprintPhase() { const d = parseInt(currentDay, 10) || 1; if (d > 24) return 0; return ((d - 1) % 3) + 1; }
+  function w11PhaseLabel(phase) { return phase === 1 ? 'Day 1 · 인코딩' : phase === 2 ? 'Day 2 · 양방향 인출' : phase === 3 ? 'Day 3 · 인출 정착' : 'SRS 장기기억 복습'; }
+
+  function w11SrsMap() { const o = v9ReadJson(W11_SRS_KEY, {}); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
+  function w11SrsSave(m) { m.__v = 1; m.__at = Date.now(); setStore(W11_SRS_KEY, JSON.stringify(m)); try { scheduleSync(); } catch (e) {} try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {} }
+  function w11SrsGet(word) { const m = w11SrsMap(); return m[word] || null; }
+  // v10까지의 v6:words 기록은 남겨 두고, 새 SRS가 비어 있을 때만 1회 이관한다(해금 하향 없음).
+  function w11Init() {
+    const m = w11SrsMap();
+    if (Object.keys(m).some(k => W_MAP[k])) return;
+    let changed = false;
+    Object.keys(v6 || {}).forEach(word => {
+      if (!W_MAP[word]) return;
+      const r = v6[word]; if (!Array.isArray(r)) return;
+      const box = Math.max(0, Math.min(3, parseInt(r[0], 10) || 0));
+      const due = parseInt(r[1], 10) || (TODAY() + 1);
+      m[word] = { box: box, due: due, enc: TODAY(), last: TODAY(), reps: 0, lapses: 0, p30: false, p60: false, migrated: 1 };
+      changed = true;
+    });
+    if (changed) w11SrsSave(m);
+  }
+  function w11SrsEncode(word) {
+    if (!word || !W_MAP[word]) return null;
+    const m = w11SrsMap(); const t = TODAY();
+    if (!m[word]) {
+      m[word] = { box: 0, due: t + 1, enc: t, last: t, reps: 0, lapses: 0, p30: false, p60: false };
+      w11SrsSave(m);
+    }
+    return m[word];
+  }
+  function w11SrsRecord(word, ok, opts) {
+    if (!word || !W_MAP[word]) return null;
+    const m = w11SrsMap(); const t = TODAY();
+    let cur = m[word];
+    if (!cur) { cur = { box: 0, due: t + 1, enc: t, last: t, reps: 0, lapses: 0, p30: false, p60: false }; m[word] = cur; }
+    if (ok) {
+      if (cur.due > t && !(opts && opts.force)) {
+        cur.last = t;
+      } else {
+        if (cur.box >= 5) { cur.p60 = true; cur.due = t + 60; }
+        else if (cur.box === 4) { cur.p30 = true; cur.box = 5; cur.due = t + 60; }
+        else { cur.box = (cur.box || 0) + 1; cur.due = t + W11_STEPS[Math.min(cur.box, W11_STEPS.length - 1)]; }
+        cur.reps = (cur.reps || 0) + 1; cur.last = t;
+      }
+    } else {
+      cur.box = 0; cur.due = t + 1; cur.p30 = false; cur.p60 = false;
+      cur.lapses = (cur.lapses || 0) + 1; cur.last = t;
+    }
+    m[word] = cur; w11SrsSave(m);
+    return cur;
+  }
+  function w11SrsStats() {
+    const m = w11SrsMap(), t = TODAY();
+    let encoded = 0, longTerm = 0, due = 0, p30 = 0, p60 = 0, s1 = 0, s2 = 0;
+    W_WORDS.forEach(w => {
+      const c = m[w.word]; if (!c) return;
+      encoded++;
+      if (c.p30) p30++;
+      if (c.p60) p60++;
+      if (c.box >= 3) s1++;
+      if (c.box >= 4) s2++;
+      if (c.p30 && c.p60) longTerm++;
+      if (c.due <= t) due++;
+    });
+    return { encoded: encoded, s1: s1, s2: s2, longTerm: longTerm, due: due, p30: p30, p60: p60, totalData: W_TOTAL, target: W11_TARGET, missing: Math.max(0, W11_TARGET - W_TOTAL) };
+  }
+  function w11SrsDueWords() { const m = w11SrsMap(), t = TODAY(); return W_WORDS.filter(w => { const c = m[w.word]; return !!(c && c.due <= t); }); }
+
+  function w11MetricHtml() {
+    const s = w11SrsStats();
+    return '<div class="w11-metric" data-w11-metric="1">' +
+      '<div class="w11-metric-line"><span>장기기억 정착률:</span><b><span data-w11-lt="1">' + s.longTerm + '</span> / ' + W11_TARGET + '</b></div>' +
+      '<div class="w11-metric-sub">1회독 <b>' + s.encoded + ' / ' + W_TOTAL + '</b> · 1·3·7일 <b>' + s.s1 + '</b> · 14일 <b>' + s.s2 + '</b> · 30·60일 정착 <b>' + s.longTerm + ' / ' + W_TOTAL + '</b> (721 목표)</div>' +
+    '</div>';
+  }
+
+  function w100PrimaryBtnHtml(extraCls) {
+    const r10 = g10R10(); const done = r10.cleared.length; const all = done >= G10_ROUNDS;
+    const r = all ? G10_ROUNDS : g10CurRound(r10);
+    const z = w100Zone(r);
+    const label = all ? ('오늘 학습 시작 (10개 · ' + z.label + ' 100단어 복습)') : ('오늘 학습 시작 (10개 · ' + z.label + ' 100단어)');
+    const n = Math.min(100, done * 10);
+    const rs = w100Resume();
+    const resumeTxt = (rs && rs.round === r && ((rs.idx || 0) > 0 || rs.revealed)) ? (' · 🔖 이어서 ' + ((rs.idx || 0) + 1) + '/10 카드') : '';
+    return '<button class="w100-entry' + (extraCls ? ' ' + extraCls : '') + '" data-w100-open="' + r + '" aria-label="단어 100개 먼저 외우기 잠금 없음">' +
+      '<span class="w100-entry-ic" aria-hidden="true">🔥</span>' +
+      '<span class="w100-entry-tx"><span class="w100-entry-kicker">🔥 단어 100개 먼저 외우기 (잠금 없음)</span><b>' + escapeHtml(label) + '</b><small>10개씩 10구역 · 60초 스피드 테스트 · 틀린 단어 무한 리벤지' + resumeTxt + '</small></span>' +
+      '<span class="w100-entry-side"><b>' + n + '<small>/100</small></b><i>▶</i></span>' +
+    '</button>';
+  }
+  function w100LevelBtnHtml(ctx) {
+    const doneTest = getStore(V9_TEST_DONE, '') === '1';
+    const attr = ctx === 'lv' ? 'data-lv-start="1"' : 'data-w100-lv="1"';
+    const label = ctx === 'lv' ? '1분 레벨테스트 먼저 하기' : (doneTest ? '1분 레벨테스트 다시 보기' : '1분 레벨테스트 먼저 하기');
+    return '<button class="w100-level-dash" ' + attr + ' aria-label="1분 레벨테스트 먼저 하기"><span>🧭 ' + label + '</span><small>잠금 없음 · 8문제 · 약 1분</small></button>';
+  }
+  function w100FirstActionsHtml(ctx) { return '<div class="w100-first-actions">' + w100PrimaryBtnHtml() + w100LevelBtnHtml(ctx) + '</div>'; }
+
+  function renderQuickWord100() {
+    const slot = document.getElementById('quickWord100Slot'); if (!slot) return;
+    const s = w11SrsStats(); const phase = w11SprintPhase();
+    let phaseMsg = '기억의 궁전 10구역';
+    if (phase === 2) phaseMsg = '3초 인출 테스트로 오늘 복습';
+    else if (phase === 3) phaseMsg = '100단어 타임어택으로 정착';
+    else if (phase === 0) phaseMsg = '1·3·7·14·30·60일 SRS';
+    slot.innerHTML =
+      w11MetricHtml() +
+      w100PrimaryBtnHtml() +
+      w100LevelBtnHtml() +
+      '<div class="w11-quick-row">' +
+        '<button class="w11-quick-btn" data-w11-plan-open="1">📅 3일·90일 지도</button>' +
+        '<button class="w11-quick-btn" data-w11-decks-open="1">🔁 복습 덱 4종 · SRS ' + s.due + '개</button>' +
+      '</div>' +
+      '<div class="w11-phase-line" data-w11-phase="' + phase + '">' + escapeHtml(w11PhaseLabel(phase)) + ' · ' + phaseMsg + '</div>';
+  }
+
+  function w100ProgressHtml(round, opts) {
+    opts = opts || {};
+    const r10 = g10R10(); const done = r10.cleared.length; const n = Math.min(100, done * 10);
+    const curR = parseInt(round, 10) || g10CurRound(r10);
+    const studied = w100Studied();
+    let zones = '';
+    for (let k = 1; k <= G10_ROUNDS; k++) {
+      const z = w100Zone(k); const cl = r10.cleared.indexOf(k) >= 0; const cur = k === curR; const st = studied.indexOf(k) >= 0;
+      const cls = 'w100-zone' + (cl ? ' done' : '') + (cur ? ' cur' : '') + (st && !cl ? ' studied' : '');
+      const inner = '<b>' + z.floor + 'F</b><span>' + escapeHtml(z.room) + '</span><i>' + (cl ? '✓' : k) + '</i>';
+      if (opts.clickable) zones += '<button class="' + cls + '" data-w100-round="' + k + '" aria-label="' + escapeHtml(z.label + ' ' + k + '구역') + '">' + inner + '</button>';
+      else zones += '<div class="' + cls + '">' + inner + '</div>';
+    }
+    const goal = n >= 100 ? '🏆 100/100 마스터 완료' : (n + '/100 → 100/100 마스터');
+    return '<section class="w100-prog" data-w100prog="1" data-w100master="' + n + '">' +
+      '<div class="w100-prog-top"><div><b>100단어 관문</b><span>' + escapeHtml(w100Zone(curR).label) + ' · 라운드 ' + curR + '/10</span></div><strong>' + n + '<small>/100 마스터</small></strong></div>' +
+      '<div class="w100-prog-bar"><i style="width:' + n + '%"></i></div>' +
+      '<div class="w100-goal">' + goal + '</div>' +
+      '<div class="w100-map" data-w100map="1">' + zones + '</div>' +
+    '</section>';
+  }
+
+  function w100OtherGamesHtml() {
+    const games = [
+      { k: 'picture', icon: '🎨', label: '그림' }, { k: 'blink', icon: '✨', label: '깜빡이' },
+      { k: 'tetris', icon: '🧱', label: '테트리스' }, { k: 'loop', icon: '♾️', label: '틀린 단어' }
+    ];
+    return '<div class="w100-games"><span>🎮 다른 게임으로 더 외우기</span><div>' +
+      games.map(g => '<button class="w100-game-chip" data-g10open="' + g.k + '">' + g.icon + ' ' + g.label + '</button>').join('') +
+    '</div></div>';
+  }
+
+  function w100LearnHtml(st) {
+    const list = (st.list && st.list.length) ? st.list : g10RoundWords(st.round);
+    st.list = list;
+    const idx = Math.max(0, Math.min(list.length - 1, st.idx || 0));
+    const w = list[idx]; if (!w) return g10TopHtml(st, '') + '<div class="card empty-state">단어가 없어요.</div>';
+    const z = w100Zone(st.round); const seat = w100Seat(st.round, idx); const phase = w11SprintPhase();
+    const stage = '<div class="w100-stagebar"><span class="on">① 외우기 10장</span><span aria-hidden="true">→</span><span class="' + (st.revealed ? 'on' : '') + '">② 10개 스피드 테스트</span></div>';
+    const dots = list.map((_, i) => '<span class="w100-dot' + (i === idx ? ' on' : (i < idx ? ' done' : '')) + '"></span>').join('');
+    let card = '';
+    if (!st.revealed) {
+      card = '<article class="w100-learn-card is-scene" data-w100card="' + escapeHtml(w.word) + '" data-w100idx="' + idx + '" data-w100revealed="0">' +
+        '<div class="w100-card-head"><span class="w100-seat">📍 ' + escapeHtml(z.label) + ' · ' + seat + '번 자리</span><span class="w100-count">' + (idx + 1) + ' / ' + list.length + '</span></div>' +
+        '<div class="w100-scene-emoji" aria-hidden="true">' + escapeHtml(w.emoji || '🎬') + '</div>' +
+        '<button class="w100-word" data-w100-say="word">' + escapeHtml(w.word) + '</button>' +
+        '<div class="w100-sound">[' + escapeHtml(w.ko_sound || '') + '] <span class="w100-auto">🔊 자동 재생</span></div>' +
+        '<div class="w100-scene-tag">🎬 3초 머릿속에 그리기</div>' +
+        '<div class="w100-scene-box">' + escapeHtml(w.scene || '') + '</div>' +
+        '<button class="btn-primary w100-reveal-btn" data-w100-reveal="1">장면 그렸어요 → 뜻·예문 확인</button>' +
+        '<div class="g10-audio-hint" data-g10audiohint="1">🔊 소리가 안 나오면 <b>단어 · 🔊 다시 듣기</b>를 한 번 눌러 주세요.</div>' +
+      '</article>';
+    } else {
+      card = '<article class="w100-learn-card is-reveal" data-w100card="' + escapeHtml(w.word) + '" data-w100idx="' + idx + '" data-w100revealed="1">' +
+        '<div class="w100-card-head"><span class="w100-seat">📍 ' + escapeHtml(z.label) + ' · ' + seat + '번 자리</span><span class="w100-count">' + (idx + 1) + ' / ' + list.length + '</span></div>' +
+        '<button class="w100-word small" data-w100-say="word">' + escapeHtml(w.word) + '</button>' +
+        '<div class="w100-sound">[' + escapeHtml(w.ko_sound || '') + '] · 🔊 다시 듣기</div>' +
+        '<div class="w100-meaning" data-w100meaning="' + escapeHtml(w.meaning) + '">' + escapeHtml(w.meaning) + '</div>' +
+        '<div class="w100-ex" data-w100example="1">' +
+          '<button class="w100-ex-en" data-w100-say="ex">' + escapeHtml(w.ex_en) + ' <span aria-hidden="true">🔊</span></button>' +
+          '<small>' + escapeHtml(w.ex_ko) + '</small>' +
+        '</div>' +
+        (w.root ? '<div class="w100-scene-recap">🌱 어원·뿌리: ' + escapeHtml(w.root) + '</div>' : '') +
+        '<div class="w100-scene-recap">🎬 ' + escapeHtml(w.scene || '') + '</div>' +
+        '<div class="g10-audio-hint" data-g10audiohint="1">🔊 소리가 안 나오면 <b>단어 · 🔊 다시 듣기</b>를 한 번 눌러 주세요.</div>' +
+      '</article>';
+    }
+    const last = idx >= list.length - 1;
+    const nav = '<div class="w100-nav">' +
+      (idx > 0 ? '<button class="btn-ghost" data-w100-prev="1">← 이전</button>' : '') +
+      (st.revealed
+        ? (last ? '<button class="btn-primary w100-primary" data-w100-test="1">⚡ 10개 60초 스피드 테스트 시작 →</button>'
+                : '<button class="btn-primary w100-primary" data-w100-nextcard="1">다음 카드 →</button>')
+        : '') +
+    '</div>';
+    const skip = (st.revealed && last) ? '' : '<button class="w100-skip" data-w100-test="1">외우기 건너뛰고 바로 10개 테스트 →</button>';
+    const phaseAction = phase === 2
+      ? '<button class="btn-ghost w100-phase-btn" data-w11-recall-default="1">🧠 Day 2 양방향 인출 테스트 시작 (12문제)</button>'
+      : (phase === 3 ? '<button class="btn-ghost w100-phase-btn" data-w100-test="1">⏱ Day 3 60초 타임어택 시작</button>' : '');
+    return g10TopHtml(st, (idx + 1) + '/' + list.length) +
+      w100ProgressHtml(st.round, { clickable: true }) +
+      stage + '<div class="w100-phasechip" data-w11-phase="' + phase + '">' + escapeHtml(w11PhaseLabel(phase)) + '</div>' +
+      card + '<div class="w100-dots" aria-hidden="true">' + dots + '</div>' +
+      nav + phaseAction + skip + w100OtherGamesHtml();
+  }
+
+  function w100Open(round, opts) {
+    let r = parseInt(round, 10);
+    if (!Number.isFinite(r) || r < 1 || r > G10_ROUNDS) r = g10CurRound(g10R10());
+    try { v9CloseAllOverlays(); v9CloseV9Modals(); } catch (e) {}
+    const lv = document.getElementById('lvOverlay'); if (lv) lv.classList.add('hidden');
+    g10AudioStop(); g10StopTimer();
+    const list = g10RoundWords(r);
+    const rs = w100Resume();
+    const useRs = !(opts && opts.fresh) && rs && rs.round === r;
+    const startIdx = useRs ? Math.min(list.length - 1, Math.max(0, rs.idx || 0)) : 0;
+    const startRev = useRs ? !!rs.revealed : false;
+    g10 = { mode: 'speed', w100: true, phase: 'learn', round: r, idx: startIdx, revealed: startRev, list: list, tok: 0, speed: 'slow' };
+    w100SaveResume(g10);
+    g10Show(); g10Render();
+    g10AudioUnlock();
+    if (list[startIdx]) g10AutoSpeak(list[startIdx].word, 0.9);
+  }
+  function w100Reveal() {
+    const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
+    st.revealed = true; st.tok++;
+    if (st.idx >= (st.list || []).length - 1) w100MarkStudied(st.round);
+    w100SaveResume(st);
+    g10Render();
+  }
+  function w100LearnMove(d) {
+    const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
+    const n = Math.max(0, Math.min((st.list || []).length - 1, (st.idx || 0) + d));
+    st.idx = n; st.revealed = false; st.tok++;
+    w100SaveResume(st);
+    g10Render(); g10AudioUnlock();
+    if (st.list[n]) g10AutoSpeak(st.list[n].word, 0.9);
+  }
+  function w100StartTest() {
+    const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
+    w100MarkStudied(st.round);
+    w100ClearResume();
+    g10StartSpeed();
+  }
+
+  // ---------------------------------------------------------------- 🧠 양방향 인출 (3초 · 인터리빙)
+  function w11RecallWordPool(opts) {
+    opts = opts || {};
+    if (Array.isArray(opts.words) && opts.words.length) return opts.words.filter(w => w && W_MAP[w.word]);
+    if (opts.source === 'wrong') return g10QWords().map(w => W_MAP[w]).filter(Boolean);
+    if (opts.source === 'srs') return w11SrsDueWords();
+    let pool = W_WORDS.filter(w => w11SrsGet(w.word) || Array.isArray(v6[w.word]));
+    if (!pool.length) pool = g10RoundWords(g10CurRound(g10R10()));
+    return pool;
+  }
+  function w11BlankExample(w) {
+    const ex = String(w.ex_en || '');
+    try {
+      const exact = new RegExp('\\b' + v9Re(w.word) + '\\b', 'ig');
+      if (exact.test(ex)) return ex.replace(new RegExp('\\b' + v9Re(w.word) + '\\b', 'ig'), '______');
+      const n = String(w.word || '').length;
+      const stem = n >= 5 ? w.word.slice(0, n - 2) : w.word.slice(0, Math.max(3, n - 1));
+      const approx = new RegExp('\\b' + v9Re(stem) + '[A-Za-z]*\\b', 'ig');
+      if (approx.test(ex)) return ex.replace(new RegExp('\\b' + v9Re(stem) + '[A-Za-z]*\\b', 'ig'), '______');
+    } catch (e) {}
+    return ex.replace(/\b[A-Za-z]{3,}\b/, '______');
+  }
+  function w11RecallModeAt(i) { return ['meaning', 'audio', 'reverse', 'cloze'][i % 4]; }
+  function w11BuildRecallQ(w, i) {
+    const mode = w11RecallModeAt(i);
+    if (mode === 'meaning') return { mode: mode, type: '영→한 뜻 고르기', w: w, prompt: w.word, sub: '이 단어의 뜻은?', ans: w.meaning, opts: g10MeaningOpts(w), limit: 3000, say: w.word };
+    if (mode === 'audio') return { mode: mode, type: '소리→뜻', w: w, prompt: '🔊', sub: '소리를 듣고 뜻을 고르세요', ans: w.meaning, opts: g10MeaningOpts(w), limit: 3000, say: w.word };
+    if (mode === 'reverse') return { mode: mode, type: '한→영 철자 인출', w: w, prompt: w.meaning, sub: '뜻을 보고 영어 단어를 입력하세요', ans: w.word, opts: null, limit: 8000, hint: w.word ? (w.word[0] + ' ' + '_ '.repeat(Math.max(0, w.word.length - 1)).trim()).trim() : '', hintLen: w.word ? w.word.length : 0 };
+    return { mode: 'cloze', type: '예문 빈칸', w: w, prompt: w11BlankExample(w), sub: '빈칸에 들어갈 단어는?', ans: w.word, opts: g10WordOpts(w), limit: 3000, say: w.ex_en };
+  }
+  function w11RecallStatSave(st) {
+    const o = v9ReadJson(W11_RECALL_STAT, {}); const cur = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    cur.sessions = (cur.sessions || 0) + 1; cur.correct = (cur.correct || 0) + (st.correct || 0); cur.wrong = (cur.wrong || 0) + (st.wrong || 0);
+    setStore(W11_RECALL_STAT, JSON.stringify(cur)); try { scheduleSync(); } catch (e) {}
+  }
+  function w11RecallAutoSpeak() {
+    const st = g10; if (!st || st.mode !== 'w11recall' || st.phase !== 'run') return;
+    const q = st.qs[st.idx]; if (!q) return;
+    if (q.mode === 'audio') g10AutoSpeak(q.w.word, 0.86);
+    else if (q.mode === 'cloze') g10AutoSpeak(q.w.ex_en, 0.86);
+  }
+  function w11RecallTimerStart() {
+    const st = g10; if (!st || st.mode !== 'w11recall' || st.phase !== 'run') return;
+    const q = st.qs[st.idx]; if (!q) return;
+    st.q = q; st.limit = q.limit; st.deadline = Date.now() + q.limit; st.timeLeft = q.limit;
+    g10StopTimer();
+    g10Timer = setInterval(() => {
+      const s = g10; if (!s || s.mode !== 'w11recall' || s.phase !== 'run' || s.locked) return;
+      s.timeLeft = Math.max(0, s.deadline - Date.now());
+      const fill = document.getElementById('w11TimeFill');
+      if (fill) { fill.style.width = (s.timeLeft / s.limit * 100) + '%'; if (fill.parentElement) fill.parentElement.classList.toggle('low', s.timeLeft <= 1000); }
+      const txt = document.getElementById('w11TimeTxt'); if (txt) txt.textContent = (s.timeLeft / 1000).toFixed(1) + '초';
+      if (s.timeLeft <= 0) w11RecallAnswer(-2);
+    }, 100);
+  }
+  function w11RecallStart(opts) {
+    opts = opts || {};
+    const pool = w11RecallWordPool(opts);
+    if (!pool.length) {
+      showToast(opts.source === 'wrong' ? '틀린 단어가 없어요. 먼저 게임에서 틀려 보세요.' : opts.source === 'srs' ? '오늘 SRS 복습할 단어가 없어요. 1일 뒤 다시 만나요.' : '먼저 단어를 외워 주세요.');
+      return false;
+    }
+    const n = Math.max(1, Math.min(parseInt(opts.n, 10) || 12, pool.length));
+    const picked = shuffle(pool).slice(0, n);
+    const qs = picked.map((w, i) => w11BuildRecallQ(w, i));
+    try { v9CloseV9Modals(); } catch (e) {}
+    g10StopTimer(); g10AudioStop();
+    g10 = { mode: 'w11recall', phase: 'run', w11: true, qs: qs, list: picked, idx: 0, q: qs[0], score: 0, correct: 0, wrong: 0,
+      wrongWords: [], picked: null, pickedOk: null, locked: false, tok: 0, title: opts.title || '양방향 인출 테스트', source: opts.source || 'mix' };
+    g10Show(); g10Render();
+    w11RecallTimerStart();
+    w11RecallAutoSpeak();
+    return true;
+  }
+  function w11RecallAnswer(pick) {
+    const st = g10; if (!st || st.mode !== 'w11recall' || st.phase !== 'run' || st.locked) return;
+    const q = st.qs[st.idx]; if (!q) return;
+    let pickedText = '', ok = false;
+    if (pick === -3) {
+      const inp = document.getElementById('w11RecallInput');
+      pickedText = inp ? String(inp.value || '').trim() : '';
+      if (!pickedText) { showToast('철자를 입력해 주세요.'); return; }
+      ok = pickedText.toLowerCase() === String(q.ans).toLowerCase();
+    } else if (pick === -2) {
+      pickedText = '⏰ 시간 초과'; ok = false;
+    } else if (q.opts) {
+      pickedText = q.opts[pick]; if (pickedText === undefined) return;
+      ok = pickedText === q.ans;
+    } else { return; }
+    st.locked = true; st.picked = pickedText; st.pickedOk = ok; g10StopTimer();
+    if (ok) {
+      st.correct++; st.score += 10; st.wrongWords = st.wrongWords.filter(x => x !== q.w.word);
+      w11SrsRecord(q.w.word, true); g10Credit(q.w.word, true);
+      if (g10QMap()[q.w.word]) g10QHit(q.w.word);
+      g10Fx(true);
+    } else {
+      st.wrong++; if (st.wrongWords.indexOf(q.w.word) < 0) st.wrongWords.push(q.w.word);
+      w11SrsRecord(q.w.word, false); g10Credit(q.w.word, false); g10QAdd(q.w.word);
+      g10Fx(false);
+    }
+    g10Render();
+    const tok = ++st.tok;
+    setTimeout(() => {
+      if (g10 !== st || st.tok !== tok || st.phase !== 'run') return;
+      w11RecallNext();
+    }, ok ? 1000 : 1800);
+  }
+  function w11RecallNext() {
+    const st = g10; if (!st || st.mode !== 'w11recall' || st.phase !== 'run') return;
+    st.locked = false; st.picked = null; st.pickedOk = null; st.tok++;
+    if (st.idx >= st.qs.length - 1) {
+      st.phase = 'done'; st.q = null; g10StopTimer(); g10AudioStop(); w11RecallStatSave(st); g10Render(); return;
+    }
+    st.idx++; st.q = st.qs[st.idx]; g10Render(); w11RecallTimerStart(); w11RecallAutoSpeak();
+  }
+  function w11TopHtml(st, rightTxt) {
+    const mute = g10IsMuted();
+    const title = st.mode === 'w11recall' ? '🧠 양방향 인출' : '🎧 흘려듣기 라디오';
+    return '<div class="g10-top"><button class="g10-back" data-g10close="1">← 그만하기</button>' +
+      '<div class="g10-title">' + title + '</div>' +
+      '<div class="g10-topright">' + (rightTxt || '') + '<button class="g10-mute' + (mute ? ' off' : '') + '" data-g10mute="1" aria-label="' + (mute ? '효과음 켜기' : '효과음 끄기') + '" aria-pressed="' + (mute ? 'true' : 'false') + '">' + (mute ? '🔇' : '🔊') + '</button></div></div>';
+  }
+  function w11RecallBodyHtml(st) {
+    if (st.phase === 'done') {
+      const perfect = st.wrong === 0;
+      return w11TopHtml(st, st.score + '점') +
+        '<div class="w11-recall-done" data-w11rdone="1">' +
+          '<div class="w11-recall-emoji">' + (perfect ? '🏆' : '🧠') + '</div>' +
+          '<div class="lv-kicker">🧠 3초 양방향 인출</div>' +
+          '<div class="lv-result-name">' + (perfect ? '전부 떠올렸어요!' : '틀린 ' + st.wrong + '개만 다시 잡자') + '</div>' +
+          '<div class="g10-res-grid"><div><b>' + st.correct + '</b><span>맞힘</span></div><div><b>' + st.wrong + '</b><span>틀림</span></div><div><b>' + st.qs.length + '</b><span>문제</span></div></div>' +
+          g10WrongChipsHtml(st.wrongWords) +
+          '<div class="g10-res-btns">' +
+            (st.wrongWords.length ? '<button class="btn-primary" data-w11r-again="1">🔁 틀린 단어만 다시 (리벤지)</button>' : '<button class="btn-primary" data-w11r-mix="1">🧠 한 번 더 인출하기</button>') +
+            '<button class="btn-ghost" data-w100-open="' + g10CurRound(g10R10()) + '">🔥 100단어 스프린트로</button>' +
+            '<button class="btn-ghost" data-w11-decks-open="1">🔁 복습 덱 4종</button>' +
+            '<button class="btn-ghost" data-g10close="1">닫기</button>' +
+          '</div>' +
+        '</div>';
+    }
+    const q = st.qs[st.idx]; if (!q) return '';
+    const n = st.qs.length; const locked = !!st.locked;
+    const leftPct = Math.max(0, Math.min(100, Math.round((st.timeLeft || 0) / (q.limit || 3000) * 100)));
+    let body = '';
+    if (q.mode === 'reverse') {
+      const val = locked ? escapeHtml(st.picked || '') : '';
+      body = '<div class="w11-recall-card" data-w11rq="reverse">' +
+        '<div class="w11-recall-kind">🇰🇷 → 🇺🇸 ' + escapeHtml(q.type) + '</div>' +
+        '<div class="w11-recall-prompt">' + escapeHtml(q.prompt) + '</div>' +
+        '<div class="w11-recall-hint">힌트: <b>' + escapeHtml(q.hint || '') + '</b> (' + q.hintLen + '글자)</div>' +
+        '<div class="w11-recall-inputrow"><input class="w11-recall-input" id="w11RecallInput" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="영어 단어 입력" aria-label="영어 단어 철자 입력" value="' + val + '"' + (locked ? ' disabled' : '') + '>' +
+        '<button class="btn-primary w11-recall-check" data-w11r-check="1"' + (locked ? ' disabled' : '') + '>확인</button></div>' +
+      '</div>';
+    } else {
+      let promptHtml = '';
+      if (q.mode === 'audio') promptHtml = '<div class="w11-recall-audio">🔊<button class="w11-saybig" data-g10say="cur" aria-label="단어 소리 다시 듣기">다시 듣기</button></div>';
+      else promptHtml = '<div class="w11-recall-prompt' + (q.mode === 'cloze' ? ' cloze' : '') + '">' + escapeHtml(q.prompt) + '</div>';
+      const opts = (q.opts || []).map((o, i) => {
+        let cls = 'g10-opt';
+        if (locked) { if (o === q.ans) cls += ' right'; else if (o === st.picked) cls += ' wrong'; }
+        return '<button class="' + cls + '" data-w11r-pick="' + i + '"' + (locked ? ' disabled' : '') + '>' + escapeHtml(o) + '</button>';
+      }).join('');
+      body = '<div class="w11-recall-card" data-w11rq="' + q.mode + '">' +
+        '<div class="w11-recall-kind">' + escapeHtml(q.type) + '</div>' +
+        '<div class="w11-recall-sub">' + escapeHtml(q.sub) + '</div>' + promptHtml +
+        '<div class="g10-opts w11-recall-opts">' + opts + '</div>' +
+      '</div>';
+    }
+    let fb = '';
+    if (locked) {
+      const ok = !!st.pickedOk;
+      const answer = q.mode === 'reverse' ? (q.w.word + ' (' + q.w.meaning + ')') : q.ans;
+      fb = '<div class="g10-fb ' + (ok ? 'ok' : 'bad') + g10FxCls(ok) + '" data-w11rfb="' + (ok ? 'ok' : 'bad') + '">' +
+        (ok ? '✅ 정답! ' + escapeHtml(q.w.word) + ' · ' + escapeHtml(q.w.meaning)
+            : (st.picked === '⏰ 시간 초과' ? '⏰ ' + (q.limit / 1000) + '초 초과 — 오답 처리! ' : '❌ 아쉬워요 — ') + '정답: <b>' + escapeHtml(answer) + '</b>') +
+        '<div class="w11-recall-ex">' + escapeHtml(q.w.ex_en) + '<small>' + escapeHtml(q.w.ex_ko) + '</small></div>' +
+        '<button class="btn-primary w11-recall-next" data-w11r-next="1">' + (st.idx >= n - 1 ? '결과 보기 →' : '다음 문제 →') + '</button>' +
+      '</div>';
+    }
+    return w11TopHtml(st, st.score + '점') +
+      '<div class="w11-recall-hud"><span data-w11rprogress="1">' + (st.idx + 1) + ' / ' + n + '</span><b>' + escapeHtml(q.type) + '</b><span id="w11TimeTxt">' + ((st.timeLeft || 0) / 1000).toFixed(1) + '초</span></div>' +
+      '<div class="w11-timebar' + ((st.timeLeft || 0) <= 1000 ? ' low' : '') + '"><i id="w11TimeFill" style="width:' + leftPct + '%"></i></div>' +
+      body + fb +
+      '<div class="w11-recall-note">' + (q.mode === 'reverse' ? '철자 입력은 손이 필요해서 8초 · 나머지는 3초 안에 떠올려야 정답이에요.' : '3초 안에 뜻이 안 떠오르면 자동으로 오답 처리돼요.') + '</div>';
+  }
+
+  // ---------------------------------------------------------------- 🎧 100단어 흘려듣기 라디오
+  function w11RadioSpeak(part) {
+    const st = g10; if (!st || st.mode !== 'w11radio' || st.paused) return;
+    const w = st.list[st.idx]; if (!w) return;
+    if (part === 'ex') g10AutoSpeak(w.ex_en, 0.86); else g10AutoSpeak(w.word, 0.88);
+  }
+  function w11RadioTick() {
+    const st = g10; if (!st || st.mode !== 'w11radio' || st.phase !== 'run' || st.paused) return;
+    st.elapsed = (st.elapsed || 0) + 0.5;
+    if (!st.exPlayed && st.elapsed >= 2.2) { st.exPlayed = true; w11RadioSpeak('ex'); }
+    if (st.elapsed >= 4.8) {
+      st.idx = (st.idx + 1) % st.list.length; st.elapsed = 0; st.exPlayed = false;
+      g10Render(); w11RadioSpeak('word');
+    }
+  }
+  function w11RadioOpen() {
+    const list = W_WORDS.slice(0, Math.min(100, W_WORDS.length));
+    if (!list.length) return;
+    try { v9CloseV9Modals(); } catch (e) {}
+    g10StopTimer(); g10AudioStop();
+    g10 = { mode: 'w11radio', phase: 'run', w11: true, list: list, idx: 0, paused: false, elapsed: 0, exPlayed: false, tok: 0 };
+    g10Show(); g10Render();
+    g10AudioUnlock(); w11RadioSpeak('word');
+    g10Timer = setInterval(w11RadioTick, 500);
+  }
+  function w11RadioToggle() {
+    const st = g10; if (!st || st.mode !== 'w11radio') return;
+    st.paused = !st.paused;
+    if (st.paused) g10AudioStop();
+    else { st.elapsed = 0; st.exPlayed = false; w11RadioSpeak('word'); }
+    g10Render();
+  }
+  function w11RadioAdvance(step) {
+    const st = g10; if (!st || st.mode !== 'w11radio') return;
+    st.idx = (st.idx + (step || 1) + st.list.length) % st.list.length;
+    st.elapsed = 0; st.exPlayed = false; st.paused = false;
+    g10Render(); w11RadioSpeak('word');
+  }
+  function w11RadioBodyHtml(st) {
+    const w = st.list[st.idx]; if (!w) return '';
+    const z = w100Zone(Math.floor(st.idx / 10) + 1);
+    return w11TopHtml(st, (st.idx + 1) + ' / ' + st.list.length) +
+      '<div class="w11-radio-card" data-w11radio="1" data-w11radioidx="' + st.idx + '" data-w11radiopaused="' + (st.paused ? '1' : '0') + '">' +
+        '<div class="w11-radio-badge">🎧 100단어 흘려듣기 라디오 · ' + escapeHtml(z.label) + '</div>' +
+        '<div class="w11-radio-emoji" aria-hidden="true">' + escapeHtml(w.emoji || '🎧') + '</div>' +
+        '<div class="w11-radio-word">' + escapeHtml(w.word) + '</div>' +
+        '<div class="w11-radio-sound">[' + escapeHtml(w.ko_sound || '') + '] · ' + escapeHtml(w.meaning) + '</div>' +
+        '<div class="w11-radio-ex"><b>' + escapeHtml(w.ex_en) + '</b><small>' + escapeHtml(w.ex_ko) + '</small></div>' +
+        '<div class="w11-radio-bar"><i style="width:' + Math.round((st.idx + 1) / st.list.length * 100) + '%"></i></div>' +
+        '<div class="w11-radio-note">단어 → 예문 순서로 자동 재생 · 귀만 기울이세요</div>' +
+        '<div class="w11-radio-btns">' +
+          '<button class="btn-primary" data-w11radio-toggle="1">' + (st.paused ? '▶ 계속 듣기' : '⏸ 잠시 멈춤') + '</button>' +
+          '<button class="btn-ghost" data-w11radio-next="1">⏭ 다음 단어</button>' +
+        '</div>' +
+        '<button class="btn-ghost" data-g10say="cur" style="margin-top:8px;min-height:44px;width:100%">🔊 이 단어 다시 듣기</button>' +
+      '</div>';
+  }
+
+  // ---------------------------------------------------------------- 90일 지도 · 복습 덱 · 미니 예문 카드
+  function w11PlanHtml() {
+    const cur = Math.max(1, Math.min(90, parseInt(currentDay, 10) || 1));
+    const st = w11SrsStats();
+    let cells = '';
+    for (let d = 1; d <= 90; d++) {
+      let cls = 'srs', label = 'SRS 복습';
+      if (d <= 24) { const ph = ((d - 1) % 3) + 1; cls = ph === 1 ? 'enc' : ph === 2 ? 'ret' : 'set'; label = w11PhaseLabel(ph); }
+      cells += '<span class="w11-cal-cell ' + cls + (d === cur ? ' now' : '') + '" data-w11calday="' + d + '" title="DAY ' + d + ' · ' + label + '">' + d + '</span>';
+    }
+    let blocks = '';
+    for (let k = 1; k <= 8; k++) {
+      const start = (k - 1) * 3 + 1, end = k * 3, cnt = W100_SPRINT_COUNTS[k - 1];
+      const ready = k === 1 && W_TOTAL >= 100;
+      blocks += '<div class="w11-block' + (ready ? ' ready' : '') + '" data-w11block="' + k + '" data-w11ready="' + (ready ? '1' : '0') + '">' +
+        '<div class="w11-block-no">' + k + '회차</div>' +
+        '<div class="w11-block-tx"><b>DAY ' + start + '~' + end + ' · ' + cnt + '단어</b><small>' + (k === 1 ? '1층 현관~8층 옥상 · 10구역 실데이터' : '확장 슬롯 · 단어·MP3 준비 중') + '</small></div>' +
+        '<span class="w11-block-tag ' + (ready ? 'ok' : 'wait') + '">' + (ready ? '✅ 지금 작동' : '준비 중') + '</span></div>';
+    }
+    return '<div class="w11-plan" data-w11plan="1">' +
+      '<div class="w11-plan-lead"><b>3일 100단어 1차 학습 스프린트 → 90일 장기기억(복습 전제)</b><span>DAY 1~24: 3일 × 8회 1회독 (100×7 + 21 = 721) · 청킹 10개×10구역 · DAY 25~90: 66일 SRS 1·3·7·14·30·60일 복습</span></div>' +
+      '<div class="w11-plan-data">현재 내장 <b>' + W_TOTAL + '단어</b> · MP3 1,150개 · 100단어 스프린트 1회차 실작동 · <b>' + st.missing + '단어</b>는 721 확장 슬롯(아직 데이터 없음)<br>로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장됩니다.</div>' +
+      w11MetricHtml() +
+      '<div class="w11-plan-sec">1~24일 · 8회 스프린트</div>' + blocks +
+      '<div class="w11-plan-sec">1~90일 캘린더 <small>DAY ' + cur + ' 기준</small></div>' +
+      '<div class="w11-cal">' + cells + '</div>' +
+      '<div class="w11-cal-legend"><span class="enc">인코딩</span><span class="ret">양방향 인출</span><span class="set">정착 타임어택</span><span class="srs">SRS 복습</span></div>' +
+      '<div class="w11-backup-row"><button class="btn-ghost" data-w11-backup="1">💾 기록 JSON 백업</button><button class="btn-ghost" data-w11-restore="1">📥 백업 복원</button></div>' +
+      '<div class="w11-backup-note">로그인 없이 쓰면 브라우저를 지울 때 기록이 사라져요. 60일 SRS를 받기 전에 꼭 JSON으로 백업하세요.</div>' +
+    '</div>';
+  }
+  function w11DeckCard(k, icon, title, sub) {
+    return '<button class="w11-deck" data-w11-deck="' + k + '"><span class="w11-deck-ic">' + icon + '</span><span><b>' + escapeHtml(title) + '</b><small>' + escapeHtml(sub) + '</small></span><i>▶</i></button>';
+  }
+  function w11DecksHtml() {
+    const s = w11SrsStats(), wrong = g10QCount();
+    return '<div class="w11-decks" data-w11decks="1">' +
+      '<div class="w11-decks-lead">계속 복습할 콘텐츠 4종 — 오늘 <b>SRS ' + s.due + '개</b> · 틀린 단어 <b>' + wrong + '개</b></div>' +
+      w11DeckCard('srs', '🔁', '오늘 잊기 직전 복습', 'SRS 1·3·7·14·30·60일 · 지금 ' + s.due + '개') +
+      w11DeckCard('wrong', '🔥', '틀린 단어 집중 폭격', '오답 노트 자동 누적 · 지금 ' + wrong + '개') +
+      w11DeckCard('radio', '🎧', '100단어 흘려듣기 라디오', '자동 연속 MP3 · 산책·운전 중 복습') +
+      w11DeckCard('dialog', '💬', '미니 예문·대화 카드', '배운 10단어를 맥락 속 문장으로 회수') +
+    '</div>';
+  }
+  function w11DialogueHtml(round) {
+    let r = parseInt(round, 10); if (!Number.isFinite(r) || r < 1 || r > G10_ROUNDS) r = g10CurRound(g10R10());
+    const list = g10RoundWords(r); const z = w100Zone(r);
+    const cards = list.map((w, i) =>
+      '<article class="w11-dlg-card" data-w11dlg="' + escapeHtml(w.word) + '">' +
+        '<div class="w11-dlg-who">' + (i % 2 ? 'B' : 'A') + '</div>' +
+        '<div class="w11-dlg-tx"><b>' + v9Highlight(w.ex_en, w.word) + '</b><button class="w11-dlg-say" data-w11-say="' + escapeHtml(w.ex_en) + '" aria-label="' + escapeHtml(w.word) + ' 예문 듣기">🔊</button></div>' +
+        '<button class="w11-dlg-reveal" data-w11dreveal="' + i + '">🇰🇷 뜻 보기</button>' +
+        '<div class="w11-dlg-ko hidden" id="w11DlgKo' + i + '">' + escapeHtml(w.ex_ko) + ' <small>· ' + escapeHtml(w.word) + ' = ' + escapeHtml(w.meaning) + '</small></div>' +
+      '</article>'
+    ).join('');
+    return '<div class="w11-dlg-head"><b>' + escapeHtml(z.label) + ' · 10장 미니 예문 카드</b><br>배운 10단어를 대화처럼 A/B로 번갈아 읽어요. 문장 속에서 단어를 다시 만나요.</div>' + cards;
+  }
+  function w11OpenPlan() { try { v9ShowSheet(w11PlanHtml(), '📅 3일 스프린트 · 90일 지도'); } catch (e) {} }
+  function w11OpenDecks() { try { v9ShowSheet(w11DecksHtml(), '🔁 복습 덱 4종'); } catch (e) {} }
+  function w11OpenDialogues(round) { try { v9ShowSheet(w11DialogueHtml(round), '💬 미니 예문·대화 카드'); } catch (e) {} }
+  function w11BackupObj() { return { app: 'english-90', version: 11, schemaVersion: 1, exportedAt: new Date().toISOString(), state: collectLocalState() }; }
+  function w11BackupJson() { return JSON.stringify(w11BackupObj(), null, 2); }
+  function w11DownloadBackup() {
+    try {
+      const blob = new Blob([w11BackupJson()], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'english90-v11-backup-' + todayKey() + '.json';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('💾 기록 JSON 백업을 내려받았어요.');
+    } catch (e) { showToast('백업을 만들지 못했어요.'); }
+  }
+  function w11RestoreFromText(txt) {
+    try {
+      const o = JSON.parse(String(txt || ''));
+      const state = (o && o.state && typeof o.state === 'object') ? o.state : ((o && typeof o === 'object') ? o : null);
+      if (!state || Array.isArray(state)) throw new Error('no state');
+      writeLocalProgress(state); v6 = readV6(); currentDay = readDay(); v9Init(); w11Init(); refreshAllUI();
+      showToast('✅ 백업 기록을 복원했어요.'); return true;
+    } catch (e) { showToast('❌ 백업 파일을 읽지 못했어요.'); return false; }
+  }
+  function w11PickRestore() {
+    try {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json'; inp.style.position = 'fixed'; inp.style.left = '-9999px';
+      document.body.appendChild(inp);
+      inp.addEventListener('change', () => {
+        const f = inp.files && inp.files[0]; if (!f) { inp.remove(); return; }
+        const rd = new FileReader(); rd.onload = () => { w11RestoreFromText(String(rd.result || '')); inp.remove(); }; rd.onerror = () => { inp.remove(); showToast('파일을 읽지 못했어요.'); }; rd.readAsText(f);
+      });
+      inp.click();
+    } catch (e) { showToast('파일 선택을 열지 못했어요.'); }
+  }
+
+  // ---------------------------------------------------------------- v11 이벤트 (capture)
+  document.addEventListener('click', (e) => {
+    const t = e.target; const btn = t && t.closest ? t.closest('button, a') : null;
+    if (!btn || !btn.dataset) return;
+    const d = btn.dataset; const stop = () => { e.stopPropagation(); e.preventDefault(); };
+    if (d.w100Lv !== undefined) { stop(); if (getStore(V9_TEST_DONE, '') === '1') v9StartRetest(); else v9StartPlacement(); return; }
+    if (d.w100Open !== undefined) { stop(); w100Open(parseInt(d.w100Open, 10)); return; }
+    if (d.w100Round !== undefined) { stop(); if (g10 && g10.mode === 'speed' && g10.phase === 'run') { showToast('스피드 테스트 중에는 구역을 바꿀 수 없어요.'); return; } w100Open(parseInt(d.w100Round, 10)); return; }
+    if (d.w100Reveal !== undefined) { stop(); w100Reveal(); return; }
+    if (d.w100Nextcard !== undefined) { stop(); w100LearnMove(1); return; }
+    if (d.w100Prev !== undefined) { stop(); w100LearnMove(-1); return; }
+    if (d.w100Say !== undefined) { stop(); const st = g10; if (!st || !st.list) return; const w = st.list[st.idx]; if (!w) return; g10AudioUnlock(); g10AutoSpeak(d.w100Say === 'ex' ? w.ex_en : w.word, 0.9); return; }
+    if (d.w100Test !== undefined) { stop(); w100StartTest(); return; }
+    if (d.w100Next !== undefined) { stop(); w100Open(parseInt(d.w100Next, 10)); return; }
+    if (d.w11RecallDefault !== undefined) { stop(); w11RecallStart({ n: 12 }); return; }
+    if (d.w11rPick !== undefined) { stop(); w11RecallAnswer(parseInt(d.w11rPick, 10)); return; }
+    if (d.w11rCheck !== undefined) { stop(); w11RecallAnswer(-3); return; }
+    if (d.w11rNext !== undefined) { stop(); w11RecallNext(); return; }
+    if (d.w11rAgain !== undefined) { stop(); const st = g10; const words = ((st && st.wrongWords) || []).map(w => W_MAP[w]).filter(Boolean); if (words.length) w11RecallStart({ words: words, n: words.length, title: '틀린 단어 리벤지' }); return; }
+    if (d.w11rMix !== undefined) { stop(); w11RecallStart({ n: 12 }); return; }
+    if (d.w11RadioToggle !== undefined) { stop(); w11RadioToggle(); return; }
+    if (d.w11RadioNext !== undefined) { stop(); w11RadioAdvance(1); return; }
+    if (d.w11PlanOpen !== undefined) { stop(); if (g10) g10Close(); w11OpenPlan(); return; }
+    if (d.w11Backup !== undefined) { stop(); w11DownloadBackup(); return; }
+    if (d.w11Restore !== undefined) { stop(); w11PickRestore(); return; }
+    if (d.w11DecksOpen !== undefined) { stop(); if (g10) g10Close(); w11OpenDecks(); return; }
+    if (d.w11Deck !== undefined) {
+      stop(); const k = d.w11Deck; try { closeModal('v9Sheet'); } catch (err) {}
+      if (k === 'srs') w11RecallStart({ source: 'srs', n: 12, title: '오늘 잊기 직전 복습' });
+      else if (k === 'wrong') w11RecallStart({ source: 'wrong', n: 10, title: '틀린 단어 집중 폭격' });
+      else if (k === 'radio') w11RadioOpen();
+      else if (k === 'dialog') w11OpenDialogues(0);
+      return;
+    }
+    if (d.w11dreveal !== undefined) { stop(); const el = document.getElementById('w11DlgKo' + d.w11dreveal); if (el) { el.classList.toggle('hidden'); btn.textContent = el.classList.contains('hidden') ? '🇰🇷 뜻 보기' : '🙈 뜻 가리기'; } return; }
+    if (d.w11Say !== undefined) { stop(); g10AudioUnlock(); g10AutoSpeak(d.w11Say, 0.88); return; }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !g10 || g10.mode !== 'w11recall' || g10.phase !== 'run') return;
+    if (!g10.locked) { const q = g10.qs[g10.idx]; if (q && q.mode === 'reverse') { e.preventDefault(); w11RecallAnswer(-3); } }
+    else { e.preventDefault(); w11RecallNext(); }
+  });
+
+  // QA/디버그용 공개 핸들
+  window.ENG90_V11 = {
+    zones: W100_ZONES.map(z => z.label), target: W11_TARGET, steps: W11_STEPS.slice(),
+    stats: () => w11SrsStats(), srs: () => w11SrsMap(),
+    dueWords: () => w11SrsDueWords().map(w => w.word),
+    resume: () => w100Resume(),
+    record: (word, ok, force) => w11SrsRecord(word, !!ok, { force: !!force }),
+    setSrsDue: (word, dayOffset) => { const m = w11SrsMap(); if (m[word]) { m[word].due = TODAY() + (parseInt(dayOffset, 10) || 0); w11SrsSave(m); } },
+    open: (round) => w100Open(round),
+    recall: (opts) => w11RecallStart(opts || {}),
+    recallCur: () => { const st = g10; if (!st || st.mode !== 'w11recall' || st.phase !== 'run') return null; const q = st.qs[st.idx]; return { idx: st.idx, len: st.qs.length, mode: q.mode, word: q.w.word, ans: q.ans, type: q.type, opts: q.opts ? q.opts.slice() : null, locked: !!st.locked, picked: st.picked, pickedOk: st.pickedOk, timeLeft: st.timeLeft, limit: q.limit, title: st.title }; },
+    recallState: () => { const st = g10; if (!st || st.mode !== 'w11recall') return null; return { phase: st.phase, idx: st.idx, len: st.qs ? st.qs.length : 0, score: st.score, correct: st.correct, wrong: st.wrong, wrongWords: (st.wrongWords || []).slice(), locked: !!st.locked }; },
+    answer: (pick) => w11RecallAnswer(pick), next: () => w11RecallNext(),
+    radioOpen: () => w11RadioOpen(),
+    radioState: () => (g10 && g10.mode === 'w11radio') ? { idx: g10.idx, len: g10.list.length, paused: g10.paused, elapsed: g10.elapsed || 0 } : null,
+    planHtml: () => w11PlanHtml(), decksHtml: () => w11DecksHtml(), dialogueHtml: (r) => w11DialogueHtml(r),
+    backupJson: () => w11BackupJson(), restoreJson: (txt) => w11RestoreFromText(txt),
+    longTermTarget: W11_TARGET
+  };
+
   // ---------------------------------------------------------------- ⚙️ 공통 pick/next dispatcher
   function g10Pick(i) {
     const st = g10; if (!st) return;
@@ -8433,7 +9347,8 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
   function g10SayCur() {
     const st = g10; if (!st) return;
     let w = null;
-    if (st.mode === 'blink') { if (st.phase === 'recall' && st.recall) w = st.recall.list[st.recall.idx]; else w = st.list && st.list[st.idx]; }
+    if (st.mode === 'w11radio') w = st.list && st.list[st.idx];
+    else if (st.mode === 'blink') { if (st.phase === 'recall' && st.recall) w = st.recall.list[st.recall.idx]; else w = st.list && st.list[st.idx]; }
     else if (st.q && st.q.w) w = st.q.w;
     if (w) { g10AudioUnlock(); g10AutoSpeak(w.word, 0.88); }
   }
@@ -8516,6 +9431,7 @@ body.g10-audio-blocked .g10-saybtn { background: var(--blue-soft); color: var(--
   // =====================================================================
   initV7State();
   v9Init();
+  try { w11Init(); } catch (e) {}
   updateIpaToggleUI();
   updateTimerUI();
   updateHeader();
