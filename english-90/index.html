@@ -4000,15 +4000,16 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
 
   function updateWordTop() {
     const s = wStats();
-    const pct = W_TOTAL ? Math.round((s.mastered / W_TOTAL) * 100) : 0;
+    const masteredN = Math.max(s.mastered, (typeof w100MasteredCount === 'function' ? w100MasteredCount() : 0));
+    const pct = W_TOTAL ? Math.round((masteredN / W_TOTAL) * 100) : 0;
     const m = document.getElementById('wtMaster'), t = document.getElementById('wtTotal'), p = document.getElementById('wtPct'), b = document.getElementById('wtBar');
     const due = document.getElementById('wtDue'), soon = document.getElementById('wtSoon'), rb = document.getElementById('wtReviewBtn');
-    if (m) m.textContent = s.mastered;
+    if (m) m.textContent = masteredN;
     if (t) t.textContent = W_TOTAL;
     if (p) p.textContent = pct + '%';
     if (b) b.style.width = pct + '%';
     if (due) due.textContent = s.dueCount;
-    if (soon) soon.textContent = '🔑 최소 100단어 마스터 시 다음 단계 해금! (현재 ' + s.mastered + '/100)';
+    if (soon) soon.textContent = (typeof isWord100Unlocked === 'function' && isWord100Unlocked()) ? ('🎉 단어 100개 돌파! 전 메뉴 해금 (' + masteredN + '/100)') : ('🔑 단어 100개 관문 통과 전까지 다른 메뉴는 잠겨 있어요! (현재 ' + masteredN + '/100)');
     if (rb) rb.classList.toggle('zero', s.dueCount === 0);
   }
 
