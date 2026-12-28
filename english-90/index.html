@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 통문장 영어</title>
-<meta name="app-version" content="v11">
+<meta name="app-version" content="v12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c6 6 9 12 9 18s-3 12-9 18c-6-6-9-12-9-18s3-12 9-18z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1691,9 +1691,54 @@ body.onboarding #quickWord100Slot { display: none !important; }
   .w100-prog-bar > i, .w11-cal-cell.now { transition: none !important; transform: none; }
 }
 
+/* ================= v12: 🔒 100단어 완료 전 전체 화면 잠금 (하드 게이트) ================= */
+body.w12-locked .top-progress, body.w12-locked .login-note { display: none !important; }
+#w12GateSlot { margin-bottom: 10px; }
+.w12-gate { display: flex; flex-direction: column; gap: 8px; }
+.w12-hero { background: var(--card); border-radius: 20px; padding: 14px 14px 13px; box-shadow: inset 0 0 0 2px var(--amber); }
+.w12-kicker { display: inline-block; font-size: 10.5px; font-weight: 800; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 4px 9px; line-height: 1.3; }
+.w12-title { margin: 8px 0 0; font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.w12-title span { color: var(--amber); font-size: 20px; white-space: nowrap; }
+.w12-sub { margin: 7px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; word-break: keep-all; }
+.w12-sub b { color: var(--text); }
+.w12-bar { margin-top: 11px; height: 10px; }
+.w12-barnum { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 7px; }
+.w12-barnum b { font-size: 20px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.w12-barnum b small { font-size: 10.5px; color: var(--quiet); font-weight: 800; margin-left: 2px; }
+.w12-barnum span { font-size: 10.5px; color: var(--quiet); font-weight: 700; text-align: right; line-height: 1.35; }
+.w12-map { margin-top: 0; }
+.w12-map .w100-zone { min-height: 50px; }
+.w12-entry { box-shadow: inset 0 0 0 2px var(--amber); }
+.w12-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.w12-quick .w11-quick-btn { min-height: 44px; font-size: 12px; background: var(--card); }
+.w12-quick .w12-quick-wide { grid-column: 1 / -1; }
+.w12-locks { background: var(--card); border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.w12-lock-row { display: flex; align-items: center; gap: 8px; min-height: 34px; font-size: 12px; color: var(--quiet); }
+.w12-lock-row > span { flex-shrink: 0; width: 22px; text-align: center; font-size: 15px; }
+.w12-lock-row b { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--quiet); }
+.w12-lock-row small { flex: 1; min-width: 0; font-size: 10.5px; color: var(--faint); font-weight: 700; text-align: right; }
+.w12-lock-row.done { color: var(--text); }
+.w12-lock-row.done b { color: var(--text); }
+.w12-lock-row.done small { color: var(--green); }
+.w12-note { font-size: 10.5px; color: var(--quiet); line-height: 1.5; text-align: center; padding: 0 4px 6px; word-break: keep-all; }
+.w12-note b { color: var(--text); }
+.tab-btn { position: relative; }
+.w12-tablock { position: absolute; top: 3px; right: 8px; font-size: 10px; line-height: 1; }
+.tab-btn.w12-tab-locked { opacity: .5; }
+.w12-banner { background: var(--green-soft); border-radius: 16px; padding: 11px 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 2px; box-shadow: inset 0 0 0 1.5px var(--green); }
+.w12-banner b { font-size: 14px; font-weight: 800; color: var(--green); line-height: 1.3; }
+.w12-banner span { font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.4; }
+.w12-celebrate { text-align: center; padding: 4px 2px 2px; }
+.w12-celebrate-emoji { font-size: 50px; line-height: 1.1; }
+.w12-celebrate b { display: block; font-size: 17px; font-weight: 800; margin-top: 6px; line-height: 1.35; }
+.w12-celebrate span { display: block; font-size: 12px; color: var(--quiet); line-height: 1.5; margin-top: 6px; }
+.w12-celebrate .w12-q-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 10px; }
+.w12-celebrate .w12-q-chip { display: inline-block; font-size: 11px; font-weight: 800; background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 5px 9px; margin-top: 0; }
+.w12-celebrate .btn-primary { width: 100%; margin-top: 12px; min-height: 50px; }
+
 </style>
 </head>
-<body data-app-version="v11">
+<body data-app-version="v12">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
@@ -1756,6 +1801,8 @@ body.onboarding #quickWord100Slot { display: none !important; }
 
   <!-- ========== TODAY VIEW (오늘) ========== -->
   <main id="view-today">
+    <div id="w12GateSlot" class="hidden" aria-label="단어 100개 관문"></div>
+    <div id="w12UnlockBanner" class="w12-banner hidden" data-w12banner="1" role="status"><b>🎉 단어 100개 돌파! 전 메뉴 해금</b><span>오늘 · 말하기 · 소리 · 보관함 · LV.1~5 · 레벨테스트가 모두 열렸어요!</span></div>
     <div id="quickWord100Slot"></div>
     <div id="onboardSlot"></div>
     <div id="todayLockPanel" class="hidden"></div>
@@ -1811,7 +1858,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
       </div>
 
       <div class="footer-note">
-        무료 공개 학습용 버전 <b>v11</b> · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
+        무료 공개 학습용 버전 <b>v12</b> · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
         3개월 목표는 시험 점수가 아니라 '내 상황에서 안 막히고 말하고 듣기'입니다.
       </div>
     </div>
@@ -3747,6 +3794,8 @@ body.onboarding #quickWord100Slot { display: none !important; }
 
   let todayFirstChunk = null;
   function renderToday() {
+    if (typeof w12GateActive === 'function' && w12GateActive()) { w12RenderGate(); updateHeader(); return; }
+    if (typeof w12HideGate === 'function') w12HideGate();
     renderQuickWord100();
     renderOnboarding();
     if (v9TodayGuard()) return;
@@ -5568,6 +5617,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
   // 8.12 v8 — 4탭 라우팅 (오늘 · 말하기 · 소리 · 보관함)
   // =====================================================================
   function showScreen(screen) {
+    if (typeof w12ScreenGuard === 'function') screen = w12ScreenGuard(screen);
     ['today', 'speak', 'sound', 'library'].forEach(t => {
       const el = document.getElementById('view-' + t);
       if (el) el.classList.toggle('hidden', t !== screen);
@@ -5578,6 +5628,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
   }
 
   function gotoLibrarySub(sub) {
+    if (typeof w12BlockSwitch === 'function' && w12BlockSwitch('library')) return;
     currentTab = 'library'; libSub = sub; showScreen('library'); renderLibrary();
   }
 
@@ -5632,6 +5683,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
   }
 
   function switchTab(tab) {
+    if (typeof w12BlockSwitch === 'function' && w12BlockSwitch(tab)) return;
     audioToken++;
     stopCurrentAudio();
     if (tab === 'phonics') { currentTab = 'sound'; soundSub = 'phonics'; showScreen('sound'); renderSound(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
@@ -5653,6 +5705,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
   function refreshAllUI() {
     updateHeader();
     updateAuthUI();
+    try { if (typeof w12OnProgress === 'function') w12OnProgress(); } catch (e) {}
     rerenderCurrent();
   }
 
@@ -6353,8 +6406,9 @@ body.onboarding #quickWord100Slot { display: none !important; }
     setStore('v6:ladder_ver', '5');
     try { scheduleSync(); } catch (e) {}
   }
-  function v9Lv() { return Math.max(1, Math.min(5, v9Int('v6:level5', 1))); }
-  function v9Unlocked() { return Math.max(v9Lv(), Math.min(5, v9Int('v6:unlocked_level5', v9Lv()))); }
+  // v12: 단어 100개(100/100) 관문을 통과하면 LV.1~5·레벨테스트·전 메뉴가 자동으로 열린다 (localStorage 저장값은 그대로 보존)
+  function v9Lv() { if (typeof isWord100Unlocked === 'function' && isWord100Unlocked()) return 5; return Math.max(1, Math.min(5, v9Int('v6:level5', 1))); }
+  function v9Unlocked() { if (typeof isWord100Unlocked === 'function' && isWord100Unlocked()) return 5; return Math.max(v9Lv(), Math.min(5, v9Int('v6:unlocked_level5', v9Lv()))); }
   function v9LvDef(lv) { return LV_DEFS[Math.max(0, Math.min(4, lv - 1))]; }
   function v9Mastered() { return wStats().mastered; }
   function v9ReadJson(k, def) { try { const v = JSON.parse(getStore(k, '')); return (v && typeof v === 'object') ? v : def; } catch { return def; } }
@@ -6940,6 +6994,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
   }
 
   function v9MaybeShowPlacement() {
+    if (typeof isWord100Locked === 'function' && isWord100Locked()) return;
     if (getStore(V9_TEST_DONE, '') === '1') return;
     if (v9LvTest) return;
     v9LvTest = { mode: 'placement', phase: 'intro', items: [], idx: 0, picked: null, answers: [], score: 0 };
@@ -7466,6 +7521,8 @@ body.onboarding #quickWord100Slot { display: none !important; }
     const d = btn.dataset;
     const stop = () => { e.stopPropagation(); e.preventDefault(); };
 
+    if (typeof isWord100Locked === 'function' && isWord100Locked() && (d.lvStart !== undefined || d.lvRetest !== undefined || d.lvPromoOpen !== undefined || d.lvCard !== undefined || d.lvCta !== undefined || d.lvResultGo !== undefined)) { stop(); w12LockToast(); return; }
+
     // ---- v9 자체 컨트롤 ----
     if (d.qopt !== undefined) { stop(); v9PickOption(parseInt(d.qopt, 10)); return; }
     if (d.qnext !== undefined) { stop(); v9NextQuestion(); return; }
@@ -7540,6 +7597,10 @@ body.onboarding #quickWord100Slot { display: none !important; }
 
     // ---- v8 컨트롤 잠금 게이트 ----
     if (d.tab) {
+      if (typeof isWord100Locked === 'function' && isWord100Locked()) {
+        if (d.tab !== 'today') { stop(); w12LockToast(); return; }
+        return; // 잠금 중 'today' = 지금 보이는 단어 100개 관문 화면 (레벨 잠금 모달 금지)
+      }
       const need = d.tab === 'today' ? 2 : d.tab === 'speak' ? 5 : 0;
       if (need && v9Unlocked() < need) { stop(); v9OpenLevelGate(need); return; }
     }
@@ -7770,7 +7831,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
     r.cur = Math.max(1, Math.min(G10_ROUNDS, parseInt(r.cur, 10) || 1));
     return r;
   }
-  function g10R10Save(r) { setStore(G10_R10, JSON.stringify(r)); scheduleSync(); try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {} }
+  function g10R10Save(r) { setStore(G10_R10, JSON.stringify(r)); scheduleSync(); try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {} try { if (typeof w12OnProgress === 'function') w12OnProgress(); } catch (e) {} }
   function g10CurRound(r10) { for (let k = 1; k <= G10_ROUNDS; k++) if (r10.cleared.indexOf(k) < 0) return k; return r10.cur || G10_ROUNDS; }
   function g10RoundWords(r) {
     const p = W_PACKS[r - 1]; if (!p) return [];
@@ -7841,7 +7902,8 @@ body.onboarding #quickWord100Slot { display: none !important; }
     const mute = g10IsMuted();
     const running = st.phase === 'run' || st.phase === 'recall' || st.phase === 'learn';
     const title = st.w100 ? ('🔥 100단어 관문 · ' + (st.round || 1) + '/10') : (def.icon + ' ' + escapeHtml(def.name));
-    return '<div class="g10-top"><button class="g10-back" data-g10close="1">← ' + (running ? '그만하기' : '닫기') + '</button>' +
+    const w12GateBack = (st.w100 && typeof isWord100Locked === 'function' && isWord100Locked());
+    return '<div class="g10-top"><button class="g10-back" data-g10close="1">← ' + (w12GateBack ? '관문 홈' : (running ? '그만하기' : '닫기')) + '</button>' +
       '<div class="g10-title">' + title + '</div>' +
       '<div class="g10-topright">' + (rightTxt || '') + '<button class="g10-mute' + (mute ? ' off' : '') + '" data-g10mute="1" aria-label="' + (mute ? '효과음 켜기' : '효과음 끄기') + '" aria-pressed="' + (mute ? 'true' : 'false') + '">' + (mute ? '🔇' : '🔊') + '</button></div></div>';
   }
@@ -7930,6 +7992,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
     g10Hide();
     try { if (typeof renderWords === 'function') renderWords(); } catch (e) {}
     try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {}
+    try { if (typeof w12AfterClose === 'function') w12AfterClose(); } catch (e) {}
   }
   function g10ResetState() { g10StopTimer(); g10AudioStop(); if (g10) g10.tok = (g10.tok || 0) + 1; g10 = null; const ov = document.getElementById('g10Overlay'); if (ov) ov.classList.add('hidden'); }
 
@@ -8128,11 +8191,13 @@ body.onboarding #quickWord100Slot { display: none !important; }
         g10WrongChipsHtml(st.wrongWords) +
         '<div class="g10-res-btns">' +
           (st.w100
-            ? ((st.cleared && nextR)
-                ? '<button class="btn-primary" data-w100-next="' + nextR + '">🔥 다음 10개 바로 외우기 →</button>'
-                : (st.cleared && !nextR
-                    ? '<div class="w100-complete" data-w100complete="1">🏆 100/100 마스터! 100단어 완료 — 이제 SRS 1·3·7·14·30·60일 복습으로 장기기억에 넣어요.</div><button class="btn-primary" data-w100-open="1">🔁 1층 현관부터 다시 외우기</button>'
-                    : '<button class="btn-primary" data-g10restart="1">🔁 이 라운드 다시 (틀린 ' + st.wrongWords.length + '개 리벤지)</button>'))
+            ? (st.cleared && allClear
+                ? '<div class="w12-celebrate" data-w12celebrate="1"><div class="w12-celebrate-emoji">🎉</div><b>🎉 단어 100개 돌파! 전 메뉴 해금</b><span>10라운드 · 100단어를 모두 통과했어요!<br>오늘 · 말하기 · 소리 · 보관함 · LV.1~5 · 레벨테스트가 전부 열렸어요.</span></div><button class="btn-primary" data-w12-unlocked-go="1">🎉 전 메뉴 열기 — 오늘 화면으로 →</button><button class="btn-ghost" data-w100-open="1">🔁 1층 현관부터 다시 외우기</button>'
+                : ((st.cleared && nextR)
+                  ? '<button class="btn-primary" data-w100-next="' + nextR + '">🔥 다음 10개 바로 외우기 →</button>'
+                  : (st.cleared
+                      ? '<button class="btn-primary" data-w100-next="' + g10CurRound(r10) + '">🔥 다음 안 외운 구역으로 →</button>'
+                      : '<button class="btn-primary" data-g10restart="1">🔁 이 라운드 다시 (틀린 ' + st.wrongWords.length + '개 리벤지)</button>')))
             : (st.cleared && nextR ? '<button class="btn-primary" data-g10roundstart="' + nextR + '">' + (nextCleared ? '↻ 라운드 ' + nextR + ' 다시 하기 →' : '▶ 다음 라운드 ' + nextR + ' 시작 →') + '</button>' : '') +
               (st.cleared ? '' : '<button class="btn-primary" data-g10restart="1">🔁 이 라운드 다시 (틀린 ' + st.wrongWords.length + '개 리벤지)</button>')) +
           (g10QCount() ? '<button class="btn-ghost" data-g10open="loop">♾️ 틀린 단어 무한 반복 (' + g10QCount() + '개)</button>' : '') +
@@ -8795,6 +8860,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
 
   function renderQuickWord100() {
     const slot = document.getElementById('quickWord100Slot'); if (!slot) return;
+    if (typeof w12GateActive === 'function' && w12GateActive()) { slot.innerHTML = ''; return; }
     const s = w11SrsStats(); const phase = w11SprintPhase();
     let phaseMsg = '기억의 궁전 10구역';
     if (phase === 2) phaseMsg = '3초 인출 테스트로 오늘 복습';
@@ -9054,7 +9120,8 @@ body.onboarding #quickWord100Slot { display: none !important; }
   function w11TopHtml(st, rightTxt) {
     const mute = g10IsMuted();
     const title = st.mode === 'w11recall' ? '🧠 양방향 인출' : '🎧 흘려듣기 라디오';
-    return '<div class="g10-top"><button class="g10-back" data-g10close="1">← 그만하기</button>' +
+    const w12Back = (typeof isWord100Locked === 'function' && isWord100Locked()) ? '관문 홈' : '그만하기';
+    return '<div class="g10-top"><button class="g10-back" data-g10close="1">← ' + w12Back + '</button>' +
       '<div class="g10-title">' + title + '</div>' +
       '<div class="g10-topright">' + (rightTxt || '') + '<button class="g10-mute' + (mute ? ' off' : '') + '" data-g10mute="1" aria-label="' + (mute ? '효과음 켜기' : '효과음 끄기') + '" aria-pressed="' + (mute ? 'true' : 'false') + '">' + (mute ? '🔇' : '🔊') + '</button></div></div>';
   }
@@ -9240,13 +9307,13 @@ body.onboarding #quickWord100Slot { display: none !important; }
   function w11OpenPlan() { try { v9ShowSheet(w11PlanHtml(), '📅 3일 스프린트 · 90일 지도'); } catch (e) {} }
   function w11OpenDecks() { try { v9ShowSheet(w11DecksHtml(), '🔁 복습 덱 4종'); } catch (e) {} }
   function w11OpenDialogues(round) { try { v9ShowSheet(w11DialogueHtml(round), '💬 미니 예문·대화 카드'); } catch (e) {} }
-  function w11BackupObj() { return { app: 'english-90', version: 11, schemaVersion: 1, exportedAt: new Date().toISOString(), state: collectLocalState() }; }
+  function w11BackupObj() { return { app: 'english-90', version: 12, schemaVersion: 1, exportedAt: new Date().toISOString(), state: collectLocalState() }; }
   function w11BackupJson() { return JSON.stringify(w11BackupObj(), null, 2); }
   function w11DownloadBackup() {
     try {
       const blob = new Blob([w11BackupJson()], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'english90-v11-backup-' + todayKey() + '.json';
+      const a = document.createElement('a'); a.href = url; a.download = 'english90-v12-backup-' + todayKey() + '.json';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('💾 기록 JSON 백업을 내려받았어요.');
     } catch (e) { showToast('백업을 만들지 못했어요.'); }
@@ -9277,7 +9344,7 @@ body.onboarding #quickWord100Slot { display: none !important; }
     const t = e.target; const btn = t && t.closest ? t.closest('button, a') : null;
     if (!btn || !btn.dataset) return;
     const d = btn.dataset; const stop = () => { e.stopPropagation(); e.preventDefault(); };
-    if (d.w100Lv !== undefined) { stop(); if (getStore(V9_TEST_DONE, '') === '1') v9StartRetest(); else v9StartPlacement(); return; }
+    if (d.w100Lv !== undefined) { stop(); if (typeof isWord100Locked === 'function' && isWord100Locked()) { w12LockToast(); return; } if (getStore(V9_TEST_DONE, '') === '1') v9StartRetest(); else v9StartPlacement(); return; }
     if (d.w100Open !== undefined) { stop(); w100Open(parseInt(d.w100Open, 10)); return; }
     if (d.w100Round !== undefined) { stop(); if (g10 && g10.mode === 'speed' && g10.phase === 'run') { showToast('스피드 테스트 중에는 구역을 바꿀 수 없어요.'); return; } w100Open(parseInt(d.w100Round, 10)); return; }
     if (d.w100Reveal !== undefined) { stop(); w100Reveal(); return; }
@@ -9427,6 +9494,226 @@ body.onboarding #quickWord100Slot { display: none !important; }
   };
 
   // =====================================================================
+  // 15. v12 — 🔒 '단어 100개 완료 전 전체 화면 잠금' 하드 게이트
+  //     · 사용자 지시(12-28): "단어 백개를 외우기 전에는 다른 화면으로 안 넘어가게 해 줘. 시작이 단어 백개야."
+  //     · isWord100Unlocked(): 10개×10라운드(100/100) 모두 통과해야 true.
+  //     · 기존 localStorage(학습 진도·오답·SRS·백업)는 절대 지우지 않는다 — 읽기만 한다.
+  // =====================================================================
+  const W12_CELEBRATED_KEY = 'v6:w12_unlock_celebrated';
+  const W12_LOCKED_TABS = ['speak', 'sound', 'library'];
+
+  function w100MasteredCount() {
+    try { return Math.min(100, g10R10().cleared.length * 10); } catch (e) { return 0; }
+  }
+  function isWord100Unlocked() {
+    try { return g10R10().cleared.length >= G10_ROUNDS; } catch (e) { return false; }
+  }
+  function isWord100Locked() { return !isWord100Unlocked(); }
+  function w12GateActive() { return isWord100Locked(); }
+  function w12LockToast() {
+    showToast('단어 100개를 먼저 외우면 열려요! (현재 ' + w100MasteredCount() + '/100)');
+  }
+
+  function w12SetTabLocks(locked) {
+    const tabs = document.querySelectorAll('.tabbar .tab-btn');
+    for (let i = 0; i < tabs.length; i++) {
+      const b = tabs[i];
+      const tab = b.dataset.tab || '';
+      const lk = !!locked && W12_LOCKED_TABS.indexOf(tab) >= 0;
+      b.classList.toggle('w12-tab-locked', lk);
+      let badge = b.querySelector('.w12-tablock');
+      if (lk) {
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'w12-tablock';
+          badge.setAttribute('aria-hidden', 'true');
+          badge.textContent = '🔒';
+          b.appendChild(badge);
+        }
+        b.setAttribute('data-w12lock', '1');
+        b.setAttribute('aria-disabled', 'true');
+      } else {
+        if (badge && badge.parentNode) badge.parentNode.removeChild(badge);
+        b.removeAttribute('data-w12lock');
+        b.removeAttribute('aria-disabled');
+      }
+    }
+  }
+
+  function w12UpdateBanner() {
+    const el = document.getElementById('w12UnlockBanner');
+    if (el) el.classList.toggle('hidden', !isWord100Unlocked());
+  }
+
+  function w12GateHtml() {
+    const r10 = g10R10(); const done = r10.cleared.length; const n = Math.min(100, done * 10);
+    const curR = g10CurRound(r10); const z = w100Zone(curR);
+    const studied = w100Studied(); const s = w11SrsStats();
+    let zones = '';
+    for (let k = 1; k <= G10_ROUNDS; k++) {
+      const zz = w100Zone(k); const cl = r10.cleared.indexOf(k) >= 0; const cur = k === curR; const st = studied.indexOf(k) >= 0;
+      const cls = 'w100-zone' + (cl ? ' done' : '') + (cur ? ' cur' : '') + (st && !cl ? ' studied' : '');
+      zones += '<button class="' + cls + '" data-w100-round="' + k + '" aria-label="' + escapeHtml(zz.label + ' ' + k + '구역' + (cl ? ' 통과' : ' 도전')) + '"><b>' + zz.floor + 'F</b><span>' + escapeHtml(zz.room) + '</span><i>' + (cl ? '✓' : k) + '</i></button>';
+    }
+    const rs = w100Resume();
+    const resumeTxt = (rs && rs.round === curR && ((rs.idx || 0) > 0 || rs.revealed)) ? (' · 🔖 이어서 ' + ((rs.idx || 0) + 1) + '/10 카드') : '';
+    const allDone = done >= G10_ROUNDS;
+    const goLabel = allDone ? ('100/100 복습 · ' + z.label) : ('오늘 학습 시작 (10개 · ' + z.label + ' ' + (curR * 10) + '단어)');
+    return '<section class="w12-gate" data-w12gate="1" data-w12locked="1" data-w12master="' + n + '">' +
+      '<div class="w12-hero">' +
+        '<span class="w12-kicker">🔒 시작은 단어 100개부터</span>' +
+        '<h1 class="w12-title">🔥 단어 100개 관문 (<span data-w12count="1">' + n + '</span>/100)</h1>' +
+        '<p class="w12-sub">단어 100개를 다 외우기 전에는 <b>말하기 · 소리 · 보관함</b>으로 넘어갈 수 없어요.<br>10개씩 10라운드를 모두 통과하면 <b>모든 메뉴가 한 번에 열려요!</b></p>' +
+        '<div class="w100-prog-bar w12-bar"><i style="width:' + n + '%"></i></div>' +
+        '<div class="w12-barnum"><b>' + n + '<small>/100 마스터</small></b><span>' + done + '/10 라운드 통과<br>다음 구역: ' + escapeHtml(z.label) + '</span></div>' +
+      '</div>' +
+      '<div class="w100-map w12-map" data-w100map="1">' + zones + '</div>' +
+      '<button class="w100-entry w12-entry" data-w100-open="' + curR + '" aria-label="단어 100개 관문 오늘 학습 시작">' +
+        '<span class="w100-entry-ic" aria-hidden="true">🔥</span>' +
+        '<span class="w100-entry-tx"><span class="w100-entry-kicker">🔥 단어 100개 관문 · 라운드 ' + curR + '/10</span><b>' + escapeHtml(goLabel) + '</b><small>연상 카드 10장 → 60초 스피드 테스트 · 틀린 단어 무한 리벤지' + resumeTxt + '</small></span>' +
+        '<span class="w100-entry-side"><b>' + n + '<small>/100</small></b><i>▶</i></span>' +
+      '</button>' +
+      '<div class="w12-quick">' +
+        '<button class="w11-quick-btn" data-w11-plan-open="1">📅 3일·90일 지도</button>' +
+        '<button class="w11-quick-btn" data-w11-decks-open="1">🔁 복습 덱 4종 · SRS ' + s.due + '개</button>' +
+        '<button class="w11-quick-btn w12-quick-wide" data-w12-radio="1">🎧 100단어 흘려듣기 라디오</button>' +
+        '<button class="w11-quick-btn" data-w11-backup="1">💾 JSON 백업</button>' +
+        '<button class="w11-quick-btn" data-w11-restore="1">📥 백업 복원</button>' +
+      '</div>' +
+      '<div class="w12-locks" data-w12locks="1">' +
+        '<div class="w12-lock-row done"><span>🔥</span><b>오늘</b><small>지금 여기 · 단어 100개 관문</small></div>' +
+        '<div class="w12-lock-row" data-w12lockrow="speak"><span>💬</span><b>말하기</b><small>🔒 단어 100개 외우면 열림</small></div>' +
+        '<div class="w12-lock-row" data-w12lockrow="sound"><span>🔊</span><b>소리</b><small>🔒 단어 100개 외우면 열림</small></div>' +
+        '<div class="w12-lock-row" data-w12lockrow="library"><span>📚</span><b>보관함</b><small>🔒 단어 100개 외우면 열림</small></div>' +
+      '</div>' +
+      '<div class="w12-note">기존 학습 기록·오답·SRS는 그대로 보존돼요. 100/100을 채우는 순간 🔒가 풀리고 <b>LV.1~5 · 레벨테스트</b>까지 전체가 열려요. · v12</div>' +
+    '</section>';
+  }
+
+  function w12RenderGate() {
+    const slot = document.getElementById('w12GateSlot');
+    if (!slot) return;
+    document.body.classList.add('w12-locked');
+    document.body.dataset.screen = 'today';
+    ['quickWord100Slot', 'onboardSlot', 'todayLockPanel', 'todayHome', 'routinePanel'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.classList.add('hidden');
+    });
+    document.body.classList.remove('onboarding');
+    const ob = document.getElementById('onboardSlot'); if (ob) ob.innerHTML = '';
+    const qs0 = document.getElementById('quickWord100Slot'); if (qs0) qs0.innerHTML = '';
+    slot.classList.remove('hidden');
+    slot.innerHTML = w12GateHtml();
+    w12SetTabLocks(true);
+    const bn = document.getElementById('w12UnlockBanner'); if (bn) bn.classList.add('hidden');
+  }
+
+  function w12HideGate() {
+    const slot = document.getElementById('w12GateSlot');
+    if (slot) { slot.classList.add('hidden'); slot.innerHTML = ''; }
+    document.body.classList.remove('w12-locked');
+    ['quickWord100Slot', 'onboardSlot'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); });
+    w12SetTabLocks(false);
+    w12UpdateBanner();
+  }
+
+  function w12BlockSwitch(tab) {
+    if (isWord100Unlocked()) return false;
+    if (tab === 'today') return false;
+    w12LockToast();
+    return true;
+  }
+  function w12ScreenGuard(screen) {
+    if (screen === 'today' || isWord100Unlocked()) return screen;
+    w12LockToast();
+    try { currentTab = 'today'; } catch (e) {}
+    return 'today';
+  }
+  function w12HashGuard() {
+    if (isWord100Unlocked()) return;
+    const raw = String(location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    if (raw && raw !== 'today' && raw !== 'gate' && raw !== 'word100') {
+      try { history.replaceState(null, '', location.pathname + location.search + '#today'); } catch (e) {}
+      w12LockToast();
+    }
+  }
+  function w12OnProgress() {
+    const unlocked = isWord100Unlocked();
+    document.body.classList.toggle('w12-locked', !unlocked);
+    try { w12SetTabLocks(!unlocked); } catch (e) {}
+    w12UpdateBanner();
+    try {
+      const slot = document.getElementById('w12GateSlot');
+      if (currentTab === 'today' && slot && (unlocked === !slot.classList.contains('hidden'))) renderToday();
+    } catch (e) {}
+  }
+  function w12AfterClose() {
+    try { if (currentTab === 'today') renderToday(); } catch (e) {}
+  }
+  function w12CelebrateSheet() {
+    try { if (getStore(W12_CELEBRATED_KEY, '') !== '1') { setStore(W12_CELEBRATED_KEY, '1'); scheduleSync(); } } catch (e) {}
+    const html = '<div class="w12-celebrate" data-w12celebsheet="1">' +
+      '<div class="w12-celebrate-emoji">🎉</div>' +
+      '<b>🎉 단어 100개 돌파! 전 메뉴 해금</b>' +
+      '<span>10라운드 · 100단어를 모두 통과했어요!<br>이제 <b>오늘 · 말하기 · 소리 · 보관함 · LV.1~5 · 레벨테스트</b>가 전부 열려 있어요.</span>' +
+      '<div class="w12-q-list"><span class="w12-q-chip">🔥 오늘</span><span class="w12-q-chip">💬 말하기</span><span class="w12-q-chip">🔊 소리</span><span class="w12-q-chip">📚 보관함</span><span class="w12-q-chip">🧭 레벨테스트</span></div>' +
+      '<button class="btn-primary lv-start-btn" data-close="v9Sheet">전체 메뉴 시작하기 →</button>' +
+    '</div>';
+    try { v9ShowSheet(html, '🎉 단어 100개 돌파! 전 메뉴 해금'); } catch (e) {}
+  }
+  function w12Boot() {
+    const locked = isWord100Locked();
+    document.body.classList.toggle('w12-locked', locked);
+    try { w12SetTabLocks(locked); } catch (e) {}
+    if (locked) {
+      try { v9LvTest = null; } catch (e) {}
+      ['lvOverlay', 'wrongOverlay', 'g10Overlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+      try { v9CloseV9Modals(); } catch (e) {}
+      document.body.style.overflow = '';
+      currentTab = 'today';
+      renderToday();
+      w12HashGuard();
+      return;
+    }
+    renderToday();
+    v9MaybeShowPlacement();
+    if (getStore(W12_CELEBRATED_KEY, '') !== '1' && !v9OverlayOpen()) w12CelebrateSheet();
+  }
+
+  // ---------------------------------------------------------------- v12 이벤트 (capture) — 잠금 우회 차단
+  document.addEventListener('click', (e) => {
+    const t = e.target; const btn = t && t.closest ? t.closest('button, a') : null;
+    if (!btn || !btn.dataset) return;
+    const d = btn.dataset; const stop = () => { e.stopPropagation(); e.preventDefault(); };
+    if (d.tab !== undefined && isWord100Locked() && d.tab !== 'today') { stop(); w12LockToast(); return; }
+    if (isWord100Locked()) {
+      if (d.w100Lv !== undefined || d.lvStart !== undefined || d.lvRetest !== undefined || d.lvPromoOpen !== undefined || d.lvCard !== undefined || d.lvCta !== undefined || d.lvResultGo !== undefined || d.onboard !== undefined) { stop(); w12LockToast(); return; }
+    } else if (d.w12UnlockedGo !== undefined) {
+      stop(); try { g10Close(); } catch (err) {} switchTab('today'); w12CelebrateSheet();
+      showToast('🎉 단어 100개 돌파! 전 메뉴 해금');
+      return;
+    }
+    if (d.w12Radio !== undefined) { stop(); try { if (g10) g10Close(); } catch (err) {} w11RadioOpen(); return; }
+  }, true);
+  window.addEventListener('hashchange', () => { try { w12HashGuard(); } catch (e) {} });
+
+  // QA/디버그용 공개 핸들
+  window.ENG90_V12 = {
+    isUnlocked: () => isWord100Unlocked(),
+    locked: () => isWord100Locked(),
+    score: () => w100MasteredCount(),
+    roundsCleared: () => g10R10().cleared.slice(),
+    tabLocks: () => Array.from(document.querySelectorAll('.tabbar .tab-btn')).map(b => ({ tab: b.dataset.tab || '', locked: b.getAttribute('data-w12lock') === '1', lockIcon: !!b.querySelector('.w12-tablock'), ariaDisabled: b.getAttribute('aria-disabled') })),
+    gateVisible: () => { const el = document.querySelector('[data-w12gate]'); return !!(el && !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length)); },
+    bannerVisible: () => { const el = document.getElementById('w12UnlockBanner'); return !!(el && !el.classList.contains('hidden')); },
+    switchTab: (t) => switchTab(t),
+    hash: (h) => { location.hash = h; w12HashGuard(); return location.hash; },
+    simulateUnlock: () => { const r10 = g10R10(); r10.cleared = [1,2,3,4,5,6,7,8,9,10]; r10.cur = 10; r10.master = 1; g10R10Save(r10); w12OnProgress(); return isWord100Unlocked(); },
+    simulateLock: () => { const r10 = g10R10(); r10.cleared = []; r10.cur = 1; r10.master = 0; g10R10Save(r10); w12OnProgress(); return isWord100Locked(); },
+    celebrate: () => w12CelebrateSheet(),
+    gateHtml: () => w12GateHtml()
+  };
+
+  // =====================================================================
   // 11. Boot
   // =====================================================================
   initV7State();
@@ -9437,9 +9724,8 @@ body.onboarding #quickWord100Slot { display: none !important; }
   updateHeader();
   updateAuthUI();
   document.body.classList.add('tab-today');
-  renderToday();
-  v9MaybeShowPlacement();
-  setTimeout(() => { if (getStore(V9_TEST_DONE, '') === '1' && v9Unlocked() === 2 && v9Mastered() >= V9_WORDS_GATE) v9CheckWordGate(); }, 400);
+  w12Boot();
+  setTimeout(() => { if (isWord100Unlocked() && getStore(V9_TEST_DONE, '') === '1' && v9Unlocked() === 2 && v9Mastered() >= V9_WORDS_GATE) v9CheckWordGate(); }, 400);
   initAuth();
   if ('speechSynthesis' in window) {
     refreshVoices();
