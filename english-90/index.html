@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 통문장 영어</title>
-<meta name="app-version" content="v12">
+<meta name="app-version" content="v13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c6 6 9 12 9 18s-3 12-9 18c-6-6-9-12-9-18s3-12 9-18z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1736,9 +1736,145 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
 .w12-celebrate .w12-q-chip { display: inline-block; font-size: 11px; font-weight: 800; background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 5px 9px; margin-top: 0; }
 .w12-celebrate .btn-primary { width: 100%; margin-top: 12px; min-height: 50px; }
 
+/* ================= v13: 🗣 3초 통역가 · 📔 My Story · ✍️ 3문장 일기 · ⏱ 10분 루틴 ================= */
+.tag.violet { background: var(--violet-soft); color: var(--violet); }
+.v13-subchips { margin-bottom: 12px; }
+.v13-subchips .chip { background: var(--card); box-shadow: inset 0 0 0 1px var(--fill); font-size: 12px; padding: 0 9px; min-height: 38px; }
+.v13-subchips .chip.active { background: var(--key); color: var(--on-key); box-shadow: none; }
+.v13-card { background: var(--card); border-radius: var(--radius-card); padding: 16px; margin-bottom: 12px; }
+.v13-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.v13-title { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.v13-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-bottom: 10px; word-break: keep-all; }
+.v13-sub b { color: var(--text); }
+.v13-note { font-size: 10.5px; color: var(--quiet); line-height: 1.5; margin-top: 10px; text-align: center; word-break: keep-all; }
+.v13-note b { color: var(--text); }
+.v13-lbl { display: block; font-size: 11.5px; font-weight: 800; color: var(--quiet); margin: 10px 0 0; }
+.v13-row { display: flex; gap: 8px; margin-top: 10px; }
+.v13-row > .btn-md { flex: 1; }
+.v13-mini { min-height: 36px; padding: 0 10px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.v13-mini.on { background: var(--green-soft); color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
+.v13-icon { width: 36px; height: 36px; border-radius: 999px; background: var(--fill); display: inline-grid; place-items: center; font-size: 15px; flex-shrink: 0; }
+
+/* My Story */
+.v13-story-list { display: flex; flex-direction: column; gap: 8px; }
+.v13-story-item { background: var(--fill); border-radius: 14px; padding: 11px 12px; }
+.v13-story-item.done { background: var(--green-soft); }
+.v13-story-item.editing { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.v13-story-en { display: flex; gap: 7px; font-size: 15px; font-weight: 800; line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; }
+.v13-num { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; border-radius: 999px; background: var(--card); color: var(--quiet); font-size: 10.5px; font-weight: 800; display: inline-grid; place-items: center; }
+.v13-story-ko { font-size: 12px; color: var(--quiet); margin: 3px 0 0 27px; line-height: 1.45; }
+.v13-story-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.v13-addbtn { margin-top: 10px; }
+.v13-addbox { margin-top: 10px; background: var(--fill); border-radius: 14px; padding: 12px; }
+.v13-addbox .it-input { margin-top: 4px; }
+
+/* 3문장 일기 */
+.v13-tense-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.v13-tense { border-radius: 12px; background: var(--fill); padding: 8px 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; color: var(--quiet); min-height: 60px; }
+.v13-tense b { font-size: 12.5px; font-weight: 800; }
+.v13-tense small { font-size: 9.5px; line-height: 1.25; word-break: keep-all; }
+.v13-tense.active { background: var(--key); color: var(--on-key); }
+.v13-frame { margin-top: 9px; background: var(--blue-soft); border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; }
+.v13-frame b { font-size: 11px; font-weight: 800; color: var(--blue); }
+.v13-frame span { font-size: 14px; font-weight: 800; }
+.v13-frame em { font-style: normal; font-size: 12px; color: var(--quiet); }
+.v13-guide { margin-top: 8px; background: var(--fill); border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 3px; }
+.v13-guide b { font-size: 12px; font-weight: 800; }
+.v13-guide span { font-size: 12.5px; font-weight: 700; }
+.v13-guide i { font-style: normal; color: var(--amber); font-weight: 800; }
+.v13-guide small { font-size: 11px; color: var(--quiet); line-height: 1.45; }
+.v13-dinput-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.v13-dinput { display: flex; align-items: center; gap: 8px; }
+.v13-dinput .v13-dnum { margin-top: 0; }
+.v13-dinput .it-input { margin-top: 0; flex: 1; min-width: 0; }
+.v13-dnum { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; }
+.v13-dstep-h { margin-top: 12px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.v13-dstep-h b { background: var(--key); color: var(--on-key); border-radius: 999px; padding: 3px 9px; font-size: 11px; }
+.v13-dstep-h span { font-size: 11px; color: var(--quiet); font-weight: 700; }
+.v13-dlines { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.v13-dline { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 12px; padding: 10px 10px; }
+.v13-dline .v13-dnum { margin-top: 0; }
+.v13-dline-tx { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; }
+.v13-dlines.blind .v13-dline-tx .v13-cover { font-size: 13px; font-weight: 700; color: var(--quiet); }
+.v13-dtip { font-size: 12px; color: var(--quiet); margin: 6px 0; line-height: 1.45; }
+.v13-blindbtn { width: 100%; margin-top: 2px; }
+.v13-hist { margin-top: 14px; border-top: 1px solid var(--fill); padding-top: 10px; }
+.v13-hist-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.v13-hist-h b { font-size: 13px; font-weight: 800; }
+.v13-hist-h span { font-size: 11px; color: var(--quiet); }
+.v13-hist-empty { font-size: 12px; color: var(--quiet); padding: 6px 0; }
+.v13-hist-item { background: var(--fill); border-radius: 12px; padding: 9px 11px; margin-bottom: 6px; }
+.v13-hist-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+.v13-hist-top b { font-size: 12.5px; font-weight: 800; }
+.v13-hist-line { font-size: 12.5px; line-height: 1.45; color: var(--text); display: flex; gap: 5px; word-break: break-word; overflow-wrap: anywhere; }
+.v13-hist-line i { font-style: normal; color: var(--faint); font-weight: 800; flex-shrink: 0; }
+
+/* 3초 통역가 */
+.v13-ix-prog { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--quiet); margin: 4px 0 8px; }
+.v13-ix-ko { background: var(--fill); border-radius: 16px; padding: 14px; text-align: center; }
+.v13-ix-ko span { display: block; font-size: 11px; font-weight: 800; color: var(--quiet); margin-bottom: 4px; }
+.v13-ix-ko b { font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
+.v13-ix-count { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 0 4px; }
+.v13-ix-num { width: 64px; height: 64px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); display: grid; place-items: center; font-size: 32px; font-weight: 800; }
+.v13-ix-count.on .v13-ix-num { background: var(--amber); color: #fff; }
+.v13-ix-count span { font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.v13-ix-reveal { margin-top: 10px; background: var(--green-soft); border-radius: 16px; padding: 13px; }
+.v13-ix-label { font-size: 11px; font-weight: 800; color: var(--green); }
+.v13-ix-en { font-size: 19px; font-weight: 800; line-height: 1.35; margin-top: 3px; word-break: break-word; overflow-wrap: anywhere; }
+.v13-ix-listen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.v13-ix-tip { font-size: 11.5px; color: var(--quiet); line-height: 1.45; margin-top: 8px; }
+.v13-ix-mine { margin-top: 10px; background: var(--card); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; }
+.v13-ix-mine span { font-size: 10.5px; font-weight: 800; color: var(--blue); }
+.v13-ix-mine b { font-size: 14px; font-weight: 800; word-break: break-word; overflow-wrap: anywhere; }
+.v13-ix-mine small { font-size: 10.5px; color: var(--quiet); line-height: 1.4; }
+.v13-ix-mine.empty { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.v13-ix-rate { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.v13-ix-ok, .v13-ix-again { min-height: 50px; border-radius: 14px; font-size: 15px; font-weight: 800; }
+.v13-ix-ok { background: var(--green); color: #fff; }
+.v13-ix-again { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--amber); color: var(--amber); }
+.v13-ix-done { text-align: center; padding: 14px 4px 6px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.v13-ix-done .v13-ix-emoji { font-size: 44px; }
+.v13-ix-done b { font-size: 19px; font-weight: 800; }
+.v13-ix-done span { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+
+/* 10분 루틴 + 관심사 인풋 */
+.v13-timer { background: var(--fill); border-radius: 16px; padding: 12px; text-align: center; }
+.v13-timer-top { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.v13-timer-top b { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.v13-timer-top span { font-size: 11px; font-weight: 800; color: var(--quiet); }
+.v13-timer-bar { height: 8px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; margin: 8px 0 10px; }
+.v13-timer-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .25s linear; }
+.v13-timer-btns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+.v13-rt-prog { display: flex; justify-content: space-between; align-items: baseline; margin: 13px 2px 6px; font-size: 12.5px; font-weight: 800; }
+.v13-rt-prog b { font-size: 14px; }
+.v13-rt-list { display: flex; flex-direction: column; gap: 6px; }
+.v13-rt-row { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 13px; padding: 9px 10px; }
+.v13-rt-row.done { background: var(--green-soft); }
+.v13-check { flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--fill-strong); font-size: 15px; font-weight: 800; color: var(--green); display: grid; place-items: center; }
+.v13-rt-row.done .v13-check { background: var(--green); color: #fff; box-shadow: none; }
+.v13-rt-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.v13-rt-tx b { font-size: 13px; font-weight: 800; }
+.v13-rt-tx b i { font-style: normal; font-size: 10.5px; color: var(--quiet); font-weight: 700; margin-left: 2px; }
+.v13-rt-tx small { font-size: 10.5px; color: var(--quiet); }
+.v13-int-form { background: var(--fill); border-radius: 14px; padding: 10px 12px 12px; }
+.v13-int-form .it-input { margin-top: 4px; background: var(--card); }
+.v13-int-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.v13-int-item { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 12px; padding: 9px 10px; }
+.v13-int-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.v13-int-tx b { font-size: 13.5px; font-weight: 800; line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; }
+.v13-int-tx small { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+.v13-int-acts { display: flex; gap: 5px; flex-shrink: 0; }
+.v13-credit { text-align: center; font-size: 10.5px; color: var(--faint); line-height: 1.5; margin: 4px 0 12px; }
+@media (max-width: 360px) {
+  .v13-tense b { font-size: 11.5px; }
+  .v13-ix-ko b { font-size: 18px; }
+  .v13-timer-top b { font-size: 36px; }
+  .v13-story-acts .v13-mini { font-size: 11px; padding: 0 8px; }
+}
+
 </style>
 </head>
-<body data-app-version="v12">
+<body data-app-version="v13">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
@@ -1858,7 +1994,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
       </div>
 
       <div class="footer-note">
-        무료 공개 학습용 버전 <b>v12</b> · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
+        무료 공개 학습용 버전 <b>v13</b> · 🆕 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
         3개월 목표는 시험 점수가 아니라 '내 상황에서 안 막히고 말하고 듣기'입니다.
       </div>
     </div>
@@ -1907,8 +2043,15 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
       <button class="subchip active" data-speaksub="talk">💬 입이 트이는 영어</button>
       <button class="subchip" data-speaksub="notes">📒 내 노트</button>
     </div>
+    <div class="chips v13-subchips" id="speakV13Chips" aria-label="v13 말하기 루틴 메뉴">
+      <button class="chip" data-speaksub="story">📔 My Story</button>
+      <button class="chip" data-speaksub="diary">✍️ 3문장 일기</button>
+      <button class="chip" data-speaksub="interp">🗣 3초 통역가</button>
+      <button class="chip" data-speaksub="routine10">⏱ 10분 루틴</button>
+    </div>
     <div id="speakTalk"></div>
     <div id="speakNotes" class="hidden"></div>
+    <div id="speakV13" class="hidden"></div>
   </main>
 
   <!-- ========== LIBRARY VIEW (보관함) ========== -->
@@ -5235,12 +5378,17 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
   function renderSpeak() {
     const chipsEl = document.getElementById('speakSubChips');
     if (chipsEl) chipsEl.querySelectorAll('.subchip').forEach(c => c.classList.toggle('active', c.dataset.speaksub === speakSub));
-    const talk = document.getElementById('speakTalk'), notes = document.getElementById('speakNotes');
+    const v13chips = document.getElementById('speakV13Chips');
+    if (v13chips) v13chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.speaksub === speakSub));
+    const talk = document.getElementById('speakTalk'), notes = document.getElementById('speakNotes'), v13el = document.getElementById('speakV13');
     if (!talk || !notes) return;
+    const isV13 = ['story', 'diary', 'interp', 'routine10'].indexOf(speakSub) >= 0;
     talk.classList.toggle('hidden', speakSub !== 'talk');
     notes.classList.toggle('hidden', speakSub !== 'notes');
+    if (v13el) v13el.classList.toggle('hidden', !isV13);
     if (speakSub === 'talk') talk.innerHTML = renderIptalk(false) + renderEasySay() + renderSpeakSaved();
-    else notes.innerHTML = renderNotes();
+    else if (speakSub === 'notes') notes.innerHTML = renderNotes();
+    else if (isV13) v13RenderV13();
   }
 
   function rerenderSpeakUI() { renderSpeak(); if (routine && routine.open && !routine.doneAll && routine.step === 4) renderRoutine(); }
@@ -5795,7 +5943,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     // ---------- v8: 💬 입이 트이는 영어 ----------
     if (btn.dataset.speaksub) {
       if (btn.dataset.speaksub === 'talk' && v9Unlocked() < 5) { v9OpenLevelGate(5); return; }
-      speakSub = btn.dataset.speaksub === 'notes' ? 'notes' : 'talk'; rerenderSpeakUI(); return;
+      v13SetSpeakSub(btn.dataset.speaksub); return;
     }
     if (btn.dataset.soundsub) { soundSub = ['phonics','straight','gw'].includes(btn.dataset.soundsub) ? btn.dataset.soundsub : 'phonics'; renderSound(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
     if (btn.dataset.itPick) {
@@ -9712,6 +9860,696 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     simulateLock: () => { const r10 = g10R10(); r10.cleared = []; r10.cur = 1; r10.master = 0; g10R10Save(r10); w12OnProgress(); return isWord100Locked(); },
     celebrate: () => w12CelebrateSheet(),
     gateHtml: () => w12GateHtml()
+  };
+
+  // =====================================================================
+  // 16. v13 — 🗣 3초 통역가 · 📔 My Story · ✍️ 3문장 일기 · ⏱ 10분 루틴 + 💡 내 관심사 인풋
+  //     · '말하기' 탭 안의 서브 모드로만 열린다 → v12 단어 100개 관문(w12BlockSwitch)을 우회하지 않는다.
+  //     · localStorage 는 신규 네임스페이스 e90_v13_* 키만 쓴다.
+  //       기존 기록(v6:*, rate:*, sh:*, rt:*, ph:*, mw:*, current_day)은 읽지도 쓰지도 않는다.
+  // =====================================================================
+  const V13_KEY = {
+    STORY: 'e90_v13_story',
+    DIARY: 'e90_v13_diary',
+    INTERP: 'e90_v13_interp',
+    ROUTINE: 'e90_v13_routine',
+    INTEREST: 'e90_v13_interest'
+  };
+  const V13_SPEAK_SUBS = ['story', 'diary', 'interp', 'routine10'];
+
+  const V13_STORY_TEMPLATES = [
+    { en: "Hi, I'm Sean. Nice to meet you.", ko: '안녕하세요, 션입니다. 만나서 반가워요.' },
+    { en: "I'm a one-person business owner based in Cheongju, Korea.", ko: '저는 한국 충북 청주에 있는 1인 사업가예요.' },
+    { en: 'I run an AI content studio and make videos for brands.', ko: 'AI 콘텐츠 스튜디오를 운영하며 브랜드용 영상을 만들어요.' },
+    { en: 'I help companies create promotional videos with AI.', ko: '기업이 AI로 홍보 영상을 만들도록 돕습니다.' },
+    { en: 'I live with my wife and a fifteen-year-old French bulldog.', ko: '아내와 15살 된 프렌치불독과 함께 살아요.' },
+    { en: "I'm building my own AI services and apps.", ko: '저만의 AI 서비스와 앱을 만들고 있어요.' },
+    { en: 'I run two YouTube channels: Cheeky Beats and Crafted Landmarks.', ko: '유튜브 채널 두 개(Cheeky Beats · Crafted Landmarks)를 운영해요.' },
+    { en: 'In my free time, I enjoy photography and flying drones.', ko: '여가 시간에는 사진 찍기와 드론 날리기를 즐겨요.' },
+    { en: "I'm interested in AI, video, and the stock market.", ko: 'AI·영상·주식에 관심이 많아요.' },
+    { en: "I'm learning English so I can pitch to clients without an interpreter.", ko: '통역 없이 고객에게 피칭하려고 영어를 배우고 있어요.' }
+  ];
+
+  const V13_TENSES = [
+    { k: 'past', icon: '🕰', label: '과거', hint: '어제·지난주에 한 일', frame: 'I + 동사과거', ex: 'I finished a draft yesterday.' },
+    { k: 'present', icon: '☀️', label: '현재', hint: '매일·보통 하는 일', frame: 'I + 동사원형', ex: 'I check my email every morning.' },
+    { k: 'future', icon: '🌅', label: '미래', hint: '내일·곧 할 일', frame: 'I will + 동사원형', ex: 'Tomorrow I will call the client.' },
+    { k: 'progressive', icon: '🏃', label: '진행형', hint: '지금 하고 있는 일', frame: 'I am + 동사-ing', ex: "I'm working on a new video now." }
+  ];
+
+  // 기존 english-90 문장 자산 재사용(90문장 청크 30개 + 베스트 20) + 생활·비즈니스 핵심 문장 18개 추가
+  const V13_REUSE_CHUNK_IDS = ['C001', 'C003', 'C005', 'C006', 'C007', 'C008', 'C009', 'C012', 'C014', 'C017', 'C020', 'C021', 'C022', 'C027', 'C034', 'C040', 'C044', 'C045', 'C051', 'C060', 'C063', 'C064', 'C068', 'C069', 'C071', 'C074', 'C078', 'C083', 'C090', 'C097'];
+  const V13_NEW_SENTENCES = [
+    { ko: '내일까지 파일 보내 주실 수 있어요?', en: 'Can you send me the file by tomorrow?' },
+    { ko: '지금 새 프로젝트 작업 중이에요.', en: "I'm currently working on a new project." },
+    { ko: '그건 확인하고 다시 연락드릴게요.', en: 'Let me get back to you on that.' },
+    { ko: '한 번만 더 설명해 주시겠어요?', en: 'Could you explain that one more time?' },
+    { ko: '다음 주에 미팅 잡고 싶어요.', en: "I'd like to set up a meeting next week." },
+    { ko: '일정이 조금 늦어지고 있어요.', en: "We're running a bit behind schedule." },
+    { ko: '저는 괜찮아요. (그렇게 하면 돼요)', en: 'That works for me.' },
+    { ko: '한번 보고 다시 연락드릴게요.', en: "I'll take a look and get back to you." },
+    { ko: '기다리게 해서 죄송해요.', en: 'Sorry for keeping you waiting.' },
+    { ko: '영수증 받을 수 있을까요?', en: 'Can I get a receipt, please?' },
+    { ko: '조금만 작게 해 주시겠어요?', en: 'Could you turn it down a little?' },
+    { ko: '점심 먹을 좋은 곳을 찾고 있어요.', en: "I'm looking for a good place for lunch." },
+    { ko: '총얼마예요?', en: 'How much would it cost in total?' },
+    { ko: '작은 테스트부터 시작하는 게 좋을 것 같아요.', en: 'I think we should start with a small test.' },
+    { ko: '빠른 회신 감사합니다.', en: 'Thank you for your quick response.' },
+    { ko: '저에게도 그거 공유해 주시겠어요?', en: 'Could you share that with me as well?' },
+    { ko: '오전에는 안 돼요. 오후는 어때요?', en: "I'm not available in the morning. How about the afternoon?" },
+    { ko: '이야기 나눠서 좋았어요. 좋은 하루 보내세요!', en: 'It was nice talking to you. Have a great day!' }
+  ];
+  const V13_BANK = (function () {
+    const out = [];
+    V13_REUSE_CHUNK_IDS.forEach(function (id) {
+      const c = chunkMap[id];
+      if (c && c.en && c.ko) out.push({ id: 'chunk_' + c.id, ko: c.ko, en: c.en, tip: c.tip || '', src: '90문장' });
+    });
+    (W600.best20 || []).forEach(function (b) {
+      if (b && b.en && b.ko) out.push({ id: 'best_' + b.id, ko: b.ko, en: b.en, tip: b.fast || '', src: '베스트 20' });
+    });
+    V13_NEW_SENTENCES.forEach(function (s, i) {
+      out.push({ id: 'new_' + (i + 1), ko: s.ko, en: s.en, tip: '', src: '생활·비즈니스' });
+    });
+    return out;
+  })();
+  const V13_BANK_MAP = {};
+  V13_BANK.forEach(function (x) { V13_BANK_MAP[x.id] = x; });
+
+  const V13_INTEREST_SEED = [
+    { en: 'I use AI tools to make videos every day.', ko: 'AI 도구로 매일 영상을 만들어요.' },
+    { en: 'I run a YouTube channel about music and landmarks.', ko: '음악과 건축물 유튜브 채널을 운영해요.' },
+    { en: "I'm interested in AI stocks and day trading.", ko: 'AI 주식과 데이트레이딩에 관심이 있어요.' },
+    { en: "I'm building my own app with AI.", ko: 'AI로 내 앱을 만들고 있어요.' }
+  ];
+
+  // ---------- v13 tiny helpers (기존 저장소 헬퍼 getStore/setStore 재사용) ----------
+  function v13DateStr(d) {
+    const dt = d || new Date();
+    return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  }
+  function v13Today() { return v13DateStr(new Date()); }
+  function v13AddDays(dateStr, delta) {
+    const p = String(dateStr).split('-').map(Number);
+    const dt = new Date(p[0], (p[1] || 1) - 1, (p[2] || 1) + delta);
+    return v13DateStr(dt);
+  }
+  function v13ReadJson(key, fallback) {
+    try { const raw = getStore(key, null); if (raw === null) return fallback; const v = JSON.parse(raw); return v === null ? fallback : v; } catch (e) { return fallback; }
+  }
+  function v13WriteJson(key, val) { setStore(key, JSON.stringify(val)); }
+  function v13Uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function v13Hash(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str);
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function v13Rng(seed) {
+    let s = seed >>> 0;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function v13Shuffle(arr, seed) {
+    const a = arr.slice();
+    const rnd = v13Rng(seed);
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // ---------- v13 Web Speech API (en-US) 낭독 ----------
+  function v13Speak(text, rate, btn) {
+    text = String(text == null ? '' : text).trim();
+    if (!text) return;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      showToast('이 브라우저는 음성 읽기(Web Speech API)를 지원하지 않아요. 크롬·삼성 인터넷에서 열어 주세요.');
+      return;
+    }
+    const token = ++audioToken;
+    stopCurrentAudio();
+    speakWithSynthesis(text, (typeof rate === 'number' && isFinite(rate) && rate > 0) ? rate : 0.9, btn, token);
+  }
+
+  // ---------- 📔 My Story ----------
+  let v13StoryEditId = null;
+  let v13StoryAdding = false;
+  let v13StoryDraft = { en: '', ko: '' };
+
+  function v13StoryList() {
+    const raw = getStore(V13_KEY.STORY, null);
+    if (raw === null) {
+      const seed = V13_STORY_TEMPLATES.map(function (t, i) { return { id: 'tpl' + (i + 1), en: t.en, ko: t.ko, done: false }; });
+      v13WriteJson(V13_KEY.STORY, seed);
+      return seed;
+    }
+    const list = v13ReadJson(V13_KEY.STORY, []);
+    return Array.isArray(list) ? list.filter(function (x) { return x && x.id && x.en; }) : [];
+  }
+  function v13SaveStory(list) { v13WriteJson(V13_KEY.STORY, list); }
+
+  function renderV13Story() {
+    const list = v13StoryList();
+    const doneN = list.filter(function (x) { return x.done; }).length;
+    let h = '<section class="v13-card v13-story" id="v13StoryCard">' +
+      '<div class="v13-head"><div class="v13-title">📔 My Story — 내 이야기</div><span class="tag blue">따라 말한 문장 ' + doneN + ' / ' + list.length + '</span></div>' +
+      '<div class="v13-sub">직업 · 취미 · 가족 · AI/영상 사업 — 자주 쓰는 자기소개 문장이에요. <b>듣고 → 소리 내어 따라 말하고 → 체크</b>하면 입에 붙어요.</div>' +
+      '<div class="v13-story-list">';
+    if (!list.length) h += '<div class="empty-state">문장이 없어요. 아래 <b>＋ 문장 추가</b>로 첫 문장을 넣어 보세요.</div>';
+    list.forEach(function (it, i) {
+      if (v13StoryEditId === it.id) {
+        h += '<div class="v13-story-item editing" data-v13sedit="' + escapeHtml(it.id) + '">' +
+          '<label class="v13-lbl" for="v13sEditEn">영어 문장</label>' +
+          '<input class="it-input" id="v13sEditEn" type="text" maxlength="200" value="' + escapeHtml(it.en) + '" aria-label="영어 문장 수정">' +
+          '<label class="v13-lbl" for="v13sEditKo">한글 뜻 (선택)</label>' +
+          '<input class="it-input" id="v13sEditKo" type="text" maxlength="200" value="' + escapeHtml(it.ko || '') + '" aria-label="한글 뜻 수정">' +
+          '<div class="v13-row"><button class="btn-md primary" data-v13s-saveedit="' + escapeHtml(it.id) + '">저장</button><button class="btn-md" data-v13s-canceledit="1">취소</button></div>' +
+        '</div>';
+      } else {
+        h += '<div class="v13-story-item' + (it.done ? ' done' : '') + '" data-v13story="' + escapeHtml(it.id) + '">' +
+          '<div class="v13-story-en"><span class="v13-num">' + (i + 1) + '</span>' + escapeHtml(it.en) + '</div>' +
+          (it.ko ? '<div class="v13-story-ko">' + escapeHtml(it.ko) + '</div>' : '') +
+          '<div class="v13-story-acts">' +
+            '<button class="v13-mini" data-v13say="' + escapeHtml(it.en) + '" data-v13rate="0.9">🔊 듣기</button>' +
+            '<button class="v13-mini" data-v13say="' + escapeHtml(it.en) + '" data-v13rate="0.65">🐢 느리게</button>' +
+            '<button class="v13-mini' + (it.done ? ' on' : '') + '" data-v13s-done="' + escapeHtml(it.id) + '" aria-pressed="' + (it.done ? 'true' : 'false') + '">' + (it.done ? '✓ 소리 내어 따라 말했어요' : '○ 소리 내어 따라 말했어요') + '</button>' +
+            '<button class="v13-icon" data-v13s-edit="' + escapeHtml(it.id) + '" aria-label="문장 수정">✏️</button>' +
+            '<button class="v13-icon" data-v13s-del="' + escapeHtml(it.id) + '" aria-label="문장 삭제">🗑</button>' +
+          '</div>' +
+        '</div>';
+      }
+    });
+    h += '</div>';
+    if (v13StoryAdding) {
+      h += '<div class="v13-addbox">' +
+        '<label class="v13-lbl" for="v13sAddEn">새 영어 문장</label><input class="it-input" id="v13sAddEn" type="text" maxlength="200" placeholder="예: I make AI videos for local businesses." value="' + escapeHtml(v13StoryDraft.en) + '" aria-label="새 영어 문장">' +
+        '<label class="v13-lbl" for="v13sAddKo">한글 뜻 (선택)</label><input class="it-input" id="v13sAddKo" type="text" maxlength="200" placeholder="예: 지역 사업체용 AI 영상을 만들어요." value="' + escapeHtml(v13StoryDraft.ko) + '" aria-label="새 문장 한글 뜻">' +
+        '<div class="v13-row"><button class="btn-md primary" data-v13s-addsave="1">추가하기</button><button class="btn-md" data-v13s-addcancel="1">취소</button></div>' +
+      '</div>';
+    } else {
+      h += '<button class="btn-primary v13-addbtn" data-v13s-addopen="1">＋ 문장 추가</button>';
+    }
+    h += '<div class="v13-note">문장은 ✏️로 고치고 🗑으로 지울 수 있어요. 바뀐 내용은 이 기기에 바로 저장돼요.</div>' +
+      '</section>';
+    return h;
+  }
+
+  // ---------- ✍️ 오늘의 3문장 일기 ----------
+  const v13Diary = { tense: 'past', s: ['', '', ''], step: 0, blind: true };
+
+  function v13DiaryList() {
+    const a = v13ReadJson(V13_KEY.DIARY, []);
+    return Array.isArray(a) ? a.filter(function (x) { return x && x.date && Array.isArray(x.s); }) : [];
+  }
+  function v13SyncDiaryInputs() {
+    for (let i = 0; i < 3; i++) {
+      const el = document.getElementById('v13dS' + i);
+      if (el) v13Diary.s[i] = el.value;
+    }
+  }
+  function v13DiaryPlaceholder(i) {
+    return ['예: I made a sample video yesterday.', '예: The client liked the first draft.', '예: We will meet again next week.'][i] || '영어로 한 문장';
+  }
+
+  function renderV13Diary() {
+    const t = v13Diary.tense;
+    let ti = V13_TENSES[0];
+    V13_TENSES.forEach(function (x) { if (x.k === t) ti = x; });
+    const hist = v13DiaryList().slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    let h = '<section class="v13-card v13-diary" id="v13DiaryCard">' +
+      '<div class="v13-head"><div class="v13-title">✍️ 오늘의 3문장 일기</div><span class="tag amber">4대 시제 80%</span></div>' +
+      '<div class="v13-sub">시제 하나를 고르고 오늘 있었던 일을 <b>3문장</b>으로 적어요. 쓰고 → <b>소리 내어 읽고</b> → <b>가리고 말하기</b>.</div>' +
+      '<div class="v13-tense-row">' + V13_TENSES.map(function (x) {
+        return '<button class="v13-tense' + (x.k === t ? ' active' : '') + '" data-v13d-tense="' + x.k + '" aria-pressed="' + (x.k === t ? 'true' : 'false') + '"><b>' + x.icon + ' ' + x.label + '</b><small>' + x.hint + '</small></button>';
+      }).join('') + '</div>' +
+      '<div class="v13-frame"><b>' + ti.icon + ' ' + ti.label + ' 틀</b><span>' + ti.frame + '</span><em>' + escapeHtml(ti.ex) + '</em></div>' +
+      '<div class="v13-guide"><b>🧱 누가 뭐했다 구조</b><span><i>누가</i> Who → <i>뭐 했다</i> What → <i>언제·어디서</i> When·Where</span><small>예: <b>I</b> / <b>made a sample video</b> / <b>yesterday</b>. 주어 + 동사 + 목적어 순서면 충분해요.</small></div>';
+
+    const step = v13Diary.step;
+    if (step === 0) {
+      h += '<div class="v13-dinput-list">';
+      for (let i = 0; i < 3; i++) {
+        h += '<div class="v13-dinput"><span class="v13-dnum">' + (i + 1) + '</span><input class="it-input" id="v13dS' + i + '" type="text" maxlength="220" placeholder="' + escapeHtml(v13DiaryPlaceholder(i)) + '" value="' + escapeHtml(v13Diary.s[i]) + '" aria-label="' + (i + 1) + '번째 문장"></div>';
+      }
+      h += '</div><button class="btn-primary" style="margin-top:12px" data-v13d-start="1">1단계: 소리 내어 읽기 →</button>';
+    } else if (step === 1) {
+      h += '<div class="v13-dstep-h"><b>1단계</b> 소리 내어 읽기 <span>세 문장을 3번씩 읽어요</span></div>' +
+        '<div class="v13-dlines">' + v13Diary.s.map(function (s, i) {
+          return '<div class="v13-dline"><span class="v13-dnum">' + (i + 1) + '</span><div class="v13-dline-tx">' + escapeHtml(s) + '</div><button class="v13-mini" data-v13say="' + escapeHtml(s) + '" data-v13rate="0.9" aria-label="문장 듣기">🔊</button></div>';
+        }).join('') + '</div>' +
+        '<div class="v13-dtip">입을 크게 벌리고 문장 끝까지 소리 내어 읽어요. 3번 읽었으면 다음으로!</div>' +
+        '<div class="v13-row"><button class="btn-md" data-v13d-back="0">← 다시 쓰기</button><button class="btn-md primary" data-v13d-to2="1">2단계: 가리고 말하기 →</button></div>';
+    } else {
+      const blind = !!v13Diary.blind;
+      h += '<div class="v13-dstep-h"><b>2단계</b> 가리고 말하기 <span>' + (blind ? '문장이 가려져 있어요 — 기억해서 말해 보세요' : '눈으로 확인하며 말해 보세요') + '</span></div>' +
+        '<div class="v13-dlines' + (blind ? ' blind' : '') + '">' + v13Diary.s.map(function (s, i) {
+          return '<div class="v13-dline"><span class="v13-dnum">' + (i + 1) + '</span><div class="v13-dline-tx">' + (blind ? '<span class="v13-cover">🙈 ' + (i + 1) + '번 문장 — 기억해서 말해 보세요</span>' : escapeHtml(s)) + '</div></div>';
+        }).join('') + '</div>' +
+        '<button class="btn-md v13-blindbtn" data-v13d-blind="1">' + (blind ? '👁 가리기 풀고 보기' : '🙈 다시 가리기') + '</button>' +
+        '<div class="v13-row"><button class="btn-md" data-v13d-to1="1">← 1단계로</button><button class="btn-md primary" data-v13d-save="1">💾 오늘 기록 저장</button></div>';
+    }
+
+    h += '<div class="v13-hist"><div class="v13-hist-h"><b>🗓 날짜별 이력</b><span>' + hist.length + '일 기록</span></div>';
+    if (!hist.length) h += '<div class="v13-hist-empty">아직 기록이 없어요. 오늘 첫 3문장을 남겨 보세요.</div>';
+    else h += hist.slice(0, 30).map(function (en) {
+      let tt = V13_TENSES[0];
+      V13_TENSES.forEach(function (x) { if (x.k === en.tense) tt = x; });
+      return '<div class="v13-hist-item"><div class="v13-hist-top"><b>' + escapeHtml(en.date) + '</b><span class="tag">' + tt.icon + ' ' + tt.label + '</span></div>' +
+        en.s.map(function (s, i) { return '<div class="v13-hist-line"><i>' + (i + 1) + '</i>' + escapeHtml(s) + '</div>'; }).join('') + '</div>';
+    }).join('');
+    h += '</div></section>';
+    return h;
+  }
+
+  // ---------- 🗣 3초 통역가 ----------
+  const v13Ix = { day: '', ids: [], idx: 0, revealed: false, counting: false, count: 3, token: 0, mine: '' };
+
+  function v13IxEnsure() {
+    const today = v13Today();
+    if (v13Ix.day === today && v13Ix.ids.length) return;
+    v13Ix.day = today;
+    v13Ix.ids = v13Shuffle(V13_BANK.map(function (x) { return x.id; }), v13Hash('v13ix|' + today)).slice(0, 10);
+    v13Ix.idx = 0; v13Ix.revealed = false; v13Ix.counting = false; v13Ix.count = 3; v13Ix.mine = '';
+  }
+  function v13IxHistory() {
+    const a = v13ReadJson(V13_KEY.INTERP, []);
+    return Array.isArray(a) ? a : [];
+  }
+  function v13IxCur() { v13IxEnsure(); return V13_BANK_MAP[v13Ix.ids[v13Ix.idx]] || null; }
+  function v13IxRecord(item, ok, mine) {
+    const hist = v13IxHistory();
+    hist.push({ date: v13Today(), id: item.id, ok: !!ok, mine: String(mine || '').slice(0, 200), at: Date.now() });
+    v13WriteJson(V13_KEY.INTERP, hist.slice(-400));
+  }
+  function v13IxBeginCountdown() {
+    v13IxEnsure();
+    if (v13Ix.idx >= v13Ix.ids.length) return;
+    v13Ix.revealed = false; v13Ix.counting = true; v13Ix.count = 3;
+    const tok = ++v13Ix.token;
+    if (speakSub === 'interp') v13RenderV13();
+    let left = 3;
+    const tick = function () {
+      if (v13Ix.token !== tok) return;
+      left -= 1;
+      v13Ix.count = left;
+      if (left <= 0) {
+        v13Ix.counting = false; v13Ix.revealed = true;
+        if (speakSub === 'interp') v13RenderV13();
+        return;
+      }
+      if (speakSub === 'interp') v13RenderV13();
+      setTimeout(tick, 1000);
+    };
+    setTimeout(tick, 1000);
+  }
+  function v13IxAnswer(ok) {
+    v13IxEnsure();
+    const cur = v13IxCur();
+    if (!cur) return;
+    v13IxRecord(cur, !!ok, v13Ix.mine);
+    v13RoutineMark(2, true);
+    if (!ok && v13Ix.ids.length < 16) v13Ix.ids.push(cur.id);
+    v13Ix.idx += 1;
+    v13Ix.revealed = false; v13Ix.counting = false; v13Ix.count = 3; v13Ix.mine = '';
+    if (v13Ix.idx < v13Ix.ids.length) {
+      v13IxBeginCountdown();
+    } else {
+      v13Ix.token++;
+      if (speakSub === 'interp') v13RenderV13();
+      showToast('🎉 오늘의 3초 통역 10문장 완료!');
+    }
+  }
+  function v13IxStartFresh() {
+    v13Ix.day = v13Today();
+    v13Ix.ids = v13Shuffle(V13_BANK.map(function (x) { return x.id; }), v13Hash('v13ix|' + v13Today() + '|' + Date.now() + '|' + Math.random())).slice(0, 10);
+    v13Ix.idx = 0; v13Ix.revealed = false; v13Ix.counting = false; v13Ix.count = 3; v13Ix.mine = '';
+    v13IxBeginCountdown();
+  }
+
+  function renderV13Interp() {
+    v13IxEnsure();
+    const total = v13Ix.ids.length;
+    const hist = v13IxHistory().filter(function (x) { return x && x.date === v13Ix.day; });
+    const okIds = {};
+    hist.forEach(function (x) { if (x.ok) okIds[x.id] = 1; });
+    const okCount = Object.keys(okIds).length;
+    let h = '<section class="v13-card v13-ix" id="v13InterpCard">' +
+      '<div class="v13-head"><div class="v13-title">🗣 3초 통역가</div><span class="tag violet">한→영 갭 체크</span></div>' +
+      '<div class="v13-sub">한글 문장만 보고 <b>3초 안에 영어로</b> 말해 봐요. 3초 뒤에 원어민 자연 표현이 열려요.</div>';
+
+    if (v13Ix.idx >= total) {
+      h += '<div class="v13-ix-done"><div class="v13-ix-emoji">🎉</div><b>오늘의 3초 통역 완료!</b>' +
+        '<span>오늘 맞춤 <b>' + okCount + '문장</b> · 다시 온 문장까지 모두 끝냈어요.<br>내일 또 새 문장 10개가 기다리고 있어요.</span>' +
+        '<button class="btn-primary" style="margin-top:8px" data-v13ix-fresh="1">🔄 새 10문장 더 하기</button></div></section>';
+      return h;
+    }
+    const cur = V13_BANK_MAP[v13Ix.ids[v13Ix.idx]];
+    if (!cur) { h += '<div class="empty-state">문장을 불러오지 못했어요.</div></section>'; return h; }
+    h += '<div class="v13-ix-prog"><span>문장 ' + (v13Ix.idx + 1) + ' / ' + total + '</span><span>맞춤 ' + okCount + '문장</span></div>' +
+      '<div class="v13-ix-ko"><span>🇰🇷 이걸 영어로</span><b>' + escapeHtml(cur.ko) + '</b></div>';
+
+    if (!v13Ix.revealed) {
+      h += '<div class="v13-ix-count' + (v13Ix.counting ? ' on' : '') + '"><div class="v13-ix-num">' + (v13Ix.counting ? v13Ix.count : 3) + '</div><span>' + (v13Ix.counting ? '지금 영어로 말해 보세요!' : '3초 뒤 공개') + '</span></div>' +
+        '<label class="v13-lbl" for="v13IxMine">내 영어 표현 메모 (선택)</label>' +
+        '<input class="it-input" id="v13IxMine" type="text" maxlength="200" placeholder="떠오르는 대로 적어 봐요 — 공개 후 원어민 표현과 비교해요" value="' + escapeHtml(v13Ix.mine) + '" aria-label="내 영어 표현 메모">' +
+        '<button class="btn-md" style="width:100%;margin-top:8px" data-v13ix-recount="1">⏱ 3초 다시 세기</button>';
+    } else {
+      const mine = String(v13Ix.mine || '').trim();
+      h += '<div class="v13-ix-reveal">' +
+        '<div class="v13-ix-label">✅ 원어민 자연 표현</div>' +
+        '<div class="v13-ix-en">' + escapeHtml(cur.en) + '</div>' +
+        '<div class="v13-ix-listen"><button class="v13-mini" data-v13say="' + escapeHtml(cur.en) + '" data-v13rate="0.9">🔊 듣기</button><button class="v13-mini" data-v13say="' + escapeHtml(cur.en) + '" data-v13rate="0.65">🐢 느리게</button><button class="v13-mini" data-v13ix-recount="1">🔄 다시 가리기</button></div>' +
+        (cur.tip ? '<div class="v13-ix-tip">⚡ ' + escapeHtml(cur.tip) + '</div>' : '') +
+        '<label class="v13-lbl" for="v13IxMine">내 영어 표현 메모 (선택)</label>' +
+        '<input class="it-input" id="v13IxMine" type="text" maxlength="200" placeholder="떠오르는 대로 적어 봐요 — 원어민 표현과 비교해요" value="' + escapeHtml(v13Ix.mine) + '" aria-label="내 영어 표현 메모">' +
+        '<div class="v13-ix-mine' + (mine ? '' : ' empty') + '"><span>내 표현</span><b id="v13IxMineEcho">' + escapeHtml(mine) + '</b><small id="v13IxMineHint">' + (mine ? '원어민 표현과 어디가 달랐는지 소리 내어 비교해 보세요.' : '위 칸에 적으면 여기에 나란히 보여 줘요.') + '</small></div>' +
+        '<div class="v13-ix-rate"><button class="v13-ix-ok" data-v13ix-ok="1">✓ 맞췄어요</button><button class="v13-ix-again" data-v13ix-again="1">🔁 다시</button></div>' +
+      '</div>';
+    }
+    h += '<div class="v13-note">' + escapeHtml(cur.src || '') + ' 문장 · 맞으면 <b>맞췄어요</b>, 아쉬우면 <b>다시</b>(오늘 안에 한 번 더 나와요)</div></section>';
+    return h;
+  }
+
+  // ---------- ⏱ 10분 루틴 + 💡 관심사 인풋 ----------
+  const V13_ROUTINE_STEPS = [
+    { icon: '📔', title: 'My Story', time: '2분', sub: '자기소개 문장 듣고 따라 말하기', goto: 'story' },
+    { icon: '✍️', title: '3문장 일기', time: '3분', sub: '오늘을 3문장으로 쓰고 가리고 말하기', goto: 'diary' },
+    { icon: '🗣', title: '3초 통역', time: '3분', sub: '한글 → 3초 → 영어 표현 확인', goto: 'interp' },
+    { icon: '💡', title: '관심사 인풋', time: '2분', sub: '내 관심사 영문 문장 넣고 보관하기', goto: 'interests' }
+  ];
+
+  function v13RoutineAll() {
+    const o = v13ReadJson(V13_KEY.ROUTINE, {});
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  }
+  function v13RoutineToday() {
+    const a = v13RoutineAll()[v13Today()];
+    return (Array.isArray(a) && a.length === 4) ? a.map(Boolean) : [false, false, false, false];
+  }
+  function v13RoutineSaveDay(arr) {
+    const all = v13RoutineAll();
+    all[v13Today()] = arr.map(Boolean);
+    v13WriteJson(V13_KEY.ROUTINE, all);
+  }
+  function v13RoutineMark(i, val) {
+    if (val === undefined) val = true;
+    const a = v13RoutineToday();
+    if (a[i] === !!val) return;
+    a[i] = !!val;
+    v13RoutineSaveDay(a);
+  }
+  function v13RoutineToggle(i) { const a = v13RoutineToday(); a[i] = !a[i]; v13RoutineSaveDay(a); return a[i]; }
+  function v13Streak() {
+    const all = v13RoutineAll();
+    const full = function (d) { const a = all[d]; return Array.isArray(a) && a.length === 4 && a.every(Boolean); };
+    let d = v13Today(), n = 0;
+    if (!full(d)) d = v13AddDays(d, -1);
+    while (full(d) && n < 3650) { n++; d = v13AddDays(d, -1); }
+    return n;
+  }
+
+  const v13Timer = { total: 600, left: 600, running: false, endAt: 0, id: null };
+  function v13TimerStop() { if (v13Timer.id) { clearInterval(v13Timer.id); v13Timer.id = null; } v13Timer.running = false; }
+  function v13TimerSync() { if (v13Timer.running) v13Timer.left = Math.max(0, Math.ceil((v13Timer.endAt - Date.now()) / 1000)); }
+  function v13TimerUI() {
+    const t = document.getElementById('v13TimerTime');
+    if (t) t.textContent = fmtTimer(v13Timer.left);
+    const bar = document.getElementById('v13TimerBar');
+    if (bar) bar.style.width = Math.max(0, Math.min(100, 100 * v13Timer.left / v13Timer.total)) + '%';
+    const b = document.getElementById('v13TimerToggle');
+    if (b) b.textContent = v13Timer.running ? '⏸ 일시정지' : (v13Timer.left < v13Timer.total ? '▶ 계속' : '▶ 시작');
+  }
+  function v13TimerTick() {
+    v13TimerSync();
+    v13TimerUI();
+    if (v13Timer.left <= 0) {
+      v13TimerStop();
+      v13Timer.left = 0;
+      v13TimerUI();
+      showToast('⏱ 10분 루틴 시간 완료! 오늘 4단계를 체크해 보세요.');
+      try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) {}
+    }
+  }
+  function v13TimerToggle() {
+    if (v13Timer.running) { v13TimerSync(); v13TimerStop(); v13TimerUI(); return; }
+    if (v13Timer.left <= 0) v13Timer.left = v13Timer.total;
+    v13Timer.running = true;
+    v13Timer.endAt = Date.now() + v13Timer.left * 1000;
+    v13Timer.id = setInterval(v13TimerTick, 250);
+    v13TimerUI();
+  }
+  function v13TimerReset() { v13TimerStop(); v13Timer.left = v13Timer.total; v13TimerUI(); showToast('타이머를 10:00으로 되돌렸어요.'); }
+
+  let v13InterestDraft = { en: '', ko: '' };
+  function v13InterestList() {
+    const raw = getStore(V13_KEY.INTEREST, null);
+    if (raw === null) {
+      const seed = V13_INTEREST_SEED.map(function (t, i) { return { id: 'seed' + (i + 1), en: t.en, ko: t.ko }; });
+      v13WriteJson(V13_KEY.INTEREST, seed);
+      return seed;
+    }
+    const arr = v13ReadJson(V13_KEY.INTEREST, []);
+    return Array.isArray(arr) ? arr.filter(function (x) { return x && x.id && x.en; }) : [];
+  }
+
+  function renderV13Routine() {
+    const done = v13RoutineToday();
+    const doneN = done.filter(Boolean).length;
+    const streak = v13Streak();
+    let h = '<section class="v13-card v13-rt" id="v13RoutineCard">' +
+      '<div class="v13-head"><div class="v13-title">⏱ 10분 루틴</div><span class="tag green">🔥 연속 ' + streak + '일</span></div>' +
+      '<div class="v13-sub">하루 10분, 출력 4단계를 한 바퀴 돌려요. 타이머를 켜고 순서대로 해 보세요.</div>' +
+      '<div class="v13-timer">' +
+        '<div class="v13-timer-top"><b id="v13TimerTime">' + fmtTimer(v13Timer.left) + '</b><span>10분 타이머</span></div>' +
+        '<div class="v13-timer-bar"><i id="v13TimerBar" style="width:' + Math.max(0, Math.min(100, 100 * v13Timer.left / v13Timer.total)) + '%"></i></div>' +
+        '<div class="v13-timer-btns"><button class="btn-md primary" id="v13TimerToggle" data-v13timer="toggle">' + (v13Timer.running ? '⏸ 일시정지' : (v13Timer.left < v13Timer.total ? '▶ 계속' : '▶ 시작')) + '</button><button class="btn-md" data-v13timer="reset">↺ 리셋</button></div>' +
+      '</div>' +
+      '<div class="v13-rt-prog"><span>오늘의 4단계 체크리스트</span><b>' + doneN + ' / 4</b></div>' +
+      '<div class="v13-rt-list">' + V13_ROUTINE_STEPS.map(function (s, i) {
+        return '<div class="v13-rt-row' + (done[i] ? ' done' : '') + '">' +
+          '<button class="v13-check" data-v13r-step="' + i + '" aria-label="' + escapeHtml(s.title) + ' 완료 체크" aria-pressed="' + (done[i] ? 'true' : 'false') + '">' + (done[i] ? '✓' : '') + '</button>' +
+          '<div class="v13-rt-tx"><b>' + s.icon + ' ' + escapeHtml(s.title) + ' <i>' + s.time + '</i></b><small>' + escapeHtml(s.sub) + '</small></div>' +
+          '<button class="v13-mini" data-v13goto="' + s.goto + '">' + (s.goto === 'interests' ? '아래로 ↓' : '바로 가기 →') + '</button>' +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="v13-note">4단계를 모두 체크하면 오늘 완료! 하루도 빠짐없이 이어가면 🔥 연속 일수가 올라가요.</div>' +
+    '</section>';
+
+    const list = v13InterestList();
+    h += '<section class="v13-card v13-int" id="v13Interests">' +
+      '<div class="v13-head"><div class="v13-title">💡 내 관심사 인풋</div><span class="tag amber">' + list.length + '문장</span></div>' +
+      '<div class="v13-sub">AI · 영상 · 유튜브 · 주식 — 내 관심사로 <b>영문 짧은 문장 + 뜻</b>을 직접 넣고 보관해요. 말할 때 꺼내 쓰는 내 문장 창고!</div>' +
+      '<div class="v13-int-form">' +
+        '<label class="v13-lbl" for="v13IntEn">영문 짧은 문장</label><input class="it-input" id="v13IntEn" type="text" maxlength="180" placeholder="예: I use AI tools to make videos every day." value="' + escapeHtml(v13InterestDraft.en) + '" aria-label="관심사 영문 문장">' +
+        '<label class="v13-lbl" for="v13IntKo">뜻</label><input class="it-input" id="v13IntKo" type="text" maxlength="180" placeholder="예: AI 도구로 매일 영상을 만들어요." value="' + escapeHtml(v13InterestDraft.ko) + '" aria-label="관심사 뜻">' +
+        '<button class="btn-primary" style="margin-top:10px" data-v13int-add="1">＋ 내 관심사 문장 넣기</button>' +
+      '</div>' +
+      '<div class="v13-int-list">' +
+        (list.length
+          ? list.map(function (x) {
+            return '<div class="v13-int-item"><div class="v13-int-tx"><b>' + escapeHtml(x.en) + '</b><small>' + escapeHtml(x.ko || '') + '</small></div>' +
+              '<div class="v13-int-acts"><button class="v13-mini" data-v13say="' + escapeHtml(x.en) + '" data-v13rate="0.9" aria-label="관심사 문장 듣기">🔊</button><button class="v13-icon" data-v13int-del="' + escapeHtml(x.id) + '" aria-label="관심사 문장 삭제">🗑</button></div></div>';
+          }).join('')
+          : '<div class="empty-state">아직 관심사 문장이 없어요.</div>') +
+      '</div>' +
+    '</section>' +
+    '<div class="v13-credit">v13 · 말하기 4단계 (My Story → 3문장 일기 → 3초 통역 → 관심사 인풋) · 기록은 이 기기에만 저장돼요.</div>';
+    return h;
+  }
+
+  // ---------- v13 공통 렌더 ----------
+  function v13RenderV13() {
+    const el = document.getElementById('speakV13');
+    if (!el) return;
+    if (speakSub === 'story') el.innerHTML = renderV13Story();
+    else if (speakSub === 'diary') el.innerHTML = renderV13Diary();
+    else if (speakSub === 'interp') el.innerHTML = renderV13Interp();
+    else if (speakSub === 'routine10') el.innerHTML = renderV13Routine();
+  }
+  function v13SetSpeakSub(sp) {
+    let valid = (sp === 'talk' || sp === 'notes') ? sp : (V13_SPEAK_SUBS.indexOf(sp) >= 0 ? sp : 'talk');
+    if (speakSub === 'interp' && valid !== 'interp') { v13Ix.token++; v13Ix.counting = false; }
+    speakSub = valid;
+    rerenderSpeakUI();
+    if (valid === 'interp') {
+      v13IxEnsure();
+      if (!v13Ix.revealed && !v13Ix.counting && v13Ix.idx < v13Ix.ids.length) v13IxBeginCountdown();
+    }
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  }
+
+  // ---------- v13 입력값 미러링 (재렌더에도 타이핑 내용 보존) ----------
+  document.addEventListener('input', function (e) {
+    const t = e.target;
+    if (!t || !t.id) return;
+    const id = t.id, v = t.value;
+    if (id === 'v13sAddEn') v13StoryDraft.en = v;
+    else if (id === 'v13sAddKo') v13StoryDraft.ko = v;
+    else if (id === 'v13IxMine') {
+      v13Ix.mine = v;
+      const echo = document.getElementById('v13IxMineEcho');
+      if (echo) { echo.textContent = v; const box = echo.parentNode; if (box && box.classList) box.classList.toggle('empty', !String(v || '').trim()); }
+      const hint = document.getElementById('v13IxMineHint');
+      if (hint) hint.textContent = String(v || '').trim() ? '원어민 표현과 어디가 달랐는지 소리 내어 비교해 보세요.' : '위 칸에 적으면 여기에 나란히 보여 줘요.';
+    }
+    else if (id === 'v13IntEn') v13InterestDraft.en = v;
+    else if (id === 'v13IntKo') v13InterestDraft.ko = v;
+    else if (id.indexOf('v13dS') === 0) {
+      const i = parseInt(id.slice(5), 10);
+      if (i >= 0 && i < 3) v13Diary.s[i] = v;
+    }
+  });
+
+  // ---------- v13 이벤트 (data-v13* 전용) ----------
+  document.addEventListener('click', function (e) {
+    const t = e.target;
+    const btn = t && t.closest ? t.closest('button') : null;
+    if (!btn || !btn.dataset) return;
+    const d = btn.dataset;
+
+    // 🔊 v13 낭독 (Web Speech API en-US)
+    if (d.v13say !== undefined) { v13Speak(d.v13say, parseFloat(d.v13rate || '0.9'), btn); return; }
+
+    // 바로 가기
+    if (d.v13goto !== undefined) {
+      const g = d.v13goto;
+      if (g === 'interests') {
+        const el = document.getElementById('v13Interests');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (g === 'story' || g === 'diary' || g === 'interp' || g === 'routine10') {
+        v13SetSpeakSub(g);
+      }
+      return;
+    }
+
+    // 📔 My Story
+    if (d.v13sAddopen !== undefined) { v13StoryAdding = true; v13StoryDraft = { en: '', ko: '' }; v13RenderV13(); return; }
+    if (d.v13sAddcancel !== undefined) { v13StoryAdding = false; v13StoryDraft = { en: '', ko: '' }; v13RenderV13(); return; }
+    if (d.v13sAddsave !== undefined) {
+      const enEl = document.getElementById('v13sAddEn'), koEl = document.getElementById('v13sAddKo');
+      const en = enEl ? enEl.value.trim() : String(v13StoryDraft.en || '').trim();
+      const ko = koEl ? koEl.value.trim() : String(v13StoryDraft.ko || '').trim();
+      if (!en) { showToast('영어 문장을 먼저 적어 주세요.'); return; }
+      const list = v13StoryList();
+      list.push({ id: v13Uid('s'), en: en, ko: ko, done: false });
+      v13SaveStory(list);
+      v13StoryAdding = false; v13StoryDraft = { en: '', ko: '' };
+      v13RenderV13();
+      showToast('📔 내 이야기 문장을 추가했어요.');
+      return;
+    }
+    if (d.v13sEdit !== undefined) { v13StoryEditId = d.v13sEdit; v13RenderV13(); return; }
+    if (d.v13sCanceledit !== undefined) { v13StoryEditId = null; v13RenderV13(); return; }
+    if (d.v13sSaveedit !== undefined) {
+      const enEl = document.getElementById('v13sEditEn'), koEl = document.getElementById('v13sEditKo');
+      const en = enEl ? enEl.value.trim() : '';
+      const ko = koEl ? koEl.value.trim() : '';
+      if (!en) { showToast('영어 문장을 비울 수 없어요.'); return; }
+      const list = v13StoryList().map(function (x) { return x.id === d.v13sSaveedit ? Object.assign({}, x, { en: en, ko: ko }) : x; });
+      v13SaveStory(list);
+      v13StoryEditId = null;
+      v13RenderV13();
+      showToast('✏️ 문장을 고쳤어요.');
+      return;
+    }
+    if (d.v13sDel !== undefined) {
+      v13SaveStory(v13StoryList().filter(function (x) { return x.id !== d.v13sDel; }));
+      if (v13StoryEditId === d.v13sDel) v13StoryEditId = null;
+      v13RenderV13();
+      showToast('문장을 지웠어요.');
+      return;
+    }
+    if (d.v13sDone !== undefined) {
+      let nowDone = false;
+      const list = v13StoryList().map(function (x) {
+        if (x.id === d.v13sDone) { nowDone = !x.done; return Object.assign({}, x, { done: nowDone }); }
+        return x;
+      });
+      v13SaveStory(list);
+      if (nowDone) v13RoutineMark(0, true);
+      v13RenderV13();
+      if (nowDone) showToast('👏 소리 내어 따라 말했어요! My Story 완료');
+      return;
+    }
+
+    // ✍️ 3문장 일기
+    if (d.v13dTense !== undefined) { v13SyncDiaryInputs(); v13Diary.tense = d.v13dTense; v13RenderV13(); return; }
+    if (d.v13dStart !== undefined) {
+      v13SyncDiaryInputs();
+      if (v13Diary.s.some(function (x) { return !String(x || '').trim(); })) { showToast('세 문장을 모두 적어 주세요. (3문장 일기)'); return; }
+      v13Diary.step = 1; v13RenderV13(); return;
+    }
+    if (d.v13dBack !== undefined) { v13Diary.step = 0; v13RenderV13(); return; }
+    if (d.v13dTo2 !== undefined) { v13Diary.step = 2; v13Diary.blind = true; v13RenderV13(); return; }
+    if (d.v13dTo1 !== undefined) { v13Diary.step = 1; v13RenderV13(); return; }
+    if (d.v13dBlind !== undefined) { v13Diary.blind = !v13Diary.blind; v13RenderV13(); return; }
+    if (d.v13dSave !== undefined) {
+      if (v13Diary.s.some(function (x) { return !String(x || '').trim(); })) { showToast('세 문장을 모두 적어 주세요.'); return; }
+      const today = v13Today();
+      const list = v13DiaryList().filter(function (x) { return x.date !== today; });
+      list.push({ date: today, tense: v13Diary.tense, s: v13Diary.s.map(function (x) { return String(x).trim(); }), at: Date.now() });
+      list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      v13WriteJson(V13_KEY.DIARY, list);
+      v13Diary.step = 0; v13Diary.blind = true; v13Diary.s = ['', '', ''];
+      v13RoutineMark(1, true);
+      v13RenderV13();
+      showToast('💾 오늘의 3문장 일기를 저장했어요!');
+      return;
+    }
+
+    // 🗣 3초 통역가
+    if (d.v13ixRecount !== undefined) { v13IxBeginCountdown(); return; }
+    if (d.v13ixOk !== undefined) { v13IxAnswer(true); return; }
+    if (d.v13ixAgain !== undefined) { v13IxAnswer(false); return; }
+    if (d.v13ixFresh !== undefined) { v13IxStartFresh(); return; }
+
+    // ⏱ 10분 루틴 + 💡 관심사 인풋
+    if (d.v13timer !== undefined) { if (d.v13timer === 'toggle') v13TimerToggle(); else v13TimerReset(); return; }
+    if (d.v13rStep !== undefined) { v13RoutineToggle(parseInt(d.v13rStep, 10) || 0); v13RenderV13(); return; }
+    if (d.v13intAdd !== undefined) {
+      const enEl = document.getElementById('v13IntEn'), koEl = document.getElementById('v13IntKo');
+      const en = enEl ? enEl.value.trim() : String(v13InterestDraft.en || '').trim();
+      const ko = koEl ? koEl.value.trim() : String(v13InterestDraft.ko || '').trim();
+      if (!en) { showToast('영문 문장을 먼저 적어 주세요.'); return; }
+      const list = v13InterestList();
+      list.push({ id: v13Uid('i'), en: en, ko: ko });
+      v13WriteJson(V13_KEY.INTEREST, list);
+      v13InterestDraft = { en: '', ko: '' };
+      v13RoutineMark(3, true);
+      v13RenderV13();
+      showToast('💡 내 관심사 문장을 보관했어요.');
+      return;
+    }
+    if (d.v13intDel !== undefined) {
+      v13WriteJson(V13_KEY.INTEREST, v13InterestList().filter(function (x) { return x.id !== d.v13intDel; }));
+      v13RenderV13();
+      showToast('관심사 문장을 지웠어요.');
+      return;
+    }
+  });
+
+  // QA/디버그용 공개 핸들 (읽기 전용 조회 + 테스트 헬퍼)
+  window.ENG90_V13 = {
+    version: 'v13',
+    keys: V13_KEY,
+    speakSubs: V13_SPEAK_SUBS.slice(),
+    bank: function () { return V13_BANK.map(function (x) { return { id: x.id, ko: x.ko, en: x.en, src: x.src }; }); },
+    story: function () { return v13StoryList(); },
+    storySetDone: function (id, val) {
+      const list = v13StoryList().map(function (x) { return x.id === id ? Object.assign({}, x, { done: !!val }) : x; });
+      v13SaveStory(list); if (val) v13RoutineMark(0, true); return list;
+    },
+    diary: function () { return v13DiaryList(); },
+    diaryState: function () { return { tense: v13Diary.tense, s: v13Diary.s.slice(), step: v13Diary.step, blind: !!v13Diary.blind }; },
+    interpState: function () { return { day: v13Ix.day, idx: v13Ix.idx, total: v13Ix.ids.length, revealed: !!v13Ix.revealed, counting: !!v13Ix.counting, count: v13Ix.count, mine: v13Ix.mine, cur: V13_BANK_MAP[v13Ix.ids[v13Ix.idx]] || null }; },
+    interpHistory: function () { return v13IxHistory(); },
+    answer: function (ok) { v13IxAnswer(!!ok); },
+    routine: function () { return v13RoutineToday(); },
+    streak: function () { return v13Streak(); },
+    interests: function () { return v13InterestList(); },
+    timer: function () { return { left: v13Timer.left, running: v13Timer.running }; },
+    setSpeakSub: function (s) { v13SetSpeakSub(s); }
   };
 
   // =====================================================================
