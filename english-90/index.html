@@ -1967,6 +1967,81 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
 .w15-reward-empty { font-size: 11.5px; color: var(--quiet); font-weight: 700; }
 .w15-sleep { margin-top: 3px; font-size: 11.5px; font-weight: 800; color: var(--blue); background: var(--card); border-radius: 11px; padding: 8px 10px; line-height: 1.4; }
 
+/* UI usability pass — Apple HIG + Material 3 principles; own brand and data kept. */
+:root {
+  --quiet:#4B5563; --faint:#596575;
+  --green:#166534; --amber:#92400E; --red:#B91C1C;
+  --blue:#1D4ED8; --violet:#6D28D9;
+  --action:#1D4ED8; --on-action:#FFF; --focus-ring:#1D4ED8; --on-accent:#FFF;
+  --radius-card:20px; --radius-sm:12px;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){
+  :root { --quiet:#C1CBD8; --faint:#A7B2C4;
+    --green:#86EFAC; --amber:#FCD34D; --red:#FCA5A5;
+    --blue:#93C5FD; --violet:#C4B5FD;
+    --action:#93C5FD; --on-action:#11213E; --focus-ring:#93C5FD; --on-accent:#111214;
+    color-scheme:dark; }
+}
+/* Visible focus and larger primary touch targets. No global forced sizing of grids. */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {outline:3px solid var(--focus-ring);outline-offset:2px;}
+.account-btn,.pill-btn,.btn-md,.link-btn,.chip,.ph-quiz-btn,.w11-quick-btn,.w12-quick .w11-quick-btn,
+.w14-hintbtn,.w15-warm-skip,.w15-anchor,.w15-relchip,.w15-dirtoggle,.w15-exp-save,.w15-ddangbtn,.w15-drawer-save,.w15-reward-clear,.w100-skip,.w100-game-chip,.w100-phase-btn {min-height:48px;}
+.icon-btn,.w15-drawer-x,.w15-ddang-del {min-width:48px;min-height:48px;}
+.btn-primary,.hero-go,.w100-reveal-btn,.w15-warm-go {min-height:56px;font-size:16px;line-height:1.4;}
+.btn-ghost,.btn-lg,.rate-btn,.w14-rate {min-height:52px;}
+/* Keep the gate obvious, with one visually dominant call to action. */
+.w12-gate {gap:12px;}
+.w12-hero {padding:18px 16px;border-radius:var(--radius-card);box-shadow:inset 0 0 0 1px var(--fill-strong);}
+.w12-kicker {font-size:13px;padding:6px 10px;}
+.w12-title {font-size:23px;line-height:1.25;}
+.w12-title span {font-size:inherit;}
+.w12-sub {font-size:15px;line-height:1.58;}
+.w12-barnum b {font-size:23px;}
+.w12-barnum b small,.w12-barnum span {font-size:12px;line-height:1.45;}
+.w12-gate .w12-entry {background:var(--action);color:var(--on-action);box-shadow:none;min-height:96px;padding:14px 12px;gap:10px;}
+.w12-gate .w12-entry .w100-entry-ic {background:rgba(255,255,255,.18);}
+.w12-gate .w12-entry .w100-entry-tx b,.w12-gate .w12-entry .w100-entry-tx small,.w12-gate .w12-entry .w100-entry-kicker,.w12-gate .w12-entry .w100-entry-side b,.w12-gate .w12-entry .w100-entry-side b small,.w12-gate .w12-entry .w100-entry-side i {color:var(--on-action);}
+.w12-gate .w12-entry .w100-entry-kicker {font-size:12px;}
+.w12-gate .w12-entry .w100-entry-tx b {font-size:17px;line-height:1.35;}
+.w12-gate .w12-entry .w100-entry-tx small {font-size:12px;line-height:1.45;}
+.w12-gate .w12-entry .w100-entry-side b {font-size:15px;}
+.w12-map {gap:6px;}
+.w12-map .w100-zone {min-height:56px;padding:6px 3px;gap:2px;}
+.w12-map .w100-zone b {font-size:11px;}
+.w12-map .w100-zone span {font-size:11.5px;}
+.w12-map .w100-zone i {font-size:10px;opacity:1;}
+.w12-map .w100-zone.cur {background:var(--action);color:var(--on-action);}
+.w12-map .w100-zone.cur b,.w12-map .w100-zone.cur i {color:var(--on-action);opacity:1;}
+.w12-quick {gap:8px;}
+.w12-quick .w11-quick-btn {font-size:13px;line-height:1.35;}
+.w12-lock-row b,.w12-lock-row small,.w12-note {font-size:13px;line-height:1.45;}
+.tab-btn {font-size:12px;}
+.tab-btn.w12-tab-locked {opacity:1;color:var(--quiet);}
+/* Word cards: maintain the existing answer-hiding, rating and retry logic. */
+.w100-learn-card {padding:18px 14px;}
+.w100-seat,.w100-count {font-size:13px;line-height:1.4;}
+.w100-sound,.w100-ex small,.w100-scene-recap,.w14-ask,.w14-saynote,.w14-ratenote,.w15-k2e-ask,.w15-warm-sub {font-size:15px;line-height:1.55;}
+.w100-reveal-btn,.w14-saybtn {min-height:56px;font-size:16px;}
+.w14-rate {font-size:14px;line-height:1.35;}
+.w100-ex-en {font-size:17px;line-height:1.5;}
+.w14-badge,.w14-recall-tag,.w15-anchor.open,.w15-relchip.on,.w15-k2e-tag,.login-note button,.ph-quiz-btn {background:var(--action);color:var(--on-action);}
+.w14-saybtn.done {background:var(--green);color:var(--on-accent);}
+.mw-blk.a,.sp-listen-big,.ws-review,.note-order,.it-read-dot.on,.w11-block-tag.ok,.v13-ix-count.on .v13-ix-num,.v13-ix-ok,.v13-rt-row.done .v13-check {color:var(--on-accent);}
+.w15-maprow {padding:12px;}
+.w15-mapmean,.w15-maptag,.w15-mapsound {font-size:13px;line-height:1.45;}
+.w15-exp-input,.w15-drawer-ta {font-size:16px;line-height:1.5;}
+.w15-drawer-sub,.w15-exp-label,.w15-exp-label small {font-size:13px;line-height:1.45;}
+/* Core content text for adult learners, without changing the exercise layout. */
+.step-label,.cloze-label,.section-sub,.chunk-cue,.tip-text,.early-tip {font-size:14px;line-height:1.5;}
+@media(max-width:360px){
+  .brand-title {font-size:16px;white-space:normal;}
+  .brand-sub {white-space:normal;font-size:11px;}
+  .w12-map .w100-zone span{font-size:10.5px;}
+  .w12-gate .w12-entry .w100-entry-side{width:auto;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+
 </style>
 </head>
 <body data-app-version="v15">
@@ -10195,12 +10270,12 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
         '<div class="w100-prog-bar w12-bar"><i style="width:' + n + '%"></i></div>' +
         '<div class="w12-barnum"><b>' + n + '<small>/100 마스터</small></b><span>' + done + '/10 라운드 통과<br>다음 구역: ' + escapeHtml(z.label) + '</span></div>' +
       '</div>' +
-      '<div class="w100-map w12-map" data-w100map="1">' + zones + '</div>' +
       '<button class="w100-entry w12-entry" data-w100-open="' + curR + '" aria-label="단어 100개 관문 오늘 학습 시작">' +
         '<span class="w100-entry-ic" aria-hidden="true">🔥</span>' +
         '<span class="w100-entry-tx"><span class="w100-entry-kicker">🔥 단어 100개 관문 · 라운드 ' + curR + '/10</span><b>' + escapeHtml(goLabel) + '</b><small>연상 카드 10장 → 60초 스피드 테스트 · 틀린 단어 무한 리벤지' + resumeTxt + '</small></span>' +
         '<span class="w100-entry-side"><b>' + n + '<small>/100</small></b><i>▶</i></span>' +
       '</button>' +
+      '<div class="w100-map w12-map" data-w100map="1">' + zones + '</div>' +
       '<div class="w12-quick">' +
         '<button class="w11-quick-btn" data-w11-plan-open="1">📅 3일·90일 지도</button>' +
         '<button class="w11-quick-btn" data-w11-decks-open="1">🔁 복습 덱 4종 · SRS ' + s.due + '개</button>' +
