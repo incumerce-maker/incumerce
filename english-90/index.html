@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 통문장 영어</title>
-<meta name="app-version" content="v15">
+<meta name="app-version" content="v16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c6 6 9 12 9 18s-3 12-9 18c-6-6-9-12-9-18s3-12 9-18z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -326,7 +326,7 @@ a { color: inherit; text-decoration: none; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   background: var(--card); box-shadow: 0 -1px 0 var(--fill);
   padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
 }
 .tab-btn { min-height: 56px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; padding: 0 2px; }
 .tab-btn .glyph { width: 21px; height: 21px; }
@@ -2042,9 +2042,108 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 
+/* ===== v16 · 📖 단어 2000 (핵심 일상 회화 2,000단어 팩) ===== */
+.w2k-loading { padding: 56px 16px; text-align: center; font-weight: 800; color: var(--quiet); font-size: 14px; }
+.w2k-hero { background: var(--card); border-radius: var(--radius-card); padding: 16px 14px; box-shadow: inset 0 0 0 1px var(--fill); margin-bottom: 12px; }
+.w2k-hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.w2k-kicker { font-size: 12.5px; font-weight: 800; color: var(--blue); background: var(--blue-soft); padding: 5px 10px; border-radius: 999px; }
+.w2k-hero-note { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.w2k-title { margin: 0 0 10px; font-size: 21px; line-height: 1.3; font-weight: 900; letter-spacing: -0.01em; }
+.w2k-title b { font-variant-numeric: tabular-nums; }
+.w2k-bar { height: 10px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.w2k-bar i { display: block; height: 100%; border-radius: 999px; background: var(--action); transition: width 240ms ease; }
+.w2k-stats { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0 12px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.w2k-stats b { color: var(--text); }
+.w2k-cta { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.w2k-quiz-btn { min-height: 54px; border-radius: 14px; background: var(--action); color: var(--on-action); font-size: 15.5px; font-weight: 800; padding: 0 12px; }
+.w2k-flash-btn { min-height: 50px; border-radius: 14px; background: var(--fill); color: var(--text); font-size: 14px; font-weight: 800; padding: 0 12px; }
+.w2k-quiz-note { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.4; }
+.w2k-tools { margin-bottom: 10px; }
+.w2k-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.w2k-chips::-webkit-scrollbar { display: none; }
+.w2k-search { margin-bottom: 6px; }
+.w2k-result { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 8px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.w2k-clear { min-height: 40px; padding: 0 10px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 800; color: var(--text); }
+.w2k-list { display: flex; flex-direction: column; gap: 8px; }
+.w2k-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; min-height: 62px; padding: 10px 14px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--fill); }
+.w2k-row:active { background: var(--fill); }
+.w2k-row-l { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex: 0 1 auto; }
+.w2k-tw { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.w2k-pos { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--quiet); background: var(--fill); border-radius: 6px; padding: 2px 5px; white-space: nowrap; }
+.w2k-row-r { display: flex; align-items: center; gap: 6px; min-width: 0; justify-content: flex-end; }
+.w2k-ko { font-size: 13px; color: var(--quiet); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 156px; }
+.w2k-badge { font-style: normal; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 7px; white-space: nowrap; }
+.w2k-badge.know { background: var(--green-soft); color: var(--green); }
+.w2k-badge.amb { background: var(--amber-soft); color: var(--amber); }
+.w2k-badge.unk { background: var(--red-soft); color: var(--red); }
+.w2k-more { min-height: 50px; }
+.w2k-empty { padding: 28px 12px; text-align: center; color: var(--quiet); font-size: 14px; font-weight: 600; line-height: 1.55; }
+.w2k-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.w2k-back { min-height: 48px; padding: 0 12px; border-radius: 12px; background: var(--fill); font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.w2k-card-count { font-size: 13px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.w2k-progress, .w2k-qbar { height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; margin-bottom: 12px; }
+.w2k-progress i, .w2k-qbar i { display: block; height: 100%; border-radius: 999px; background: var(--action); transition: width 200ms ease; }
+.w2k-flip { position: relative; width: 100%; min-height: 372px; cursor: pointer; perspective: 1200px; border-radius: var(--radius-card); }
+.w2k-flip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.w2k-flip-inner { position: relative; width: 100%; min-height: 372px; transform-style: preserve-3d; transition: transform 420ms cubic-bezier(.2,.7,.2,1); }
+.w2k-flip.is-back .w2k-flip-inner { transform: rotateY(180deg); }
+.w2k-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: var(--radius-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--fill); padding: 20px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; overflow: auto; }
+.w2k-face.front { }
+.w2k-face.back { transform: rotateY(180deg); justify-content: flex-start; padding-top: 22px; }
+.w2k-word { font-size: 40px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; word-break: break-word; }
+.w2k-ipa { font-size: 15px; color: var(--violet); font-weight: 700; }
+.w2k-say { min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 14px; font-weight: 800; }
+.w2k-flip-hint { font-size: 12.5px; color: var(--quiet); font-weight: 700; margin-top: 6px; }
+.w2k-word-sm { font-size: 23px; font-weight: 900; letter-spacing: -0.01em; }
+.w2k-ko-big { font-size: 24px; font-weight: 900; line-height: 1.35; }
+.w2k-ex { margin-top: 10px; width: 100%; background: var(--fill); border-radius: 14px; padding: 12px; }
+.w2k-ex-en { font-size: 16px; font-weight: 800; line-height: 1.45; }
+.w2k-ex-ko { font-size: 13.5px; color: var(--quiet); font-weight: 600; margin-top: 4px; line-height: 1.45; }
+.w2k-rate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; visibility: hidden; }
+.w2k-rate-row.show { visibility: visible; }
+.w2k-rate { min-height: 62px; border-radius: 14px; font-size: 15px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.w2k-rate small { font-size: 11px; font-weight: 700; opacity: .82; }
+.w2k-rate.unk { background: var(--red-soft); color: var(--red); }
+.w2k-rate.amb { background: var(--amber-soft); color: var(--amber); }
+.w2k-rate.know { background: var(--green-soft); color: var(--green); }
+.w2k-navrow { display: flex; gap: 8px; margin-top: 10px; }
+.w2k-navrow button { flex: 1; min-height: 48px; border-radius: 12px; background: var(--fill); font-size: 13px; font-weight: 800; color: var(--text); }
+.w2k-done { background: var(--card); border-radius: var(--radius-card); padding: 24px 16px; text-align: center; box-shadow: inset 0 0 0 1px var(--fill); }
+.w2k-done-emoji { font-size: 40px; line-height: 1; margin-bottom: 8px; }
+.w2k-done b { display: block; font-size: 19px; font-weight: 900; line-height: 1.35; }
+.w2k-done p { margin: 8px 0 14px; font-size: 14px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+.w2k-done-stat { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.w2k-done-stat span { font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 6px 10px; }
+.w2k-done-stat .know { background: var(--green-soft); color: var(--green); }
+.w2k-done-stat .amb { background: var(--amber-soft); color: var(--amber); }
+.w2k-done-stat .unk { background: var(--red-soft); color: var(--red); }
+.w2k-done .btn-primary, .w2k-done .btn-ghost { margin-top: 8px; }
+.w2k-qcard { background: var(--card); border-radius: var(--radius-card); padding: 18px 14px; box-shadow: inset 0 0 0 1px var(--fill); text-align: center; }
+.w2k-qmeta { font-size: 12px; font-weight: 800; color: var(--quiet); }
+.w2k-qword { font-size: 34px; font-weight: 900; line-height: 1.2; margin: 6px 0 8px; word-break: break-word; }
+.w2k-qask { font-size: 14px; font-weight: 700; color: var(--quiet); margin: 10px 0 10px; }
+.w2k-opts { display: flex; flex-direction: column; gap: 8px; }
+.w2k-opt { width: 100%; min-height: 54px; padding: 8px 12px; border-radius: 14px; background: var(--fill); font-size: 15px; font-weight: 700; text-align: left; line-height: 1.35; color: var(--text); }
+.w2k-opt.correct { background: var(--green-soft); color: var(--green); box-shadow: inset 0 0 0 2px var(--green); }
+.w2k-opt.wrong { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
+.w2k-opt:disabled { opacity: 1; }
+.w2k-qfb { margin-top: 10px; font-size: 14px; font-weight: 800; min-height: 21px; line-height: 1.45; }
+.w2k-qfb.ok { color: var(--green); }
+.w2k-qfb.bad { color: var(--red); }
+.w2k-qnext { margin-top: 12px; }
+.w2k-wrong-list { text-align: left; margin: 10px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+.w2k-wrong-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: var(--fill); border-radius: 10px; padding: 8px 10px; }
+.w2k-wrong-row b { font-size: 14.5px; font-weight: 800; }
+.w2k-wrong-row span { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+@media(max-width:360px){
+  .w2k-word { font-size: 34px; }
+  .w2k-ko { max-width: 120px; }
+  .tab-btn { font-size: 10.5px; }
+}
+
 </style>
 </head>
-<body data-app-version="v15">
+<body data-app-version="v16">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
@@ -2054,6 +2153,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   <symbol id="glyph-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
   <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="glyph-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="13" height="16" rx="2"/><path d="M5 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-1"/><path d="M12 8h5M12 12h5"/></symbol>
   <symbol id="glyph-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
   <symbol id="glyph-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
   <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
@@ -2108,7 +2208,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   <!-- ========== TODAY VIEW (오늘) ========== -->
   <main id="view-today">
     <div id="w12GateSlot" class="hidden" aria-label="단어 100개 관문"></div>
-    <div id="w12UnlockBanner" class="w12-banner hidden" data-w12banner="1" role="status"><b>🎉 단어 100개 돌파! 전 메뉴 해금</b><span>오늘 · 말하기 · 소리 · 보관함 · LV.1~5 · 레벨테스트가 모두 열렸어요!</span></div>
+    <div id="w12UnlockBanner" class="w12-banner hidden" data-w12banner="1" role="status"><b>🎉 단어 100개 돌파! 전 메뉴 해금</b><span>오늘 · 말하기 · 소리 · 보관함 · 단어 2000 · LV.1~5 · 레벨테스트가 모두 열렸어요!</span></div>
     <div id="quickWord100Slot"></div>
     <div id="onboardSlot"></div>
     <div id="todayLockPanel" class="hidden"></div>
@@ -2164,7 +2264,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       </div>
 
       <div class="footer-note">
-        무료 공개 학습용 버전 <b>v15</b> · 🆕 🔥 30초 예열 지도 · ⚓ 어원·연결 칩 · 🔁 뜻→영어 거꾸로 떠올리기 · 🙋 내 경험 한 줄 · 💭 딴생각 메모장 · 떠올리기 카드·한 줄 장면·🗣 말했어요! · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
+        무료 공개 학습용 버전 <b>v16</b> · 🆕 📖 단어 2000(일상 회화 핵심 2,000단어 · 레벨 필터·검색·플래시카드·오늘 20단어 퀴즈) · 🔥 30초 예열 지도 · ⚓ 어원·연결 칩 · 🔁 뜻→영어 거꾸로 떠올리기 · 🙋 내 경험 한 줄 · 💭 딴생각 메모장 · 떠올리기 카드·한 줄 장면·🗣 말했어요! · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
         3개월 목표는 시험 점수가 아니라 '내 상황에서 안 막히고 말하고 듣기'입니다.
       </div>
     </div>
@@ -2301,6 +2401,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     </div>
     </div>
   </main>
+
+  <!-- ========== v16 · 단어 2000 (핵심 일상 회화 2,000단어 팩) ========== -->
+  <main id="view-w2000" class="hidden" aria-label="단어 2000">
+    <div id="w2kRoot"></div>
+  </main>
 </div>
 
 <nav class="tabbar" aria-label="하단 메뉴">
@@ -2315,6 +2420,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   </button>
   <button class="tab-btn" data-tab="library">
     <svg class="glyph"><use href="#glyph-book"></use></svg><span>보관함</span>
+  </button>
+  <button class="tab-btn" data-tab="w2000">
+    <svg class="glyph"><use href="#glyph-cards"></use></svg><span>단어 2000</span>
   </button>
 </nav>
 </nav>
@@ -5937,7 +6045,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   // =====================================================================
   function showScreen(screen) {
     if (typeof w12ScreenGuard === 'function') screen = w12ScreenGuard(screen);
-    ['today', 'speak', 'sound', 'library'].forEach(t => {
+    ['today', 'speak', 'sound', 'library', 'w2000'].forEach(t => {
       const el = document.getElementById('view-' + t);
       if (el) el.classList.toggle('hidden', t !== screen);
     });
@@ -5971,6 +6079,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     else if (currentTab === 'speak') renderSpeak();
     else if (currentTab === 'sound') renderSound();
     else if (currentTab === 'library') renderLibrary();
+    else if (currentTab === 'w2000') renderW2000();
   }
 
   // =====================================================================
@@ -8512,7 +8621,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         '<div class="g10-res-btns">' +
           (st.w100
             ? (st.cleared && allClear
-                ? '<div class="w12-celebrate" data-w12celebrate="1"><div class="w12-celebrate-emoji">🎉</div><b>🎉 단어 100개 돌파! 전 메뉴 해금</b><span>10라운드 · 100단어를 모두 통과했어요!<br>오늘 · 말하기 · 소리 · 보관함 · LV.1~5 · 레벨테스트가 전부 열렸어요.</span></div><button class="btn-primary" data-w12-unlocked-go="1">🎉 전 메뉴 열기 — 오늘 화면으로 →</button><button class="btn-ghost" data-w100-open="1">🔁 1층 현관부터 다시 외우기</button>'
+                ? '<div class="w12-celebrate" data-w12celebrate="1"><div class="w12-celebrate-emoji">🎉</div><b>🎉 단어 100개 돌파! 전 메뉴 해금</b><span>10라운드 · 100단어를 모두 통과했어요!<br>오늘 · 말하기 · 소리 · 보관함 · 단어 2000 · LV.1~5 · 레벨테스트가 전부 열렸어요.</span></div><button class="btn-primary" data-w12-unlocked-go="1">🎉 전 메뉴 열기 — 오늘 화면으로 →</button><button class="btn-ghost" data-w100-open="1">🔁 1층 현관부터 다시 외우기</button>'
                 : ((st.cleared && nextR)
                   ? '<button class="btn-primary" data-w100-next="' + nextR + '">🔥 다음 10개 바로 외우기 →</button>'
                   : (st.cleared
@@ -10203,7 +10312,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   //     · 기존 localStorage(학습 진도·오답·SRS·백업)는 절대 지우지 않는다 — 읽기만 한다.
   // =====================================================================
   const W12_CELEBRATED_KEY = 'v6:w12_unlock_celebrated';
-  const W12_LOCKED_TABS = ['speak', 'sound', 'library'];
+  const W12_LOCKED_TABS = ['speak', 'sound', 'library', 'w2000'];
 
   function w100MasteredCount() {
     try { return Math.min(100, g10R10().cleared.length * 10); } catch (e) { return 0; }
@@ -10266,7 +10375,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       '<div class="w12-hero">' +
         '<span class="w12-kicker">🔒 시작은 단어 100개부터</span>' +
         '<h1 class="w12-title">🔥 단어 100개 관문 (<span data-w12count="1">' + n + '</span>/100)</h1>' +
-        '<p class="w12-sub">단어 100개를 다 외우기 전에는 <b>말하기 · 소리 · 보관함</b>으로 넘어갈 수 없어요.<br>10개씩 10라운드를 모두 통과하면 <b>모든 메뉴가 한 번에 열려요!</b></p>' +
+        '<p class="w12-sub">단어 100개를 다 외우기 전에는 <b>말하기 · 소리 · 보관함 · 단어 2000</b>으로 넘어갈 수 없어요.<br>10개씩 10라운드를 모두 통과하면 <b>모든 메뉴가 한 번에 열려요!</b></p>' +
         '<div class="w100-prog-bar w12-bar"><i style="width:' + n + '%"></i></div>' +
         '<div class="w12-barnum"><b>' + n + '<small>/100 마스터</small></b><span>' + done + '/10 라운드 통과<br>다음 구역: ' + escapeHtml(z.label) + '</span></div>' +
       '</div>' +
@@ -10288,6 +10397,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         '<div class="w12-lock-row" data-w12lockrow="speak"><span>💬</span><b>말하기</b><small>🔒 단어 100개 외우면 열림</small></div>' +
         '<div class="w12-lock-row" data-w12lockrow="sound"><span>🔊</span><b>소리</b><small>🔒 단어 100개 외우면 열림</small></div>' +
         '<div class="w12-lock-row" data-w12lockrow="library"><span>📚</span><b>보관함</b><small>🔒 단어 100개 외우면 열림</small></div>' +
+        '<div class="w12-lock-row" data-w12lockrow="w2000"><span>📖</span><b>단어 2000</b><small>🔒 단어 100개 외우면 열림</small></div>' +
       '</div>' +
       '<div class="w12-note">기존 학습 기록·오답·SRS는 그대로 보존돼요. 100/100을 채우는 순간 🔒가 풀리고 <b>LV.1~5 · 레벨테스트</b>까지 전체가 열려요. · v12</div>' +
     '</section>';
@@ -10357,8 +10467,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     const html = '<div class="w12-celebrate" data-w12celebsheet="1">' +
       '<div class="w12-celebrate-emoji">🎉</div>' +
       '<b>🎉 단어 100개 돌파! 전 메뉴 해금</b>' +
-      '<span>10라운드 · 100단어를 모두 통과했어요!<br>이제 <b>오늘 · 말하기 · 소리 · 보관함 · LV.1~5 · 레벨테스트</b>가 전부 열려 있어요.</span>' +
-      '<div class="w12-q-list"><span class="w12-q-chip">🔥 오늘</span><span class="w12-q-chip">💬 말하기</span><span class="w12-q-chip">🔊 소리</span><span class="w12-q-chip">📚 보관함</span><span class="w12-q-chip">🧭 레벨테스트</span></div>' +
+      '<span>10라운드 · 100단어를 모두 통과했어요!<br>이제 <b>오늘 · 말하기 · 소리 · 보관함 · 단어 2000 · LV.1~5 · 레벨테스트</b>가 전부 열려 있어요.</span>' +
+      '<div class="w12-q-list"><span class="w12-q-chip">🔥 오늘</span><span class="w12-q-chip">💬 말하기</span><span class="w12-q-chip">🔊 소리</span><span class="w12-q-chip">📚 보관함</span><span class="w12-q-chip">📖 단어 2000</span><span class="w12-q-chip">🧭 레벨테스트</span></div>' +
       '<button class="btn-primary lv-start-btn" data-close="v9Sheet">전체 메뉴 시작하기 →</button>' +
     '</div>';
     try { v9ShowSheet(html, '🎉 단어 100개 돌파! 전 메뉴 해금'); } catch (e) {}
@@ -11147,6 +11257,490 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     interests: function () { return v13InterestList(); },
     timer: function () { return { left: v13Timer.left, running: v13Timer.running }; },
     setSpeakSub: function (s) { v13SetSpeakSub(s); }
+  };
+
+  // =====================================================================
+  // 17. v16 — 📖 단어 2000 · 핵심 일상 회화 2,000단어 팩
+  //     · 다섯 번째 탭(w2000). v12 '단어 100개 관문'을 통과해야 열린다(관문 규칙 유지).
+  //     · 데이터(data/words2000.js)는 탭을 처음 열 때 지연 로드 — 앱 초기 로딩 영향 없음.
+  //     · localStorage 는 신규 e90_v15_* 키만 사용한다(기존 v6:·rate: 등 기록은 읽지도 쓰지도 않음).
+  // =====================================================================
+  const W2K_KEYS = { PROG: 'e90_v15_w2000_prog', META: 'e90_v15_w2000_meta', QUIZ: 'e90_v15_w2000_quiz' };
+  const W2K_TIER_CHIPS = ['전체 2000', '1~500 기초', '501~1000 일상', '1001~1500 확장', '1501~2000 실전'];
+  const W2K_BOX_DAYS = [1, 2, 7, 14, 30, 60];
+  const W2K_PAGE = 60;
+  const W2K_MAX = 2000;
+  const W2K = {
+    data: null, loadErr: '', metaLoaded: false,
+    view: 'list', filter: 0, q: '', limit: W2K_PAGE,
+    card: { id: 0, revealed: false, queue: [], qi: 0, finished: false, counts: { know: 0, amb: 0, unk: 0 } },
+    quiz: { ids: [], idx: 0, picked: -1, score: 0, wrong: [], done: false, options: { opts: [], ans: 0 } }
+  };
+  let w2kLoadP = null;
+
+  function w2kPad(n) { return n < 10 ? '0' + n : String(n); }
+  function w2kDay(offset) {
+    const d = new Date(); d.setHours(12, 0, 0, 0);
+    if (offset) d.setDate(d.getDate() + offset);
+    return d.getFullYear() + '-' + w2kPad(d.getMonth() + 1) + '-' + w2kPad(d.getDate());
+  }
+  function w2kReadJson(key) {
+    try { const o = JSON.parse(getStore(key, '{}')); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+  }
+  function w2kProg() { return w2kReadJson(W2K_KEYS.PROG); }
+  function w2kSaveProg(p) { setStore(W2K_KEYS.PROG, JSON.stringify(p)); }
+  function w2kSaveMeta() { setStore(W2K_KEYS.META, JSON.stringify({ filter: W2K.filter, q: W2K.q })); }
+  function w2kWordById(id) {
+    if (!W2K.data || !W2K.data.words) return null;
+    const w = W2K.data.words[id - 1];
+    return w && w.id === id ? w : null;
+  }
+  function w2kTierOf(w) { return w.tier || Math.min(4, Math.floor((w.id - 1) / 500) + 1); }
+
+  function w2kEnsureData() {
+    if (window.WORDS2000 && window.WORDS2000.words && window.WORDS2000.words.length) { W2K.data = window.WORDS2000; W2K.loadErr = ''; return Promise.resolve(W2K.data); }
+    if (w2kLoadP) return w2kLoadP;
+    w2kLoadP = new Promise(function (resolve, reject) {
+      const s = document.createElement('script');
+      s.src = 'data/words2000.js?v=16';
+      s.async = true;
+      s.onload = function () {
+        if (window.WORDS2000 && window.WORDS2000.words && window.WORDS2000.words.length) { W2K.data = window.WORDS2000; W2K.loadErr = ''; resolve(W2K.data); }
+        else { w2kLoadP = null; reject(new Error('words2000 empty')); }
+      };
+      s.onerror = function () { w2kLoadP = null; reject(new Error('words2000 load failed')); };
+      document.head.appendChild(s);
+    });
+    return w2kLoadP;
+  }
+
+  function w2kStats() {
+    const prog = w2kProg(); const today = w2kDay(0);
+    let known = 0, todayKnown = 0, due = 0, seen = 0;
+    for (const k in prog) {
+      const p = prog[k]; if (!p) continue;
+      seen++;
+      if (p.s === 'know') { known++; if (p.atDate === today) todayKnown++; }
+      if (p.due && p.due <= today) due++;
+    }
+    const total = W2K.data ? W2K.data.words.length : W2K_MAX;
+    return { known: known, todayKnown: todayKnown, due: due, seen: seen, fresh: Math.max(0, total - seen) };
+  }
+
+  function w2kFiltered() {
+    if (!W2K.data) return [];
+    const f = W2K.filter | 0;
+    const q = String(W2K.q || '').trim().toLowerCase();
+    const out = []; const words = W2K.data.words;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (f && w.tier !== f) continue;
+      if (q && (w.word + ' ' + w.ko).toLowerCase().indexOf(q) < 0) continue;
+      out.push(w);
+    }
+    return out;
+  }
+
+  function renderW2000() {
+    const root = document.getElementById('w2kRoot');
+    if (!root) return;
+    if (W2K.data) { w2kRenderBody(); return; }
+    if (W2K.loadErr) {
+      root.innerHTML = '<section class="w2k-hero"><div class="w2k-hero-top"><span class="w2k-kicker">📖 단어 2000</span></div>' +
+        '<h2 class="w2k-title">2,000단어를 불러오지 못했어요</h2>' +
+        '<p style="font-size:14px;line-height:1.55;color:var(--quiet);font-weight:600;margin:0 0 12px">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>' +
+        '<button class="btn-primary" data-w2k-retry="1">다시 불러오기</button></section>';
+      return;
+    }
+    root.innerHTML = '<div class="w2k-loading" role="status">📖 2,000단어를 불러오는 중…</div>';
+    w2kEnsureData().then(function () { if (currentTab === 'w2000') w2kRenderBody(); })
+      .catch(function () { W2K.loadErr = '1'; if (currentTab === 'w2000') renderW2000(); });
+  }
+
+  function w2kRenderBody() {
+    const root = document.getElementById('w2kRoot');
+    if (!root || !W2K.data) return;
+    if (!W2K.metaLoaded) {
+      W2K.metaLoaded = true;
+      const m = w2kReadJson(W2K_KEYS.META);
+      if (m.filter >= 0 && m.filter <= 4) W2K.filter = m.filter | 0;
+      if (typeof m.q === 'string') W2K.q = m.q;
+    }
+    if (W2K.view === 'card') root.innerHTML = w2kCardHtml();
+    else if (W2K.view === 'quiz') root.innerHTML = w2kQuizHtml();
+    else { root.innerHTML = w2kListHtml(); w2kRenderListOnly(); }
+  }
+
+  function w2kListHtml() {
+    const st = w2kStats();
+    const pct = Math.max(0, Math.min(100, Math.round(st.known / W2K_MAX * 1000) / 10));
+    const qz = w2kReadJson(W2K_KEYS.QUIZ);
+    const qzToday = !!(qz && qz.done && qz.date === w2kDay(0));
+    let chips = '';
+    for (let f = 0; f <= 4; f++) {
+      chips += '<button class="chip w2k-chip' + (W2K.filter === f ? ' active' : '') + '" data-w2k-filter="' + f + '" aria-pressed="' + (W2K.filter === f ? 'true' : 'false') + '">' + escapeHtml(W2K_TIER_CHIPS[f]) + '</button>';
+    }
+    return '<section class="w2k-hero" data-w2khero="1">' +
+      '<div class="w2k-hero-top"><span class="w2k-kicker">📖 단어 2000</span><span class="w2k-hero-note">일상 회화 핵심 2,000</span></div>' +
+      '<h2 class="w2k-title">암기 완료 <b id="w2kKnown">' + st.known + '</b> / 2,000</h2>' +
+      '<div class="w2k-bar" role="progressbar" aria-label="암기 완료 진행률" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="' + st.known + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="w2k-stats"><span>🔥 오늘 외운 <b>' + st.todayKnown + '</b></span><span>🔁 복습 대기 <b>' + st.due + '</b></span><span>🆕 새 단어 <b>' + st.fresh + '</b></span></div>' +
+      '<div class="w2k-cta">' +
+        '<button class="w2k-quiz-btn" data-w2k-quiz="1">📝 오늘 20단어 퀴즈</button>' +
+        '<button class="w2k-flash-btn" data-w2k-study="1">🃏 오늘 20단어 플래시카드로 외우기</button>' +
+      '</div>' +
+      (qzToday ? '<div class="w2k-quiz-note">✓ 오늘 퀴즈 완료 · ' + (qz.score | 0) + ' / ' + (qz.total | 0) + ' 정답 — 한 번 더 풀 수 있어요.</div>'
+        : '<div class="w2k-quiz-note">복습 대기 단어부터, 새 단어는 순서대로 20개를 뽑아 퀴즈로 확인해요.</div>') +
+    '</section>' +
+    '<section class="w2k-tools">' +
+      '<div class="w2k-chips" role="group" aria-label="레벨 필터">' + chips + '</div>' +
+      '<input id="w2kSearch" class="search-input w2k-search" type="search" inputmode="search" autocomplete="off" placeholder="영어 단어 · 한글 뜻 검색 (예: travel, 여행)" aria-label="2,000단어 검색" value="' + escapeHtml(W2K.q) + '">' +
+      '<div class="w2k-result" id="w2kResult"></div>' +
+    '</section>' +
+    '<div class="w2k-list" id="w2kList"></div>';
+  }
+
+  function w2kRenderListOnly() {
+    const listEl = document.getElementById('w2kList'); if (!listEl) return;
+    const list = w2kFiltered();
+    const shown = list.slice(0, W2K.limit);
+    const prog = w2kProg();
+    let h = '';
+    for (let i = 0; i < shown.length; i++) {
+      const w = shown[i]; const p = prog[w.id];
+      let badge = '';
+      if (p) badge = '<i class="w2k-badge ' + (p.s === 'know' ? 'know' : p.s === 'amb' ? 'amb' : 'unk') + '">' + (p.s === 'know' ? '외움' : p.s === 'amb' ? '애매' : '모름') + '</i>';
+      h += '<button class="w2k-row" data-w2k-open="' + w.id + '" aria-label="' + escapeHtml(w.word) + ' — ' + escapeHtml(w.ko) + ' 카드 열기">' +
+        '<span class="w2k-row-l"><b class="w2k-tw" lang="en">' + escapeHtml(w.word) + '</b><em class="w2k-pos">' + escapeHtml(w.pos) + '</em></span>' +
+        '<span class="w2k-row-r"><span class="w2k-ko">' + escapeHtml(w.ko) + '</span>' + badge + '</span></button>';
+    }
+    if (!shown.length) h = '<div class="w2k-empty">🔍 찾는 단어가 없어요.<br>영어 철자나 한글 뜻으로 다시 검색해 보세요.</div>';
+    else if (list.length > shown.length) h += '<button class="btn-md w2k-more" data-w2k-more="1">더 보기 · ' + shown.length + ' / ' + list.length + '개</button>';
+    listEl.innerHTML = h;
+    const res = document.getElementById('w2kResult');
+    if (res) {
+      const fLabel = W2K.filter ? W2K_TIER_CHIPS[W2K.filter] : '전체';
+      res.innerHTML = '<span>' + escapeHtml(fLabel) + ' · <b>' + list.length + '</b>개' + (W2K.q ? ' · “' + escapeHtml(W2K.q) + '” 검색' : '') + '</span>' +
+        ((W2K.q || W2K.filter) ? '<button class="w2k-clear" data-w2k-clear="1">필터 초기화</button>' : '');
+    }
+  }
+
+  function w2kSetFilter(f) {
+    W2K.filter = Math.max(0, Math.min(4, f | 0));
+    W2K.limit = W2K_PAGE;
+    W2K.view = 'list';
+    w2kSaveMeta();
+    w2kRenderBody();
+  }
+
+  function w2kTodayQueue() {
+    if (!W2K.data) return [];
+    const prog = w2kProg(); const today = w2kDay(0);
+    const due = [], fresh = [], rest = [];
+    const words = W2K.data.words;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i]; const p = prog[w.id];
+      if (!p) fresh.push(w);
+      else if (p.due && p.due <= today) due.push(w);
+      else rest.push(w);
+    }
+    due.sort(function (a, b) { const pa = prog[a.id].due || '', pb = prog[b.id].due || ''; return pa < pb ? -1 : pa > pb ? 1 : (a.id - b.id); });
+    rest.sort(function (a, b) { return ((prog[a.id].at || 0) - (prog[b.id].at || 0)); });
+    const out = [];
+    for (let i = 0; i < due.length && out.length < 20; i++) out.push(due[i]);
+    for (let i = 0; i < fresh.length && out.length < 20; i++) out.push(fresh[i]);
+    for (let i = 0; i < rest.length && out.length < 20; i++) out.push(rest[i]);
+    return out;
+  }
+
+  function w2kApplyRate(w, r) {
+    if (!w) return null;
+    const prog = w2kProg(); const prev = prog[w.id] || null;
+    let box, due, s;
+    if (r === 'unk') { box = 0; due = w2kDay(1); s = 'unk'; }
+    else if (r === 'amb') { box = 1; due = w2kDay(2); s = 'amb'; }
+    else { box = (prev && prev.box > 1) ? Math.min(5, prev.box + 1) : 2; due = w2kDay(W2K_BOX_DAYS[box]); s = 'know'; }
+    prog[w.id] = { s: s, box: box, due: due, at: Date.now(), atDate: w2kDay(0) };
+    w2kSaveProg(prog);
+    return prog[w.id];
+  }
+
+  // ---------- 플래시카드 ----------
+  function w2kOpenCard(id) {
+    const list = w2kFiltered();
+    let ids = list.map(function (w) { return w.id; });
+    let idx = ids.indexOf(id);
+    if (idx < 0) { ids = [id]; idx = 0; }
+    w2kStartCardSession(ids, idx);
+  }
+  function w2kStartCardSession(ids, idx) {
+    if (!ids || !ids.length) { showToast('외울 단어가 없어요.'); return; }
+    const i = Math.max(0, Math.min(ids.length - 1, idx | 0));
+    W2K.view = 'card';
+    W2K.card = { id: ids[i], revealed: false, queue: ids.slice(), qi: i, finished: false, counts: { know: 0, amb: 0, unk: 0 } };
+    w2kRenderBody();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function w2kStartStudy() {
+    const q = w2kTodayQueue();
+    w2kStartCardSession(q.map(function (w) { return w.id; }), 0);
+  }
+  function w2kCardHtml() {
+    const w = w2kWordById(W2K.card.id);
+    const total = W2K.card.queue.length || 1;
+    const qi = Math.min(W2K.card.qi, total - 1);
+    const top = '<div class="w2k-card-top"><button class="w2k-back" data-w2k-home="1">← 단어 2000</button><span class="w2k-card-count">' + (qi + 1) + ' / ' + total + '</span></div>';
+    if (W2K.card.finished) {
+      const c = W2K.card.counts;
+      return top + '<div class="w2k-progress"><i style="width:100%"></i></div>' +
+        '<div class="w2k-done" data-w2kdone="1"><div class="w2k-done-emoji">🎉</div><b>' + total + '단어 학습 완료!</b>' +
+        '<div class="w2k-done-stat"><span class="know">외움 ' + c.know + '</span><span class="amb">애매 ' + c.amb + '</span><span class="unk">모름 ' + c.unk + '</span></div>' +
+        '<p>외운 단어는 7일 뒤, 애매는 2일 뒤, 모름은 내일 다시 나와요.</p>' +
+        '<button class="btn-primary" data-w2k-quiz="1">📝 오늘 20단어 퀴즈 풀기</button>' +
+        '<button class="btn-ghost" data-w2k-home="1">← 단어 2000 목록으로</button></div>';
+    }
+    if (!w) return top + '<div class="w2k-empty">단어를 찾지 못했어요.</div>';
+    const ipa = (typeof ipaWord === 'function') ? ipaWord(w.word) : '';
+    const isBack = !!W2K.card.revealed;
+    return top +
+      '<div class="w2k-progress"><i style="width:' + Math.round(qi / total * 100) + '%"></i></div>' +
+      '<div class="w2k-flip' + (isBack ? ' is-back' : '') + '" data-w2k-flip="1" data-side="' + (isBack ? 'back' : 'front') + '" role="button" tabindex="0" aria-label="' + escapeHtml(w.word) + ' 카드 ' + (isBack ? '뒷면' : '앞면') + ' — 누르면 뒤집혀요">' +
+        '<div class="w2k-flip-inner">' +
+          '<div class="w2k-face front">' +
+            '<span class="w2k-pos">' + escapeHtml(w.pos) + ' · ' + escapeHtml(W2K_TIER_CHIPS[w2kTierOf(w)]) + '</span>' +
+            '<div class="w2k-word" lang="en">' + escapeHtml(w.word) + '</div>' +
+            (ipa ? '<div class="w2k-ipa" lang="en">' + escapeHtml(ipa) + '</div>' : '') +
+            '<button class="w2k-say" data-say="' + escapeHtml(w.word) + '" data-rate="0.85" aria-label="' + escapeHtml(w.word) + ' 발음 듣기">🔊 발음 듣기</button>' +
+            '<div class="w2k-flip-hint">카드를 누르면 뜻이 보여요</div>' +
+          '</div>' +
+          '<div class="w2k-face back">' +
+            '<div class="w2k-word-sm" lang="en">' + escapeHtml(w.word) + '</div>' +
+            '<div class="w2k-ko-big">' + escapeHtml(w.ko) + '</div>' +
+            '<div class="w2k-ex"><div class="w2k-ex-en" lang="en">' + escapeHtml(w.example_en) + '</div><div class="w2k-ex-ko">' + escapeHtml(w.example_ko) + '</div>' +
+              '<button class="w2k-say" style="margin-top:8px" data-say="' + escapeHtml(w.example_en) + '" data-rate="0.9" aria-label="예문 듣기">🔊 예문 듣기</button></div>' +
+            '<div class="w2k-flip-hint">기억났다면 아래 버튼으로 평가해요</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="w2k-rate-row' + (isBack ? ' show' : '') + '" id="w2kRateRow">' +
+        '<button class="w2k-rate unk" data-w2k-rate="unk">모름<small>내일 다시</small></button>' +
+        '<button class="w2k-rate amb" data-w2k-rate="amb">애매<small>2일 뒤</small></button>' +
+        '<button class="w2k-rate know" data-w2k-rate="know">외움<small>7일 → 14일</small></button>' +
+      '</div>' +
+      '<div class="w2k-navrow"><button data-w2k-nav="prev">← 이전 단어</button><button data-w2k-nav="skip">건너뛰기 →</button></div>';
+  }
+  function w2kFlip(force) {
+    if (W2K.view !== 'card' || W2K.card.finished || !W2K.card.id) return;
+    const next = force === undefined ? !W2K.card.revealed : !!force;
+    W2K.card.revealed = next;
+    const el = document.querySelector('[data-w2k-flip]');
+    if (el) {
+      el.classList.toggle('is-back', next);
+      el.setAttribute('data-side', next ? 'back' : 'front');
+      const w = w2kWordById(W2K.card.id);
+      if (w) el.setAttribute('aria-label', w.word + ' 카드 ' + (next ? '뒷면' : '앞면') + ' — 누르면 뒤집혀요');
+    }
+    const row = document.getElementById('w2kRateRow');
+    if (row) row.classList.toggle('show', next);
+  }
+  function w2kRate(r) {
+    if (W2K.view !== 'card' || W2K.card.finished) return;
+    if (r !== 'unk' && r !== 'amb' && r !== 'know') return;
+    if (!W2K.card.revealed) { showToast('먼저 카드를 눌러 뜻을 확인하세요.'); return; }
+    const w = w2kWordById(W2K.card.id); if (!w) return;
+    w2kApplyRate(w, r);
+    W2K.card.counts[r]++;
+    w2kCardAdvance(1);
+  }
+  function w2kCardAdvance(step) {
+    let n = W2K.card.qi + step;
+    if (n < 0) n = 0;
+    if (n >= W2K.card.queue.length) { W2K.card.finished = true; W2K.card.revealed = false; w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    W2K.card.qi = n; W2K.card.id = W2K.card.queue[n]; W2K.card.revealed = false;
+    w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function w2kNav(dir) {
+    if (W2K.view !== 'card' || W2K.card.finished) return;
+    w2kCardAdvance(dir === 'prev' ? -1 : 1);
+  }
+
+  // ---------- 오늘 20단어 퀴즈 ----------
+  function w2kBuildOptions(w) {
+    const all = W2K.data.words;
+    const pool = all.filter(function (x) { return x.tier === w.tier && x.id !== w.id && x.ko !== w.ko; });
+    const texts = [w.ko]; let guard = 0;
+    while (texts.length < 4 && guard < 300 && pool.length) {
+      guard++;
+      const c = pool[Math.floor(Math.random() * pool.length)];
+      if (c && texts.indexOf(c.ko) < 0) texts.push(c.ko);
+    }
+    for (let i = texts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = texts[i]; texts[i] = texts[j]; texts[j] = t; }
+    return { opts: texts, ans: texts.indexOf(w.ko) };
+  }
+  function w2kPrepQuizQ() {
+    const q = W2K.quiz;
+    const w = w2kWordById(q.ids[q.idx]);
+    q.picked = -1;
+    q.options = w ? w2kBuildOptions(w) : { opts: [], ans: 0 };
+  }
+  function w2kStartQuiz() {
+    const ids = w2kTodayQueue().map(function (w) { return w.id; });
+    W2K.view = 'quiz';
+    W2K.quiz = { ids: ids, idx: 0, picked: -1, score: 0, wrong: [], done: false, options: { opts: [], ans: 0 } };
+    w2kPrepQuizQ();
+    w2kRenderBody();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function w2kQuizCur() {
+    const q = W2K.quiz; const w = w2kWordById(q.ids[q.idx]);
+    if (!w) return null;
+    return { id: w.id, word: w.word, ko: w.ko, pos: w.pos, tier: w.tier, opts: q.options.opts.slice(), ans: q.options.ans, picked: q.picked };
+  }
+  function w2kAnswer(i) {
+    const q = W2K.quiz;
+    if (q.done || q.picked >= 0) return;
+    const w = w2kWordById(q.ids[q.idx]); if (!w) return;
+    const ok = (i | 0) === q.options.ans;
+    q.picked = i | 0;
+    if (ok) { q.score++; w2kApplyRate(w, 'know'); }
+    else { q.wrong.push(w.id); w2kApplyRate(w, 'unk'); }
+    w2kRenderBody();
+  }
+  function w2kQuizNext() {
+    const q = W2K.quiz;
+    if (q.done || q.picked < 0) return;
+    if (q.idx + 1 >= q.ids.length) {
+      q.done = true;
+      setStore(W2K_KEYS.QUIZ, JSON.stringify({ date: w2kDay(0), done: true, score: q.score, total: q.ids.length, wrong: q.wrong.slice() }));
+      w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    q.idx++;
+    w2kPrepQuizQ();
+    w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function w2kReviewWrong() {
+    const ids = W2K.quiz.wrong.slice();
+    if (!ids.length) return;
+    w2kStartCardSession(ids, 0);
+  }
+  function w2kQuizHtml() {
+    const q = W2K.quiz;
+    const total = q.ids.length;
+    if (!total) {
+      return '<div class="w2k-card-top"><button class="w2k-back" data-w2k-home="1">← 단어 2000</button></div><div class="w2k-empty">퀴즈를 준비하지 못했어요.<br>목록으로 돌아가 다시 시작해 주세요.</div>';
+    }
+    if (q.done) {
+      const wrongWords = q.wrong.map(w2kWordById).filter(Boolean);
+      let wl = '';
+      for (let i = 0; i < wrongWords.length; i++) {
+        const w = wrongWords[i];
+        wl += '<div class="w2k-wrong-row"><b lang="en">' + escapeHtml(w.word) + '</b><span>' + escapeHtml(w.ko) + '</span></div>';
+      }
+      return '<div class="w2k-card-top"><button class="w2k-back" data-w2k-home="1">← 단어 2000</button><span class="w2k-card-count">오늘 20단어 퀴즈</span></div>' +
+        '<div class="w2k-done" data-w2kquizdone="1"><div class="w2k-done-emoji">' + (q.score >= 16 ? '🏆' : q.score >= 10 ? '🎉' : '💪') + '</div>' +
+        '<b>오늘 20단어 퀴즈 완료!</b>' +
+        '<div class="w2k-done-stat"><span class="know">정답 ' + q.score + ' / ' + total + '</span><span class="' + (wrongWords.length ? 'unk' : 'know') + '">틀린 단어 ' + wrongWords.length + '</span></div>' +
+        (wrongWords.length ? '<div class="w2k-wrong-list">' + wl + '</div>' : '<p>전부 맞혔어요! 완벽해요 👏</p>') +
+        (wrongWords.length ? '<button class="btn-primary" data-w2k-wrongreview="1">🃏 틀린 단어 플래시카드로 복습</button>' : '') +
+        '<button class="btn-' + (wrongWords.length ? 'ghost' : 'primary') + '" data-w2k-quiz="1">🔁 오늘 20단어 다시 풀기</button>' +
+        '<button class="btn-ghost" data-w2k-home="1">← 단어 2000으로</button></div>';
+    }
+    const w = w2kWordById(q.ids[q.idx]);
+    if (!w) return '<div class="w2k-card-top"><button class="w2k-back" data-w2k-home="1">← 단어 2000</button></div><div class="w2k-empty">단어를 찾지 못했어요.</div>';
+    const answered = q.picked >= 0;
+    let opts = '';
+    for (let i = 0; i < q.options.opts.length; i++) {
+      let cls = 'w2k-opt';
+      if (answered) { if (i === q.options.ans) cls += ' correct'; else if (i === q.picked) cls += ' wrong'; }
+      opts += '<button class="' + cls + '" data-w2k-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' + escapeHtml(q.options.opts[i]) + '</button>';
+    }
+    const fb = !answered ? '' : (q.picked === q.options.ans
+      ? '<div class="w2k-qfb ok">⭕ 정답! ' + escapeHtml(w.word) + ' = ' + escapeHtml(w.ko) + '</div>'
+      : '<div class="w2k-qfb bad">❌ 정답은 “' + escapeHtml(w.ko) + '” — 내일 다시 나와요.</div>');
+    return '<div class="w2k-card-top"><button class="w2k-back" data-w2k-home="1">← 단어 2000</button><span class="w2k-card-count">Q ' + (q.idx + 1) + ' / ' + total + ' · ✓ ' + q.score + '</span></div>' +
+      '<div class="w2k-qbar"><i style="width:' + Math.round(q.idx / total * 100) + '%"></i></div>' +
+      '<section class="w2k-qcard" data-w2kqcard="1">' +
+        '<div class="w2k-qmeta">' + escapeHtml(w.pos) + ' · ' + escapeHtml(W2K_TIER_CHIPS[w2kTierOf(w)]) + '</div>' +
+        '<div class="w2k-qword" lang="en">' + escapeHtml(w.word) + '</div>' +
+        '<button class="w2k-say" data-say="' + escapeHtml(w.word) + '" data-rate="0.85">🔊 발음 듣기</button>' +
+        '<div class="w2k-qask">이 단어의 뜻은?</div>' +
+        '<div class="w2k-opts">' + opts + '</div>' +
+        fb +
+        (answered ? '<button class="btn-primary w2k-qnext" data-w2k-qnext="1">' + (q.idx + 1 >= total ? '결과 보기 →' : '다음 문제 →') + '</button>' : '') +
+      '</section>';
+  }
+
+  // ---------- v16 이벤트 ----------
+  document.addEventListener('click', (e) => {
+    const el = e.target && e.target.closest ? e.target : null; if (!el) return;
+    if (el.closest('[data-say]')) return;   // 발음 버튼은 기존 전역 핸들러(data-say)가 처리
+    const btn = el.closest('button');
+    if (btn && btn.dataset) {
+      const d = btn.dataset;
+      if (d.w2kRetry !== undefined) { W2K.loadErr = ''; w2kLoadP = null; renderW2000(); return; }
+      if (d.w2kQuiz !== undefined) { w2kStartQuiz(); return; }
+      if (d.w2kStudy !== undefined) { w2kStartStudy(); return; }
+      if (d.w2kHome !== undefined) { W2K.view = 'list'; W2K.card.finished = false; w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+      if (d.w2kFilter !== undefined) { w2kSetFilter(parseInt(d.w2kFilter, 10) || 0); return; }
+      if (d.w2kClear !== undefined) { W2K.filter = 0; W2K.q = ''; W2K.limit = W2K_PAGE; w2kSaveMeta(); w2kRenderBody(); return; }
+      if (d.w2kOpen !== undefined) { w2kOpenCard(parseInt(d.w2kOpen, 10) || 0); return; }
+      if (d.w2kMore !== undefined) { W2K.limit += W2K_PAGE; w2kRenderListOnly(); return; }
+      if (d.w2kRate !== undefined) { w2kRate(d.w2kRate); return; }
+      if (d.w2kNav !== undefined) { w2kNav(d.w2kNav); return; }
+      if (d.w2kOpt !== undefined) { w2kAnswer(parseInt(d.w2kOpt, 10)); return; }
+      if (d.w2kQnext !== undefined) { w2kQuizNext(); return; }
+      if (d.w2kWrongreview !== undefined) { w2kReviewWrong(); return; }
+      if (d.w2kFlip !== undefined) { /* 카드 안의 버튼이 아닌 영역은 아래 flip 처리로 */ }
+    }
+    if (el.closest('[data-w2k-flip]')) { w2kFlip(); return; }
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t && t.id === 'w2kSearch') {
+      W2K.q = t.value || '';
+      W2K.limit = W2K_PAGE;
+      w2kRenderListOnly();
+      w2kSaveMeta();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-w2k-flip') !== null) { e.preventDefault(); w2kFlip(); }
+  });
+
+  // QA/디버그용 공개 핸들
+  window.ENG90_V16 = {
+    version: 'v16',
+    keys: W2K_KEYS,
+    loaded: () => !!(W2K.data && W2K.data.words),
+    count: () => (W2K.data ? W2K.data.words.length : 0),
+    tiers: () => (W2K.data ? W2K.data.tiers.slice() : []),
+    view: () => W2K.view,
+    filter: () => W2K.filter,
+    query: () => W2K.q,
+    visible: () => w2kFiltered().length,
+    visibleIds: () => w2kFiltered().map(w => w.id),
+    progress: () => w2kProg(),
+    stats: () => w2kStats(),
+    knownCount: () => w2kStats().known,
+    state: () => ({ view: W2K.view, cardId: W2K.card.id, revealed: !!W2K.card.revealed, qi: W2K.card.qi, qlen: W2K.card.queue.length, finished: !!W2K.card.finished,
+      quizIdx: W2K.quiz.idx, quizScore: W2K.quiz.score, quizDone: !!W2K.quiz.done, quizLen: W2K.quiz.ids.length, quizPicked: W2K.quiz.picked }),
+    wordById: (id) => w2kWordById(id),
+    word: (id) => (W2K.data ? W2K.data.words[id - 1] : null),
+    todayQueue: () => w2kTodayQueue().map(w => w.id),
+    setFilter: (f) => w2kSetFilter(f),
+    setQuery: (q) => { W2K.q = String(q == null ? '' : q); W2K.limit = W2K_PAGE; w2kRenderBody(); },
+    openCard: (id) => w2kOpenCard(Number(id)),
+    flip: (v) => w2kFlip(v),
+    rate: (r) => w2kRate(r),
+    nav: (d) => w2kNav(d),
+    startQuiz: () => w2kStartQuiz(),
+    quizCur: () => w2kQuizCur(),
+    answer: (i) => w2kAnswer(i),
+    quizNext: () => w2kQuizNext(),
+    startStudy: () => w2kStartStudy()
   };
 
   // =====================================================================
