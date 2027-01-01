@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 중국어 (100단어 관문)</title>
-<meta name="app-version" content="v1">
-<meta name="description" content="기억력 Zero · 90일 중국어 — 필수 100단어 관문. 성조 색깔·한 줄 장면·떠올리기 카드·60초 스피드 테스트·원어민 MP3.">
+<meta name="app-version" content="v2">
+<meta name="description" content="기억력 Zero · 90일 중국어 — 상황별 10라운드 100단어 관문(v2). 성조 색깔·상황 한 줄 장면·떠올리기 카드·60초 스피드 테스트·원어민 MP3.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23DC2626'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3E中%3C/text%3E%3C/svg%3E">
 <style>
 :root {
@@ -162,6 +162,7 @@ body.audio-blocked .ahint { display: block; }
 .entry-ic { flex-shrink: 0; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--amber-soft); font-size: 25px; line-height: 1; }
 .entry-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .entry-kicker { display: block; font-size: 10.5px; font-weight: 800; color: var(--amber); line-height: 1.25; }
+.entry-sit { display: block; font-size: 11px; font-weight: 800; color: var(--blue); line-height: 1.35; margin-top: 1px; }
 .entry-tx b { display: block; font-size: 14px; font-weight: 800; line-height: 1.32; letter-spacing: -.02em; }
 .entry-tx small { display: block; font-size: 10.5px; color: var(--quiet); font-weight: 600; line-height: 1.4; }
 .entry-side { flex-shrink: 0; width: 42px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
@@ -192,6 +193,7 @@ body.audio-blocked .ahint { display: block; }
 .prog-goal { font-size: 10.5px; color: var(--quiet); font-weight: 700; margin-top: 4px; text-align: right; }
 .stagebar { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 6px 0; font-size: 11px; font-weight: 800; color: var(--quiet); }
 .stagebar span.on { color: var(--amber); }
+.sitbar { margin: 0 0 8px; font-size: 11px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 12px; padding: 8px 10px; line-height: 1.4; text-align: center; }
 
 /* ---------- learn card ---------- */
 .learn-card { background: var(--card); border-radius: 20px; padding: 12px; margin-top: 2px; text-align: center; }
@@ -364,7 +366,7 @@ body.audio-blocked .ahint { display: block; }
 .toast.show { opacity: 1; }
 </style>
 </head>
-<body data-app-version="v1">
+<body data-app-version="v2">
 <header class="topbar" id="topbar"></header>
 <main class="wrap" id="main"></main>
 <nav class="tabbar" id="tabbar">
@@ -379,7 +381,7 @@ body.audio-blocked .ahint { display: block; }
 (function () {
   'use strict';
   // =====================================================================
-  // «기억력 Zero · 90일 중국어 (100단어 관문)» v1
+  // «기억력 Zero · 90일 중국어 (100단어 관문)» v2 (상황별 전면 교정)
   //  - 영어 v14의 검증된 메커니즘 이식: 100/100 하드 게이트 · 학습 카드(한 줄 장면·1초 따라하기·🗣 말했어요!)
   //    · 2장 뒤 자동 떠올리기 카드(+힌트 → 애매, 몰랐음 2장·애매 3장 뒤, 단어당 최대 2회) · 60초 10단어 스피드 테스트
   //  - 중국어 특화: 성조 색깔/화살표 병음, 성조 팁, 200개 원어민 MP3(edge-tts zh-CN-XiaoxiaoNeural) 번들
@@ -393,6 +395,7 @@ body.audio-blocked .ahint { display: block; }
   var TONE_ARROW = { 1: '—', 2: '↗', 3: '↘↗', 4: '↘', 0: '·' };
   var TONE_NAME = { 1: '1성', 2: '2성', 3: '3성', 4: '4성', 0: '경성' };
 
+  var DATA_VER = 2;
   var ROUNDS = 10, ROUND_WORDS = 10, GATE_N = 100;
   var SPEED_MS = 60000, SPEED_BASE = 10, SPEED_COMBO = 2, SPEED_COMBO_CAP = 5;
   var FEVER_AT = 3, FEVER_MS = 10000, NEXT_OK_MS = 600, NEXT_BAD_MS = 1400, GAP = 3;
@@ -446,6 +449,7 @@ body.audio-blocked .ahint { display: block; }
   function resumeData() {
     var o = lsJson(K.resume, null);
     if (!o || typeof o !== 'object') return null;
+    if (o.dv !== DATA_VER) return null;
     var round = parseInt(o.round, 10), idx = parseInt(o.idx, 10);
     if (!(round >= 1 && round <= ROUNDS) || !(idx >= 0 && idx < 40)) return null;
     var out = { round: round, idx: idx, revealed: !!o.revealed, at: o.at || 0 };
@@ -460,7 +464,7 @@ body.audio-blocked .ahint { display: block; }
   }
   function saveResume(st) {
     if (!st || view !== 'learn') return;
-    var o = { round: st.round, idx: st.idx || 0, revealed: !!st.revealed, at: Date.now() };
+    var o = { dv: DATA_VER, round: st.round, idx: st.idx || 0, revealed: !!st.revealed, at: Date.now() };
     if (st.seq && st.seq.length) o.v14 = { seq: st.seq.slice(), rt: st.rt || {}, rq: st.rq || {}, ins: st.ins || {}, ctype: st.ctype === 'recall' ? 'recall' : 'learn' };
     lsSet(K.resume, JSON.stringify(o));
   }
@@ -529,15 +533,16 @@ body.audio-blocked .ahint { display: block; }
   // =====================================================================
   // 회화 패턴 (예문 MP3 재사용 — 100단어 예문 중 실전 문장만)
   // =====================================================================
+  // v2: 라운드(상황)별 예문과 1:1 — 그룹 제목 ↔ 문장 어긋남 0
   var PATTERNS = [
-    { emoji: '👋', title: '인사 · 감사 · 사과', ids: [1, 2, 3, 4, 79] },
-    { emoji: '🙋', title: '자기소개', ids: [7, 17, 18, 19, 15] },
-    { emoji: '🍵', title: '카페 · 식당 주문', ids: [5, 42, 43, 44, 45, 48, 50] },
-    { emoji: '🛍️', title: '쇼핑 · 결제', ids: [51, 52, 53, 54, 56, 58, 60] },
-    { emoji: '🚕', title: '길찾기 · 이동', ids: [70, 67, 68, 62, 63, 61, 64, 66] },
-    { emoji: '⏰', title: '시간 묻기', ids: [34, 37, 40, 31, 36, 38] },
-    { emoji: '😊', title: '감정 표현', ids: [71, 72, 73, 74, 75, 80] },
-    { emoji: '💼', title: '비즈니스 첫날', ids: [91, 93, 94, 96, 98, 99, 100] }
+    { emoji: '👋', title: '인사 · 감사 · 사과', ids: [1, 2, 3, 4, 5, 6, 10] },
+    { emoji: '🙋', title: '사람 · 자기소개', ids: [11, 12, 18, 17, 19, 20] },
+    { emoji: '🍵', title: '식당 · 카페 주문', ids: [41, 42, 43, 44, 45, 46, 47, 48, 49, 50] },
+    { emoji: '🛍️', title: '쇼핑 · 결제', ids: [51, 52, 53, 54, 55, 58, 59, 60] },
+    { emoji: '🚕', title: '이동 · 길찾기', ids: [61, 62, 63, 64, 65, 66, 67, 68, 69, 70] },
+    { emoji: '⏰', title: '시간 묻기', ids: [31, 32, 34, 37, 38, 39, 40] },
+    { emoji: '💼', title: '업무 · 비즈니스', ids: [71, 72, 73, 74, 75, 76, 77, 78, 79, 80] },
+    { emoji: '😊', title: '감정 표현', ids: [91, 92, 93, 94, 95, 96, 97, 98, 99, 100] }
   ];
   function patternCount() {
     var seen = {}, n = 0;
@@ -601,6 +606,7 @@ body.audio-blocked .ahint { display: block; }
       '<button class="entry" data-act="open" data-r="' + cr + '" aria-label="단어 100개 관문 오늘 학습 시작">' +
         '<span class="entry-ic" aria-hidden="true">🔥</span>' +
         '<span class="entry-tx"><span class="entry-kicker">🔥 단어 100개 관문 · 라운드 ' + cr + '/10 · ' + esc(z.label) + ' ' + esc(z.cat) + '</span>' +
+        '<span class="entry-sit" data-sit="1">🎯 ' + esc(z.sit) + '</span>' +
         '<b>오늘 학습 시작 (10개 · ' + esc(z.label) + ' ' + (cr * 10 - 9) + '~' + (cr * 10) + '번 단어)</b>' +
         '<small>성조 색깔 연상 카드 10장 → 60초 스피드 테스트 · 틀린 단어 무한 리벤지' + esc(resumeTxt) + '</small></span>' +
         '<span class="entry-side"><b>' + n + '<small>/100</small></b><i>▶</i></span>' +
@@ -612,7 +618,7 @@ body.audio-blocked .ahint { display: block; }
         '<div class="lockrow" data-w12lockrow="sound"><span>🔊</span><b>소리</b><small>🔒 단어 100개 외우면 열림 · 성조 4색 가이드</small></div>' +
         '<div class="lockrow" data-w12lockrow="library"><span>📚</span><b>보관함</b><small>🔒 단어 100개 외우면 열림 · 말한 단어 · 기록</small></div>' +
       '</div>' +
-      '<div class="gnote">기록은 이 브라우저에만 저장돼요(zh90:) · 원어민 MP3 200개 번들 · v1</div>' +
+      '<div class="gnote">기록은 이 브라우저에만 저장돼요(zh90:) · 원어민 MP3 200개 번들 · v2</div>' +
     '</section>';
   }
 
@@ -635,7 +641,7 @@ body.audio-blocked .ahint { display: block; }
       '<button class="entry" data-act="open" data-r="1"><span class="entry-ic">🔁</span><span class="entry-tx"><span class="entry-kicker">🔁 복습 · 라운드 1/10</span><b>1F 현관부터 다시 외우기</b><small>성조 색깔 카드 → 떠올리기 카드 → 60초 스피드 테스트</small></span><span class="entry-side"><b>' + n + '<small>/100</small></b><i>▶</i></span></button>' +
       '<div class="sec-title">구역 다시 외우기</div>' +
       '<div class="rchips">' + chips + '</div>' +
-      '<div class="gnote">기록은 이 브라우저에만 저장돼요(zh90:) · v1</div>' +
+      '<div class="gnote">기록은 이 브라우저에만 저장돼요(zh90:) · v2</div>' +
     '</section>';
   }
 
@@ -680,7 +686,8 @@ body.audio-blocked .ahint { display: block; }
       if (g.rt && g.rt[id] !== undefined && g.rt[id] !== 'learned') cls += ' recall';
       return '<span class="' + cls + '"></span>';
     }).join('');
-    var head = '<div class="card-head"><span class="seat">' + (isRecall ? '🔁 떠올리기 · ' : '📍 ') + esc(z.label) + ' · ' + w.seat + '번 자리</span><span class="cnt">' + (idx + 1) + ' / ' + len + '</span></div>';
+    var sitbar = '<div class="sitbar" data-sit="1">🎯 이번 상황 · ' + esc(z.sit) + '</div>';
+    var head = '<div class="card-head"><span class="seat">' + (isRecall ? '🔁 떠올리기 · ' : '📍 ') + esc(z.label) + ' ' + esc(z.cat) + ' · ' + w.seat + '번 자리</span><span class="cnt">' + (idx + 1) + ' / ' + len + '</span></div>';
     var sayBtn = '<button class="saybtn' + (said ? ' done' : '') + '" data-act="say" aria-pressed="' + (said ? 'true' : 'false') + '">' + (said ? '✓ 말했어요!' : '🗣 말했어요!') + '</button>' +
       '<div class="saynote" data-saynote="1">소리 내어 1번 따라 말하고 누르면 원음이 한 번 더 나와요 · 오늘 입으로 ' + sayToday + '개</div>';
     var ahint = '<div class="ahint">🔊 소리가 안 나오면 <b>한자 · 🔊 다시 듣기</b>를 한 번 눌러 주세요.</div>';
@@ -776,7 +783,7 @@ body.audio-blocked .ahint { display: block; }
     '</div>';
     var skip = (g.revealed && last) ? '' : '<button class="skip" data-act="test">외우기 건너뛰고 바로 10개 테스트 →</button>';
 
-    return progHtml(g.round, true) + stage + card + '<div class="dots" aria-hidden="true">' + dots + '</div>' + nav + skip;
+    return progHtml(g.round, true) + stage + sitbar + card + '<div class="dots" aria-hidden="true">' + dots + '</div>' + nav + skip;
   }
 
   // =====================================================================
@@ -1217,7 +1224,7 @@ body.audio-blocked .ahint { display: block; }
     if (act === 'playex') { playEx(parseInt(el.getAttribute('data-w'), 10)); return; }
     if (act === 'export') {
       try {
-        var data = { app: 'zh90', version: 'v1', exportedAt: new Date().toISOString(), rounds: roundsState(), studied: studied(), say: sayMap() };
+        var data = { app: 'zh90', version: 'v2', exportedAt: new Date().toISOString(), rounds: roundsState(), studied: studied(), say: sayMap() };
         var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
         a.download = 'zh90-backup-' + todayNum() + '.json'; document.body.appendChild(a); a.click(); a.remove();
@@ -1235,7 +1242,7 @@ body.audio-blocked .ahint { display: block; }
   // QA용 공개 API
   // =====================================================================
   window.ZH90 = {
-    version: 'v1',
+    version: 'v2',
     state: function () {
       if (view === 'learn' && g) {
         var w = curW();
