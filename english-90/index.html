@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 통문장 영어</title>
-<meta name="app-version" content="v14">
+<meta name="app-version" content="v15">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c6 6 9 12 9 18s-3 12-9 18c-6-6-9-12-9-18s3-12 9-18z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1895,9 +1895,81 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
   .v13-story-acts .v13-mini { font-size: 11px; padding: 0 8px; }
 }
 
+/* ================= v15: 🔥 30초 예열 지도 · ⚓ 어원 연결 · 🔁 뜻→EN · 🙋 내 경험 · 💭 딴생각 (김지은 뇌과학 4대 업그레이드) ================= */
+.w15-kicker { display: inline-block; font-size: 11px; font-weight: 800; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 5px 10px; line-height: 1.3; }
+.w15-warm { display: flex; flex-direction: column; gap: 10px; }
+.w15-warm-hero { background: var(--card); border-radius: 20px; padding: 14px; box-shadow: inset 0 0 0 2px var(--amber); }
+.w15-warm-title { margin: 8px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; word-break: keep-all; }
+.w15-warm-title em { font-style: normal; color: var(--amber); }
+.w15-warm-sub { margin: 7px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; word-break: keep-all; }
+.w15-warm-sub b { color: var(--text); }
+.w15-map { display: flex; flex-direction: column; gap: 6px; }
+.w15-maprow { display: flex; gap: 8px; align-items: flex-start; background: var(--card); border-radius: 14px; padding: 9px 10px; }
+.w15-mapnum { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; margin-top: 1px; }
+.w15-mapbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.w15-mapline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0; }
+.w15-mapline b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.w15-mapsound { font-size: 10.5px; color: var(--faint); font-weight: 700; }
+.w15-mapmean { font-size: 12px; font-weight: 700; color: var(--quiet); overflow-wrap: anywhere; }
+.w15-maptag { font-size: 10.5px; font-weight: 800; color: var(--blue); line-height: 1.35; overflow-wrap: anywhere; }
+.w15-warm-go { width: 100%; min-height: 52px; font-size: 16px; }
+.w15-warm-skip { width: 100%; min-height: 40px; background: none; color: var(--quiet); font-size: 12px; font-weight: 800; text-decoration: underline; }
+.w15-anchor { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; margin-top: 8px; padding: 7px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 800; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
+.w15-anchor i { font-style: normal; font-size: 10px; }
+.w15-anchor.open { background: var(--blue); color: #fff; }
+.w15-anchorbx { background: var(--blue-soft); border-radius: 14px; padding: 10px 12px; margin-top: 6px; display: flex; flex-direction: column; gap: 5px; text-align: left; }
+.w15-anchorbx b { font-size: 12.5px; font-weight: 800; color: var(--blue); overflow-wrap: anywhere; }
+.w15-anchorbx span { font-size: 13px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.w15-rel { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 2px; }
+.w15-rel > span { font-size: 10.5px; font-weight: 800; color: var(--quiet); flex-basis: 100%; }
+.w15-relchip { min-height: 32px; padding: 4px 9px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 800; }
+.w15-relchip.on { background: var(--blue); color: #fff; }
+.w15-relnote { font-size: 12px; line-height: 1.45; color: var(--text); background: var(--card); border-radius: 10px; padding: 7px 9px; overflow-wrap: anywhere; }
+.w15-dirtoggle { display: block; width: 100%; min-height: 42px; margin-top: 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 12px; font-weight: 800; }
+.w15-k2e-tag { background: var(--violet); }
+.w15-ko-big { font-size: 27px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; margin-top: 14px; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.w15-k2e-ask { font-size: 12.5px; font-weight: 800; color: var(--quiet); margin-top: 8px; text-align: center; }
+.w15-k2e-ask b { color: var(--text); }
+.w15-k2e-hint b { letter-spacing: .12em; }
+.w15-exp { margin-top: 10px; background: var(--fill); border-radius: 14px; padding: 9px 10px; text-align: left; }
+.w15-exp-label { font-size: 11.5px; font-weight: 800; color: var(--text); }
+.w15-exp-label small { display: block; margin-top: 2px; font-size: 10px; color: var(--quiet); font-weight: 700; }
+.w15-exp-row { display: flex; gap: 6px; margin-top: 5px; }
+.w15-exp-input { margin-top: 0 !important; flex: 1; min-width: 0; background: var(--card); font-size: 13px; padding: 10px 11px; }
+.w15-exp-save { flex-shrink: 0; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 800; }
+.w15-exp-saved { margin-top: 5px; font-size: 11px; font-weight: 700; color: var(--green); overflow-wrap: anywhere; }
+.w15-tools { display: flex; justify-content: center; margin-top: 8px; }
+.w15-ddangbtn { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--fill-strong); font-size: 12px; font-weight: 800; color: var(--text); }
+.w15-ddangbtn b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-size: 10.5px; font-weight: 800; }
+.w15-drawer-mask { position: fixed; inset: 0; background: rgba(15, 23, 42, .35); z-index: 130; }
+.w15-drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 131; background: var(--card); border-radius: 20px 20px 0 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 30px rgba(0, 0, 0, .18); max-height: 72vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.w15-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.w15-drawer-head b { font-size: 15px; font-weight: 800; }
+.w15-drawer-x { width: 34px; height: 34px; border-radius: 999px; background: var(--fill); font-size: 14px; font-weight: 800; color: var(--quiet); }
+.w15-drawer-sub { font-size: 11.5px; line-height: 1.45; color: var(--quiet); font-weight: 600; word-break: keep-all; }
+.w15-drawer-sub b { color: var(--text); }
+.w15-drawer-ta { width: 100%; min-height: 66px; border-radius: 14px; background: var(--fill); padding: 10px 11px; font-size: 14px; font-weight: 600; resize: vertical; }
+.w15-drawer-save { min-height: 46px; border-radius: 14px; background: var(--key); color: var(--on-key); font-size: 14px; font-weight: 800; }
+.w15-ddang-list { display: flex; flex-direction: column; gap: 6px; }
+.w15-ddang-item { display: flex; align-items: flex-start; gap: 8px; background: var(--fill); border-radius: 12px; padding: 9px 10px; }
+.w15-ddang-item b { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.w15-ddang-item small { display: block; margin-top: 2px; font-size: 10px; color: var(--quiet); font-weight: 700; }
+.w15-ddang-del { flex-shrink: 0; width: 30px; height: 30px; border-radius: 999px; background: var(--card); color: var(--quiet); font-size: 12px; font-weight: 800; }
+.w15-ddang-empty { font-size: 12px; color: var(--quiet); font-weight: 700; padding: 4px 2px; }
+.w15-reward { margin-top: 10px; background: var(--amber-soft); border-radius: 16px; padding: 11px 12px; text-align: left; display: flex; flex-direction: column; gap: 5px; }
+.w15-reward-title { font-size: 15px; font-weight: 800; color: var(--amber); }
+.w15-reward-sub { font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--text); word-break: keep-all; }
+.w15-reward-list { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+.w15-reward-item { display: flex; gap: 6px; align-items: flex-start; background: var(--card); border-radius: 11px; padding: 8px 9px; }
+.w15-reward-item span { flex-shrink: 0; }
+.w15-reward-item b { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.w15-reward-clear { min-height: 42px; border-radius: 12px; background: var(--green-soft); color: var(--green); font-size: 12.5px; font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--green); }
+.w15-reward-empty { font-size: 11.5px; color: var(--quiet); font-weight: 700; }
+.w15-sleep { margin-top: 3px; font-size: 11.5px; font-weight: 800; color: var(--blue); background: var(--card); border-radius: 11px; padding: 8px 10px; line-height: 1.4; }
+
 </style>
 </head>
-<body data-app-version="v14">
+<body data-app-version="v15">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
@@ -2017,7 +2089,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
       </div>
 
       <div class="footer-note">
-        무료 공개 학습용 버전 <b>v14</b> · 🆕 떠올리기 카드·한 줄 장면·🗣 말했어요!·재등장 큐 · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
+        무료 공개 학습용 버전 <b>v15</b> · 🆕 🔥 30초 예열 지도 · ⚓ 어원·연결 칩 · 🔁 뜻→영어 거꾸로 떠올리기 · 🙋 내 경험 한 줄 · 💭 딴생각 메모장 · 떠올리기 카드·한 줄 장면·🗣 말했어요! · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
         3개월 목표는 시험 점수가 아니라 '내 상황에서 안 막히고 말하고 듣기'입니다.
       </div>
     </div>
@@ -8361,6 +8433,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
         '<div class="g10-res-grid"><div><b>' + st.correct + '</b><span>맞힘</span></div><div><b>' + st.wrong + '</b><span>틀림</span></div><div><b>x' + st.maxCombo + '</b><span>최대 콤보</span></div></div>' +
         g10RoundsBarHtml(r10) +
         g10WrongChipsHtml(st.wrongWords) +
+        (st.w100 && st.cleared ? w15RewardHtml(st) : '') +
         '<div class="g10-res-btns">' +
           (st.w100
             ? (st.cleared && allClear
@@ -8942,11 +9015,11 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     if (!o || typeof o !== 'object') return null;
     const round = parseInt(o.round, 10), idx = parseInt(o.idx, 10);
     if (!(round >= 1 && round <= G10_ROUNDS) || !(idx >= 0 && idx < 30)) return null;
-    const out = { round: round, idx: idx, revealed: !!o.revealed, at: o.at || 0 };
+    const out = { round: round, idx: idx, revealed: !!o.revealed, at: o.at || 0, warm: o.warm ? 1 : 0 };
     const v = o.v14;
     if (v && Array.isArray(v.seq) && v.seq.length >= G10_ROUND_WORDS && v.seq.length <= 30 && v.seq.every(x => typeof x === 'string' && W_MAP[x])) {
       const obj = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
-      out.v14 = { seq: v.seq.slice(), rt: obj(v.rt), rq: obj(v.rq), ins: obj(v.ins), ctype: v.ctype === 'recall' ? 'recall' : 'learn' };
+      out.v14 = { seq: v.seq.slice(), rt: obj(v.rt), rq: obj(v.rq), ins: obj(v.ins), dirs: obj(v.dirs), ctype: v.ctype === 'recall' ? 'recall' : 'learn' };
       if (out.idx >= out.v14.seq.length) out.idx = out.v14.seq.length - 1;
       return out;
     }
@@ -8956,7 +9029,8 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
   function w100SaveResume(st) {
     if (!st || !st.w100 || st.phase !== 'learn') return;
     const o = { round: st.round, idx: st.idx || 0, revealed: !!st.revealed, at: Date.now() };
-    if (st.seq && st.seq.length) o.v14 = { seq: st.seq.map(x => x.word), rt: st.rt || {}, rq: st.rq || {}, ins: st.ins || {}, ctype: st.ctype === 'recall' ? 'recall' : 'learn' };
+    if (st.warmDone) o.warm = 1;
+    if (st.seq && st.seq.length) o.v14 = { seq: st.seq.map(x => x.word), rt: st.rt || {}, rq: st.rq || {}, ins: st.ins || {}, dirs: st.dirs || {}, ctype: st.ctype === 'recall' ? 'recall' : 'learn' };
     setStore(W100_RESUME_KEY, JSON.stringify(o));
     try { scheduleSync(); } catch (e) {}
   }
@@ -9130,6 +9204,8 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
         st.rq[w.word] = cnt + 1;
         st.requeued = w14InsertRecall(st, w.word, rating === 'unknown' ? V14_OFFSET.unknown : V14_OFFSET.fuzzy);
       }
+      if (!st.dirs) st.dirs = {};
+      st.dirs[w.word] = (v15Dir(st, w.word) === 'k2e') ? 'e2k' : 'k2e';   // v15: 다시 떠올릴 땐 반대 방향(양방향 인출)
     }
     st.rated = rating; st.tok++;
     w100SaveResume(st);
@@ -9139,7 +9215,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
     st.hintOpen = !st.hintOpen; st.tok++;
     g10Render();
-    if (st.hintOpen && st.seq && st.seq[st.idx]) g10AutoSpeak(st.seq[st.idx].word, 0.85);
+    if (st.hintOpen && st.seq && st.seq[st.idx] && !(st.ctype === 'recall' && v15Dir(st, st.seq[st.idx].word) === 'k2e')) g10AutoSpeak(st.seq[st.idx].word, 0.85);
   }
   function w14SayTap() {
     const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
@@ -9149,7 +9225,190 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     g10Render();
   }
 
+  // =====================================================================
+  // 17. v15 — 🧠 김지은 뇌과학 4대 업그레이드
+  //   ① 🔥 30초 예열 지도(Schema Warm-up): 라운드 첫 진입에 오늘의 10단어 지도 → '다 훑었어요 · 시작!' 1탭
+  //   ② ⚓ 어원·연결망 앵커: 120단어 각각 정확한 어원 1줄(또는 짝/반의어/상황 앵커) + 연결 단어 칩
+  //   ③ 🔁 양방향 인출: 떠올리기 카드에 '뜻 → 영어' 방향 추가(첫 글자 힌트 토글·정답 확인·방향 전환, 재등장 때 번갈아)
+  //      + 🙋 내 경험 1줄 연결(v6:v15_exp)
+  //   ④ 💭 딴생각 메모장(v6:v15_ddang) + 라운드 완료 '딴생각 보상 해제!' + 🌙 수면 고정 1줄 팁
+  //   localStorage 신규 키: v6:v15_exp, v6:v15_ddang / v6:w100_resume 에 warm·v14.dirs 필드만 추가(기존 기록 보존)
+  // =====================================================================
+  const V15_ANCHOR = {"home": {"t": "뿌리: 옛 영어 hām(마을·거처)", "l": "옛 영어 hām '마을·머무는 곳'이 굳어 home — 내가 머무는 집", "r": ["bed", "sleep", "comfortable"]}, "kitchen": {"t": "뿌리: 라틴어 coquere(요리하다)", "l": "라틴어 coquere(요리하다)=cook과 한 뿌리 → 요리하는 곳", "r": ["bread", "delicious", "hungry"]}, "bed": {"t": "짝: sleep(자다)", "l": "sleep(자다)·rest(쉬다)와 한 세트 — 누워서 자는 곳", "r": ["sleep", "rest", "comfortable"]}, "towel": {"t": "뿌리: 옛 프랑스어 toaille(닦는 천)", "l": "옛 프랑스어 toaille(닦는 천) → 씻고 몸을 닦는 수건", "r": ["fresh", "water", "sleep"]}, "sleep": {"t": "짝: bed · rest", "l": "bed(침대)에서 rest(쉬며) sleep(자다) — 세트로 기억", "r": ["bed", "rest", "comfortable"]}, "comfortable": {"t": "comfort(편안함) + able(…할 수 있는)", "l": "comfort(편안함) + able(…할 수 있는) = 편안한", "r": ["calm", "sleep", "rest"]}, "tiny": {"t": "반대: huge·big(큰)", "l": "huge·big(큰)의 반대말 — 아주 작은", "r": []}, "uniform": {"t": "uni(하나) + form(모양)", "l": "하나(uni)의 같은 모양(form) → 교복·유니폼", "r": ["form", "transform", "inform"]}, "television": {"t": "tele(멀리) + vision(보다)", "l": "멀리(tele)서 보는(vision) 것 → 텔레비전", "r": ["telephone", "telegram", "telescope", "view"]}, "unlock": {"t": "un(반대) + lock(잠금)", "l": "잠금(lock)의 반대(un) → 잠금을 풀다", "r": ["undo", "unfair", "unhappy"]}, "happy": {"t": "뿌리: 중세 영어 hap(운)", "l": "중세 영어 hap(운·행운)에서 나온 말 — 운이 좋아 기쁜", "r": ["unhappy", "sad", "thanks"]}, "sad": {"t": "반대: happy(행복한)", "l": "happy(행복한)의 반대 — 슬픈", "r": ["happy", "unhappy", "sorry"]}, "hesitate": {"t": "뿌리: 라틴어 haerere(붙다)", "l": "라틴어 haesitare(꼼짝 못 하고 붙어 있다) → 망설이다", "r": ["confuse", "curious"]}, "exhausted": {"t": "ex(밖으로) + haurire(퍼내다)", "l": "밖까지 다 퍼낸(ex + haurire) 상태 → 녹초", "r": ["sleep", "rest", "hungry"]}, "curious": {"t": "뿌리: 라틴어 cura(관심·돌봄)", "l": "라틴어 cura(관심)에서 온 curiosus → 궁금한", "r": ["notice", "focus", "really"]}, "gentle": {"t": "뿌리: 라틴어 gens(집안)", "l": "좋은 집안(gens) 사람의 태도 → 부드러운", "r": ["calm", "comfortable", "friend"]}, "brave": {"t": "반대: 두려움(fear)", "l": "두려움을 모르는 → 용감한", "r": ["calm", "focus"]}, "calm": {"t": "뿌리: 라틴어 cauma(한낮 더위)", "l": "한낮 더위를 피해 쉬던 것 → 차분한·고요한", "r": ["rest", "sleep", "gentle"]}, "unfair": {"t": "un(반대) + fair(공평)", "l": "공평(fair)이 아닌(un) → 불공평한", "r": ["unhappy", "unlock", "undo"]}, "unhappy": {"t": "un(반대) + happy(행복)", "l": "행복(happy)이 아닌(un) → 언짢은·슬픈", "r": ["happy", "sad", "unfair"]}, "coffee": {"t": "뿌리: 아랍어 qahwa", "l": "아랍어 qahwa → 터키 kahve → 네덜란드 koffie → coffee", "r": ["water", "menu", "order"]}, "menu": {"t": "뿌리: 라틴어 minutus(작은)", "l": "프랑스어 menu(작은 목록) — minute·mini와 같은 뿌리 → 차림표", "r": ["order", "bill", "price"]}, "order": {"t": "뿌리: 라틴어 ordo(줄·질서)", "l": "라틴어 ordo(줄 세우기) → 차례·명령·주문", "r": ["menu", "pay", "deliver"]}, "water": {"t": "짝: bread(빵)", "l": "bread(빵)와 water(물) — 식탁 세트로 묶어 기억", "r": ["bread", "fresh", "hungry"]}, "bread": {"t": "뿌리: 옛 영어 brēad", "l": "옛 영어 brēad(빵)가 그대로 굳은 말", "r": ["water", "fresh", "hungry"]}, "delicious": {"t": "뿌리: 라틴어 delicere(꾀다)", "l": "사람을 꾀어낼(delicere) 만큼 → 맛있는", "r": ["hungry", "fresh", "menu"]}, "hungry": {"t": "뿌리: hunger(배고픔) + y", "l": "hunger(배고픔) + y → 배고픈", "r": ["delicious", "bread", "water"]}, "bill": {"t": "뿌리: 라틴어 bulla(도장)", "l": "도장(bulla)을 찍은 쪽지 → 계산서", "r": ["pay", "receipt", "price"]}, "fresh": {"t": "뿌리: 옛 영어 fersc(소금에 절이지 않은)", "l": "소금에 절이지 않은 → 신선한", "r": ["delicious", "bread", "cheap"]}, "deliver": {"t": "de + 라틴어 liberare(놓아주다)", "l": "라틴어 liberare(자유롭게 하다) → 손에서 넘겨주다·배달", "r": ["order", "bill", "luggage"]}, "cheap": {"t": "뿌리: 옛 영어 cēap(거래)", "l": "옛 영어 cēap(물물교환) → 값싼", "r": ["expensive", "price", "bargain"]}, "expensive": {"t": "ex(밖으로) + 라틴어 pendere(무게 달다)", "l": "돈을 많이 내야 하는 → 비싼", "r": ["cheap", "price", "pay"]}, "price": {"t": "뿌리: 라틴어 pretium(값)", "l": "라틴어 pretium(값) → 가격", "r": ["pay", "cheap", "expensive"]}, "pay": {"t": "뿌리: 라틴어 pacare(만족시키다)", "l": "빚을 갚아 만족(pax=평화)시키다 → 지불하다", "r": ["price", "bill", "receipt"]}, "receipt": {"t": "re(다시) + 라틴어 capere(잡다)", "l": "라틴어 recipere(받다) → 받았다는 표 = 영수증", "r": ["pay", "bill", "refund"]}, "bargain": {"t": "짝: cheap ↔ expensive", "l": "값을 깎아 싸게 사는 것 → 흥정·득템", "r": ["cheap", "price", "budget"]}, "cancel": {"t": "뿌리: 라틴어 cancelli(격자)", "l": "줄을 그어 지우다(cancellare) → 취소", "r": ["undo", "refund", "delay"]}, "refund": {"t": "re(다시) + fund(돈)", "l": "돈(fund)을 다시(re) → 환불", "r": ["pay", "budget", "cancel"]}, "review": {"t": "re(다시) + view(보다)", "l": "다시 보기 → 후기·복습", "r": ["view", "preview", "interview"]}, "budget": {"t": "뿌리: 프랑스어 bougette(작은 돈가방)", "l": "작은 돈가방 → 나눠 쓸 돈 = 예산", "r": ["pay", "cheap", "refund"]}, "ticket": {"t": "뿌리: 프랑스어 estiquette(쪽지)", "l": "작은 쪽지 → 표·승차권", "r": ["flight", "train", "reservation"]}, "flight": {"t": "fly(날다) + t", "l": "fly(날다)에서 나온 명사 → 비행·항공편", "r": ["airport", "ticket", "passport"]}, "hotel": {"t": "뿌리: 라틴어 hospes(손님)", "l": "hospital(병원)과 한 뿌리 hospes(손님) → 손님의 집", "r": ["hospital", "reservation", "ticket"]}, "luggage": {"t": "lug(질질 끌다) + age", "l": "lug(무겁게 끌다) + age → 끄는 짐", "r": ["airport", "passport", "map"]}, "reservation": {"t": "re + 라틴어 servare(지키다)", "l": "미리 자리를 남겨 둠 → 예약", "r": ["hotel", "ticket", "appointment"]}, "map": {"t": "뿌리: 라틴어 mappa(천)", "l": "천(mappa)에 그린 그림 → 지도", "r": ["airport", "street", "subway"]}, "passport": {"t": "pass(통과) + port(항구)", "l": "항구(port)를 통과(pass)하게 해 주는 문서 → 여권", "r": ["airport", "import", "export"]}, "airport": {"t": "air(하늘) + port(항구)", "l": "하늘(air)의 항구(port) → 공항", "r": ["passport", "flight", "import"]}, "view": {"t": "뿌리: 라틴어 videre(보다)", "l": "라틴어 videre(보다) → 보다·전망", "r": ["review", "preview", "interview", "television"]}, "telescope": {"t": "tele(멀리) + scope(보다)", "l": "멀리(tele) + 보다(scope, 그리스어 skopein) → 망원경", "r": ["telephone", "television", "telegram", "view"]}, "bus": {"t": "뿌리: 라틴어 omnibus(모두를 위해)", "l": "omnibus(모두의 것)가 줄어 bus", "r": ["taxi", "train", "station"]}, "taxi": {"t": "뿌리: tax(세금·요금)", "l": "요금 계산기(taximeter)에서 나온 taxi", "r": ["bus", "train", "pay"]}, "train": {"t": "뿌리: 프랑스어 trainer(끌다)", "l": "줄줄이 끌고 다니는 것 → 기차·훈련", "r": ["subway", "station", "ticket"]}, "station": {"t": "뿌리: 라틴어 stare(서다)", "l": "서서(stare) 기다리는 곳 → 역·정류장", "r": ["train", "bus", "subway"]}, "left": {"t": "반대: right(오른쪽)", "l": "right(오른쪽)의 반대 — 짝으로 기억", "r": ["right", "walk", "street"]}, "right": {"t": "뿌리: 옛 영어 riht(곧은)", "l": "곧은 쪽 → 오른쪽·맞는", "r": ["left", "street", "walk"]}, "walk": {"t": "짝: street(길)", "l": "street(길)을 walk(걷다) — 장소와 동작을 묶어 기억", "r": ["street", "station", "bus"]}, "street": {"t": "뿌리: 라틴어 strata(깔아 놓은 길)", "l": "라틴어 strata(펼쳐 깐 길) → 거리", "r": ["walk", "station", "subway"]}, "subway": {"t": "sub(아래) + way(길)", "l": "땅 아래(sub) 길(way) → 지하철", "r": ["subzero", "subtitle", "submit"]}, "confuse": {"t": "con(함께) + 라틴어 fundere(붓다)", "l": "함께 부어 섞다 → 헷갈리게 하다", "r": ["focus", "hesitate", "cancel"]}, "email": {"t": "e(전자) + mail(우편)", "l": "electronic(전자) mail(우편) → 이메일", "r": ["telegram", "notice", "meeting"]}, "meeting": {"t": "meet(만나다) + ing", "l": "meet(만나다) + ing → 모임·회의", "r": ["appointment", "interview", "schedule"]}, "urgent": {"t": "뿌리: 라틴어 urgere(밀어붙이다)", "l": "밀어붙이는 → 급한", "r": ["delay", "schedule", "appointment"]}, "focus": {"t": "뿌리: 라틴어 focus(화덕)", "l": "빛이 모이는 화덕 → 초점·집중", "r": ["confuse", "notice", "memory"]}, "confirm": {"t": "con(완전히) + 라틴어 firmus(단단한)", "l": "완전히 단단히 → 확인·확정", "r": ["notice", "appointment", "reservation"]}, "interview": {"t": "inter(사이) + view(보다)", "l": "둘 사이(inter)를 보다(view) → 면접", "r": ["view", "review", "preview", "meeting"]}, "form": {"t": "뿌리: 라틴어 forma(모양)", "l": "라틴어 forma(모양) → 모양·서류", "r": ["uniform", "inform", "transform"]}, "inform": {"t": "in(안) + form(모양·알리다)", "l": "머리 안(in)에 모양(form)을 빚어 넣다 → 알리다", "r": ["form", "notice", "email"]}, "submit": {"t": "sub(아래) + mit(보내다)", "l": "아래(sub)로 보내다(mittere) → 제출", "r": ["subway", "subtitle", "subscribe"]}, "preview": {"t": "pre(미리) + view(보다)", "l": "미리(pre) 보기(view) → 예습", "r": ["view", "review", "interview", "preset"]}, "video": {"t": "뿌리: 라틴어 videre(보다)", "l": "라틴어 videre(보다) → '나는 본다' → 영상", "r": ["view", "television", "channel"]}, "channel": {"t": "뿌리: 라틴어 canalis(물길)", "l": "물이 흐르는 길 → 방송 채널", "r": ["video", "subscribe", "replay"]}, "prompt": {"t": "뿌리: 라틴어 promptus(바로 내놓은)", "l": "바로 내놓다 → 즉시·입력 글(프롬프트)", "r": ["video", "replay", "preset"]}, "subscribe": {"t": "sub(아래) + scribe(쓰다)", "l": "아래(sub)에 이름을 쓰다(scribere) → 구독", "r": ["subtitle", "submit", "subway"]}, "memory": {"t": "뿌리: 라틴어 memoria(기억)", "l": "라틴어 memoria(기억) → 기억력", "r": ["focus", "notice", "review"]}, "replay": {"t": "re(다시) + play(재생)", "l": "다시(re) 재생(play) → 리플레이", "r": ["review", "rebuild", "return", "rewrite"]}, "preset": {"t": "pre(미리) + set(설정)", "l": "미리(pre) 설정(set) → 사전 설정", "r": ["preview", "pretest", "prepare"]}, "subtitle": {"t": "sub(아래) + title(제목)", "l": "제목(title) 아래(sub) 글 → 자막", "r": ["subscribe", "submit", "subway"]}, "transform": {"t": "trans(넘어·바꾸다) + form(모양)", "l": "모양(form)을 넘어 바꿈(trans) → 변신", "r": ["form", "uniform", "inform"]}, "undo": {"t": "un(반대) + do(하다)", "l": "한 것(do)을 반대로(un) → 되돌리기", "r": ["unlock", "unfair", "unhappy"]}, "doctor": {"t": "뿌리: 라틴어 docere(가르치다)", "l": "라틴어 docere(가르치다) → 가르치는 사람·의사", "r": ["medicine", "hospital", "pharmacy"]}, "medicine": {"t": "뿌리: 라틴어 mederi(낫게 하다)", "l": "라틴어 mederi(고치다) → 약·의학", "r": ["doctor", "pharmacy", "healthy"]}, "hospital": {"t": "뿌리: 라틴어 hospes(손님)", "l": "손님을 돌보는 집 → 병원", "r": ["hotel", "doctor", "pharmacy"]}, "fever": {"t": "뿌리: 라틴어 febris(열)", "l": "라틴어 febris(열) → 열", "r": ["headache", "cough", "pain"]}, "headache": {"t": "head(머리) + ache(아픔)", "l": "머리(head)의 아픔(ache) → 두통", "r": ["pain", "fever", "medicine"]}, "cough": {"t": "뿌리: 콜록 소리 흉내", "l": "콜록거리는 소리를 흉내 낸 말 → 기침", "r": ["fever", "headache", "pain"]}, "pain": {"t": "뿌리: 라틴어 poena(벌)", "l": "라틴어 poena(벌) → 고통·아픔", "r": ["headache", "medicine", "rest"]}, "pharmacy": {"t": "뿌리: 그리스어 pharmakon(약)", "l": "그리스어 pharmakon(약) → 약국", "r": ["medicine", "doctor", "hospital"]}, "rest": {"t": "짝: sleep · comfortable", "l": "sleep(자다)·comfortable(편안한)과 한 세트 → 쉼", "r": ["sleep", "comfortable", "healthy"]}, "healthy": {"t": "뿌리: 옛 영어 hāl(온전한)", "l": "whole(온전한)과 한 뿌리 hāl → 건강한", "r": ["rest", "medicine", "sleep"]}, "friend": {"t": "뿌리: 옛 영어 frēogan(사랑하다)", "l": "옛 영어 frēogan(사랑하다) → 친구", "r": ["hello", "thanks", "sorry"]}, "thanks": {"t": "뿌리: think(생각하다)와 한 뿌리", "l": "옛 영어 þancian(고마운 마음을 생각함) → 고마워", "r": ["sorry", "hello", "friend"]}, "sorry": {"t": "뿌리: 옛 영어 sārig(아픈)", "l": "sore(아픈)와 한 뿌리 sār → 미안해", "r": ["thanks", "hello", "pain"]}, "hello": {"t": "뿌리: 부르는 소리 holla", "l": "멀리서 부르는 소리 '홀라' → 안녕", "r": ["friend", "thanks", "sorry"]}, "really": {"t": "뿌리: 라틴어 res(것·사물)", "l": "real(실제의) + ly → 정말", "r": ["joke", "curious", "confuse"]}, "joke": {"t": "뿌리: 라틴어 jocus(농담)", "l": "라틴어 jocus(농담) → 조크", "r": ["hello", "really", "whisper"]}, "whisper": {"t": "뿌리: 쉿 소리 흉내", "l": "쉿 하는 소리 흉내 → 속삭이다", "r": ["hello", "telephone", "joke"]}, "telephone": {"t": "tele(멀리) + phone(소리)", "l": "멀리(tele) 전해지는 소리(phone) → 전화", "r": ["telescope", "television", "telegram"]}, "notice": {"t": "뿌리: 라틴어 noscere(알다)", "l": "라틴어 notitia(알려진 것) → 알아차리다·공지", "r": ["focus", "memory", "confirm"]}, "telegram": {"t": "tele(멀리) + gram(글)", "l": "멀리(tele) 보내는 글(gram) → 전보", "r": ["telephone", "telescope", "television"]}, "time": {"t": "뿌리: 옛 영어 tīma(때)", "l": "옛 영어 tīma(때) → 시간", "r": ["today", "tomorrow", "morning"]}, "today": {"t": "to(그날에) + day(날)", "l": "옛 영어 tō dæg(그 날에) → 오늘", "r": ["tomorrow", "morning", "time"]}, "tomorrow": {"t": "to(다음) + morrow(아침)", "l": "to(다음) + morrow(아침) → 내일", "r": ["today", "morning", "time"]}, "morning": {"t": "뿌리: morn(동트는 때)", "l": "morn(새벽) + ing → 아침", "r": ["tomorrow", "today", "time"]}, "appointment": {"t": "ap(…로) + point(점)", "l": "지점(point)에 맞춰 정한 약속", "r": ["meeting", "schedule", "delay"]}, "weather": {"t": "뿌리: 옛 영어 weder(하늘)", "l": "옛 영어 weder(하늘·바람) → 날씨", "r": ["rain", "subzero", "delay"]}, "rain": {"t": "짝: weather · subzero", "l": "weather(날씨)·subzero(영하)와 함께 날씨 세트 → 비", "r": ["weather", "subzero", "delay"]}, "schedule": {"t": "뿌리: 라틴어 schedula(쪽지)", "l": "작은 쪽지(schedula)에 적은 순서 → 일정표", "r": ["appointment", "delay", "time"]}, "delay": {"t": "de + 남겨 두다(laier)", "l": "뒤로 남겨 두다 → 미루다·지연", "r": ["schedule", "appointment", "urgent"]}, "subzero": {"t": "sub(아래) + zero(0)", "l": "0(zero) 아래(sub) → 영하", "r": ["subway", "subtitle", "weather"]}, "get": {"t": "반대: give(주다)", "l": "give(주다)의 반대 → 얻다·받다", "r": ["want", "return"]}, "want": {"t": "뿌리: 옛 노르웨이어 vanta(모자라다)", "l": "모자라다(vanta) → 원하다", "r": ["get", "prepare"]}, "abandon": {"t": "a + 프랑스어 bandon(권한)", "l": "내 권한을 넘겨주다 → 버리다·포기", "r": ["return", "undo", "cancel"]}, "rebuild": {"t": "re(다시) + build(짓다)", "l": "다시(re) 짓다(build) → 재건", "r": ["return", "rewrite", "replay"]}, "prepare": {"t": "pre(미리) + 라틴어 parare(준비하다)", "l": "미리(pre) 준비하다(parare) → 준비", "r": ["preview", "preset", "pretest"]}, "return": {"t": "re(다시) + turn(돌다)", "l": "다시(re) 돌다(turn) → 돌아오다·돌려주다", "r": ["refund", "review", "replay"]}, "rewrite": {"t": "re(다시) + write(쓰다)", "l": "다시(re) 쓰다(write) → 고쳐 쓰기", "r": ["return", "rebuild", "review"]}, "import": {"t": "im(안으로) + port(나르다)", "l": "안(im)으로 나르다(port) → 수입", "r": ["export", "passport", "airport"]}, "export": {"t": "ex(밖으로) + port(나르다)", "l": "밖(ex)으로 나르다(port) → 수출", "r": ["import", "passport", "airport"]}, "pretest": {"t": "pre(미리) + test(시험)", "l": "미리(pre) 보는 시험(test) → 사전 시험", "r": ["preview", "preset", "prepare"]}};
+  const V15_EXP_KEY = 'v6:v15_exp';
+  const V15_DDANG_KEY = 'v6:v15_ddang';
+  function v15Anchor(word) { return V15_ANCHOR[word] || null; }
+  function v15ShortMeaning(w) {
+    const m = String((w && w.meaning) || '');
+    const first = m.split(/[,·/]/)[0].trim();
+    return first.length ? first : m;
+  }
+  function v15ExpMap() { const o = v9ReadJson(V15_EXP_KEY, {}); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
+  function v15ExpGet(word) { const c = v15ExpMap()[word]; return (c && c.t) ? c : null; }
+  function v15ExpSave(word, text) {
+    if (!word || !W_MAP[word]) return null;
+    const t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!t) return null;
+    const m = v15ExpMap(); m[word] = { t: t, at: Date.now() };
+    setStore(V15_EXP_KEY, JSON.stringify(m)); try { scheduleSync(); } catch (e) {}
+    return m[word];
+  }
+  function v15DdangList() {
+    const a = v9ReadJson(V15_DDANG_KEY, []);
+    return Array.isArray(a) ? a.filter(x => x && typeof x === 'object' && typeof x.t === 'string') : [];
+  }
+  function v15DdangSaveList(list) { setStore(V15_DDANG_KEY, JSON.stringify(list)); try { scheduleSync(); } catch (e) {} }
+  function v15DdangAdd(text, round) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 120); if (!t) return null;
+    const list = v15DdangList();
+    const item = { id: 'd' + Date.now() + Math.floor(Math.random() * 1000), t: t, at: Date.now(), round: parseInt(round, 10) || 0, done: false };
+    list.push(item); v15DdangSaveList(list); return item;
+  }
+  function v15DdangPending() { return v15DdangList().filter(x => !x.done); }
+  function v15DdangMarkAllDone() { const list = v15DdangList(); let n = 0; list.forEach(x => { if (!x.done) { x.done = true; x.doneAt = Date.now(); n++; } }); if (n) v15DdangSaveList(list); return n; }
+  function v15DdangDel(id) { const list = v15DdangList(); const out = list.filter(x => String(x.id) !== String(id)); v15DdangSaveList(out); return list.length - out.length; }
+  function v15Dir(st, word) { return (st && st.dirs && st.dirs[word] === 'k2e') ? 'k2e' : 'e2k'; }
+
+  function w15WarmStart(skip) {
+    const st = g10; if (!st || !st.w100 || st.phase !== 'learn' || !st.warmup) return;
+    st.warmup = false; st.warmDone = true; st.warmSkipped = !!skip; st.tok++;
+    w100SaveResume(st);
+    g10Render(); g10AudioUnlock();
+    const w = st.seq && st.seq[st.idx];
+    if (w && !(st.ctype === 'recall' && v15Dir(st, w.word) === 'k2e')) g10AutoSpeak(w.word, 0.9);
+  }
+  function w15AnchorToggle() {
+    const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
+    st.anchorOpen = !st.anchorOpen; st.anchorRel = null; st.tok++; g10Render();
+  }
+  function w15RelTap(word) {
+    const st = g10; if (!st || !st.w100) return;
+    st.anchorRel = (st.anchorRel === word) ? null : word; st.tok++; g10Render();
+  }
+  function w15DirToggle() {
+    const st = g10; if (!st || !st.w100 || st.phase !== 'learn' || st.ctype !== 'recall' || st.revealed) return;
+    const w = st.seq && st.seq[st.idx]; if (!w) return;
+    if (!st.dirs) st.dirs = {};
+    st.dirs[w.word] = (v15Dir(st, w.word) === 'k2e') ? 'e2k' : 'k2e';
+    st.hintOpen = false; st.tok++; w100SaveResume(st); g10Render();
+  }
+  function w15ExpSaveTap() {
+    const st = g10; if (!st || !st.w100) return;
+    const w = st.seq && st.seq[st.idx]; if (!w) return;
+    const el = document.getElementById('w15ExpInput');
+    const val = el ? el.value : '';
+    const saved = v15ExpSave(w.word, val);
+    if (!saved) { try { showToast('한 줄을 먼저 적어 주세요'); } catch (e) {} return; }
+    st.expDraft = null; st.tok++; g10Render();
+  }
+  function w15DdangToggle() { const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return; st.ddangOpen = !st.ddangOpen; st.tok++; g10Render(); }
+  function w15DdangClose() { const st = g10; if (!st || !st.w100) return; st.ddangOpen = false; st.tok++; g10Render(); }
+  function w15DdangSaveTap() {
+    const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
+    const el = document.getElementById('w15DdangInput');
+    const val = el ? el.value : (st.ddangDraft || '');
+    const item = v15DdangAdd(val, st.round);
+    if (!item) { try { showToast('딴생각을 한 줄 적어 주세요'); } catch (e) {} return; }
+    st.ddangDraft = ''; st.tok++; g10Render();
+  }
+  function w15DdangDelTap(id) { const st = g10; if (!st || !st.w100) return; v15DdangDel(id); st.tok++; g10Render(); }
+  function w15DdangClearAll() { const st = g10; if (!st || !st.w100) return; v15DdangMarkAllDone(); st.tok++; g10Render(); }
+
+  function w15WarmupHtml(st) {
+    const list = (st.list && st.list.length) ? st.list : g10RoundWords(st.round);
+    const z = w100Zone(st.round);
+    const rows = list.map((w, i) => {
+      const a = v15Anchor(w.word);
+      return '<div class="w15-maprow" data-w15maprow="' + escapeHtml(w.word) + '">' +
+        '<span class="w15-mapnum">' + (i + 1) + '</span>' +
+        '<div class="w15-mapbody">' +
+          '<div class="w15-mapline"><b>' + escapeHtml(w.word) + '</b><span class="w15-mapsound">[' + escapeHtml(w.ko_sound || '') + ']</span><span class="w15-mapmean">' + escapeHtml(v15ShortMeaning(w)) + '</span></div>' +
+          (a ? '<small class="w15-maptag">⚓ ' + escapeHtml(a.t) + '</small>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+    return g10TopHtml(st, '') +
+      '<section class="w15-warm" data-w15warm="1" data-w15round="' + st.round + '">' +
+        '<div class="w15-warm-hero">' +
+          '<span class="w15-kicker">🔥 30초 예열 지도 · 라운드 ' + st.round + '/10 · ' + escapeHtml(z.label) + '</span>' +
+          '<h2 class="w15-warm-title">오늘 외울 10단어, 먼저 <em>한눈에</em> 펼쳐 볼게요</h2>' +
+          '<p class="w15-warm-sub">뇌는 <b>연결</b>로 기억해요. 단어·뜻·연결 태그를 30초만 훑고 시작하면 첫 단어에서 덜 막혀요.</p>' +
+        '</div>' +
+        '<div class="w15-map" data-w15map="1">' + rows + '</div>' +
+        '<button class="btn-primary w15-warm-go" data-w15-warmstart="1">다 훑었어요 · 시작! →</button>' +
+        '<button class="w15-warm-skip" data-w15-warmskip="1">바로 건너뛰고 시작</button>' +
+      '</section>';
+  }
+
+  function w15AnchorChipHtml(st, w) {
+    const a = v15Anchor(w.word); if (!a) return '';
+    const open = !!st.anchorOpen;
+    return '<button class="w15-anchor' + (open ? ' open' : '') + '" data-w15-anchor="1" aria-expanded="' + (open ? 'true' : 'false') + '">⚓ 연결: ' + escapeHtml(a.t) + ' <i>' + (open ? '▾' : '▸') + '</i></button>';
+  }
+  function w15AnchorBoxHtml(st, w) {
+    const a = v15Anchor(w.word); if (!a || !st.anchorOpen) return '';
+    const rel = (a.r || []).filter(x => W_MAP[x]);
+    let relHtml = '';
+    if (rel.length) {
+      relHtml = '<div class="w15-rel" data-w15rel="1"><span>🔗 연결 단어 — 눌러서 같은 뿌리·짝을 확인해요</span>' + rel.map(x => {
+        const ww = W_MAP[x];
+        return '<button class="w15-relchip' + (st.anchorRel === x ? ' on' : '') + '" data-w15-rel="' + escapeHtml(x) + '">' + escapeHtml(x + ' · ' + v15ShortMeaning(ww)) + '</button>';
+      }).join('') + '</div>';
+      if (st.anchorRel && W_MAP[st.anchorRel]) {
+        const rw = W_MAP[st.anchorRel]; const ra = v15Anchor(st.anchorRel);
+        relHtml += '<div class="w15-relnote" data-w15relnote="' + escapeHtml(st.anchorRel) + '">↳ <b>' + escapeHtml(st.anchorRel) + '</b> = ' + escapeHtml(rw.meaning) + (ra ? ' · ' + escapeHtml(ra.t) + ' — ' + escapeHtml(ra.l) : '') + '</div>';
+      }
+    }
+    return '<div class="w15-anchorbx" data-w15anchorbx="1"><b>⚓ ' + escapeHtml(a.t) + '</b><span>' + escapeHtml(a.l) + '</span>' + relHtml + '</div>';
+  }
+  function w15ExpHtml(st, w) {
+    const saved = v15ExpGet(w.word);
+    const draft = (st.expDraft && st.expDraft.word === w.word) ? st.expDraft.v : (saved ? saved.t : '');
+    return '<div class="w15-exp" data-w15exp="1">' +
+      '<div class="w15-exp-label">🙋 내 경험 1줄 연결 <small>선택 · 내 일·감정에 붙이면 오래 남아요</small></div>' +
+      '<div class="w15-exp-row">' +
+        '<input class="it-input w15-exp-input" id="w15ExpInput" data-w15-exp-input="1" type="text" maxlength="80" placeholder="예: 어제 홈파티에서 이 단어를 썼다" value="' + escapeHtml(draft) + '" aria-label="내 경험 1줄 연결">' +
+        '<button class="w15-exp-save" data-w15-exp-save="1">저장</button>' +
+      '</div>' +
+      (saved ? '<div class="w15-exp-saved" data-w15expsaved="1">💾 저장됨: ' + escapeHtml(saved.t) + '</div>' : '') +
+    '</div>';
+  }
+  function w15ToolsHtml(st) {
+    const n = v15DdangPending().length;
+    return '<div class="w15-tools"><button class="w15-ddangbtn" data-w15-ddang="1" aria-expanded="' + (st.ddangOpen ? 'true' : 'false') + '">💭 딴생각 메모 <b data-w15-ddang-n="' + n + '">' + n + '</b></button></div>';
+  }
+  function w15DrawerHtml(st) {
+    if (!st.ddangOpen) return '';
+    const pend = v15DdangPending();
+    const rows = pend.length ? pend.map(x => '<div class="w15-ddang-item" data-w15ddangitem="' + escapeHtml(String(x.id)) + '"><b>' + escapeHtml(x.t) + '<small>라운드 ' + escapeHtml(String(x.round || '')) + ' · 10단어 끝나면 보상으로 알려줄게요</small></b><button class="w15-ddang-del" data-w15-ddang-del="' + escapeHtml(String(x.id)) + '" aria-label="이 딴생각 지우기">✕</button></div>').join('') : '<div class="w15-ddang-empty" data-w15ddangempty="1">아직 담아 둔 딴생각이 없어요.</div>';
+    return '<div class="w15-drawer-mask" data-w15-ddang-close="1"></div>' +
+      '<div class="w15-drawer" data-w15-ddang-drawer="1" role="dialog" aria-label="딴생각 메모장">' +
+        '<div class="w15-drawer-head"><b>💭 딴생각 메모장</b><button class="w15-drawer-x" data-w15-ddang-close="1" aria-label="닫기">✕</button></div>' +
+        '<div class="w15-drawer-sub">지금 떠오른 잡생각은 여기 적어 두고 <b>10단어에만 집중</b>해요. 라운드를 끝내면 <b>보상으로 해제</b>해서 보여줄게요!</div>' +
+        '<textarea class="w15-drawer-ta" id="w15DdangInput" data-w15-ddang-input="1" maxlength="120" placeholder="예: 세탁기 돌려야 함 · 저녁에 전화하기">' + escapeHtml(st.ddangDraft || '') + '</textarea>' +
+        '<button class="w15-drawer-save" data-w15-ddang-save="1">💭 담아두기 (10단어 끝나고 볼게요)</button>' +
+        '<div class="w15-ddang-list" data-w15ddanglist="1">' + rows + '</div>' +
+      '</div>';
+  }
+  function w15RewardHtml(st) {
+    const pend = v15DdangPending();
+    let items = '';
+    if (pend.length) {
+      items = '<div class="w15-reward-list" data-w15rewardlist="1">' + pend.map(x => '<div class="w15-reward-item" data-w15rewarditem="' + escapeHtml(String(x.id)) + '"><span>💭</span><b>' + escapeHtml(x.t) + '</b></div>').join('') + '</div>' +
+        '<button class="w15-reward-clear" data-w15-ddang-clear="1">다 확인했어요 ✓ (' + pend.length + '개 비우기)</button>';
+    } else {
+      items = '<div class="w15-reward-empty" data-w15rewardempty="1">담아 둔 딴생각이 없어요. 다음 라운드에 떠오르면 💭 버튼으로 담아 둬요.</div>';
+    }
+    return '<div class="w15-reward" data-w15reward="1" data-w15pending="' + pend.length + '">' +
+      '<b class="w15-reward-title">💭 딴생각 보상 해제!</b>' +
+      (pend.length ? '<span class="w15-reward-sub">10단어 끝냈으니 아까 담아 둔 딴생각 ' + pend.length + '개, 지금 확인해도 돼요.</span>' : '<span class="w15-reward-sub">10단어를 끝냈어요. 딴생각은 잠시 내려놓고 이번 라운드를 축하해요.</span>') +
+      items +
+      '<div class="w15-sleep" data-w15sleep="1">🌙 자기 전 1분만 다시 보면 수면 중 기억으로 고정돼요</div>' +
+    '</div>';
+  }
+
   function w100LearnHtml(st) {
+    if (st.warmup) return w15WarmupHtml(st);   // v15: 라운드 첫 진입 = 🔥 30초 예열 지도 (시작/건너뛰기 1탭)
     const list = (st.seq && st.seq.length) ? st.seq : (st.list && st.list.length ? st.list : g10RoundWords(st.round));
     st.seq = list;
     if (!st.list || !st.list.length) st.list = g10RoundWords(st.round);
@@ -9160,6 +9419,8 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     const isRecall = st.ctype === 'recall';
     const gist = v14Gist(w); const act = v14Act(w);
     const firstChar = (w.meaning || '').replace(/[^가-힣A-Za-z]/g, '').charAt(0) || '';
+    const k2eLen = String(w.word || '').length;
+    const k2ePattern = (w.word ? String(w.word).charAt(0) : '') + (k2eLen > 1 ? ' ' + new Array(k2eLen - 1).fill('_').join(' ') : '');
     const rated = (st.rt || {})[w.word];
     const said = v14SayDoneToday(w.word);
     const sayToday = v14SayTodayCount();
@@ -9171,12 +9432,27 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
       '<div class="w14-saynote">소리 내어 1번 따라 말하고 누르면 원음이 한 번 더 나와요 · 오늘 입으로 ' + sayToday + '개</div>';
     let card = '';
     if (!st.revealed) {
-      if (isRecall) {
-        // 🔁 떠올리기 카드: 뜻 가림 + 3초 떠올리기 + 힌트(한 줄 장면·첫 글자) + 뜻 확인
+      if (isRecall && v15Dir(st, w.word) === 'k2e') {
+        // 🔁 v15 거꾸로 떠올리기(뜻 → 영어): 한글 뜻을 보고 영어 단어를 직접 인출 + 첫 글자 힌트 토글 + 정답 확인
+        const k2eHint = st.hintOpen
+          ? '<div class="w14-hintbox w15-k2e-hint" data-w14hintbox="1">첫 글자 힌트: <b>' + escapeHtml(k2ePattern) + '</b> (' + k2eLen + '글자)</div><button class="w14-hintbtn" data-w14-hint="1">힌트 닫기</button>'
+          : '<button class="w14-hintbtn" data-w14-hint="1">💡 첫 글자 힌트 보기</button>';
+        card = '<article class="w100-learn-card is-recall is-k2e" data-w100card="' + escapeHtml(w.word) + '" data-w100idx="' + idx + '" data-w100revealed="0" data-w14ctype="recall" data-w15dir="k2e" data-w14hint="' + (st.hintOpen ? '1' : '0') + '">' +
+          headInner +
+          '<div class="w14-recall-tag w15-k2e-tag">🔁 거꾸로 떠올리기 · 뜻 → 영어</div>' +
+          '<div class="w15-ko-big" data-w15komean="1">' + escapeHtml(w.meaning) + '</div>' +
+          '<div class="w15-k2e-ask">이 뜻의 <b>영어 단어</b>는? · ' + k2eLen + '글자</div>' +
+          k2eHint +
+          '<button class="btn-primary w100-reveal-btn" data-w100-reveal="1">정답 확인 →</button>' +
+          '<button class="w15-dirtoggle" data-w15-dirtoggle="1">🔄 영어 → 뜻으로 바꿔서 보기</button>' +
+          '<div class="g10-audio-hint" data-g10audiohint="1">🔊 정답을 확인하면 원음이 한 번 나와요.</div>' +
+        '</article>';
+      } else if (isRecall) {
+        // 🔁 떠올리기 카드(영→한): 뜻 가림 + 3초 떠올리기 + 힌트(한 줄 장면·첫 글자) + 뜻 확인
         const hint = st.hintOpen
           ? '<div class="w14-hintbox" data-w14hintbox="1">🎬 ' + escapeHtml(gist) + '<br>뜻 첫 글자: <b>' + escapeHtml(firstChar) + '…</b></div><button class="w14-hintbtn" data-w14-hint="1">힌트 닫기</button>'
           : '<button class="w14-hintbtn" data-w14-hint="1">💡 힌트 보기 (한 줄 장면·첫 글자)</button>';
-        card = '<article class="w100-learn-card is-recall" data-w100card="' + escapeHtml(w.word) + '" data-w100idx="' + idx + '" data-w100revealed="0" data-w14ctype="recall" data-w14hint="' + (st.hintOpen ? '1' : '0') + '">' +
+        card = '<article class="w100-learn-card is-recall" data-w100card="' + escapeHtml(w.word) + '" data-w100idx="' + idx + '" data-w100revealed="0" data-w14ctype="recall" data-w15dir="e2k" data-w14hint="' + (st.hintOpen ? '1' : '0') + '">' +
           headInner +
           '<div class="w100-scene-emoji" aria-hidden="true">' + escapeHtml(w.emoji || '🎬') + '</div>' +
           '<button class="w100-word" data-w100-say="word">' + escapeHtml(w.word) + '</button>' +
@@ -9185,6 +9461,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
           '<div class="w14-ask">뜻이 기억나나요? 모르겠으면 힌트를 봐요</div>' +
           hint +
           '<button class="btn-primary w100-reveal-btn" data-w100-reveal="1">뜻 확인 →</button>' +
+          '<button class="w15-dirtoggle" data-w15-dirtoggle="1">🔄 뜻 → 영어로 바꿔서 보기</button>' +
           '<div class="g10-audio-hint" data-g10audiohint="1">🔊 소리가 안 나오면 <b>단어 · 🔊 다시 듣기</b>를 한 번 눌러 주세요.</div>' +
         '</article>';
       } else {
@@ -9196,6 +9473,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
           '<div class="w14-tag">🧠 한 줄 장면으로 1초 만에 기억</div>' +
           '<div class="w100-scene-box w14-gist" data-w14gist="1">🎬 ' + escapeHtml(gist) + '</div>' +
           (act ? '<div class="w14-act">🤸 1초 따라하기: ' + escapeHtml(act) + '</div>' : '') +
+          w15AnchorChipHtml(st, w) + w15AnchorBoxHtml(st, w) +
           '<button class="btn-primary w100-reveal-btn" data-w100-reveal="1">뜻 확인 →</button>' +
           '<div class="w14-saynote">뜻을 확인한 뒤 <b>2장 뒤에 떠올리기 카드</b>로 한 번 더 물어봐요.</div>' +
           '<div class="g10-audio-hint" data-g10audiohint="1">🔊 소리가 안 나오면 <b>단어 · 🔊 다시 듣기</b>를 한 번 눌러 주세요.</div>' +
@@ -9203,7 +9481,10 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
       }
     } else {
       if (isRecall) {
-        const hint = st.hintOpen ? '<div class="w14-hintbox" data-w14hintbox="1">🎬 ' + escapeHtml(gist) + '<br>뜻 첫 글자: <b>' + escapeHtml(firstChar) + '…</b></div>' : '';
+        const k2eRev = v15Dir(st, w.word) === 'k2e';
+        const hint = st.hintOpen ? (k2eRev
+          ? '<div class="w14-hintbox w15-k2e-hint" data-w14hintbox="1">첫 글자 힌트: <b>' + escapeHtml(k2ePattern) + '</b> (' + k2eLen + '글자)</div>'
+          : '<div class="w14-hintbox" data-w14hintbox="1">🎬 ' + escapeHtml(gist) + '<br>뜻 첫 글자: <b>' + escapeHtml(firstChar) + '…</b></div>') : '';
         const note = rated === 'known'
           ? '<div class="w14-ratenote ok">✅ 떠올리기 통과! 이 단어는 오늘 여기까지.</div>'
           : (rated === 'fuzzy' || rated === 'unknown')
@@ -9211,7 +9492,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
                 (st.requeued === true ? ((rated === 'unknown' ? '2장' : '3장') + ' 뒤에 다시 떠올리기로 보여줄게요.')
                   : (st.requeued === false ? '재등장 상한(2회)에 닿아 기존 틀린 단어 복습(SRS)에 맡길게요.' : '기록됐어요.')) + '</div>'
             : '';
-        card = '<article class="w100-learn-card is-reveal is-recall" data-w100card="' + escapeHtml(w.word) + '" data-w100idx="' + idx + '" data-w100revealed="1" data-w14ctype="recall">' +
+        card = '<article class="w100-learn-card is-reveal is-recall" data-w100card="' + escapeHtml(w.word) + '" data-w100idx="' + idx + '" data-w100revealed="1" data-w14ctype="recall" data-w15dir="' + (k2eRev ? 'k2e' : 'e2k') + '">' +
           headInner +
           '<button class="w100-word small" data-w100-say="word">' + escapeHtml(w.word) + '</button>' +
           '<div class="w100-sound">[' + escapeHtml(w.ko_sound || '') + '] · 🔊 다시 듣기</div>' +
@@ -9223,6 +9504,7 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
             '<button class="w14-rate mid" data-w14-rate="fuzzy" aria-pressed="' + (rated === 'fuzzy' ? 'true' : 'false') + '">🤔 애매해요</button>' +
             '<button class="w14-rate bad" data-w14-rate="unknown" aria-pressed="' + (rated === 'unknown' ? 'true' : 'false') + '">😵 몰랐어요</button>' +
           '</div>' + note +
+          w15AnchorChipHtml(st, w) + w15AnchorBoxHtml(st, w) + w15ExpHtml(st, w) +
           (act ? '<div class="w14-act">🤸 1초 따라하기: ' + escapeHtml(act) + '</div>' : '') +
           sayBtn +
           '<div class="g10-audio-hint" data-g10audiohint="1">🔊 소리가 안 나오면 <b>단어 · 🔊 다시 듣기</b>를 한 번 눌러 주세요.</div>' +
@@ -9237,7 +9519,8 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
             '<button class="w100-ex-en" data-w100-say="ex">' + escapeHtml(w.ex_en) + ' <span aria-hidden="true">🔊</span></button>' +
             '<small>' + escapeHtml(w.ex_ko) + '</small>' +
           '</div>' +
-          (w.root ? '<div class="w100-scene-recap">🌱 어원·뿌리: ' + escapeHtml(w.root) + '</div>' : '') +
+          (v15Anchor(w.word) ? w15AnchorChipHtml(st, w) + w15AnchorBoxHtml(st, w) : (w.root ? '<div class="w100-scene-recap">🌱 어원·뿌리: ' + escapeHtml(w.root) + '</div>' : '')) +
+          w15ExpHtml(st, w) +
           '<div class="w100-scene-recap">🎬 ' + escapeHtml(w.scene || '') + '</div>' +
           (act ? '<div class="w14-act">🤸 1초 따라하기: ' + escapeHtml(act) + '</div>' : '') +
           sayBtn +
@@ -9261,8 +9544,9 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     return g10TopHtml(st, (idx + 1) + '/' + list.length) +
       w100ProgressHtml(st.round, { clickable: true }) +
       stage + '<div class="w100-phasechip" data-w11-phase="' + phase + '">' + escapeHtml(w11PhaseLabel(phase)) + '</div>' +
+      w15ToolsHtml(st) +
       card + '<div class="w100-dots" aria-hidden="true">' + dots + '</div>' +
-      nav + phaseAction + skip + w100OtherGamesHtml();
+      nav + phaseAction + skip + w100OtherGamesHtml() + w15DrawerHtml(st);
   }
 
   function w100Open(round, opts) {
@@ -9288,10 +9572,15 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     const cur = g10.seq[g10.idx];
     g10.ctype = (cur && g10.rt[cur.word] === undefined) ? 'learn' : 'recall';
     g10.hintOpen = false;
+    g10.dirs = (useRs && rs.v14 && rs.v14.dirs) ? rs.v14.dirs : {};
+    g10.anchorOpen = false; g10.anchorRel = null; g10.ddangOpen = false; g10.ddangDraft = ''; g10.expDraft = null;
+    g10.warmDone = !!(useRs && rs.warm);
+    g10.warmup = (startIdx === 0 && !startRev && !g10.warmDone);   // v15: 라운드 첫 진입 = 🔥 30초 예열 지도
     w100SaveResume(g10);
     g10Show(); g10Render();
     g10AudioUnlock();
-    if (cur) g10AutoSpeak(cur.word, 0.9);
+    if (g10.warmup) return;                                        // 예열 지도 중에는 첫 단어 자동 재생 보류
+    if (cur && !(g10.ctype === 'recall' && v15Dir(g10, cur.word) === 'k2e')) g10AutoSpeak(cur.word, 0.9);
   }
   function w100Reveal() {
     const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
@@ -9300,7 +9589,10 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     if (w && st.ctype !== 'recall' && st.rt[w.word] === undefined) {
       st.rt[w.word] = 'learned';                       // 첫 학습 완료 → 아직 떠올리기 전
       if (!st.ins[w.word]) { st.ins[w.word] = true; w14InsertRecall(st, w.word, V14_OFFSET.first); }   // 2장 뒤 떠올리기 카드 자동 예약
+      if (!st.dirs) st.dirs = {};
+      if (!st.dirs[w.word]) st.dirs[w.word] = 'e2k';   // v15: 첫 떠올리기는 영어→뜻
     }
+    if (w && st.ctype === 'recall' && v15Dir(st, w.word) === 'k2e') { g10AudioUnlock(); g10AutoSpeak(w.word, 0.9); }   // v15: 뜻→영어 정답 확인 = 원음 1회
     if (st.idx >= (st.seq || []).length - 1) w100MarkStudied(st.round);
     w100SaveResume(st);
     g10Render();
@@ -9310,11 +9602,12 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     const arr = (st.seq && st.seq.length) ? st.seq : (st.list || []);
     const n = Math.max(0, Math.min(arr.length - 1, (st.idx || 0) + d));
     st.idx = n; st.revealed = false; st.hintOpen = false; st.rated = null; st.requeued = undefined; st.tok++;
+    st.anchorOpen = false; st.anchorRel = null; st.expDraft = null;
     const w = arr[n];
     st.ctype = (w && st.rt && st.rt[w.word] === undefined) ? 'learn' : 'recall';
     w100SaveResume(st);
     g10Render(); g10AudioUnlock();
-    if (w) g10AutoSpeak(w.word, 0.9);
+    if (w && !(st.ctype === 'recall' && v15Dir(st, w.word) === 'k2e')) g10AutoSpeak(w.word, 0.9);   // v15: 뜻→영어 카드는 정답을 미리 읽어 주지 않는다
   }
   function w100StartTest() {
     const st = g10; if (!st || !st.w100 || st.phase !== 'learn') return;
@@ -9668,6 +9961,17 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     if (d.w100Lv !== undefined) { stop(); if (typeof isWord100Locked === 'function' && isWord100Locked()) { w12LockToast(); return; } if (getStore(V9_TEST_DONE, '') === '1') v9StartRetest(); else v9StartPlacement(); return; }
     if (d.w100Open !== undefined) { stop(); w100Open(parseInt(d.w100Open, 10)); return; }
     if (d.w100Round !== undefined) { stop(); if (g10 && g10.mode === 'speed' && g10.phase === 'run') { showToast('스피드 테스트 중에는 구역을 바꿀 수 없어요.'); return; } w100Open(parseInt(d.w100Round, 10)); return; }
+    if (d.w15Warmstart !== undefined) { stop(); w15WarmStart(false); return; }
+    if (d.w15Warmskip !== undefined) { stop(); w15WarmStart(true); return; }
+    if (d.w15Anchor !== undefined) { stop(); w15AnchorToggle(); return; }
+    if (d.w15Rel !== undefined) { stop(); w15RelTap(d.w15Rel); return; }
+    if (d.w15Dirtoggle !== undefined) { stop(); w15DirToggle(); return; }
+    if (d.w15ExpSave !== undefined) { stop(); w15ExpSaveTap(); return; }
+    if (d.w15Ddang !== undefined) { stop(); w15DdangToggle(); return; }
+    if (d.w15DdangClose !== undefined) { stop(); w15DdangClose(); return; }
+    if (d.w15DdangSave !== undefined) { stop(); w15DdangSaveTap(); return; }
+    if (d.w15DdangDel !== undefined) { stop(); w15DdangDelTap(d.w15DdangDel); return; }
+    if (d.w15DdangClear !== undefined) { stop(); w15DdangClearAll(); return; }
     if (d.w14Hint !== undefined) { stop(); w14HintToggle(); return; }
     if (d.w14Rate !== undefined) { stop(); w14Rate(g10, d.w14Rate); return; }
     if (d.w14Say !== undefined) { stop(); w14SayTap(); return; }
@@ -10033,6 +10337,35 @@ body.w12-locked .top-progress, body.w12-locked .login-note { display: none !impo
     rate: (r) => w14Rate(g10, r), hint: () => w14HintToggle(), say: () => w14SayTap(),
     insertRecall: (word, off) => w14InsertRecall(g10, word, off),
     gist: (word) => v14Gist(W_MAP[word]), act: (word) => v14Act(W_MAP[word])
+  };
+
+  // ---------------------------------------------------------------- v15 입력 핸들러 + QA 핸들
+  document.addEventListener('input', (e) => {
+    const t = e.target; if (!t || !t.dataset || !g10) return;
+    if (t.dataset.w15DdangInput !== undefined) g10.ddangDraft = t.value;
+    else if (t.dataset.w15ExpInput !== undefined) g10.expDraft = { word: (g10.seq && g10.seq[g10.idx] || {}).word || '', v: t.value };
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const t = e.target; if (!t || !t.dataset) return;
+    if (t.dataset.w15ExpInput !== undefined) { e.preventDefault(); w15ExpSaveTap(); }
+  }, true);
+  window.ENG90_V15 = {
+    anchors: () => Object.assign({}, V15_ANCHOR),
+    anchor: (word) => v15Anchor(word),
+    expMap: () => v15ExpMap(), expSave: (word, text) => v15ExpSave(word, text),
+    ddang: () => v15DdangList(), ddangAdd: (t) => v15DdangAdd(t, (g10 && g10.round) || 1),
+    ddangPending: () => v15DdangPending(),
+    state: () => { const st = g10; if (!st || !st.w100) return null;
+      const w = st.seq && st.seq[st.idx];
+      return { phase: st.phase, round: st.round, idx: st.idx || 0, word: w ? w.word : '', ctype: st.ctype || '',
+        revealed: !!st.revealed, hintOpen: !!st.hintOpen, warmup: !!st.warmup, warmDone: !!st.warmDone,
+        dir: (w && st.ctype === 'recall') ? v15Dir(st, w.word) : '',
+        dirs: Object.assign({}, st.dirs || {}), anchorOpen: !!st.anchorOpen, anchorRel: st.anchorRel || '',
+        ddangOpen: !!st.ddangOpen, exp: w ? (v15ExpGet(w.word) || null) : null,
+        warmWords: st.warmup && st.list ? st.list.map(x => x.word) : [] }; },
+    warmStart: (skip) => w15WarmStart(!!skip), anchorToggle: () => w15AnchorToggle(), dirToggle: () => w15DirToggle(),
+    rewardHtml: () => w15RewardHtml(g10)
   };
 
   window.ENG90_V12 = {
