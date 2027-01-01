@@ -356,6 +356,16 @@ a{color:inherit}
 @media (max-width:380px){
   .masonry{columns:1}
 }
+@media (max-width:360px){
+  :root{--pad:16px}
+  .brand-word{font-size:.68rem;letter-spacing:.05em}
+  .brand-mark{width:20px;height:20px}
+  .brand{gap:6px}
+  .head-tools{gap:5px}
+  .lang-btn{min-width:32px;padding:0 5px}
+  .menu-btn{width:36px;height:36px}
+  .hero-title{font-size:2.2rem}
+}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
