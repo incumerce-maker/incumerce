@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 통문장 영어</title>
-<meta name="app-version" content="v16">
+<meta name="app-version" content="v17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c6 6 9 12 9 18s-3 12-9 18c-6-6-9-12-9-18s3-12 9-18z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1574,10 +1574,15 @@ body.onboarding #quickWord100Slot { display: none !important; }
 .w100-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--fill-strong); }
 .w100-dot.done { background: var(--green); }
 .w100-dot.on { width: 16px; background: var(--amber); }
-.w100-nav { display: flex; gap: 8px; margin-top: 7px; }
-.w100-nav > button { flex: 1; min-width: 0; min-height: 50px; }
-.w100-nav > .btn-ghost { flex: 0 0 auto; padding: 0 14px; }
-.w100-primary { font-size: 14px; }
+/* v17: 하단 내비 두 버튼은 모든 화면 폭에서 정확히 1:1(50:50). .btn-ghost/.btn-primary의 width:100%가 flex 기준폭을 덮지 않도록 flex:1 1 0% + width:auto 고정 */
+.w100-nav { display: flex; align-items: stretch; gap: 8px; margin-top: 7px; min-width: 0; }
+.w100-nav > button { flex: 1 1 0%; width: auto; min-width: 0; min-height: 56px; padding: 8px 10px; line-height: 1.3; white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+.w100-nav > button.btn-ghost { flex: 1 1 0%; padding: 8px 10px; }
+.w100-nav > .w100-primary { font-size: 15px; }
+@media (max-width: 359px) {
+  .w100-nav { gap: 6px; }
+  .w100-nav > button, .w100-nav > button.btn-ghost { padding: 6px 4px; font-size: 13.5px; }
+}
 .w100-skip { display: block; width: 100%; min-height: 44px; margin-top: 6px; font-size: 11.5px; font-weight: 800; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
 .w100-phase-btn { width: 100%; margin-top: 6px; min-height: 44px; font-size: 12.5px; }
 .w100-games { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--fill); text-align: center; }
@@ -2143,7 +2148,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 </style>
 </head>
-<body data-app-version="v16">
+<body data-app-version="v17">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
@@ -2264,7 +2269,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       </div>
 
       <div class="footer-note">
-        무료 공개 학습용 버전 <b>v16</b> · 🆕 📖 단어 2000(일상 회화 핵심 2,000단어 · 레벨 필터·검색·플래시카드·오늘 20단어 퀴즈) · 🔥 30초 예열 지도 · ⚓ 어원·연결 칩 · 🔁 뜻→영어 거꾸로 떠올리기 · 🙋 내 경험 한 줄 · 💭 딴생각 메모장 · 떠올리기 카드·한 줄 장면·🗣 말했어요! · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
+        무료 공개 학습용 버전 <b>v17</b> · 🆕 🧠 기억의 궁전 100단어 방별 재배치(현관=귀가·여행 출발, 침실=bed·sleep…) · 하단 ← 이전/다음 카드 → 버튼 1:1 고정(모든 화면 폭) · 📖 단어 2000(일상 회화 핵심 2,000단어 · 레벨 필터·검색·플래시카드·오늘 20단어 퀴즈) · 🔥 30초 예열 지도 · ⚓ 어원·연결 칩 · 🔁 뜻→영어 거꾸로 떠올리기 · 🙋 내 경험 한 줄 · 💭 딴생각 메모장 · 떠올리기 카드·한 줄 장면·🗣 말했어요! · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
         3개월 목표는 시험 점수가 아니라 '내 상황에서 안 막히고 말하고 듣기'입니다.
       </div>
     </div>
@@ -8262,7 +8267,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   function g10R10Save(r) { setStore(G10_R10, JSON.stringify(r)); scheduleSync(); try { if (typeof renderQuickWord100 === 'function') renderQuickWord100(); } catch (e) {} try { if (typeof w12OnProgress === 'function') w12OnProgress(); } catch (e) {} }
   function g10CurRound(r10) { for (let k = 1; k <= G10_ROUNDS; k++) if (r10.cleared.indexOf(k) < 0) return k; return r10.cur || G10_ROUNDS; }
   function g10RoundWords(r) {
-    const p = W_PACKS[r - 1]; if (!p) return [];
+    // v17: 라운드 1~10 = 기억의 궁전 방 10곳. 방별 재배치 표(W100_PALACE)에서 10단어를 가져온다.
+    const rr = parseInt(r, 10) || 1;
+    if (rr >= 1 && rr <= 10) { const pw = w100PalaceWords(rr); if (pw.length === G10_ROUND_WORDS) return pw; }
+    const p = W_PACKS[rr - 1]; if (!p) return [];
     return W_WORDS.filter(w => w.pack === p.id).slice(0, G10_ROUND_WORDS);
   }
   function g10RoundsBarHtml(r10) {
@@ -8359,7 +8367,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       w100PrimaryBtnHtml('w100-in-hub') +
       '<div class="g10-hub-head"><b>🎮 단어 게임 5가지</b><span>하루 10분 · 직접 골라서 놀며 외워요</span></div>' +
       '<button class="g10-today" data-g10open="speed" aria-label="오늘의 라운드 시작">' +
-        '<span class="g10-today-ic">⚡</span><span class="g10-today-tx"><b>오늘의 라운드 ' + curR + ' / 10</b><small>' + escapeHtml(String((W_PACKS[curR - 1] || {}).name || '10단어').split('·')[0]) + ' 10단어 · 60초 타임어택</small></span><span class="g10-today-go">▶</span>' +
+        '<span class="g10-today-ic">⚡</span><span class="g10-today-tx"><b>오늘의 라운드 ' + curR + ' / 10</b><small>' + escapeHtml(w100Zone(curR).label) + ' 10단어 · 60초 타임어택</small></span><span class="g10-today-go">▶</span>' +
       '</button>' +
       '<div class="g10-hub-grid">' + cards + '</div>' +
       '<button class="g10-card g10-loop' + (qn ? ' hot' : '') + '" data-g10open="loop" aria-label="틀린 것 무한 반복 시작">' +
@@ -8430,7 +8438,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     const sel = st.round || g10CurRound(r10);
     let h = '<div class="g10-rounds" data-g10rounds="1">';
     for (let k = 1; k <= G10_ROUNDS; k++) {
-      const p = W_PACKS[k - 1] || { emoji: '📦', name: '라운드' };
+      const p = w100ZoneMeta(k);
       const cl = r10.cleared.indexOf(k) >= 0;
       h += '<button class="g10-round' + (k === sel ? ' on' : '') + (cl ? ' done' : '') + '" data-g10round="' + k + '" aria-pressed="' + (k === sel ? 'true' : 'false') + '">' +
         '<b>' + (cl ? '✓' : k) + '</b><span>' + (p.emoji || '📦') + ' ' + escapeHtml(String(p.name).split('·')[0]) + '</span></button>';
@@ -8585,7 +8593,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         : '❌ 정답: ' + escapeHtml(q.ans) + ' — 3문제 뒤 다시, 오답 큐에도 담았어요') + '</div>';
     }
     const pct = Math.round(st.timeLeft / G10_SPEED_MS * 100);
-    const pack = W_PACKS[st.round - 1] || { emoji: '📦', name: '라운드' };
+    const pack = w100ZoneMeta(st.round);
     const solvedN = st.solved.length;
     return g10TopHtml(st, st.score + '점') +
       (st.w100 ? w100ProgressHtml(st.round, { clickable: false }) : '') +
@@ -8602,7 +8610,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
   function g10SpeedDoneHtml(st) {
     const r10 = g10R10();
-    const pack = W_PACKS[st.round - 1] || { emoji: '📦', name: '라운드' };
+    const pack = w100ZoneMeta(st.round);
     const allClear = r10.cleared.length >= G10_ROUNDS;
     const nextR = st.round < G10_ROUNDS ? st.round + 1 : 0;
     const nextCleared = nextR && r10.cleared.indexOf(nextR) >= 0;
@@ -9172,6 +9180,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     { floor: 7, room: '욕실', label: '7층 욕실' },
     { floor: 8, room: '옥상', label: '8층 옥상' }
   ];
+  // ---------------------------------------------------------------- v17: 기억의 궁전 방별 100단어 재배치
+  //   방(장소)마다 그 곳에서 실제로 보고·듣고·하는 단어 10개만 모은다. 10방 × 10단어 = 100 (중복·누락 0).
+  //   data_600.js의 팩(home/feel/cafe…)은 600단어 프로젝트용 분류로 그대로 두고, 궁전 라운드만 이 표를 쓴다.
+  const W100_PALACE = [
+    // 1F 현관 — 문을 열고 들어와 공지를 보고, 여행 갈 때 여권·표·지도를 챙겨 나가는 곳
+    ['home', 'unlock', 'uniform', 'notice', 'luggage', 'passport', 'ticket', 'map', 'reservation', 'hotel'],
+    // 1F 거실 — 소파·TV 앞에서 웃고 울고, 전화를 받아 인사하는 곳
+    ['television', 'happy', 'sad', 'hesitate', 'curious', 'brave', 'unfair', 'telephone', 'hello', 'preview'],
+    // 1F 부엌 — 커피·물·빵, 요리하고 주문하고 배달받는 곳
+    ['kitchen', 'coffee', 'water', 'bread', 'delicious', 'hungry', 'fresh', 'menu', 'order', 'deliver'],
+    // 2F 팬트리 — 장 본 물건과 가격·영수증·계산서·예산을 모아 두는 저장 창고
+    ['cheap', 'expensive', 'price', 'pay', 'receipt', 'bargain', 'cancel', 'refund', 'budget', 'bill'],
+    // 3F 침실 — 작고 아늑한 방, 편안한 침대에서 녹초가 되어 자고 쉬며 조용히 속삭이는 곳
+    ['bed', 'sleep', 'rest', 'exhausted', 'comfortable', 'calm', 'gentle', 'whisper', 'tiny', 'unhappy'],
+    // 4F 계단 — 걸어 내려가 거리로 나가고, 왼쪽·오른쪽·역·버스·택시·기차·지하철을 찾는 길
+    ['bus', 'taxi', 'train', 'station', 'left', 'right', 'walk', 'street', 'subway', 'confuse'],
+    // 5F 서재 — 책상에서 메일·회의·서류·면접을 보고 제출하고 복습하는 곳
+    ['email', 'meeting', 'urgent', 'focus', 'confirm', 'interview', 'form', 'inform', 'submit', 'review'],
+    // 6F 작업실 — 영상·채널·AI 프롬프트·자막·프리셋을 만지는 스튜디오
+    ['video', 'channel', 'prompt', 'subscribe', 'memory', 'replay', 'preset', 'subtitle', 'transform', 'undo'],
+    // 7F 욕실 — 수건을 걸고 상비약·체온계로 아픈 곳을 돌보는 곳
+    ['towel', 'doctor', 'medicine', 'hospital', 'fever', 'headache', 'cough', 'pain', 'pharmacy', 'healthy'],
+    // 8F 옥상 — 전망과 망원경, 하늘을 나는 비행기와 공항, 친구와 수다 떠는 곳
+    ['view', 'telescope', 'flight', 'airport', 'friend', 'thanks', 'sorry', 'really', 'joke', 'telegram']
+  ];
+  const W100_ZONE_EMOJI = ['🚪', '🛋️', '🍳', '🥫', '🛏️', '🪜', '📚', '🎬', '🛁', '🌇'];
+  function w100PalaceWords(r) {
+    const map = W100_PALACE[(parseInt(r, 10) || 1) - 1];
+    return map ? map.map(x => W_MAP[x]).filter(Boolean) : [];
+  }
+  function w100ZoneMeta(r) {
+    const i = Math.max(0, Math.min(W100_ZONES.length - 1, (parseInt(r, 10) || 1) - 1));
+    const z = W100_ZONES[i];
+    return { floor: z.floor, room: z.room, label: z.label, emoji: W100_ZONE_EMOJI[i] || '📦', name: z.room };
+  }
   // ---------------------------------------------------------------- v14 단어 도우미 데이터 (3AI 합의: 기존 120개 scene을 10~18자 한 줄로 압축 + 몸동작 큐)
   const V14_SHORT = {"home": "홈 베이스 밟고 슬라이딩 → 집!", "kitchen": "키친에서 키 큰 친구가 요리 중", "bed": "베드에 배 대고 눕기 → 침대", "towel": "샤워 후 타월로 타-잘 닦기", "sleep": "슬립하고 스르르 잠드는 밤", "comfortable": "컴포트 타면 컴포터블, 편안해", "tiny": "타이 졸라매니 아주 작아졌다", "uniform": "유니(uni) 폼(form) = 교복", "television": "텔레(멀리)+비전(보다) = 텔레비전", "unlock": "언 락(자물쇠) 풀기", "happy": "해피하게 활짝 웃는 표정", "sad": "새드하게 고개 숙인 날", "hesitate": "해 질 때까지 기다리며 망설임", "exhausted": "이 그릇조차 못 들 만큼 녹초", "curious": "코를 큐~ 내밀고 엿보기", "gentle": "문을 살포시 여는 젠틀한 신사", "brave": "브레이크 없이 브레이브 질주", "calm": "캄~ 잔잔한 호숫가처럼 차분", "unfair": "언(un) 페어(fair) = 불공평", "unhappy": "언(un) 해피(happy) = 언짢은", "coffee": "커피 향에 코가 커~피고 번쩍", "menu": "메뉴판을 메뉴~ 보듯 훑기", "order": "오더! 하고 손 들면 주문", "water": "워터 한 잔에 목이 워~터", "bread": "브레드 냄새가 빵집에서 솔솔", "delicious": "딜리셔스 한 입에 미소가 절로", "hungry": "배에서 헝그리~ 꼬르륵", "bill": "빌 받아서 계산서 확인", "fresh": "방금 딴 채소는 프레시~ 신선", "deliver": "딜(짐)을 리버(내려) 놓는 딜리버리", "cheap": "칩 한 봉지 가격처럼 싸다", "expensive": "엑스(×) 펜시(멋) = 비싼 값", "price": "가격 보고 프라이(튀김)도 놀람", "pay": "페이! 하고 카드로 결제", "receipt": "리시트 받아 영수증 챙기기", "bargain": "바겐세일에서 바긴! 흥정 득템", "cancel": "캔(음료) 슬쩍 캔슬 = 주문 취소", "refund": "리(다시)+펀드(돈) = 환불", "review": "re(다시)+view(보다) = 후기·복습", "budget": "버틸 수 있는 만큼의 돈 = 버짓", "ticket": "티켓 한 장 들고 입장", "flight": "하늘로 날아가는 플라이트", "hotel": "호텔 로비엔 호텔리어가 반갑게", "luggage": "러그처럼 짐이 잔뜩 러기지", "reservation": "레저(여가) 미리 잡는 레저베이션", "map": "맵 펼쳐 길을 콕콕", "passport": "pass(통과)+port(나르다) = 여권", "airport": "air(하늘)+port(나르다) = 공항", "view": "view = 보다, 창밖 뷰", "telescope": "tele(멀리)+scope(보다) = 망원경", "bus": "버스 타고 부릉부릉", "taxi": "손 흔들면 택시가 딱!", "train": "철길 위를 쭉 달리는 트레인", "station": "스탠드처럼 서서 기다리는 스테이션", "left": "왼손을 레프트", "right": "오른쪽 등불을 라이트", "walk": "워크! 걸어서 워킹", "street": "스트레이트로 뻗은 스트리트", "subway": "sub(아래)+way(길) = 지하철", "confuse": "퓨즈 나가 머리 뿅, 컨퓨즈", "email": "이메일 확인하느라 이~메일", "meeting": "미(팅)팅 모여서 미팅", "urgent": "어! 전(전화) 먼저, 어전트", "focus": "사진기로 한 점에 포컥, 초점", "confirm": "도장을 꾹! 컨펌 확인", "interview": "inter(사이)+view(보다) = 면접", "form": "form = 모양·서류", "inform": "in(안)+form(알리다) = 알려 주기", "submit": "sub(아래)+mit(보내다) = 제출", "preview": "pre(미리)+view(보다) = 미리 보기", "video": "비디오 보고 또 보는 영상", "channel": "채널 돌리듯 내 유튜브 채널", "prompt": "프롬~ AI에 프롬프트 입력", "subscribe": "서브 밑 글자까지 꾹 눌러 구독", "memory": "메모 꾹 눌러 뇌에 메모리 저장", "replay": "re(다시)+play(재생) = 리플레이", "preset": "pre(미리)+set(설정) = 프리셋", "subtitle": "sub(아래)+title(제목) = 자막", "transform": "trans(바꾸다)+form(모양) = 변신", "undo": "un(반대)+do(하다) = 되돌리기", "doctor": "닥! 하고 진찰하는 닥터", "medicine": "메디(약) 먹고 낫는 메디슨", "hospital": "하~ 스피드로 달려가는 병원", "fever": "열이 펄펄 끓어 피버", "headache": "헤드(head)+에이크(ache) = 두통", "cough": "코 잡고 콜록콜록 코프", "pain": "아파서 페인", "pharmacy": "파머(약사)가 있는 파머시", "rest": "레스처럼 눕는 레스트 휴식", "healthy": "헬스장 다니며 헬시", "friend": "팔 뻗어 반기는 프렌드", "thanks": "땡큐와 함께 땡스", "sorry": "쏘~리 하고 사과", "hello": "전화 받으며 헬로", "really": "정말? 눈을 릴리(크게) 뜬다", "joke": "조~크하게 던지는 조크", "whisper": "귀에 대고 쉿~ 위스퍼", "telephone": "tele(멀리)+phone(소리) = 전화", "notice": "카톡 알림창 노티스 확인", "telegram": "tele(멀리)+gram(글) = 전보", "time": "타임 아웃! 시간이 멈춤", "today": "투(두) 번 데이 = 투데이 오늘", "tomorrow": "투(내일) 모로(모레) 가자", "morning": "아침 햇살 모닝콜", "appointment": "포인트 찍어 잡은 약속", "weather": "웨(왜) 더운지 알려 주는 날씨", "rain": "레인코트 입고 비 맞기", "schedule": "학교 스케줄표에 일정이 빼곡", "delay": "거래(딜)가 레이처럼 늦어져", "subzero": "sub(아래)+zero(0) = 영하", "get": "겟! 하고 손에 쏙 얻기", "want": "원하고 트하게 원트", "abandon": "어! 밴 트럭에 짐 던져 버림", "rebuild": "re(다시)+build(짓다) = 재건", "prepare": "pre(미리)+pare(준비) = 준비", "return": "re(다시)+turn(돌다) = 돌아오기", "rewrite": "re(다시)+write(쓰다) = 다시 쓰기", "import": "im(안)+port(나르다) = 수입", "export": "ex(밖)+port(나르다) = 수출", "pretest": "pre(미리)+test(시험) = 사전 시험"};
   const V14_ACT = {"home": "🏠 머리 위로 지붕 만들기", "kitchen": "🍳 프라이팬 뒤집기", "bed": "🛏️ 두 손 베개 삼기", "towel": "🧻 손으로 몸 닦기", "sleep": "😴 볼에 손 대고 눈 감기", "comfortable": "🛋️ 소파에 폭 기대기", "tiny": "🤏 엄지·검지로 집기", "uniform": "👕 옷깃 정리하기", "television": "📺 리모컨 누르기", "unlock": "🔓 손으로 자물쇠 풀기", "happy": "😄 두 손 볼살 올려 웃기", "sad": "😢 입꼬리 내리기", "hesitate": "🤔 손가락 꼼지락", "exhausted": "🥵 혀 빼고 늘어지기", "curious": "🧐 고개 갸웃 + 손 망원경", "gentle": "🖐️ 살살 쓰다듬기", "brave": "💪 주먹 쥐고 가슴 펴기", "calm": "😌 숨 한 번 깊게", "unfair": "⚖️ 양손 저울 흔들기", "unhappy": "🙁 입꼬리 내리기", "coffee": "☕ 컵 들어 마시기", "menu": "📋 펼쳐서 훑어보기", "order": "🙋 손 번쩍 들기", "water": "💧 물 마시기", "bread": "🍞 냠냠 먹기", "delicious": "😋 배 부른 듯 문지르기", "hungry": "🍽️ 배 움켜쥐기", "bill": "🧾 계산서 받기", "fresh": "🌿 손 펄럭이며 냄새 맡기", "deliver": "📦 택배 건네주기", "cheap": "💸 손가락 비비기", "expensive": "😱 깜짝 놀라기", "price": "🏷️ 가격표 붙이기", "pay": "💳 카드 긁기", "receipt": "🧾 영수증 챙기기", "bargain": "🤝 악수 흔들기", "cancel": "✖️ 양손 엇갈려 X", "refund": "🔄 손바닥 뒤집기", "review": "👀 다시 보기", "budget": "🤏 아까워하기", "ticket": "🎫 티켓 뜯기", "flight": "✈️ 양팔 비행기", "hotel": "🛎️ 벨 누르기", "luggage": "🧳 캐리어 끌기", "reservation": "📅 달력에 표시하기", "map": "🗺️ 지도 펼치기", "passport": "🛂 통과 손짓", "airport": "🛫 손으로 이륙", "view": "🔭 멀리 바라보기", "telescope": "🔭 망원경 만들기", "bus": "🚌 운전대 잡기", "taxi": "🚕 손 흔들기", "train": "🚆 기차 흉내", "station": "🚏 서서 기다리기", "left": "⬅️ 왼손 가리키기", "right": "➡️ 오른손 가리키기", "walk": "🚶 제자리 걷기", "street": "🛣️ 길 그리기", "subway": "🚇 손으로 타원 그리기", "confuse": "🌀 팔뚝 휘휘 돌리기", "email": "📧 타이핑하기", "meeting": "👥 다 같이 모이기", "urgent": "⏰ 손목 시계 톡톡", "focus": "🎯 눈 감고 한 점 응시", "confirm": "✅ 고개 끄덕 + 엄지", "interview": "🤝 마주 앉기", "form": "✍️ 서류 쓰기", "inform": "📢 손 나팔 불기", "submit": "📤 손바닥 아래로 내리기", "preview": "👀 미리 엿보기", "video": "🎥 카메라 돌리기", "channel": "▶️ 리모컨 누르기", "prompt": "⌨️ 입력하기", "subscribe": "🔔 손가락 톡 + 엄지", "memory": "🧠 머리 두드리기", "replay": "🔁 손가락으로 원 그리기", "preset": "🎛️ 다이얼 돌리기", "subtitle": "💬 자막 쓰기", "transform": "🦋 번데기 → 나비", "undo": "↩️ 손으로 되감기", "doctor": "🩺 청진기 흉내", "medicine": "💊 삼키기", "hospital": "🚑 사이렌", "fever": "🌡️ 이마 짚고 뜨거워", "headache": "🤕 관자놀이 짚기", "cough": "🤧 주먹 대고 콜록", "pain": "😖 얼굴 찌푸리기", "pharmacy": "💊 약 집기", "rest": "😴 쉿 하고 늘어지기", "healthy": "💪 알통 과시", "friend": "🤝 어깨 동무", "thanks": "🙏 두 손 합장", "sorry": "😅 손바닥 비비기", "hello": "👋 손 흔들기", "really": "😲 눈 크게 뜨기", "joke": "😜 메롱", "whisper": "🤫 검지 입에 대기", "telephone": "📞 수화기 들기", "notice": "🔔 알림 확인", "telegram": "📩 전보 받기", "time": "⏰ 손목 두드리기", "today": "📅 오늘 표시", "tomorrow": "⏩ 손 앞으로 밀기", "morning": "🌅 기지개 켜기", "appointment": "🤙 약속 손짓", "weather": "☁️ 손 부채질", "rain": "🌧️ 손가락 빗줄기", "schedule": "📆 표에 동그라미", "delay": "🐢 손목 시계 두드리기", "subzero": "🥶 이 악물고 떨기", "get": "✊ 손에 쏙 잡기", "want": "🙌 양손 내밀기", "abandon": "👋 손 털어 던지기", "rebuild": "🔨 망치 두드리기", "prepare": "🎒 가방 메기", "return": "🔄 손가락 뒤로 돌리기", "rewrite": "✍️ 허공에 쓰기", "import": "📥 안쪽으로 당기기", "export": "📤 바깥쪽으로 밀기", "pretest": "📝 미리 풀어보기"};
@@ -10003,7 +10046,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
   }
   function w11RadioOpen() {
-    const list = W_WORDS.slice(0, Math.min(100, W_WORDS.length));
+    // v17: 라디오도 궁전 방 순서(1구역 10개 → 10구역 10개)로 이어 재생해야 구역 표시가 실제 단어와 맞는다.
+    const list = [];
+    for (let k = 1; k <= G10_ROUNDS; k++) w100PalaceWords(k).forEach(w => { if (list.indexOf(w) < 0) list.push(w); });
+    if (!list.length) list.push.apply(list, W_WORDS.slice(0, Math.min(100, W_WORDS.length)));
     if (!list.length) return;
     try { v9CloseV9Modals(); } catch (e) {}
     g10StopTimer(); g10AudioStop();
@@ -11741,6 +11787,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     answer: (i) => w2kAnswer(i),
     quizNext: () => w2kQuizNext(),
     startStudy: () => w2kStartStudy()
+  };
+
+  // QA/디버그용 공개 핸들 — v17 기억의 궁전 방별 재배치·하단 버튼 점검
+  window.ENG90_V17 = {
+    version: 'v17',
+    zones: () => W100_ZONES.map(z => z.label),
+    zoneEmoji: () => W100_ZONE_EMOJI.slice(),
+    palace: () => W100_PALACE.map(row => row.slice()),
+    roundWords: (r) => g10RoundWords(r).map(w => w.word),
+    allRoundWords: () => { const out = []; for (let k = 1; k <= G10_ROUNDS; k++) out.push(g10RoundWords(k).map(w => w.word)); return out; },
+    roundMeta: (r) => w100ZoneMeta(r)
   };
 
   // =====================================================================
