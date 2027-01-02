@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기억력 Zero · 90일 통문장 영어</title>
-<meta name="app-version" content="v17">
+<meta name="app-version" content="v18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M14 32h36M32 14c6 6 9 12 9 18s-3 12-9 18c-6-6-9-12-9-18s3-12 9-18z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -2146,9 +2146,122 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .tab-btn { font-size: 10.5px; }
 }
 
+
+/* ===== v18 · 🧠 힌트 암기 10 (10단어 세트 · 양방향 가리기 3단계 × 5~7회) ===== */
+.h10-entry { background: var(--card); border-radius: var(--radius-card); padding: 16px 14px; box-shadow: inset 0 0 0 1px var(--fill); margin-bottom: 12px; }
+.h10-entry-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.h10-kicker { font-size: 12.5px; font-weight: 800; color: var(--violet); background: var(--violet-soft); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.h10-entry-note { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.h10-entry-desc { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+.h10-entry-desc b { color: var(--text); }
+.h10-entry-stats { font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 10px; line-height: 1.45; }
+.h10-entry-go { width: 100%; min-height: 54px; border-radius: 14px; background: var(--action); color: var(--on-action); font-size: 15.5px; font-weight: 800; padding: 8px 12px; line-height: 1.3; }
+.h10-entry-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.h10-entry-mini { width: 100%; min-width: 0; min-height: 46px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 800; padding: 6px 8px; line-height: 1.3; white-space: nowrap; }
+
+.h10-top { margin-bottom: 8px; }
+.h10-setlist-btn { white-space: nowrap; }
+.h10-hero { background: var(--card); border-radius: var(--radius-card); padding: 14px 14px 12px; box-shadow: inset 0 0 0 1px var(--fill); margin-bottom: 10px; }
+.h10-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.h10-setlabel { font-size: 12.5px; font-weight: 800; color: var(--text); }
+.h10-src { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.h10-srcb { width: 100%; min-width: 0; min-height: 42px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 12.5px; font-weight: 800; padding: 4px 6px; white-space: nowrap; }
+.h10-srcb.active { background: var(--action); color: var(--on-action); }
+.h10-round-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.h10-round-top b { font-size: 15px; font-weight: 900; }
+.h10-round-top small { font-size: 12px; font-weight: 800; color: var(--quiet); }
+.h10-goal { font-size: 12px; font-weight: 800; color: var(--quiet); }
+.h10-goal.hit { color: var(--green); }
+.h10-pips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+.h10-pips i { display: block; height: 8px; border-radius: 999px; background: var(--fill-strong); }
+.h10-pips i.done { background: var(--green); }
+.h10-pips i.cur { background: var(--action); opacity: .45; }
+.h10-pips-big { margin: 10px auto 2px; max-width: 300px; }
+.h10-rbar { height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.h10-rbar i { display: block; height: 100%; border-radius: 999px; background: var(--green); transition: width 200ms ease; }
+.h10-steps { display: flex; gap: 6px; margin: 10px 0; }
+.h10-stp { flex: 1 1 0; min-width: 0; text-align: center; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); border-radius: 999px; padding: 6px 4px; white-space: nowrap; }
+.h10-stp.cur { background: var(--blue-soft); color: var(--blue); }
+.h10-stp.done { color: var(--green); }
+.h10-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.h10-pair button { width: 100%; min-width: 0; min-height: 46px; border-radius: 12px; background: var(--fill); font-size: 13px; font-weight: 800; color: var(--text); padding: 4px 6px; white-space: nowrap; }
+
+.h10-tip { font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--quiet); background: var(--card); border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 0 0 1px var(--fill); margin-bottom: 8px; }
+.h10-tip b { color: var(--text); }
+.h10-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 1024px) { .h10-grid { grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; } }
+.h10-cell { min-width: 0; }
+.h10-row { display: flex; align-items: flex-start; gap: 8px; background: var(--card); border-radius: 14px; padding: 10px; box-shadow: inset 0 0 0 1px var(--fill); min-height: 58px; }
+.h10-n { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.h10-side { min-width: 0; }
+.h10-en { flex: 1 1 0; min-width: 0; }
+.h10-ko { flex: 0 1 auto; min-width: 0; max-width: 46%; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.h10-row.h10-hideKo .h10-en { flex: 0 1 auto; max-width: 46%; }
+.h10-row.h10-hideKo .h10-ko { flex: 1 1 0; max-width: none; align-items: stretch; text-align: left; }
+.h10-row .h10-ans { display: flex; flex-direction: column; gap: 6px; align-items: stretch; text-align: left; }
+.h10-row .h10-hint { justify-content: center; }
+.h10-wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.h10-word { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; word-break: break-word; overflow-wrap: anywhere; }
+.h10-ipa { font-size: 11.5px; color: var(--violet); font-weight: 700; display: block; margin-top: 2px; }
+.h10-say { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 999px; background: var(--blue-soft); font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+.h10-rep { font-size: 15px; font-weight: 800; line-height: 1.3; }
+.h10-more { min-height: 30px; padding: 0 10px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.h10-in { width: 100%; min-width: 0; height: 44px; border-radius: 10px; background: var(--fill); padding: 0 10px; font-size: 16px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--fill-strong); }
+.h10-in::placeholder { color: var(--faint); font-weight: 600; font-size: 12.5px; }
+.h10-in:focus { outline: none; box-shadow: inset 0 0 0 2px var(--blue); background: var(--card); }
+.h10-picks { display: flex; gap: 6px; flex-wrap: wrap; }
+.h10-chip { min-height: 36px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.h10-k, .h10-b { background: var(--fill); color: var(--quiet); }
+.h10-row[data-h10-mk="know"] .h10-k { background: var(--green-soft); color: var(--green); }
+.h10-row[data-h10-mk="blank"] .h10-b { background: var(--fill-strong); color: var(--text); }
+.h10-row[data-h10-mk="typed"] .h10-in { box-shadow: inset 0 0 0 2px var(--blue); background: var(--card); }
+
+.h10-row.is-missed { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.h10-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.h10-res { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+.h10-res.ok { background: var(--green-soft); color: var(--green); }
+.h10-res.fill { background: var(--blue-soft); color: var(--blue); }
+.h10-res.warn { background: var(--amber-soft); color: var(--amber); }
+.h10-mine { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.h10-drill { display: flex; align-items: center; gap: 6px; }
+.h10-din { flex: 1 1 0; min-width: 0; height: 42px; border-radius: 10px; background: var(--fill); padding: 0 10px; font-size: 16px; font-weight: 700; }
+.h10-din::placeholder { color: var(--faint); font-weight: 600; font-size: 12px; }
+.h10-din:focus { outline: none; box-shadow: inset 0 0 0 2px var(--green); background: var(--card); }
+.h10-dok { flex: 0 0 auto; min-height: 42px; padding: 0 10px; border-radius: 10px; background: var(--fill-strong); color: var(--text); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.h10-done { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--green); }
+
+.h10-detail { margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: var(--fill); display: flex; flex-direction: column; gap: 6px; }
+.h10-dfull { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.h10-dfull b { font-weight: 800; }
+.h10-pos { font-size: 11px; font-weight: 700; color: var(--quiet); background: var(--card); border-radius: 6px; padding: 2px 5px; white-space: nowrap; }
+.h10-dex { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.h10-dex b { font-weight: 700; }
+.h10-dex span { color: var(--quiet); font-weight: 600; }
+.h10-dsay { align-self: flex-start; min-height: 34px; padding: 0 10px; border-radius: 999px; background: var(--card); color: var(--blue); font-size: 11.5px; font-weight: 800; }
+.h10-dline { font-size: 12.5px; color: var(--quiet); font-weight: 600; line-height: 1.45; }
+
+.h10-bar { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 25; margin: 10px -4px 0; padding: 8px 4px 6px; background: var(--ground); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 18px -12px rgba(0, 0, 0, .28); }
+.h10-barinfo { text-align: center; font-size: 12px; font-weight: 700; color: var(--quiet); margin-bottom: 6px; line-height: 1.4; }
+.h10-barinfo b { color: var(--text); }
+.h10-main { width: 100%; min-height: 54px; border-radius: 14px; background: var(--action); color: var(--on-action); font-size: 15.5px; font-weight: 800; padding: 8px 12px; line-height: 1.3; }
+
+.h10-summary { font-size: 13px; font-weight: 700; color: var(--quiet); line-height: 1.45; }
+.h10-summary b { color: var(--text); }
+.h10-list { display: flex; flex-direction: column; gap: 8px; }
+.h10-lrow { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 54px; padding: 8px 14px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--fill); text-align: left; }
+.h10-lrow.cur { box-shadow: inset 0 0 0 2px var(--action); }
+.h10-lrow-l { font-size: 14px; font-weight: 800; min-width: 0; }
+.h10-lrow-r { font-size: 12px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.h10-lrow-r.good { color: var(--green); }
+@media (max-width: 360px) {
+  .h10-word { font-size: 15.5px; }
+  .h10-rep { font-size: 14px; }
+  .h10-stp { font-size: 10.5px; padding: 6px 2px; }
+  .h10-chip { font-size: 11.5px; padding: 0 8px; }
+}
 </style>
 </head>
-<body data-app-version="v17">
+<body data-app-version="v18">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
@@ -2269,7 +2382,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       </div>
 
       <div class="footer-note">
-        무료 공개 학습용 버전 <b>v17</b> · 🆕 🧠 기억의 궁전 100단어 방별 재배치(현관=귀가·여행 출발, 침실=bed·sleep…) · 하단 ← 이전/다음 카드 → 버튼 1:1 고정(모든 화면 폭) · 📖 단어 2000(일상 회화 핵심 2,000단어 · 레벨 필터·검색·플래시카드·오늘 20단어 퀴즈) · 🔥 30초 예열 지도 · ⚓ 어원·연결 칩 · 🔁 뜻→영어 거꾸로 떠올리기 · 🙋 내 경험 한 줄 · 💭 딴생각 메모장 · 떠올리기 카드·한 줄 장면·🗣 말했어요! · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
+        무료 공개 학습용 버전 <b>v18</b> · 🆕 🧠 힌트 암기 10(10단어씩 한 세트 · 보기→한→영 가리기→영→한 가리기 3단계 × 5~7회 · 놓친 칸은 채워서 1회 따라 치기 · 단어 2,000/100단어 관문) · 🧠 기억의 궁전 100단어 방별 재배치(현관=귀가·여행 출발, 침실=bed·sleep…) · 하단 ← 이전/다음 카드 → 버튼 1:1 고정(모든 화면 폭) · 📖 단어 2000(일상 회화 핵심 2,000단어 · 레벨 필터·검색·플래시카드·오늘 20단어 퀴즈) · 🔥 30초 예열 지도 · ⚓ 어원·연결 칩 · 🔁 뜻→영어 거꾸로 떠올리기 · 🙋 내 경험 한 줄 · 💭 딴생각 메모장 · 떠올리기 카드·한 줄 장면·🗣 말했어요! · 3초 통역가 · My Story · 3문장 일기 · 10분 루틴 · 로그인하지 않으면 기록은 이 기기 <b>localStorage에만</b> 저장되고, 로그인하면 내 계정에 자동 동기화됩니다.<br>
         3개월 목표는 시험 점수가 아니라 '내 상황에서 안 막히고 말하고 듣기'입니다.
       </div>
     </div>
@@ -11412,7 +11525,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       if (m.filter >= 0 && m.filter <= 4) W2K.filter = m.filter | 0;
       if (typeof m.q === 'string') W2K.q = m.q;
     }
-    if (W2K.view === 'card') root.innerHTML = w2kCardHtml();
+    if (W2K.view === 'h10') root.innerHTML = h10Html();
+    else if (W2K.view === 'h10list') root.innerHTML = h10ListHtml();
+    else if (W2K.view === 'card') root.innerHTML = w2kCardHtml();
     else if (W2K.view === 'quiz') root.innerHTML = w2kQuizHtml();
     else { root.innerHTML = w2kListHtml(); w2kRenderListOnly(); }
   }
@@ -11438,6 +11553,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       (qzToday ? '<div class="w2k-quiz-note">✓ 오늘 퀴즈 완료 · ' + (qz.score | 0) + ' / ' + (qz.total | 0) + ' 정답 — 한 번 더 풀 수 있어요.</div>'
         : '<div class="w2k-quiz-note">복습 대기 단어부터, 새 단어는 순서대로 20개를 뽑아 퀴즈로 확인해요.</div>') +
     '</section>' +
+    h10EntryHtml() +
     '<section class="w2k-tools">' +
       '<div class="w2k-chips" role="group" aria-label="레벨 필터">' + chips + '</div>' +
       '<input id="w2kSearch" class="search-input w2k-search" type="search" inputmode="search" autocomplete="off" placeholder="영어 단어 · 한글 뜻 검색 (예: travel, 여행)" aria-label="2,000단어 검색" value="' + escapeHtml(W2K.q) + '">' +
@@ -11798,6 +11914,542 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     roundWords: (r) => g10RoundWords(r).map(w => w.word),
     allRoundWords: () => { const out = []; for (let k = 1; k <= G10_ROUNDS; k++) out.push(g10RoundWords(k).map(w => w.word)); return out; },
     roundMeta: (r) => w100ZoneMeta(r)
+  };
+
+
+  // =====================================================================
+  // 18. v18 — 🧠 힌트 암기 10
+  //     · 10단어 = 1세트(딱 10개씩 자동 묶기) · 단어 2,000(200세트) 또는 100단어 관문(10방=10세트) 선택
+  //     · 대표 뜻 1개만 표시(첫 뜻 추출) · 다의어·예문은 '자세히' 눌렀을 때만
+  //     · 3단계 루프: ① 보기 → ② 한→영 가리기 → ③ 영→한 가리기 → 회차 +1 (세트별 0~7 저장, 목표 5~7회)
+  //     · 놓친 칸은 '정답 확인 & 채우기'로 채우고 1회 따라 치기(입력 또는 '쳤어요' 탭) — 빈칸·스킵 언제든 허용
+  //     · 신규 localStorage 키 e90_v18_h10_* 만 사용 (기존 기록은 읽지도 쓰지도 않음)
+  // =====================================================================
+  const H10_KEYS = { STATE: 'e90_v18_h10_state', META: 'e90_v18_h10_meta' };
+  const H10_MAX_ROUNDS = 7;
+  const H10_GOAL_MIN = 5;
+  const H10_LIST_PAGE = 60;
+  const H10_TOTAL_W2K = 200;   // 2,000단어 ÷ 10
+  const H10_TOTAL_GATE = 10;   // 관문 100단어 = 기억의 궁전 10방 × 10단어
+  const H10 = {
+    loaded: false, source: 'w2000', set: 1, last: { w2000: 1, gate100: 1 },
+    phase: 'ready', sub: 'mark',
+    marks: {}, typed: {}, results: {}, drills: {}, drillDone: {}, detail: {},
+    listLimit: H10_LIST_PAGE
+  };
+
+  function h10ReadState() {
+    try {
+      const o = JSON.parse(getStore(H10_KEYS.STATE, '{}'));
+      if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
+      const out = {};
+      Object.keys(o).forEach(function (k) { const n = parseInt(o[k], 10); if (n >= 1 && n <= H10_MAX_ROUNDS) out[k] = n; });
+      return out;
+    } catch (e) { return {}; }
+  }
+  function h10WriteState(o) { setStore(H10_KEYS.STATE, JSON.stringify(o)); }
+  function h10Key(source, set) { return source + ':' + (set | 0); }
+  function h10RoundsOf(source, set) { const o = h10ReadState(); const n = parseInt(o[h10Key(source, set)], 10); return (n >= 0 && n <= H10_MAX_ROUNDS) ? n : 0; }
+  function h10SetRounds(source, set, r) {
+    const n = Math.max(0, Math.min(H10_MAX_ROUNDS, r | 0));
+    const o = h10ReadState(); const k = h10Key(source, set);
+    if (n > 0) o[k] = n; else delete o[k];
+    h10WriteState(o);
+    return n;
+  }
+  function h10ReadMeta() { try { const o = JSON.parse(getStore(H10_KEYS.META, '{}')); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
+  function h10SaveMeta() { setStore(H10_KEYS.META, JSON.stringify({ source: H10.source, last: H10.last })); }
+
+  function h10SetCount(source) {
+    if (source === 'gate100') return H10_TOTAL_GATE;
+    const n = (W2K.data && W2K.data.words) ? W2K.data.words.length : 2000;
+    return Math.max(1, Math.ceil(n / 10));
+  }
+  function h10FirstKo(ko) {
+    const raw = String(ko == null ? '' : ko).trim();
+    const first = raw.split(',')[0].replace(/\s+/g, ' ').trim();
+    return first || raw;
+  }
+  function h10Norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim(); }
+  function h10EnOk(it, v) { const a = h10Norm(v); return !!a && a === h10Norm(it.word); }
+  function h10KoOk(it, v) {
+    const a = h10Norm(v).replace(/[\s~.·]/g, ''); if (!a) return false;
+    const cands = [it.koRep].concat(String(it.koFull || '').split(','));
+    for (let i = 0; i < cands.length; i++) {
+      const c = h10Norm(cands[i]).replace(/[\s~.·]/g, ''); if (!c) continue;
+      if (c === a || (a.length >= 2 && c.indexOf(a) >= 0)) return true;
+    }
+    return false;
+  }
+  function h10Words(source, set) {
+    const out = [];
+    if (source === 'gate100') {
+      const row = W100_PALACE[(set | 0) - 1] || [];
+      for (let k = 0; k < row.length; k++) {
+        const w = W_MAP[row[k]]; if (!w) continue;
+        out.push({ word: w.word, koFull: w.meaning || '', koRep: h10FirstKo(w.meaning), pos: '',
+          ipa: (typeof ipaWord === 'function' ? ipaWord(w.word) : ''), exEn: w.ex_en || '', exKo: w.ex_ko || '',
+          scene: (typeof v14Gist === 'function' ? v14Gist(w) : (w.scene || '')), act: (typeof v14Act === 'function' ? v14Act(w) : '') });
+      }
+      return out;
+    }
+    const words = (W2K.data && W2K.data.words) ? W2K.data.words : [];
+    const start = ((set | 0) - 1) * 10;
+    for (let k = 0; k < 10; k++) {
+      const w = words[start + k]; if (!w) break;
+      out.push({ word: w.word, koFull: w.ko || '', koRep: h10FirstKo(w.ko), pos: w.pos || '',
+        ipa: (typeof ipaWord === 'function' ? ipaWord(w.word) : ''), exEn: w.example_en || '', exKo: w.example_ko || '', scene: '', act: '' });
+    }
+    return out;
+  }
+
+  function h10EnsureInit() {
+    if (H10.loaded) return;
+    H10.loaded = true;
+    const m = h10ReadMeta();
+    if (m.source === 'gate100' || m.source === 'w2000') H10.source = m.source;
+    H10.last = { w2000: 1, gate100: 1 };
+    if (m.last && typeof m.last === 'object') {
+      const a = parseInt(m.last.w2000, 10), b = parseInt(m.last.gate100, 10);
+      if (a >= 1 && a <= H10_TOTAL_W2K) H10.last.w2000 = a;
+      if (b >= 1 && b <= H10_TOTAL_GATE) H10.last.gate100 = b;
+    }
+    H10.set = H10.last[H10.source] || 1;
+  }
+  function h10ResetPass() {
+    H10.sub = 'mark'; H10.marks = {}; H10.typed = {}; H10.results = {}; H10.drills = {}; H10.drillDone = {}; H10.detail = {};
+  }
+  function h10PassInfo() {
+    const rounds = h10RoundsOf(H10.source, H10.set);
+    return { rounds: rounds, pass: Math.min(H10_MAX_ROUNDS, rounds + 1), done: rounds >= H10_MAX_ROUNDS, hit: rounds >= H10_GOAL_MIN };
+  }
+
+  function h10Open(source, set) {
+    h10EnsureInit();
+    if (source === 'gate100' || source === 'w2000') H10.source = source;
+    const max = h10SetCount(H10.source);
+    const want = (set === undefined || set === null) ? (H10.last[H10.source] || 1) : (parseInt(set, 10) || 1);
+    H10.set = Math.max(1, Math.min(max, want));
+    H10.last[H10.source] = H10.set;
+    h10ResetPass();
+    H10.phase = h10RoundsOf(H10.source, H10.set) >= H10_MAX_ROUNDS ? 'setDone' : 'ready';
+    W2K.view = 'h10';
+    h10SaveMeta();
+    w2kRenderBody();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function h10SwitchSource(src) {
+    if (src !== 'w2000' && src !== 'gate100') return;
+    h10EnsureInit();
+    if (src === H10.source) return;
+    H10.source = src;
+    H10.set = H10.last[src] || 1;
+    h10ResetPass();
+    H10.phase = h10RoundsOf(H10.source, H10.set) >= H10_MAX_ROUNDS ? 'setDone' : 'ready';
+    h10SaveMeta();
+    if (W2K.view === 'h10list') w2kRenderBody();
+    else { W2K.view = 'h10'; w2kRenderBody(); }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function h10MoveSet(delta) {
+    h10EnsureInit();
+    const max = h10SetCount(H10.source);
+    const next = H10.set + (delta < 0 ? -1 : 1);
+    if (next < 1) { showToast('첫 세트예요.'); return; }
+    if (next > max) { showToast('마지막 세트예요.'); return; }
+    h10Open(H10.source, next);
+  }
+  function h10RestartSet() {
+    h10SetRounds(H10.source, H10.set, 0);
+    h10ResetPass(); H10.phase = 'ready';
+    w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function h10MarkOf(i) {
+    if (H10.typed[i] !== undefined && String(H10.typed[i]).trim() !== '') return 'typed';
+    const m = H10.marks[i]; return (m === 'know' || m === 'blank') ? m : 'none';
+  }
+  function h10SetMark(i, v) {
+    i = parseInt(i, 10) || 0;
+    if (H10.sub !== 'mark') return;
+    if (v !== 'know' && v !== 'blank') return;
+    if (H10.marks[i] === v) delete H10.marks[i]; else { H10.marks[i] = v; delete H10.typed[i]; }
+    w2kRenderBody();
+  }
+  function h10SetTyped(i, v) { i = parseInt(i, 10) || 0; H10.typed[i] = String(v == null ? '' : v); if (String(v).trim() !== '') delete H10.marks[i]; }
+  function h10IsMissed(i) { const r = H10.results[i]; return r === 'wrong' || r === 'blank' || r === 'none'; }
+
+  function h10Reveal() {
+    if (H10.sub !== 'mark') return;
+    const items = h10Words(H10.source, H10.set);
+    const res = {};
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i]; const mk = h10MarkOf(i);
+      if (mk === 'know') res[i] = 'know';
+      else if (mk === 'typed') res[i] = (H10.phase === 'hideEn' ? h10EnOk(it, H10.typed[i]) : h10KoOk(it, H10.typed[i])) ? 'typed' : 'wrong';
+      else res[i] = mk === 'blank' ? 'blank' : 'none';
+    }
+    H10.results = res; H10.sub = 'fill'; H10.drillDone = {}; H10.drills = {}; H10.detail = {};
+    w2kRenderBody();
+  }
+  function h10DrillSet(i, v) {
+    i = parseInt(i, 10) || 0;
+    if (H10.sub !== 'fill') return;
+    H10.drills[i] = String(v == null ? '' : v);
+    const it = h10Words(H10.source, H10.set)[i]; if (!it) return;
+    const ok = H10.phase === 'hideEn' ? h10EnOk(it, v) : h10KoOk(it, v);
+    if (ok && !H10.drillDone[i]) { H10.drillDone[i] = true; w2kRenderBody(); }
+  }
+  function h10DrillOk(i) {
+    i = parseInt(i, 10) || 0;
+    if (H10.sub !== 'fill') return;
+    H10.drillDone[i] = true; w2kRenderBody();
+  }
+  function h10Go(target) {
+    if (target === 'hideEn') { h10ResetPass(); H10.phase = 'hideEn'; }
+    else if (target === 'hideKo') { h10ResetPass(); H10.phase = 'hideKo'; }
+    else if (target === 'round') { h10FinishRound(); return; }
+    else return;
+    w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function h10FinishRound() {
+    if (H10.sub !== 'fill') return;
+    const cur = h10RoundsOf(H10.source, H10.set);
+    const next = h10SetRounds(H10.source, H10.set, cur + 1);
+    h10ResetPass();
+    H10.phase = next >= H10_MAX_ROUNDS ? 'setDone' : 'roundDone';
+    w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function h10NextRound() {
+    if (H10.phase !== 'roundDone') return;
+    h10ResetPass(); H10.phase = 'ready';
+    w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  // ---------- v18 렌더 ----------
+  function h10SetLabel(source, set) {
+    if (source === 'gate100') { const z = w100ZoneMeta(set); return 'SET ' + set + ' / ' + H10_TOTAL_GATE + ' · ' + (z.emoji || '') + ' ' + z.label; }
+    return 'SET ' + set + ' / ' + h10SetCount(source) + ' · ' + ((set - 1) * 10 + 1) + '~' + (set * 10) + '번';
+  }
+  function h10TopBar() {
+    return '<div class="w2k-card-top h10-top">' +
+      '<button class="w2k-back" data-w2k-home="1">← 단어 2000</button>' +
+      '<button class="w2k-back h10-setlist-btn" data-h10-sets="1">📚 세트 목록</button>' +
+    '</div>';
+  }
+  function h10SrcToggleHtml(source) {
+    return '<div class="h10-src" role="group" aria-label="단어 출처 선택">' +
+      '<button class="h10-srcb' + (source === 'w2000' ? ' active' : '') + '" data-h10-srcbtn="w2000" aria-pressed="' + (source === 'w2000' ? 'true' : 'false') + '">📖 단어 2,000</button>' +
+      '<button class="h10-srcb' + (source === 'gate100' ? ' active' : '') + '" data-h10-srcbtn="gate100" aria-pressed="' + (source === 'gate100' ? 'true' : 'false') + '">🔥 100단어 관문</button>' +
+    '</div>';
+  }
+  function h10HeroHtml() {
+    const source = H10.source, set = H10.set;
+    const info = h10PassInfo();
+    let pips = '';
+    for (let i = 1; i <= H10_MAX_ROUNDS; i++) {
+      const cls = i <= info.rounds ? 'done' : (i === info.pass ? 'cur' : '');
+      pips += '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
+    }
+    const pct = Math.round(info.rounds / H10_MAX_ROUNDS * 100);
+    const goalTxt = info.done ? '🏆 7회 완주!' : (info.hit ? '🎯 목표 도달 · ' + (H10_MAX_ROUNDS - info.rounds) + '회 더 하면 완주' : '목표 5~7회 · ' + (H10_GOAL_MIN - info.rounds) + '회 남음');
+    const curStep = H10.phase === 'hideEn' ? 1 : H10.phase === 'hideKo' ? 2 : 0;
+    const steps = ['① 보기', '② 한→영 가리기', '③ 영→한 가리기'].map(function (t, k) {
+      return '<span class="h10-stp' + (k === curStep ? ' cur' : '') + (k < curStep ? ' done' : '') + '" data-h10-step="' + k + '">' + t + '</span>';
+    }).join('');
+    const max = h10SetCount(source);
+    return '<section class="h10-hero" data-h10hero="1" data-h10-source="' + source + '" data-h10-set="' + set + '" data-h10-rounds="' + info.rounds + '" data-h10-phase="' + H10.phase + '">' +
+      '<div class="h10-hero-top"><span class="h10-kicker">🧠 힌트 암기 10</span><span class="h10-setlabel" data-h10-setlabel="1">' + escapeHtml(h10SetLabel(source, set)) + '</span></div>' +
+      h10SrcToggleHtml(source) +
+      '<div class="h10-round">' +
+        '<div class="h10-round-top"><b>회차 <span data-h10-pass="1">' + info.pass + '</span> <small>/ ' + H10_MAX_ROUNDS + '</small></b><span class="h10-goal' + (info.hit ? ' hit' : '') + '" data-h10-goal="1">' + goalTxt + '</span></div>' +
+        '<div class="h10-pips" aria-hidden="true">' + pips + '</div>' +
+        '<div class="h10-rbar" role="progressbar" aria-label="회차 진행" aria-valuemin="0" aria-valuemax="' + H10_MAX_ROUNDS + '" aria-valuenow="' + info.rounds + '"><i style="width:' + pct + '%"></i></div>' +
+      '</div>' +
+      '<div class="h10-steps">' + steps + '</div>' +
+      '<div class="h10-pair">' +
+        '<button class="h10-prev" data-h10-setmove="-1"' + (set <= 1 ? ' disabled' : '') + '>← 이전 세트</button>' +
+        '<button class="h10-next" data-h10-setmove="1"' + (set >= max ? ' disabled' : '') + '>다음 세트 →</button>' +
+      '</div>' +
+    '</section>';
+  }
+  function h10SayBtn(word) {
+    return '<button class="h10-say" data-say="' + escapeHtml(word) + '" data-rate="0.85" aria-label="' + escapeHtml(word) + ' 듣기">🔊</button>';
+  }
+  function h10WordLine(it) {
+    return '<div class="h10-wl"><b class="h10-word" lang="en">' + escapeHtml(it.word) + '</b>' + h10SayBtn(it.word) + '</div>';
+  }
+  function h10DetailHtml(it, i) {
+    let h = '<div class="h10-detail" data-h10-detailbox="' + i + '">';
+    h += '<div class="h10-dfull">' + (it.pos ? '<span class="h10-pos">' + escapeHtml(it.pos) + '</span>' : '') + '<b>' + escapeHtml(it.koFull) + '</b></div>';
+    if (it.exEn) h += '<div class="h10-dex"><b lang="en">' + escapeHtml(it.exEn) + '</b><span>' + escapeHtml(it.exKo) + '</span>' +
+      '<button class="h10-dsay" data-say="' + escapeHtml(it.exEn) + '" data-rate="0.9">🔊 예문 듣기</button></div>';
+    if (it.scene) h += '<div class="h10-dline">🎬 ' + escapeHtml(it.scene) + '</div>';
+    if (it.act) h += '<div class="h10-dline">🕺 1초 따라하기: ' + escapeHtml(it.act) + '</div>';
+    return h + '</div>';
+  }
+  function h10ReadyCell(it, i) {
+    const open = !!H10.detail[i];
+    return '<div class="h10-cell" data-h10-cell="' + i + '">' +
+      '<div class="h10-row is-ready" data-h10-row="' + i + '"><span class="h10-n" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div class="h10-side h10-en">' + h10WordLine(it) + (it.ipa ? '<span class="h10-ipa" lang="en">' + escapeHtml(it.ipa) + '</span>' : '') + '</div>' +
+        '<div class="h10-side h10-ko h10-hint"><b class="h10-rep" data-h10-rep="' + i + '">' + escapeHtml(it.koRep) + '</b>' +
+          '<button class="h10-more" data-h10-detail="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '접기' : '자세히') + '</button></div>' +
+      '</div>' + (open ? h10DetailHtml(it, i) : '') + '</div>';
+  }
+  function h10MarkCell(it, i, dir) {
+    const mk = h10MarkOf(i);
+    const val = H10.typed[i] !== undefined ? String(H10.typed[i]) : '';
+    const isEn = dir === 'hideEn';
+    const ph = isEn ? '영어로 적어 보기' : '뜻을 적어 보기';
+    const label = isEn ? ((i + 1) + '번 ' + it.koRep + ' — 영어 입력') : ((i + 1) + '번 ' + it.word + ' — 뜻 입력');
+    const ans = '<div class="h10-side h10-ans ' + (isEn ? 'h10-en' : 'h10-ko') + '">' +
+      '<input class="h10-in" data-h10-in="' + i + '" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="' + ph + '" aria-label="' + escapeHtml(label) + '" value="' + escapeHtml(val) + '">' +
+      '<div class="h10-picks">' +
+        '<button class="h10-chip h10-k" data-h10-mark="know" data-h10-i="' + i + '" aria-pressed="' + (mk === 'know' ? 'true' : 'false') + '" aria-label="' + (i + 1) + '번 기억남으로 표시">✓ 기억남</button>' +
+        '<button class="h10-chip h10-b" data-h10-mark="blank" data-h10-i="' + i + '" aria-pressed="' + (mk === 'blank' ? 'true' : 'false') + '" aria-label="' + (i + 1) + '번 빈칸(모름)으로 표시">빈칸</button>' +
+      '</div></div>';
+    const hint = isEn
+      ? '<div class="h10-side h10-ko h10-hint"><b class="h10-rep" data-h10-rep="' + i + '">' + escapeHtml(it.koRep) + '</b></div>'
+      : '<div class="h10-side h10-en h10-hint">' + h10WordLine(it) + '</div>';
+    return '<div class="h10-cell" data-h10-cell="' + i + '">' +
+      '<div class="h10-row h10-' + dir + '" data-h10-row="' + i + '" data-h10-mk="' + mk + '"><span class="h10-n" aria-hidden="true">' + (i + 1) + '</span>' +
+      (isEn ? ans + hint : hint + ans) + '</div></div>';
+  }
+  function h10FillCell(it, i, dir) {
+    const isEn = dir === 'hideEn';
+    const r = H10.results[i] || 'none';
+    const missed = h10IsMissed(i);
+    const done = !!H10.drillDone[i];
+    const tagTxt = r === 'know' ? '✓ 기억남' : r === 'typed' ? '✓ 정답' : r === 'wrong' ? '아쉽! → 채웠어요' : r === 'blank' ? '빈칸 → 채웠어요' : '채워 넣었어요';
+    const tagCls = (r === 'know' || r === 'typed') ? 'ok' : (r === 'wrong' ? 'warn' : 'fill');
+    const open = !!H10.detail[i];
+    const my = (r === 'wrong' && H10.typed[i]) ? '<span class="h10-mine">내 답: ' + escapeHtml(String(H10.typed[i]).slice(0, 24)) + '</span>' : '';
+    let drill = '';
+    if (missed) {
+      if (done) drill = '<span class="h10-done" data-h10-drilldone="' + i + '">✓ 따라 쳤어요 · 두 번 새김!</span>';
+      else {
+        const dv = H10.drills[i] !== undefined ? String(H10.drills[i]) : '';
+        const dp = isEn ? (it.word + ' 따라 치기') : (it.koRep + ' 따라 치기');
+        drill = '<div class="h10-drill"><input class="h10-din" data-h10-drill="' + i + '" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="' + escapeHtml(dp) + '" aria-label="' + escapeHtml(dp) + '" value="' + escapeHtml(dv) + '"><button class="h10-dok" data-h10-drillok="' + i + '">쳤어요</button></div>';
+      }
+    }
+    const ansInner = '<div class="h10-wl"><b class="h10-word" lang="' + (isEn ? 'en' : 'ko') + '">' + escapeHtml(isEn ? it.word : it.koRep) + '</b>' + (isEn ? h10SayBtn(it.word) : '') + '</div>' +
+      '<div class="h10-meta"><span class="h10-res ' + tagCls + '">' + tagTxt + '</span>' + my +
+        '<button class="h10-more" data-h10-detail="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '접기' : '자세히') + '</button>' +
+      '</div>' + drill;
+    const ansBox = '<div class="h10-side h10-ans ' + (isEn ? 'h10-en' : 'h10-ko') + '">' + ansInner + '</div>';
+    const hint = isEn
+      ? '<div class="h10-side h10-ko h10-hint"><b class="h10-rep">' + escapeHtml(it.koRep) + '</b></div>'
+      : '<div class="h10-side h10-en h10-hint">' + h10WordLine(it) + '</div>';
+    return '<div class="h10-cell" data-h10-cell="' + i + '">' +
+      '<div class="h10-row h10-' + dir + ' is-fill' + (missed ? ' is-missed' : '') + '" data-h10-row="' + i + '" data-h10-res="' + r + '"><span class="h10-n" aria-hidden="true">' + (i + 1) + '</span>' +
+      (isEn ? ansBox + hint : hint + ansBox) + '</div>' + (open ? h10DetailHtml(it, i) : '') + '</div>';
+  }
+  function h10BoardHtml() {
+    const items = h10Words(H10.source, H10.set);
+    let tip = '';
+    if (H10.phase === 'ready') tip = '<div class="h10-tip" data-h10tip="ready"><b>① 보기</b> — 왼쪽 영어 · 오른쪽 대표 뜻 1개. 10개를 눈에 담았으면 아래 <b>한→영 가리기</b>를 눌러요.</div>';
+    else if (H10.phase === 'hideEn' && H10.sub === 'mark') tip = '<div class="h10-tip" data-h10tip="hideEn-mark"><b>② 한→영 가리기</b> — 뜻만 보고 영어를 떠올려요. 떠오르면 <b>기억남</b>, 안 떠오르면 <b>빈칸</b>, 직접 쓰려면 입력창. 아래 <b>정답 확인 &amp; 채우기</b>로 한 번에 확인!</div>';
+    else if (H10.phase === 'hideEn') tip = '<div class="h10-tip" data-h10tip="hideEn-fill"><b>채웠어요!</b> 놓친 칸은 파랗게 채워 넣었어요. 채운 칸만 한 번 따라 쳐 보면 두 번 새겨져요 — 건너뛰어도 괜찮아요.</div>';
+    else if (H10.phase === 'hideKo' && H10.sub === 'mark') tip = '<div class="h10-tip" data-h10tip="hideKo-mark"><b>③ 영→한 가리기</b> — 이번엔 영어만 보고 뜻을 떠올려요. 방향을 바꾸면 같은 단어가 더 단단해져요.</div>';
+    else tip = '<div class="h10-tip" data-h10tip="hideKo-fill"><b>채웠어요!</b> 놓친 뜻은 채워 넣었어요. 따라 치고 <b>라운드 마치기</b>를 누르면 회차가 하나 올라가요.</div>';
+    let cells = '';
+    for (let i = 0; i < items.length; i++) {
+      if (H10.phase === 'ready') cells += h10ReadyCell(items[i], i);
+      else if (H10.sub === 'mark') cells += h10MarkCell(items[i], i, H10.phase);
+      else cells += h10FillCell(items[i], i, H10.phase);
+    }
+    return '<section class="h10-board" data-h10board="1" data-h10-phase="' + H10.phase + '" data-h10-sub="' + H10.sub + '">' + tip + '<div class="h10-grid">' + cells + '</div></section>';
+  }
+  function h10BarInfoHtml() {
+    if (H10.phase === 'ready') {
+      const info = h10PassInfo();
+      return '이 세트 <b>10단어</b> · 회차 <b>' + info.pass + '</b> / ' + H10_MAX_ROUNDS + ' — ② 한→영 가리기로 넘어가요';
+    }
+    if (H10.sub === 'mark') {
+      const items = h10Words(H10.source, H10.set);
+      let know = 0, blank = 0, typed = 0;
+      for (let i = 0; i < items.length; i++) { const mk = h10MarkOf(i); if (mk === 'know') know++; else if (mk === 'blank') blank++; else if (mk === 'typed') typed++; }
+      const none = items.length - know - blank - typed;
+      return '기억남 <b>' + know + '</b> · 빈칸 <b>' + blank + '</b> · 입력 <b>' + typed + '</b> · 남음 <b>' + none + '</b>';
+    }
+    const items = h10Words(H10.source, H10.set);
+    let missed = 0, drilled = 0;
+    for (let i = 0; i < items.length; i++) if (h10IsMissed(i)) { missed++; if (H10.drillDone[i]) drilled++; }
+    if (!missed) return '완벽해요! 놓친 칸이 없어요 🎉';
+    return '따라 치기 <b>' + drilled + '</b> / <b>' + missed + '</b> — 남은 칸은 건너뛰어도 괜찮아요';
+  }
+  function h10BarHtml() {
+    let btn = '';
+    if (H10.phase === 'ready') btn = '<button class="h10-main" data-h10-go="hideEn" data-h10-main="hideEn">② 한→영 가리기 시작 →</button>';
+    else if (H10.sub === 'mark') btn = '<button class="h10-main" data-h10-reveal="1" data-h10-main="reveal">정답 확인 &amp; 채우기 ✓</button>';
+    else if (H10.phase === 'hideEn') btn = '<button class="h10-main" data-h10-go="hideKo" data-h10-main="hideKo">③ 영→한 가리기로 →</button>';
+    else btn = '<button class="h10-main" data-h10-go="round" data-h10-main="round">라운드 마치기 ✓ (' + h10PassInfo().pass + '/' + H10_MAX_ROUNDS + '회차)</button>';
+    return '<div class="h10-bar" data-h10bar="1"><div class="h10-barinfo" data-h10barinfo="1">' + h10BarInfoHtml() + '</div>' + btn + '</div>';
+  }
+  function h10RefreshBar() {
+    const el = document.querySelector('.h10-barinfo');
+    if (el) el.innerHTML = h10BarInfoHtml();
+  }
+  function h10RoundDoneHtml() {
+    const info = h10PassInfo();
+    const rounds = info.rounds;
+    let pips = '';
+    for (let i = 1; i <= H10_MAX_ROUNDS; i++) pips += '<i' + (i <= rounds ? ' class="done"' : '') + '></i>';
+    return '<div class="w2k-done" data-h10rounddone="1" data-h10-rounds="' + rounds + '">' +
+      '<div class="w2k-done-emoji">' + (info.hit ? '🎯' : '✅') + '</div>' +
+      '<b>' + rounds + '회차 완료!</b>' +
+      '<div class="h10-pips h10-pips-big" aria-hidden="true">' + pips + '</div>' +
+      '<p>' + (info.hit ? '목표(5~7회)에 닿았어요. ' + (H10_MAX_ROUNDS - rounds) + '회 더 하면 이 세트 완주!' : '같은 10단어를 방향을 바꿔 ' + rounds + '회 읽었어요. 목표 5~7회까지 — ' + (H10_GOAL_MIN - rounds) + '회 남았어요.') + '</p>' +
+      '<button class="btn-primary" data-h10-nextround="1">' + (rounds + 1) + '회차 시작 →</button>' +
+      '<button class="btn-ghost" data-h10-home="1">여기서 멈추기</button>' +
+    '</div>';
+  }
+  function h10SetDoneHtml() {
+    const set = H10.set, max = h10SetCount(H10.source);
+    const nextTxt = H10.source === 'gate100' ? ('SET ' + (set + 1) + ' · ' + w100ZoneMeta(set + 1).label) : ('SET ' + (set + 1));
+    return '<div class="w2k-done" data-h10setdone="1">' +
+      '<div class="w2k-done-emoji">🏆</div>' +
+      '<b>7회 완주! 이 세트를 뇌에 새겼어요</b>' +
+      '<div class="h10-pips h10-pips-big" aria-hidden="true">' + '<i class="done"></i>'.repeat(H10_MAX_ROUNDS) + '</div>' +
+      '<p>' + escapeHtml(h10SetLabel(H10.source, set)) + ' — 같은 10단어를 한→영·영→한으로 번갈아 7회 읽었어요.</p>' +
+      (set < max ? '<button class="btn-primary" data-h10-nextset="1">다음 세트 → (' + escapeHtml(nextTxt) + ')</button>' : '<p>🎉 마지막 세트까지 완주했어요!</p>') +
+      '<button class="btn-ghost" data-h10-restart="1">이 세트 1회차부터 다시</button>' +
+      '<button class="btn-ghost" data-h10-sets="1">📚 세트 목록으로</button>' +
+    '</div>';
+  }
+  function h10Html() {
+    h10EnsureInit();
+    if (H10.phase === 'roundDone') return h10TopBar() + h10RoundDoneHtml();
+    if (H10.phase === 'setDone') return h10TopBar() + h10SetDoneHtml();
+    return h10TopBar() + h10HeroHtml() + h10BoardHtml() + h10BarHtml();
+  }
+  function h10Summary(source) {
+    const total = h10SetCount(source); let done = 0, started = 0;
+    for (let s = 1; s <= total; s++) { const r = h10RoundsOf(source, s); if (r >= H10_GOAL_MIN) done++; if (r > 0) started++; }
+    return { total: total, done: done, started: started };
+  }
+  function h10EntryHtml() {
+    h10EnsureInit();
+    const src = H10.source; const sm = h10Summary(src);
+    const lastSet = H10.last[src] || 1; const r = h10RoundsOf(src, lastSet);
+    const stat = sm.started
+      ? ('완료 <b>' + sm.done + '</b>세트 · 시작 <b>' + sm.started + '</b>세트 · 이어서 <b>SET ' + lastSet + '</b> (회차 ' + Math.min(H10_MAX_ROUNDS, r + 1) + '/' + H10_MAX_ROUNDS + ')')
+      : ('아직 시작 전 · <b>SET 1</b>부터 10단어씩');
+    const goSet = src === 'gate100' ? ('SET ' + lastSet + ' · ' + w100ZoneMeta(lastSet).label) : ('SET ' + lastSet);
+    return '<section class="h10-entry" data-h10entry="1">' +
+      '<div class="h10-entry-top"><span class="h10-kicker">🧠 힌트 암기 10</span><span class="h10-entry-note">10단어 × 양방향 가리기 × 5~7회</span></div>' +
+      '<p class="h10-entry-desc">10단어씩 묶어 <b>보기 → 한→영 가리기 → 영→한 가리기</b>. 놓친 칸은 <b>정답 확인 &amp; 채우기</b>로 채우고 한 번 따라 칩니다.</p>' +
+      '<div class="h10-entry-stats" data-h10entrystats="1">' + stat + '</div>' +
+      '<button class="h10-entry-go" data-h10-start="1">🧠 ' + (sm.started ? '이어서 하기' : '힌트 암기 10 시작') + ' · ' + escapeHtml(goSet) + ' →</button>' +
+      '<div class="h10-entry-pair">' +
+        '<button class="h10-entry-mini" data-h10-start="w2000">📖 단어 2,000</button>' +
+        '<button class="h10-entry-mini" data-h10-start="gate100">🔥 100단어 관문</button>' +
+      '</div>' +
+    '</section>';
+  }
+  function h10ListHtml() {
+    h10EnsureInit();
+    const source = H10.source; const total = h10SetCount(source); const sm = h10Summary(source);
+    const limit = Math.min(total, H10.listLimit);
+    let rows = '';
+    for (let s = 1; s <= limit; s++) {
+      const r = h10RoundsOf(source, s);
+      const label = source === 'gate100' ? (w100ZoneMeta(s).emoji + ' SET ' + s + ' · ' + w100ZoneMeta(s).label) : ('SET ' + s + ' · ' + ((s - 1) * 10 + 1) + '~' + (s * 10) + '번');
+      const badge = r >= H10_MAX_ROUNDS ? '🏆 7회 완주' : r >= H10_GOAL_MIN ? '🎯 ' + r + '회' : r > 0 ? r + '회 / ' + H10_MAX_ROUNDS : '시작 전';
+      rows += '<button class="h10-lrow' + (s === H10.set ? ' cur' : '') + '" data-h10-open="' + s + '" data-h10-lr="' + r + '">' +
+        '<span class="h10-lrow-l">' + escapeHtml(label) + '</span><span class="h10-lrow-r' + (r >= H10_GOAL_MIN ? ' good' : '') + '">' + badge + '</span></button>';
+    }
+    return '<div class="w2k-card-top h10-top"><button class="w2k-back" data-h10-back="1">← 힌트 암기 10</button><span class="w2k-card-count">세트 목록</span></div>' +
+      '<section class="w2k-hero" data-h10listhero="1">' +
+        '<div class="h10-hero-top"><span class="h10-kicker">🧠 힌트 암기 10</span><span class="h10-setlabel">' + (source === 'gate100' ? '100단어 관문 · 10세트' : '단어 2,000 · 200세트') + '</span></div>' +
+        h10SrcToggleHtml(source) +
+        '<div class="h10-summary">세트마다 딱 <b>10단어</b> · 완료 <b>' + sm.done + '</b>세트 · 시작 <b>' + sm.started + '</b>세트 · 회차는 세트마다 <b>0~' + H10_MAX_ROUNDS + '</b> 저장돼요.</div>' +
+      '</section>' +
+      '<div class="h10-list" data-h10list="1">' + rows + '</div>' +
+      (total > limit ? '<button class="btn-md w2k-more" data-h10-listmore="1">더 보기 · ' + limit + ' / ' + total + '</button>' : '');
+  }
+
+  // ---------- v18 이벤트 ----------
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    if (t.closest('[data-say]')) return;
+    const b = t.closest('[data-h10-start],[data-h10-srcbtn],[data-h10-setmove],[data-h10-sets],[data-h10-open],[data-h10-back],[data-h10-detail],[data-h10-mark],[data-h10-reveal],[data-h10-drillok],[data-h10-go],[data-h10-nextround],[data-h10-nextset],[data-h10-restart],[data-h10-home],[data-h10-listmore]');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.h10Start !== undefined) { h10Open(d.h10Start === 'gate100' ? 'gate100' : (d.h10Start === 'w2000' ? 'w2000' : undefined)); return; }
+    if (d.h10Srcbtn !== undefined) { h10SwitchSource(d.h10Srcbtn); return; }
+    if (d.h10Setmove !== undefined) { h10MoveSet(parseInt(d.h10Setmove, 10) || 1); return; }
+    if (d.h10Sets !== undefined) { H10.listLimit = H10_LIST_PAGE; W2K.view = 'h10list'; w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    if (d.h10Open !== undefined) { h10Open(H10.source, parseInt(d.h10Open, 10) || 1); return; }
+    if (d.h10Back !== undefined) { W2K.view = 'h10'; w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    if (d.h10Detail !== undefined) { const i = parseInt(d.h10Detail, 10) || 0; if (H10.detail[i]) delete H10.detail[i]; else H10.detail[i] = true; w2kRenderBody(); return; }
+    if (d.h10Mark !== undefined) { h10SetMark(d.h10I, d.h10Mark); return; }
+    if (d.h10Reveal !== undefined) { h10Reveal(); return; }
+    if (d.h10Drillok !== undefined) { h10DrillOk(parseInt(d.h10Drillok, 10) || 0); return; }
+    if (d.h10Go !== undefined) { h10Go(d.h10Go); return; }
+    if (d.h10Nextround !== undefined) { h10NextRound(); return; }
+    if (d.h10Nextset !== undefined) { h10MoveSet(1); return; }
+    if (d.h10Restart !== undefined) { h10RestartSet(); return; }
+    if (d.h10Home !== undefined) { W2K.view = 'list'; w2kRenderBody(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    if (d.h10Listmore !== undefined) { H10.listLimit += H10_LIST_PAGE; w2kRenderBody(); return; }
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target; if (!t || !t.dataset) return;
+    if (t.dataset.h10In !== undefined) {
+      const i = parseInt(t.dataset.h10In, 10) || 0;
+      h10SetTyped(i, t.value);
+      const row = t.closest ? t.closest('.h10-row') : null;
+      if (row) row.setAttribute('data-h10-mk', h10MarkOf(i));
+      const chipK = t.parentNode ? t.parentNode.querySelector('.h10-k') : null;
+      const chipB = t.parentNode ? t.parentNode.querySelector('.h10-b') : null;
+      if (chipK) chipK.setAttribute('aria-pressed', 'false');
+      if (chipB) chipB.setAttribute('aria-pressed', 'false');
+      h10RefreshBar();
+      return;
+    }
+    if (t.dataset.h10Drill !== undefined) { h10DrillSet(parseInt(t.dataset.h10Drill, 10) || 0, t.value); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const t = e.target; if (!t || !t.dataset) return;
+    if (t.dataset.h10In !== undefined) {
+      e.preventDefault();
+      const i = parseInt(t.dataset.h10In, 10) || 0;
+      const list = document.querySelectorAll('.h10-in');
+      const next = list[i + 1];
+      if (next) next.focus();
+      return;
+    }
+    if (t.dataset.h10Drill !== undefined) { e.preventDefault(); h10DrillOk(parseInt(t.dataset.h10Drill, 10) || 0); }
+  });
+
+  // QA/디버그용 공개 핸들 — v18 힌트 암기 10
+  window.ENG90_V18 = {
+    version: 'v18',
+    keys: H10_KEYS,
+    maxRounds: H10_MAX_ROUNDS, goalMin: H10_GOAL_MIN,
+    state: function () { return { source: H10.source, set: H10.set, phase: H10.phase, sub: H10.sub, rounds: h10RoundsOf(H10.source, H10.set),
+      marks: Object.assign({}, H10.marks), typed: Object.assign({}, H10.typed), results: Object.assign({}, H10.results), drillDone: Object.assign({}, H10.drillDone) }; },
+    open: function (source, set) { h10Open(source, set); },
+    sets: function (source) { return h10SetCount(source || H10.source); },
+    words: function (source, set) { return h10Words(source || H10.source, set || H10.set).map(function (it) { return { word: it.word, koRep: it.koRep, koFull: it.koFull, pos: it.pos }; }); },
+    rep: function (ko) { return h10FirstKo(ko); },
+    readState: function () { return h10ReadState(); },
+    roundsOf: function (source, set) { return h10RoundsOf(source || H10.source, set || H10.set); },
+    setRounds: function (source, set, r) { return h10SetRounds(source, set, r); },
+    mark: function (i, v) { h10SetMark(i, v); },
+    type: function (i, v) { h10SetTyped(i, v); w2kRenderBody(); },
+    reveal: function () { h10Reveal(); },
+    go: function (t) { h10Go(t); },
+    drill: function (i, v) { h10DrillSet(i, v); },
+    drillOk: function (i) { h10DrillOk(i); },
+    moveSet: function (d) { h10MoveSet(d); },
+    switchSource: function (s) { h10SwitchSource(s); },
+    finishRound: function () { h10FinishRound(); },
+    nextRound: function () { h10NextRound(); },
+    restart: function () { h10RestartSet(); }
   };
 
   // =====================================================================
